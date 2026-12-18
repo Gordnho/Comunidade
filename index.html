@@ -1025,11 +1025,19 @@ body.onIntro{overflow:hidden;height:100svh}
 body.onIntro .scene,body.onIntro #meters,body.onIntro #wallet,body.onIntro #trust,body.onIntro #presage,body.onIntro .drawer{display:none}
 body.onIntro .app{display:block;max-width:none;padding:0}
 .introRpg{position:relative;min-height:100svh;overflow:hidden;background:#171226;cursor:pointer}
-.introRpg>img.bgArt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:introPan 14s ease-in-out infinite alternate}
-@keyframes introPan{from{transform:scale(1.05) translateY(0)}to{transform:scale(1.12) translateY(-1.6%)}}
-.introRpg>img.bgArt.amanhecer{filter:sepia(.28) saturate(1.2) brightness(1.06)}
-.introRpg>img.bgArt.noite{filter:brightness(.62) saturate(.9) hue-rotate(-8deg)}
-.introRpg>img.bgArt.tensao{filter:brightness(.78) contrast(1.12) saturate(.85)}
+/* fundo em camadas: cada trecho narrado tem sua cena pintada;
+   troca de cena = crossfade, mesma cena = câmera desliza até quem fala */
+.introBg{position:absolute;inset:0;overflow:hidden}
+.introBg img.bgArt{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0;transform-origin:50% 38%;transition:opacity .95s ease,object-position 1.4s ease,filter 1.2s ease;animation:introPan 16s ease-in-out infinite alternate}
+.introBg img.bgArt.on{opacity:1}
+.introBg img.bgArt.kb2{animation-name:introPan2}
+@keyframes introPan{from{transform:scale(1.06) translate(0,0)}to{transform:scale(1.13) translate(-1.2%,-1.8%)}}
+@keyframes introPan2{from{transform:scale(1.13) translate(1.2%,-1.6%)}to{transform:scale(1.06) translate(0,0)}}
+.introBg img.bgArt.amanhecer{filter:sepia(.28) saturate(1.2) brightness(1.06)}
+.introBg img.bgArt.noite{filter:brightness(.58) saturate(.9) hue-rotate(-8deg)}
+.introBg img.bgArt.tensao{filter:brightness(.8) contrast(1.12) saturate(.88)}
+/* retrato: sobe a pintura pra caixa de diálogo (terço inferior) não cobrir os rostos */
+@media (max-aspect-ratio:3/4){.introBg img.bgArt{top:calc(-1*var(--lift,0%))}}
 .introRpg .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,16,.42),transparent 30%,transparent 46%,rgba(8,5,12,.72) 78%,rgba(6,4,10,.94));pointer-events:none}
 .introTop{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:14px;right:14px;z-index:4;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .introCap{font-family:"Permanent Marker",cursive;color:var(--paper);background:rgba(10,6,16,.55);border:2px solid rgba(243,229,195,.5);padding:5px 13px;transform:rotate(-1.4deg);font-size:.95rem;text-shadow:0 2px 6px rgba(0,0,0,.8)}
@@ -1071,6 +1079,30 @@ body.onIntro .app{display:block;max-width:none;padding:0}
 .origemBtn .oKey{width:26px;height:26px}
 .dlgBox{padding:50px 14px 13px}
 }
+
+/* ===== ÁGUA VIVA: chuva, vazamento e poças em canvas leve =====
+   A camada nunca captura toque e fica atrás de texto, rostos e nós. */
+canvas.aguaFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scene canvas.aguaFx{z-index:2}
+.card canvas.aguaFx{z-index:2;border-radius:inherit}
+.roleMap canvas.aguaFx{z-index:2}
+.introRpg canvas.aguaFx{z-index:2}
+/* chão molhado do rolê: a arte ganha brilho e contraste de beco depois da chuva */
+.roleMap.molhado>img.mapBg{filter:brightness(.88) saturate(1.12) contrast(1.08)}
+body[data-period="noite"] .roleMap.molhado>img.mapBg{filter:brightness(.5) saturate(.95) hue-rotate(16deg) contrast(1.1)}
+body[data-period="manha"] .roleMap.molhado>img.mapBg{filter:brightness(1.02) saturate(1.16) contrast(1.06)}
+/* transição da gota: cai, bate e ondula nas cenas de água */
+.gotaFx{position:fixed;inset:0;z-index:72;pointer-events:none;overflow:hidden}
+.gotaFx .gota{position:absolute;left:50%;top:-6vh;width:17px;height:24px;margin-left:-8px;border-radius:50% 50% 62% 62%/38% 38% 72% 72%;background:radial-gradient(circle at 34% 30%,#eaf7ff,#8fd0f2 45%,#2f9fd0 100%);box-shadow:0 0 18px rgba(125,184,232,.75);animation:gotaCai .62s cubic-bezier(.55,0,.85,.6) both}
+.gotaFx .onda{position:absolute;left:50%;top:52vh;width:26px;height:9px;margin:-4px 0 0 -13px;border:2.5px solid rgba(160,215,250,.85);border-radius:50%;opacity:0;animation:ondaAbre 1s ease-out both}
+.gotaFx .onda.o2{animation-delay:.14s;border-color:rgba(125,184,232,.6)}
+.gotaFx .onda.o3{animation-delay:.3s;border-color:rgba(243,229,195,.5)}
+.gotaFx .respingo{position:absolute;left:50%;top:52vh;width:5px;height:5px;border-radius:50%;background:#bfe8ff;opacity:0;animation:respinga .55s ease-out .58s both}
+@keyframes gotaCai{0%{transform:translateY(0) scale(.7,1.25);opacity:0}18%{opacity:1}88%{transform:translateY(57vh) scale(.82,1.3);opacity:1}100%{transform:translateY(58vh) scale(1.5,.35);opacity:0}}
+@keyframes ondaAbre{0%{transform:scale(.4);opacity:0}12%{opacity:.95}100%{transform:scale(13,7);opacity:0}}
+@keyframes respinga{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--rx,30px),-46px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.gotaFx{display:none}}
+body.reduceMotion .gotaFx{display:none}
 
 </style>
 <script src="assets.js"></script></head>
@@ -2280,7 +2312,8 @@ function toast(t){const el=$("toast");el.textContent=t;el.hidden=false;clearTime
 function log(t){S.log.unshift(t);renderLog()}
 function renderLog(){$("log").innerHTML=(S?S.log:[]).map(x=>"<div>"+x+"</div>").join("")||"<div>A história ainda não começou.</div>"}
 function sceneHTML(){
-const rain=S&&S.nat==="chuva"?'<div class="rain"></div>':"";
+const agCena=aguaAlvo();
+const rain=agCena.chuva>.02||agCena.parada>.02?aguaCanvas("cena"):"";
 const heli=S&&(S.pol>55||(current&&current.who==="rangel"))?'<svg class="heli" viewBox="0 0 120 60" aria-hidden="true"><polygon points="52,34 18,60 92,60" fill="#fff3b0" opacity=".28"/><ellipse cx="55" cy="28" rx="26" ry="13" fill="#17141f"/><rect x="78" y="24" width="34" height="6" fill="#17141f"/><path d="M18 14h76M55 14v6M112 18v14" stroke="#17141f" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="27" r="6" fill="#9cc3e6"/></svg>':"";
 const party=S&&S.party?'<div class="party">'+'<i></i>'.repeat(9)+'</div>':"";
 const sat=S?.75+S.com/200:1;
@@ -2288,7 +2321,7 @@ const lit=S?Math.max(2,Math.min(24,Math.round((S.pop-120)/440*24))):14;
 const wins='<div class="winGrid" aria-hidden="true">'+Array.from({length:24},(_,i)=>'<i class="'+(i<lit?"":"off")+'"></i>').join("")+"</div>";
 const decTxt=!S?"roguelike de bolso":phase==="inicio"?"roguelike de bolso":phase==="fim"?"fim da run":phase==="role"&&S.role?"Rolê pelos becos · "+PERIODS[S.role.periodo%3].n.toLowerCase()+" · dia "+S.role.dia:ACTS_TXT[actOf(S.dec+1)][0]+" · decisão "+(S.dec+1);
 const vida='<span class="kite" style="left:16%;top:12%" aria-hidden="true"></span><span class="kite k2" style="left:74%;top:8%" aria-hidden="true"></span><span class="varal" aria-hidden="true">'+[8,26,47,68,86].map((x,i)=>'<i style="left:'+x+'%;background:'+["#e04a9a","#ffd45e","#12b5a5","#f3e5c3","#e84a2e"][i]+';animation-delay:'+(-i*.7)+'s"></i>').join("")+"</span>";
-return vida+'<img class="bg" src="" data-asset="ab035d9b7e8" alt="Morro da Paz ao entardecer: casas coloridas, grafite, baile, roda de samba e pipas" style="filter:saturate('+sat+') contrast(1.07)'+(S&&S.pop<=240?" brightness(.72)":"")+'">'+wins+rain+heli+party+'<div class="shade"></div><div class="hud"><div class="title"><h1>Comunidade</h1><div class="meta">'+decTxt+'</div></div><button id="beat" aria-pressed="'+beatOn+'" aria-label="Ligar ou desligar a trilha sonora adaptativa">'+(beatOn?"❚❚ "+moodLabel():"▶ Som")+'</button></div>'}
+return vida+'<img class="bg" src=ASSETS.ab035d9b7e8 alt="Morro da Paz ao entardecer: casas coloridas, grafite, baile, roda de samba e pipas" style="filter:saturate('+sat+') contrast(1.07)'+(S&&S.pop<=240?" brightness(.72)":"")+'">'+wins+rain+heli+party+'<div class="shade"></div><div class="hud"><div class="title"><h1>Comunidade</h1><div class="meta">'+decTxt+'</div></div><button id="beat" aria-pressed="'+beatOn+'" aria-label="Ligar ou desligar a trilha sonora adaptativa">'+(beatOn?"❚❚ "+moodLabel():"▶ Som")+'</button></div>'}
 function deltaBadge(k){const d=S&&S.lastFx?S.lastFx[k]:0;if(!d)return"";return '<em class="delta'+(d<0?" neg":"")+'">'+(d>0?"+":"−")+Math.abs(d)+"</em>"}
 function metersHTML(){
 if(!S)return"";
@@ -2343,7 +2376,8 @@ return '<div class="metaLine"><b>Histórico'+chap+"</b> · "+(sub.isChar?"primei
 function introHTML(card){
 const sub=subjectOf(card);
 const sat=sub.isChar?(.45+sub.val/90).toFixed(2):1.1;
-const art='<img class="fullArtImg" src="'+sub.img+'" alt="'+sub.alt+'" draggable="false" style="object-position:50% 0;filter:saturate('+sat+') contrast(1.06)">'+(!sub.isChar&&card.nat?'<svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">'+GLYPH[card.nat]+"</svg>":"");
+const agCard=aguaDaCarta(card);
+const art='<img class="fullArtImg" src="'+sub.img+'" alt="'+sub.alt+'" draggable="false" style="object-position:50% 0;filter:saturate('+sat+') contrast(1.06)">'+(agCard.chuva>.02||agCard.vaz>.02||agCard.parada>.02?aguaCanvas("carta"):"")+(!sub.isChar&&card.nat?'<svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">'+GLYPH[card.nat]+"</svg>":"");
 const teachTxt=S.teachOn===false?"":(card.teach||(card.kind==="eco"&&!(S.flags&&S.flags.ecoTaught)?"Eco: lembra daquela decisão antiga? A conta chegou — consequência tardia também é decisão sua.":""));
 const timerNote=S.semPressa?"sem relógio":card.kind==="cena"?"cena sem relógio":"o relógio só corre nas escolhas";
 return '<div class="introWrap"><article class="card introCard fullArt'+(card.kind==="ameaca"?" threat":"")+'" id="introCard" tabindex="0" role="button" aria-label="Card de '+sub.n+' com a problemática. Arraste, toque ou pressione Enter para ver as escolhas." style="--pc:'+sub.pc+';--art:url('+sub.img+')">'+art+
@@ -2363,7 +2397,8 @@ function choiceHTML(card,isResult){
 const sub=subjectOf(card);
 const timer=isResult?"":'<div class="timer" id="timerBar"><i id="timerFill"></i></div>';
 const sat=sub.isChar?(.45+sub.val/90).toFixed(2):1.1;
-const art='<img class="fullArtImg" src="'+sub.img+'" alt="'+sub.alt+'" style="object-position:50% 0;filter:saturate('+sat+') contrast(1.06)">'+(!sub.isChar&&card.nat?'<svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">'+GLYPH[card.nat]+"</svg>":"");
+const agCard=aguaDaCarta(card);
+const art='<img class="fullArtImg" src="'+sub.img+'" alt="'+sub.alt+'" style="object-position:50% 0;filter:saturate('+sat+') contrast(1.06)">'+(agCard.chuva>.02||agCard.vaz>.02||agCard.parada>.02?aguaCanvas("carta"):"")+(!sub.isChar&&card.nat?'<svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">'+GLYPH[card.nat]+"</svg>":"");
 return '<article class="card choiceCard fullArt'+(card.kind==="ameaca"?" threat":"")+'" style="--pc:'+sub.pc+';--art:url('+sub.img+')">'+timer+art+
 '<div class="info"><div class="cardTop"><span class="kick">'+kindTxt(card,true)+'</span><span class="relChip">'+(sub.hearts?heartsHTML(sub.val):"")+sub.n+" · "+sub.val+'</span></div>'+
 '<div class="choiceReminder"><span>'+(isResult?"A problemática que você enfrentou":"Agora é com você")+"</span><h2>"+card.title+"</h2>"+
@@ -2389,7 +2424,9 @@ $("meters").innerHTML=metersHTML();
 $("wallet").innerHTML=walletHTML();
 $("trust").innerHTML=trustHTML();
 $("presage").innerHTML=S&&S.presage&&phase==="carta"?'<p class="presage">'+S.presage+"</p>":"";
-renderLog()}
+renderLog();
+/* a água (re)encontra suas telas depois que quem chamou monta o main */
+requestAnimationFrame(aguaScan)}
 function startTimer(card){
 stopTimer();
 const fill=$("timerFill"),bar=$("timerBar");
@@ -2421,7 +2458,9 @@ const ri=S.role.rumores.findIndex(x=>(current.who&&x.who===current.who)||x.force
 if(ri>=0)currentRumor=S.role.rumores.splice(ri,1)[0];
 const fIntel=cardForce(current);
 if(S.role.intel[fIntel]>0){currentIntelBonus=Math.min(2,S.role.intel[fIntel])*1500;S.role.intel[fIntel]--}
-if(current.kind==="ameaca"||current.boss||cardForce(current)==="mil")transFX("tinta");
+const agShow=aguaDaCarta(current);
+if(agShow.chuva>.35||agShow.vaz>.35||agShow.parada)transFX("gota");
+else if(current.kind==="ameaca"||current.boss||cardForce(current)==="mil")transFX("tinta");
 else transFX("spray",{cor:current.who?CHAR[current.who].c:"#ffd45e",tag:current.who?CHAR[current.who].n.replace(/,.*$/,"").split(" ").slice(-1)[0].toLowerCase()+"!":"movimento"});
 /* saves antigos: completa campos novos sem quebrar a run */
 S.hist=S.hist||{};S.chap=S.chap||{};ensureLugares();
@@ -2601,6 +2640,257 @@ if(document.activeElement&&document.activeElement.blur)document.activeElement.bl
 save();next()};
 $("actBtn").focus({preventScroll:true});
 window.scrollTo({top:0,behavior:reducedMotion()?"auto":"smooth"})}
+/* ===== ÁGUA VIVA: chuva, vazamento da caixa e poças =====
+   Um motor só, em canvas leve, servindo introdução, cena do topo, cartas
+   e mapa do rolê. A intensidade lê a história (carta atual, cena da intro,
+   clima do rolê) e desliza até o alvo — o vazamento que o mutirão conserta
+   diminui até parar na frente do jogador. A mesma intensidade alimenta o
+   som ambiente da trilha (aguaSom). Reduzir movimento = quadro parado:
+   poça, brilho molhado e filete, sem nada caindo. */
+const AGUA_CARTAS={chuva:{chuva:.82},corrego:{chuva:.72},ecoChuva:{chuva:.88},bossNat1:{chuva:.48},
+bossNat2:{chuva:.97},bossNat3:{chuva:.3,parada:1},deslizamento:{chuva:.55},antonio1:{chuva:.3},
+antonio1c:{vaz:1},obraCaixa:{vaz:.7},agua:{vaz:.38},esgoto:{vaz:.62,parada:1},
+ecoDengue:{chuva:.12,parada:1},climaxE:{vaz:.42},horta:{vaz:.22}};
+function aguaDaCarta(card){
+const z={chuva:0,vaz:0,parada:0};if(!card)return z;
+const a=AGUA_CARTAS[card.id];if(a)return Object.assign(z,a);
+if(card.nat==="chuva")z.chuva=.7;
+else if(card.nat==="terra")z.chuva=.45;
+else if(card.nat==="agua")z.vaz=.45;
+return z}
+function aguaAlvo(){
+if(phase==="intro"&&introSt){const c=introSt.cenas[introSt.i];
+return{chuva:0,vaz:c.agua||0,parada:0}}
+if(phase==="role"&&S){
+let ch=0;
+if(S.nat==="chuva")ch=.42;
+if(current)ch=Math.max(ch,aguaDaCarta(current).chuva*.62);
+if(S.presage&&/céu|chuva/i.test(S.presage))ch=Math.max(ch,.38);
+if(ch>0&&S.role&&S.role.pos==="viela")ch=Math.min(1,ch+.22);
+return{chuva:ch,vaz:0,parada:ch>0?1:0}}
+if(current&&(phase==="apresentacao"||phase==="carta"||phase==="resultado"))return aguaDaCarta(current);
+if(S&&S.nat==="chuva"&&phase!=="inicio")return{chuva:.5,vaz:0,parada:1};
+return{chuva:0,vaz:0,parada:0}}
+function aguaCanvas(tipo){return '<canvas class="aguaFx" data-agua="'+tipo+'" aria-hidden="true"></canvas>'}
+let aguaNow={chuva:0,vaz:0,parada:0},aguaRaf=null,aguaLast=0,aguaSomLast=0;
+let relampago=0,relampagoEm=0;
+const aguaSist=new WeakMap();
+function aguaScan(){
+const cvs=[...document.querySelectorAll("canvas.aguaFx")];
+const alvo=aguaAlvo();
+if(!cvs.length||(alvo.chuva<.01&&alvo.vaz<.01&&alvo.parada<.01&&aguaNow.chuva<.02&&aguaNow.vaz<.02)){
+if(aguaRaf)cancelAnimationFrame(aguaRaf);aguaRaf=null;
+cvs.forEach(cv=>{const x=cv.getContext("2d");x&&x.clearRect(0,0,cv.width,cv.height)});
+if(typeof aguaSom==="function")aguaSom({chuva:0,vaz:0,parada:0},true);
+return}
+if(reducedMotion()){aguaNow=Object.assign({},alvo);cvs.forEach(cv=>aguaDesenha(cv,0,true));return}
+if(!aguaRaf){aguaLast=performance.now();aguaRaf=requestAnimationFrame(aguaLoop)}}
+function aguaLoop(now){
+aguaRaf=null;
+const dt=Math.min(.05,(now-aguaLast)/1000||.016);aguaLast=now;
+const alvo=aguaAlvo();
+/* chuva chega rápido; vazamento seca devagar, pra recompensa ser vista */
+const desl=(k,taxa)=>{aguaNow[k]+=(alvo[k]-aguaNow[k])*Math.min(1,dt*taxa);
+if(Math.abs(alvo[k]-aguaNow[k])<.004)aguaNow[k]=alvo[k]};
+desl("chuva",1.6);desl("vaz",.55);desl("parada",1.2);
+/* raio distante ocasional no temporal: clarão suave, nunca flash */
+if(aguaNow.chuva>.72&&!document.hidden){
+if(!relampagoEm)relampagoEm=now+6000+Math.random()*10000;
+if(now>=relampagoEm){relampago=1;relampagoEm=now+8000+Math.random()*12000;
+if(typeof aguaTrovao==="function")aguaTrovao()}}
+else relampagoEm=0;
+relampago=Math.max(0,relampago-dt*1.4);
+const cvs=[...document.querySelectorAll("canvas.aguaFx")].filter(cv=>cv.isConnected);
+cvs.forEach(cv=>aguaDesenha(cv,dt,false));
+if(now-aguaSomLast>160){aguaSomLast=now;
+if(typeof aguaSom==="function")aguaSom(aguaNow)}
+const vivo=cvs.length&&(alvo.chuva>.01||alvo.vaz>.01||alvo.parada>.01||aguaNow.chuva>.02||aguaNow.vaz>.02||relampago>0);
+if(vivo&&!document.hidden)aguaRaf=requestAnimationFrame(aguaLoop);
+else if(vivo){/* aba oculta: retoma ao voltar, sem gastar bateria */
+const volta=()=>{document.removeEventListener("visibilitychange",volta);aguaScan()};
+document.addEventListener("visibilitychange",volta)}}
+function aguaEstado(cv){
+let st=aguaSist.get(cv);
+if(!st){st={gotas:[],respingos:[],ondas:[],filetes:[],pingos:[],w:0,h:0};aguaSist.set(cv,st)}
+const w=cv.clientWidth,h=cv.clientHeight;
+if(!w||!h)return null;
+if(st.w!==w||st.h!==h){const dpr=Math.min(1.5,window.devicePixelRatio||1);
+cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+cv.getContext("2d").setTransform(dpr,0,0,dpr,0,0);st.w=w;st.h=h}
+return st}
+/* poças por tela: frações de posição e tamanho, com luz refletida */
+const AGUA_POCAS={
+cena:[[.2,.93,.17],[.55,.96,.22],[.84,.92,.14]],
+carta:[[.24,.44,.2],[.68,.47,.24]],
+mapa:[[.18,.82,.13],[.46,.9,.16],[.76,.8,.12],[.6,.62,.09],[.3,.55,.08]],
+intro:[]};
+function aguaPoca(x,px,py,rx,parada,t){
+const ry=rx*.24;
+const g=x.createRadialGradient(px,py,2,px,py,rx);
+g.addColorStop(0,parada?"rgba(150,190,170,.27)":"rgba(190,225,250,.3)");
+g.addColorStop(.7,"rgba(90,140,190,.16)");g.addColorStop(1,"rgba(70,110,160,0)");
+x.fillStyle=g;x.beginPath();x.ellipse(px,py,rx,ry,0,0,7);x.fill();
+/* reflexo das luzinhas tremendo na superfície */
+x.save();x.beginPath();x.ellipse(px,py,rx,ry,0,0,7);x.clip();
+for(let i=0;i<5;i++){const lx=px-rx*.6+i*rx*.3,osc=Math.sin(t*2.2+i*1.7)*2.2;
+const lg=x.createLinearGradient(lx,py-ry,lx,py+ry);
+lg.addColorStop(0,"rgba(255,205,110,0)");lg.addColorStop(.5,"rgba(255,205,110,.34)");lg.addColorStop(1,"rgba(255,205,110,0)");
+x.fillStyle=lg;x.fillRect(lx+osc-1.6,py-ry,3.2,ry*2)}
+x.restore()}
+function aguaDesenha(cv,dt,parado){
+const st=aguaEstado(cv);if(!st)return;
+const x=cv.getContext("2d"),w=st.w,h=st.h,tipo=cv.dataset.agua;
+const chuva=aguaNow.chuva,vaz=aguaNow.vaz,parada=aguaNow.parada;
+const t=performance.now()/1000;
+x.clearRect(0,0,w,h);
+if(relampago>0&&!parado){
+const lg=x.createLinearGradient(0,0,0,h*.7);
+lg.addColorStop(0,"rgba(205,225,255,"+(.15*relampago)+")");lg.addColorStop(1,"rgba(205,225,255,0)");
+x.fillStyle=lg;x.fillRect(0,0,w,h*.7)}
+/* brilho molhado subindo do chão */
+if(chuva>.02||parada>.02||vaz>.02){
+const sg=x.createLinearGradient(0,h*.55,0,h);
+sg.addColorStop(0,"rgba(120,175,225,0)");
+sg.addColorStop(1,"rgba(120,175,225,"+(.13*Math.max(chuva,parada*.7,vaz*.6))+")");
+x.fillStyle=sg;x.fillRect(0,h*.55,w,h*.45)}
+const poc=(AGUA_POCAS[tipo]||[]).map(([fx,fy,fr])=>[fx*w,fy*h,fr*w]);
+poc.forEach(([px,py,rx])=>aguaPoca(x,px,py,rx,parada>.5&&chuva<.3,t));
+const chaoY=tipo==="carta"?h*.46:tipo==="cena"?h*.94:h*.96;
+if(parado){aguaEstatico(x,w,h,tipo,poc,cv);return}
+/* --- chuva em duas camadas: fundo desfocado, frente rápida --- */
+if(chuva>.02){
+const alvoN=Math.round((w*h/2400)*chuva);
+while(st.gotas.length<alvoN)st.gotas.push(novaGota(w,h,true));
+if(st.gotas.length>alvoN)st.gotas.length=alvoN;
+x.lineCap="round";
+for(const g of st.gotas){
+g.y+=g.v*dt;g.x+=g.v*.16*dt;
+if(g.y>chaoY+Math.random()*h*.05){
+if(Math.random()<.5&&st.respingos.length<70)
+st.respingos.push({x:g.x,y:Math.min(g.y,h-3),r:1,v:26+Math.random()*30,a:.55});
+if(poc.length&&Math.random()<.16&&st.ondas.length<46){
+const p=poc[Math.floor(Math.random()*poc.length)];
+st.ondas.push({x:p[0]+(Math.random()-.5)*p[2]*1.3,y:p[1]+(Math.random()-.5)*p[2]*.3,r:2,max:9+Math.random()*15,a:.5})}
+Object.assign(g,novaGota(w,h,false))}
+x.strokeStyle=g.frente?"rgba(195,228,255,.52)":"rgba(155,200,240,.24)";
+x.lineWidth=g.frente?1.5:1;
+x.beginPath();x.moveTo(g.x,g.y);x.lineTo(g.x-g.len*.16,g.y-g.len);x.stroke()}}
+/* água parada: ondinhas lentas sem chuva (dengue, depois da água) */
+if(parada>.02&&chuva<.35&&poc.length&&Math.random()<dt*parada*2.2&&st.ondas.length<40){
+const p=poc[Math.floor(Math.random()*poc.length)];
+st.ondas.push({x:p[0]+(Math.random()-.5)*p[2]*1.2,y:p[1],r:2,max:16+Math.random()*20,a:.42})}
+/* respingos e ondas concêntricas */
+st.respingos=st.respingos.filter(s=>s.a>0);
+for(const s of st.respingos){s.r+=s.v*dt;s.a-=dt*2.4;
+x.strokeStyle="rgba(200,232,255,"+Math.max(0,s.a)+")";x.lineWidth=1.2;
+x.beginPath();x.ellipse(s.x,s.y,s.r,s.r*.34,0,Math.PI*1.08,Math.PI*1.92);x.stroke();
+x.beginPath();x.moveTo(s.x-s.r*.5,s.y);x.lineTo(s.x-s.r*.72,s.y-s.r*.55);
+x.moveTo(s.x+s.r*.5,s.y);x.lineTo(s.x+s.r*.72,s.y-s.r*.55);x.stroke()}
+st.ondas=st.ondas.filter(o=>o.r<o.max);
+for(const o of st.ondas){o.r+=dt*o.max*.85;
+const k=1-o.r/o.max;
+x.strokeStyle="rgba(195,230,255,"+(o.a*k)+")";x.lineWidth=1.3;
+x.beginPath();x.ellipse(o.x,o.y,o.r,o.r*.3,0,0,7);x.stroke();
+if(o.r>o.max*.45){x.strokeStyle="rgba(195,230,255,"+(o.a*k*.55)+")";
+x.beginPath();x.ellipse(o.x,o.y,o.r*.55,o.r*.17,0,0,7);x.stroke()}}
+/* escorrimento de vidro molhado nas bordas da carta e da cena */
+if((tipo==="carta"||tipo==="cena")&&chuva>.08){
+if(st.filetes.length<Math.round(9*chuva)&&Math.random()<dt*3)
+st.filetes.push({x:Math.random()<.5?4+Math.random()*w*.09:w-4-Math.random()*w*.09,
+y:-8,v:22+Math.random()*38,r:1.6+Math.random()*1.8});
+st.filetes=st.filetes.filter(f=>f.y<h*.98);
+for(const f of st.filetes){f.y+=f.v*dt*(0.7+0.6*Math.sin(t*3+f.x));
+const tg=x.createLinearGradient(0,f.y-46,0,f.y);
+tg.addColorStop(0,"rgba(170,215,250,0)");tg.addColorStop(1,"rgba(170,215,250,.3)");
+x.strokeStyle=tg;x.lineWidth=f.r*1.5;x.beginPath();
+x.moveTo(f.x+Math.sin(f.y*.05)*2,f.y-46);x.lineTo(f.x,f.y);x.stroke();
+x.fillStyle="rgba(215,240,255,.75)";x.beginPath();
+x.arc(f.x,f.y,f.r,0,7);x.fill()}}
+/* --- vazamento --- */
+if(vaz>.045){
+if(tipo==="intro")aguaVazIntro(x,st,w,h,vaz,dt,t,cv);
+else aguaVazGenerico(x,st,w,h,vaz,dt,t,chaoY)}}
+function novaGota(w,h,espalha){
+const frente=Math.random()<.42;
+return{x:Math.random()*(w+60)-40,y:espalha?Math.random()*h:-20-Math.random()*40,
+v:(frente?680:430)*(0.8+Math.random()*.45),len:frente?19+Math.random()*13:11+Math.random()*8,frente}}
+/* quadro parado pra reduzir movimento: poça, filete e brilho, nada caindo */
+function aguaEstatico(x,w,h,tipo,poc,cv){
+poc.forEach(([px,py,rx])=>{
+x.strokeStyle="rgba(195,230,255,.4)";x.lineWidth=1.3;
+[0.35,0.62].forEach(k=>{x.beginPath();x.ellipse(px,py,rx*k,rx*k*.3,0,0,7);x.stroke()})});
+if(aguaNow.vaz>.02){
+if(tipo==="intro"){const a=introCaixaAnchor(w,h,cv);
+aguaFilete(x,a.topo,a.base,aguaNow.vaz,0);
+aguaPoca(x,a.poca[0],a.poca[1],Math.max(38,w*.09),false,0)}
+else{const px=w*.62,py=(tipo==="carta"?h*.46:h*.94);
+aguaFilete(x,[px,0],[px,py],aguaNow.vaz,0);
+aguaPoca(x,px,py,Math.max(34,w*.11),false,0)}}}
+/* filete escorrendo com ondulação e brilho */
+function aguaFilete(x,de,ate,vaz,t){
+const seg=14;x.lineCap="round";
+x.save();x.globalAlpha=Math.min(1,vaz*1.7);
+for(const [larg,cor] of [[4.6,"rgba(90,150,205,.26)"],[2.1,"rgba(165,215,250,.46)"],[.95,"rgba(235,250,255,.62)"]]){
+x.strokeStyle=cor;x.lineWidth=larg*Math.max(.35,vaz);x.beginPath();
+for(let i=0;i<=seg;i++){const k=i/seg;
+const px=de[0]+(ate[0]-de[0])*k+Math.sin(k*9+t*7)*2.4*vaz*(1-k*.4);
+const py=de[1]+(ate[1]-de[1])*k;
+i?x.lineTo(px,py):x.moveTo(px,py)}
+x.stroke()}
+x.restore()}
+/* onde a trinca está na pintura da caixa (coords da imagem 1131×493),
+   traduzido pelo retângulo real da imagem em tela — cover, lift e o
+   deslize de câmera entram na conta sem precisar adivinhar */
+function introCaixaAnchor(w,h,cv){
+const iw=1131,ih=493;
+let bx=0,by=0,bw=w,bh=h,posX=.56,posY=.40;
+const img=document.querySelector(".introBg img.bgArt.on")||document.querySelector(".introBg img.bgArt:last-child");
+if(img&&cv){const r=img.getBoundingClientRect(),cr=cv.getBoundingClientRect();
+if(r.width>0){bx=r.left-cr.left;by=r.top-cr.top;bw=r.width;bh=r.height;
+const op=getComputedStyle(img).objectPosition.split(/\s+/);
+const px=parseFloat(op[0]),py=parseFloat(op[1]);
+if(!isNaN(px))posX=px/100;if(!isNaN(py))posY=py/100}}
+const s=Math.max(bw/iw,bh/ih),dw=iw*s,dh=ih*s;
+const ox=bx+(bw-dw)*posX,oy=by+(bh-dh)*posY;
+const P=(fx,fy)=>[ox+fx*dw,oy+fy*dh];
+return{topo:P(.555,.398),meio:P(.566,.55),base:P(.57,.712),poca:P(.57,.752)}}
+function aguaVazIntro(x,st,w,h,vaz,dt,t,cv){
+const a=introCaixaAnchor(w,h,cv);
+/* mancha molhada e brilho descendo da trinca pela barriga da caixa */
+const mg=x.createLinearGradient(a.topo[0],a.topo[1],a.poca[0],a.poca[1]);
+mg.addColorStop(0,"rgba(16,34,52,"+(.34*vaz)+")");mg.addColorStop(1,"rgba(16,34,52,0)");
+x.fillStyle=mg;x.beginPath();
+x.moveTo(a.topo[0]-13,a.topo[1]);x.lineTo(a.topo[0]+13,a.topo[1]);
+x.lineTo(a.poca[0]+30,a.poca[1]);x.lineTo(a.poca[0]-30,a.poca[1]);x.closePath();x.fill();
+aguaFilete(x,a.topo,a.meio,vaz,t);
+aguaFilete(x,a.meio,a.base,vaz,t+2);
+/* gotas desprendendo da trinca, caindo na laje com respingo */
+if(Math.random()<dt*(2+9*vaz)&&st.pingos.length<26){
+const k=Math.random();
+st.pingos.push({x:a.topo[0]+(a.base[0]-a.topo[0])*k+(Math.random()-.5)*5,
+y:a.topo[1]+(a.base[1]-a.topo[1])*k,v:30,r:1.7+Math.random()*1.6})}
+aguaPoca(x,a.poca[0],a.poca[1],Math.max(42,w*.1)*Math.min(1,.4+vaz),false,t);
+st.pingos=st.pingos.filter(p=>p.y<a.poca[1]);
+for(const p of st.pingos){p.v+=1500*dt;p.y+=p.v*dt;
+x.strokeStyle="rgba(190,228,255,.8)";x.lineWidth=p.r;
+x.beginPath();x.moveTo(p.x,p.y-p.v*.022);x.lineTo(p.x,p.y);x.stroke();
+if(p.y>=a.poca[1]-2){
+if(st.respingos.length<70)st.respingos.push({x:p.x,y:a.poca[1],r:1,v:34,a:.6});
+if(st.ondas.length<46)st.ondas.push({x:a.poca[0]+(p.x-a.poca[0])*.6,y:a.poca[1],r:2,max:13+Math.random()*17,a:.55})}}}
+/* vazamento nas cartas: filete do topo da arte até a poça */
+function aguaVazGenerico(x,st,w,h,vaz,dt,t,chaoY){
+const px=w*.62;
+aguaFilete(x,[px+Math.sin(t*2)*2,-4],[px,chaoY],vaz,t);
+aguaPoca(x,px,chaoY+4,Math.max(36,w*.12)*Math.min(1,.45+vaz),false,t);
+if(Math.random()<dt*(1.5+8*vaz)&&st.pingos.length<22)
+st.pingos.push({x:px+(Math.random()-.5)*7,y:chaoY*(.25+Math.random()*.4),v:26,r:1.6+Math.random()*1.5});
+st.pingos=st.pingos.filter(p=>p.y<chaoY);
+for(const p of st.pingos){p.v+=1500*dt;p.y+=p.v*dt;
+x.strokeStyle="rgba(190,228,255,.8)";x.lineWidth=p.r;
+x.beginPath();x.moveTo(p.x,p.y-p.v*.022);x.lineTo(p.x,p.y);x.stroke();
+if(p.y>=chaoY-2&&st.ondas.length<46)
+st.ondas.push({x:px+(p.x-px)*.6,y:chaoY+4,r:2,max:12+Math.random()*15,a:.55})}}
+
 /* ===== TRANSIÇÕES TEMÁTICAS (toda tela, rápidas, sem bloquear toque) ===== */
 function transFX(kind,opt){
 if(reducedMotion())return;
@@ -2617,6 +2907,10 @@ setTimeout(()=>{if(layer.querySelector(".sprayBurst"))layer.innerHTML=""},950)}
 else if(kind==="luz"){
 layer.innerHTML='<div class="luzSweep'+(opt.noite?" noite":"")+'" aria-hidden="true"></div>';
 setTimeout(()=>{if(layer.querySelector(".luzSweep"))layer.innerHTML=""},1000)}
+else if(kind==="gota"){
+let resp="";for(let i=0;i<7;i++)resp+='<i class="respingo" style="--rx:'+((i-3)*22)+'px"></i>';
+layer.innerHTML='<div class="gotaFx" aria-hidden="true"><i class="gota"></i><i class="onda"></i><i class="onda o2"></i><i class="onda o3"></i>'+resp+"</div>";
+setTimeout(()=>{if(layer.querySelector(".gotaFx"))layer.innerHTML=""},1250)}
 else if(kind==="tinta"){inkDrip()}}
 function brushWipe(back){transFX("pincelada",{back:!!back})}
 function inkDrip(){if(reducedMotion())return;
@@ -2691,8 +2985,10 @@ return '<button class="node '+(here?"here ":"")+(isOpen?"open ":"locked ")+(visi
 '<span class="nl">'+p.n+"</span>"+
 '<span class="na">'+(here?"ficar · ":"")+ACT_N[p.act]+"</span></button>"}).join("");
 const tp=roleNodePos(r.pos);
-return '<div class="roleMap" id="roleMap"><img class="mapBg" src="" data-asset="ab035d9b7e8" alt="Mapa da quebrada: Morro da Paz, becos, lajes e o baile ao fundo">'+
+const agMapa=aguaAlvo();
+return '<div class="roleMap'+(agMapa.chuva>.02?" molhado":"")+'" id="roleMap"><img class="mapBg" src=ASSETS.ab035d9b7e8 alt="Mapa da quebrada: Morro da Paz, becos, lajes e o baile ao fundo">'+
 '<div class="mapWins" aria-hidden="true">'+wins+"</div>"+mapLifeHTML()+
+(agMapa.chuva>.02||agMapa.parada>.02?aguaCanvas("mapa"):"")+
 '<svg class="edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+edges+"</svg>"+
 nodes+
 '<span class="roleToken" id="roleToken" style="left:'+tp.x+"%;top:"+tp.y+'%" aria-hidden="true"></span>'+
@@ -2899,54 +3195,90 @@ setTimeout(finish,520)}
    ajuda sem cargo, assembleia, eleição). Depois: versão curta com
    variação de origem e da Memória do Morro da Paz. */
 let introSt=null;
+/* cenas pintadas da introdução: o fundo acompanha o que é narrado
+   chegada/origem -> van e mala · subida/acolhida -> escadão com café
+   problema/ajuda -> mutirão da caixa d'água · assembleia/eleição -> noite de mãos levantadas
+   pos = enquadramento (no celular, desliza até quem fala); lift sobe a pintura no retrato */
+const INTRO_BG={chegada:ASSETS.a70d1b013c7,escadao:ASSETS.aa87e5f79e5,caixa:ASSETS.ae22d56c6ff,assembleia:ASSETS.a353684c6fe};
 function introCenas(curta,leg){
 const o=()=>ORIGENS[S.origem]||ORIGENS.volta;
-const escolha={quem:"voce",bg:ASSETS.ab035d9b7e8,pos:"50% 30%",cls:"amanhecer",escolha:true,fx:"spray",
+const escolha={quem:"voce",bg:INTRO_BG.chegada,pos:"34% 36%",lift:6,cls:"amanhecer",escolha:true,fx:"spray",
 texto:curta?"Outra chegada, a mesma pergunta da rua: de onde VOCÊ vem desta vez?"
 :"Antes do primeiro degrau, a pergunta que a rua faz pra todo mundo que chega: de onde VOCÊ vem?"};
 if(curta){
 const memTxt={projeto:"Na quadra, um projeto da comunidade já está de pé, herdado das suas histórias.",relacao:"Neide já deixou o café passado. Jaque já sabe seu nome.",caixa:"O caixa começa reforçado. A rua, um pouco mais vazia."}[S.memoria]||"";
 return[
-{quem:"narrador",bg:ASSETS.ab035d9b7e8,pos:"50% 22%",cls:"amanhecer",fx:"luz",
+{quem:"narrador",bg:INTRO_BG.chegada,pos:"26% 38%",lift:6,cls:"amanhecer",fx:"luz",
 texto:"A van para no mesmo ponto. A mala pesa igual. Mas o Morro da Paz lembra de você — e rua que lembra, cobra diferente."+(memTxt?" "+memTxt:"")},
 escolha,
-{quem:"narrador",bg:ASSETS.ab035d9b7e8,pos:"42% 38%",fx:"pincelada",texto:()=>o().chegada},
-{quem:"assembleia",bg:ASSETS.a2197e3c2b2,pos:"40% 18%",fx:"spray",texto:()=>o().assembleia},
-{quem:"narrador",bg:ASSETS.ab035d9b7e8,pos:"50% 30%",cls:"amanhecer",fx:"luz",
+{quem:"narrador",bg:INTRO_BG.chegada,pos:"30% 38%",lift:6,fx:"pincelada",texto:()=>o().chegada},
+{quem:"assembleia",bg:INTRO_BG.assembleia,pos:"68% 42%",lift:14,fx:"spray",texto:()=>o().assembleia},
+{quem:"narrador",bg:INTRO_BG.assembleia,pos:"50% 42%",lift:14,fx:"luz",motivo:true,
 texto:"Mão levantada, contagem em voz alta, aplauso subindo o morro. Representante de novo — pela primeira vez. A rua espera sua primeira decisão."}]}
 return[
-{quem:"narrador",bg:ASSETS.ab035d9b7e8,pos:"50% 20%",cls:"amanhecer",fx:"luz",
+{quem:"narrador",bg:INTRO_BG.chegada,pos:"26% 38%",lift:6,cls:"amanhecer",fx:"luz",
 texto:"A van para, a porta chia, e você desce com uma mala só. Morro acima: janela acendendo, café passando em alguma cozinha, um escadão que não acaba. O Morro da Paz ainda não sabe seu nome."},
 escolha,
-{quem:"narrador",bg:ASSETS.ab035d9b7e8,pos:"42% 38%",fx:"pincelada",texto:()=>o().chegada},
-{quem:"narrador",bg:ASSETS.ab035d9b7e8,pos:"58% 30%",fx:"pincelada",
+{quem:"narrador",bg:INTRO_BG.chegada,pos:"30% 38%",lift:6,fx:"pincelada",texto:()=>o().chegada},
+{quem:"narrador",bg:INTRO_BG.escadao,pos:"40% 36%",lift:4,fx:"pincelada",
 texto:"Você sobe contando degrau e perdendo a conta. Pipa no céu, pagode vazando da laje, cheiro de feijoada, tinta fresca no muro. Cada beco tem nome. Cada nome, gente reparando em você."},
-{quem:"neide",bg:ASSETS.aa919bce0fe,pos:"36% 10%",fx:"spray",
+{quem:"neide",bg:INTRO_BG.escadao,pos:"70% 36%",lift:4,fx:"spray",
 texto:"“Senta, meu bem. Café primeiro, problema depois. Aqui a gente se apresenta comendo — e você tá com cara de quem veio ajudar.”"},
-{quem:"antonio",bg:ASSETS.a6467b8ea86,pos:"70% 21%",fx:"spray",
+{quem:"antonio",bg:INTRO_BG.escadao,pos:"85% 36%",lift:4,fx:"spray",
 texto:"“Vi esse morro nascer, degrau por degrau. Quer morar aqui? Aprende o nome dos becos e das pessoas. E aprende depressa: a água não espera.”"},
-{quem:"narrador",bg:ASSETS.ab035d9b7e8,pos:"50% 44%",cls:"tensao",fx:"tinta",
+{quem:"narrador",bg:INTRO_BG.caixa,pos:"56% 40%",lift:10,cls:"tensao",fx:"gota",agua:1,
 texto:"Três dias. É o tempo que a caixa d'água comunitária, trincada de alto a baixo, deixou a rua sem água. Fila de balde desde as cinco, bebê no colo, panela vazia."},
-{quem:"narrador",bg:ASSETS.ab035d9b7e8,pos:"50% 40%",cls:"tensao",fx:"tinta",
+{quem:"narrador",bg:INTRO_BG.caixa,pos:"56% 40%",lift:10,cls:"tensao",fx:"tinta",agua:.85,
 texto:"A prefeitura chama a área de “irregular” e some. A firma oferece caminhão-pipa “de graça”. Na rua, todo mundo sabe: presente da firma vem com recibo."},
-{quem:"voce",bg:ASSETS.aab38d9dc8d,pos:"56% 14%",fx:"pincelada",texto:()=>o().ajuda+" Sem cargo. Sem microfone. Só você, no meio da fila, com a manga arregaçada."},
-{quem:"narrador",bg:ASSETS.ab035d9b7e8,pos:"50% 26%",cls:"noite",fx:"tinta",
+{quem:"voce",bg:INTRO_BG.caixa,pos:"66% 40%",lift:10,fx:"pincelada",agua:.28,texto:()=>o().ajuda+" Sem cargo. Sem microfone. Só você, no meio da fila, com a manga arregaçada."},
+{quem:"narrador",bg:INTRO_BG.caixa,pos:"56% 40%",lift:10,cls:"noite",fx:"tinta",agua:0,
 texto:"À noite, a viatura desce o beco devagar, farol varrendo as portas. Na esquina, um recado da firma chega sem assinatura. Ajudar em público, você descobre, é se apresentar pra todo mundo."},
-{quem:"assembleia",bg:ASSETS.a2197e3c2b2,pos:"40% 18%",fx:"spray",
+{quem:"assembleia",bg:INTRO_BG.assembleia,pos:"50% 42%",lift:14,fx:"spray",
 texto:"Sábado. Quadra lotada, cadeira emprestada, criança no ombro. A pauta era a água. Mas a associação está sem direção há meses — e quem fala pela rua é quem grita mais alto, ou quem tem firma e farda atrás."},
-{quem:"assembleia",bg:ASSETS.a6467b8ea86,pos:"70% 21%",fx:"spray",
+{quem:"assembleia",bg:INTRO_BG.assembleia,pos:"72% 42%",lift:14,fx:"spray",
 texto:"Seu Antônio bate a bengala no chão. O barulho da quadra cai de uma vez. Todo mundo olha pra você."},
-{quem:"assembleia",bg:ASSETS.aa919bce0fe,pos:"36% 10%",fx:"spray",texto:()=>o().assembleia},
-{quem:"voce",bg:ASSETS.ae46cdf2963,pos:"50% 12%",fx:"luz",
+{quem:"assembleia",bg:INTRO_BG.assembleia,pos:"82% 42%",lift:14,fx:"spray",texto:()=>o().assembleia},
+{quem:"voce",bg:INTRO_BG.assembleia,pos:"58% 42%",lift:14,fx:"luz",
 texto:"Você procura a palavra certa e não acha. Acha outra coisa: Neide de braço cruzado, Jaque segurando o choro, Kaique na primeira fila, de caderno no colo. Não é um cargo. É a rua emprestando a voz dela."},
-{quem:"narrador",bg:ASSETS.ab035d9b7e8,pos:"50% 30%",cls:"amanhecer",fx:"luz",
+{quem:"narrador",bg:INTRO_BG.assembleia,pos:"50% 42%",lift:14,fx:"luz",motivo:true,
 texto:"Mão levantada. Contagem em voz alta, nome por nome. Quando o aplauso sobe, janela acende morro acima, uma atrás da outra. Você é representante da comunidade do Morro da Paz."},
-{quem:"narrador",bg:ASSETS.ab035d9b7e8,pos:"50% 34%",cls:"amanhecer",fx:"luz",
+{quem:"narrador",bg:INTRO_BG.assembleia,pos:"50% 42%",lift:14,cls:"amanhecer",fx:"luz",
 texto:"A partir de agora, Comunidade, Estado, Tráfico e Polícia puxam cada um pra um lado. E cada decisão sua volta — pra cobrar, ou pra agradecer."}]}
 function showIntroRPG(curta,leg){
 phase="intro";document.body.classList.remove("onTitle");document.body.classList.add("onIntro");
 introSt={cenas:introCenas(curta,leg),i:0,curta:!!curta,digitando:false,timer:null,full:""};
-draw();introCena()}
+draw();
+Object.values(INTRO_BG).forEach(src=>{const im=new Image();im.src=src});
+/* palco fixo: o fundo vive em camadas próprias e sobrevive à troca de diálogo,
+   pra cena anterior dissolver na próxima em vez de piscar */
+$("main").innerHTML='<section class="introRpg" id="introRpg" role="dialog" aria-label="Introdução: a chegada de VOCÊ ao Morro da Paz">'+
+'<div class="introBg" id="introBg" aria-hidden="true"></div><div class="veil"></div>'+aguaCanvas("intro")+
+'<div class="introTop"><span class="introCap">'+(curta?"Outra chegada ao Morro da Paz":"A chegada ao Morro da Paz")+'</span>'+
+'<button class="introSkip" id="introSkip">Pular introdução ▸▸</button></div>'+
+'<div class="introStage" id="introStage"></div></section>';
+$("introSkip").onclick=e=>{e.stopPropagation();introPular()};
+$("introRpg").onclick=()=>introAdvance();
+introCena()}
+/* troca o fundo pra cena do trecho narrado: cena nova entra em crossfade
+   sobre a anterior; mesma cena só desliza o enquadramento até quem fala */
+function introBgCena(c){
+const box=$("introBg");if(!box)return;
+const top=box.lastElementChild;
+if(top&&top.dataset.bg===c.bg){
+top.className="bgArt on"+(top.dataset.kb?" "+top.dataset.kb:"")+(c.cls?" "+c.cls:"");
+top.style.objectPosition=c.pos||"50% 38%";return}
+const img=document.createElement("img");
+img.dataset.bg=c.bg;img.dataset.kb=introSt.i%2?"kb2":"";
+img.className="bgArt"+(img.dataset.kb?" kb2":"")+(c.cls?" "+c.cls:"");
+img.alt="";img.setAttribute("aria-hidden","true");
+img.style.objectPosition=c.pos||"50% 38%";
+img.style.setProperty("--lift",(c.lift||0)+"%");
+img.src=c.bg;box.appendChild(img);
+while(box.children.length>2)box.firstElementChild.remove();
+const mostrar=()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>img.classList.add("on")));
+const olds=[...box.children].filter(o=>o!==img);
+if(olds.length)setTimeout(()=>olds.forEach(o=>{if(o!==box.lastElementChild)o.remove()}),1050)};
+if(img.complete&&img.naturalWidth)mostrar();else{img.onload=mostrar;img.onerror=mostrar}}
 function introSpeaker(c){
 if(c.quem==="voce")return{nome:"VOCÊ",cor:"#f5b301",voce:true,img:""};
 if(c.quem==="assembleia")return{nome:"A assembleia",cor:"#f5b301",img:""};
@@ -2962,27 +3294,27 @@ else if(c.fx)transFX(c.fx,{noite:c.cls==="noite"});
 const dots=introSt.cenas.map((_,k)=>'<i class="'+(k===introSt.i?"on":k<introSt.i?"done":"")+'"></i>').join("");
 const origens=c.escolha?'<div class="origemGrid" role="group" aria-label="De onde VOCÊ vem">'+Object.keys(ORIGENS).map((id,k)=>{
 const og=ORIGENS[id];return '<button class="origemBtn" data-origem="'+id+'"><span class="oKey" aria-hidden="true">'+(k+1)+'</span><span><b>'+og.n+'</b><small>'+og.desc+'</small><em>'+og.efeito+'</em></span></button>'}).join("")+"</div>":"";
-$("main").innerHTML='<section class="introRpg" id="introRpg" role="dialog" aria-label="Introdução: a chegada de VOCÊ ao Morro da Paz">'+
-'<img class="bgArt '+(c.cls||"")+'" src="'+c.bg+'" alt="" aria-hidden="true" style="object-position:'+(c.pos||"50% 30%")+'"><div class="veil"></div>'+
-'<div class="introTop"><span class="introCap">'+(introSt.curta?"Outra chegada ao Morro da Paz":"A chegada ao Morro da Paz")+'</span>'+
-'<button class="introSkip" id="introSkip">Pular introdução ▸▸</button></div>'+
-'<div class="introStage"><div class="introDots" aria-hidden="true">'+dots+'</div>'+
+introBgCena(c);
+/* a cena narrada manda no clima: água na tela, arco musical acompanhando */
+updateMood();aguaScan();
+if(c.motivo&&typeof playMotivoAgora==="function")playMotivoAgora();
+$("introStage").innerHTML='<div class="introDots" aria-hidden="true">'+dots+'</div>'+
 '<div class="dlgBox'+(c.escolha?" escolhaBox":"")+'" style="--dc:'+sp.cor+'" aria-label="'+sp.nome+': '+texto.replace(/"/g,"&quot;")+'">'+
 '<span class="dlgName'+(sp.voce?" voce":"")+'">'+(sp.img?'<img src="'+sp.img+'" alt="" style="object-position:'+sp.pos+'">':"")+sp.nome+'</span>'+
 '<p class="dlgTxt" id="dlgTxt" aria-hidden="true"></p>'+origens+
 '<div class="dlgNext"><span>'+(c.escolha?"Escolha de onde VOCÊ vem":"Toque, clique ou Enter pra continuar")+'</span><span class="arr" aria-hidden="true">▼</span></div>'+
-"</div></div></section>";
-$("introSkip").onclick=e=>{e.stopPropagation();introPular()};
+"</div>";
 document.querySelectorAll("[data-origem]").forEach(b=>b.onclick=e=>{e.stopPropagation();introEscolherOrigem(b.dataset.origem)});
-$("introRpg").onclick=()=>introAdvance();
 const el=$("dlgTxt");
 if(reducedMotion()){introCompletarTexto();return}
+if(typeof duckSom==="function")duckSom(true);
 introSt.digitando=true;let n=0;
 introSt.timer=setInterval(()=>{n+=2;el.textContent=texto.slice(0,n);
 if(n>=texto.length)introCompletarTexto()},16);
 window.scrollTo(0,0)}
 function introCompletarTexto(){
 if(!introSt)return;clearInterval(introSt.timer);introSt.digitando=false;
+if(typeof duckSom==="function")duckSom(false);
 const el=$("dlgTxt");if(el)el.innerHTML=introSt.full.replace(/VOCÊ/g,'<span class="voceWord">VOCÊ</span>')}
 function introAdvance(){
 if(!introSt||phase!=="intro")return;
@@ -3037,10 +3369,13 @@ window.scrollTo({top:0,behavior:"smooth"})}
 function afterDraft(){const act=actOf(S.dec+1);if(act!==actShown){actShown=act;return showAct(act)}goNext()}
 function showEnd(end){transFX("pincelada");
 phase="fim";S.ended=end;clearSave();saveLegacy(end.title);draw();
+/* o motivo fecha a run: esperançoso se a comunidade ficou de pé */
+if(typeof playMotivoAgora==="function")
+setTimeout(()=>playMotivoAgora(S.com<=0||(S.milOn&&S.mil>=70)),650);
 const epiImg={"Dona Neide":"neide","Jaque":"jaque","Celo":"celo","Seu Antônio":"antonio","Kaique":"kaique","Tenente Marina":"marina"};
-const eps=epilogues().map(([n,t])=>{const k=epiImg[n];const img=k?'<img src="'+CHAR[k].img+'" alt="'+CHAR[k].alt+'" style="--pc:'+CHAR[k].c+';object-position:'+CHAR[k].pos+'">':'<img src="" data-asset="ab035d9b7e8" alt="O Morro da Paz" style="--pc:#9a7fd0">';
+const eps=epilogues().map(([n,t])=>{const k=epiImg[n];const img=k?'<img src="'+CHAR[k].img+'" alt="'+CHAR[k].alt+'" style="--pc:'+CHAR[k].c+';object-position:'+CHAR[k].pos+'">':'<img src=ASSETS.ab035d9b7e8 alt="O Morro da Paz" style="--pc:#9a7fd0">';
 return '<div class="epi">'+img+"<div><h3>"+n+"</h3><p>"+t+"</p></div></div>"}).join("");
-$("main").innerHTML='<section class="end"><div class="mural"><img src="" data-asset="ab035d9b7e8" alt="Mural do Morro da Paz ao entardecer"></div><div class="in"><h2>'+end.title+"</h2><p>"+end.text+"</p><p><b>Decisões tomadas:</b> "+S.dec+" · <b>Paradas no rolê:</b> "+((S.role&&S.role.stats.paradas)||0)+" · <b>Comunidade</b> "+S.com+" · <b>Estado</b> "+S.est+" · <b>Tráfico</b> "+S.tra+" · <b>Polícia</b> "+S.pol+(S.milOn?" · <b>Milícia</b> "+S.mil:"")+" · <b>Trocados</b> "+S.cash+"</p>"+(S.proj.length?"<p><b>Projetos:</b> "+S.proj.map(id=>PROJ[id].n).join(", ")+"</p>":"")+"<h3>Epílogo do Morro da Paz</h3>"+eps+'<button class="bigBtn" id="againBtn">Nova run — só mais uma</button></div></section>';
+$("main").innerHTML='<section class="end"><div class="mural"><img src=ASSETS.ab035d9b7e8 alt="Mural do Morro da Paz ao entardecer"></div><div class="in"><h2>'+end.title+"</h2><p>"+end.text+"</p><p><b>Decisões tomadas:</b> "+S.dec+" · <b>Paradas no rolê:</b> "+((S.role&&S.role.stats.paradas)||0)+" · <b>Comunidade</b> "+S.com+" · <b>Estado</b> "+S.est+" · <b>Tráfico</b> "+S.tra+" · <b>Polícia</b> "+S.pol+(S.milOn?" · <b>Milícia</b> "+S.mil:"")+" · <b>Trocados</b> "+S.cash+"</p>"+(S.proj.length?"<p><b>Projetos:</b> "+S.proj.map(id=>PROJ[id].n).join(", ")+"</p>":"")+"<h3>Epílogo do Morro da Paz</h3>"+eps+'<button class="bigBtn" id="againBtn">Nova run — só mais uma</button></div></section>';
 $("againBtn").onclick=()=>startRun(S.semPressa);
 window.scrollTo({top:0,behavior:"smooth"})}
 function startRun(semPressa){
@@ -3072,7 +3407,7 @@ mural:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" 
 ajuste:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 12h2M12 12h8M4 17h10M20 17h0"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg></span>',
 ficha:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18zM14.5 6.5l3 3"/></svg></span>'};
 const contBtn=saved?'<button class="m-continuar" id="continueBtn" style="--i:1">'+MI.volta+'<span class="mt">Continuar<small>'+ACTS_TXT[actOf(saved.dec+1)][0]+(saved.emRole?' · no rolê pelos becos':'')+' · população '+(saved.pop||340)+'</small></span><span class="pixo" aria-hidden="true">volta</span></button>':"";
-$("main").innerHTML='<section class="titleScreen" id="titleScreen"><img class="artBlur" src="" data-asset="a6f997b5580" alt="" aria-hidden="true"><img class="art" src="" data-asset="a6f997b5580" alt="Comunidade: logo em grafite sobre o Morro da Paz a óleo, murais, pipas e baile ao fundo"><div class="veil"></div><div class="titleIn" id="titleIn">'+
+$("main").innerHTML='<section class="titleScreen" id="titleScreen"><img class="artBlur" src=ASSETS.a6f997b5580 alt="" aria-hidden="true"><img class="art" src=ASSETS.a6f997b5580 alt="Comunidade: logo em grafite sobre o Morro da Paz a óleo, murais, pipas e baile ao fundo"><div class="veil"></div><div class="titleIn" id="titleIn">'+
 '<p class="tagline">Um relógio. O Morro da Paz. Decisões que voltam.</p>'+
 '<nav class="menu" aria-label="Menu principal">'+
 '<button class="primary m-inicio" id="newBtn" style="--i:0">'+MI.play+'<span class="mt">Início<small>Nova run · Capítulo 1 ensina jogando</small></span><span class="pixo" aria-hidden="true">vai!</span></button>'+contBtn+
@@ -3239,35 +3574,135 @@ if(phase==="ato"&&advanceKey&&!onButton){e.preventDefault();const b=$("actBtn");
 if(phase==="fim"&&k==="Enter"&&!onButton){const b=$("againBtn");if(b)b.click()}});
 /* pagodinho do menu entra na primeira interação (autoplay só com gesto) */
 ["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{
-if(phase==="inicio"&&OPT.som&&!beatOn)toggleBeat()},{passive:true}));
+if((phase==="inicio"||phase==="intro")&&OPT.som&&!beatOn)toggleBeat()},{passive:true}));
 /* ===== TRILHA ADAPTATIVA ORIGINAL via WebAudio =====
-   Três climas gerados no navegador, sem faixa de artista nenhum:
-   pagodinho (calmaria) · beat hip hop + samba (corre) · tensão (barra pesada).
-   O clima lê medidores, carta atual, ato e relógio; a troca é crossfade
-   entre barramentos, com o andamento deslizando junto. Frases alternam
-   a cada 4 compassos pra não enjoar. */
-let AC=null,master,noiseBuf,beatOn=false,step=0,stepCount=0,nextT=0,beatTimer=null,curTempo=96;
-let mood="pagode",moodPrev=null,fadeUntil=0,moodSince=0,urgent=false;
+   Climas gerados no navegador, sem faixa de artista nenhum:
+   pagodinho (calmaria) · beat hip hop + samba (corre) · tensão (barra
+   pesada) · funk do baile. O clima lê medidores, carta atual, ato e
+   relógio; a troca é crossfade entre barramentos com virada de bateria,
+   e o andamento desliza junto. Por cima, a camada ambiente da água
+   (chuva, goteira com eco de laje, trovão distante, rangido da caixa)
+   segue a mesma intensidade dos efeitos visuais, sempre abaixo da
+   música. O motivo do Morro da Paz costura menu, eleição e finais.
+   Na introdução, o arranjo conta a história: chegada esparsa, escadão
+   com cavaquinho, caixa d'água em tensão leve com as gotas marcando o
+   ritmo, assembleia abrindo em harmonia cheia. */
+let AC=null,master,musicBus,ambBus,noiseBuf,beatOn=false,step=0,stepCount=0,nextT=0,beatTimer=null,curTempo=96;
+let mood="pagode",moodPrev=null,fadeUntil=0,moodSince=0,urgent=false,arranjo="normal",viradaPendente=false;
 const buses={};
 const MOODS={pagode:{label:"♪ pagodinho",tempo:97},beat:{label:"♪ beat",tempo:92},tensao:{label:"♪ tensão",tempo:72},funk:{label:"♪ funk do baile",tempo:130}};
 let funkPeek=false,funkFilter=null;
+/* motivo do Morro da Paz: frase cantável em lá, 2 compassos de 16 passos */
+const MOTIVO={0:659.25,3:783.99,6:880,10:783.99,12:659.25,16:587.33,20:523.25,24:587.33,28:659.25};
+const MOTIVO_MENOR={0:622.25,6:587.33,12:523.25,20:466.16,26:523.25};
 /* curiar o baile: funk carioca original entra abafado atrás do muro e abre ao chegar */
 function setFunk(on,muffled){
 funkPeek=!!on;
 if(on&&OPT.som&&!beatOn)toggleBeat();
 if(AC&&funkFilter)funkFilter.frequency.setTargetAtTime(muffled?720:14000,AC.currentTime,.35);
 updateMood()}
-function moodLabel(){return MOODS[mood].label}
+function moodLabel(){
+const ag=typeof aguaNow!=="undefined"?aguaNow:{chuva:0,vaz:0};
+return MOODS[mood].label+(ag.chuva>.45?" · chuva":ag.vaz>.3?" · goteira":"")}
 function audioInit(){AC=new (window.AudioContext||window.webkitAudioContext)();
 const comp=AC.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=6;
 master=AC.createGain();master.gain.value=.42;master.connect(comp);comp.connect(AC.destination);
+musicBus=AC.createGain();musicBus.gain.value=1;musicBus.connect(master);
+ambBus=AC.createGain();ambBus.gain.value=.9;ambBus.connect(master);
 for(const k in MOODS){buses[k]=AC.createGain();buses[k].gain.value=k===mood?1:0;
-if(k==="funk"){funkFilter=AC.createBiquadFilter();funkFilter.type="lowpass";funkFilter.frequency.value=14000;funkFilter.Q.value=.7;buses[k].connect(funkFilter);funkFilter.connect(master)}
-else buses[k].connect(master)}
-noiseBuf=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+if(k==="funk"){funkFilter=AC.createBiquadFilter();funkFilter.type="lowpass";funkFilter.frequency.value=14000;funkFilter.Q.value=.7;buses[k].connect(funkFilter);funkFilter.connect(musicBus)}
+else buses[k].connect(musicBus)}
+noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=noiseBuf.getChannelData(0);
+let ultimo=0;for(let i=0;i<d.length;i++){const branco=Math.random()*2-1;
+ultimo=(ultimo+.02*branco)/1.02;d[i]=branco*.55+ultimo*1.6}
+ambInit()}
+/* --- camada ambiente da água: chuva filtrada, goteira com eco de laje --- */
+let chuvaGain,chuvaAgudoGain,ecoDelay,proximoPingo=0,proximoRangido=0,ambAlvo={chuva:0,vaz:0};
+function ambInit(){
+const fonte=()=>{const s=AC.createBufferSource();s.buffer=noiseBuf;s.loop=true;return s};
+/* corpo da chuva: ruído grave e macio; por cima, o chiado das gotas */
+const corpo=fonte(),lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=760;
+chuvaGain=AC.createGain();chuvaGain.gain.value=0;
+corpo.connect(lp);lp.connect(chuvaGain);chuvaGain.connect(ambBus);corpo.start();
+const chiado=fonte(),bp=AC.createBiquadFilter();bp.type="bandpass";bp.frequency.value=3900;bp.Q.value=.55;
+chuvaAgudoGain=AC.createGain();chuvaAgudoGain.gain.value=0;
+chiado.connect(bp);bp.connect(chuvaAgudoGain);chuvaAgudoGain.connect(ambBus);chiado.start();
+/* eco curto de laje pras gotas do vazamento */
+ecoDelay=AC.createDelay(1);ecoDelay.delayTime.value=.27;
+const fb=AC.createGain();fb.gain.value=.34;
+const ecoLp=AC.createBiquadFilter();ecoLp.type="lowpass";ecoLp.frequency.value=2400;
+const ecoOut=AC.createGain();ecoOut.gain.value=.5;
+ecoDelay.connect(ecoLp);ecoLp.connect(fb);fb.connect(ecoDelay);
+ecoLp.connect(ecoOut);ecoOut.connect(ambBus)}
+function pingo(t,v){
+const o=AC.createOscillator(),g=AC.createGain();
+const f0=1150+Math.random()*750;
+o.type="sine";o.frequency.setValueAtTime(f0,t);
+o.frequency.exponentialRampToValueAtTime(f0*.52,t+.09);
+env(g,t,.003,v,.16);o.connect(g);g.connect(ambBus);g.connect(ecoDelay);
+o.start(t);o.stop(t+.3)}
+function rangido(t){
+const o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();
+o.type="sawtooth";const f0=140+Math.random()*70;
+o.frequency.setValueAtTime(f0,t);
+o.frequency.linearRampToValueAtTime(f0*1.22,t+.34);
+o.frequency.linearRampToValueAtTime(f0*.94,t+.62);
+f.type="bandpass";f.frequency.value=620;f.Q.value=7;
+env(g,t,.09,.016,.62);o.connect(f);f.connect(g);g.connect(ambBus);
+o.start(t);o.stop(t+.85)}
+/* recebe a intensidade visual e traduz em volume — ambiente nunca cobre a música */
+function aguaSom(ag,forcar){
+ambAlvo={chuva:ag.chuva||0,vaz:ag.vaz||0};
+if(!AC||!beatOn)return;
+const t=AC.currentTime;
+chuvaGain.gain.setTargetAtTime(Math.pow(ambAlvo.chuva,1.4)*.34,t,.7);
+chuvaAgudoGain.gain.setTargetAtTime(Math.pow(ambAlvo.chuva,1.8)*.075,t,.7);
+if(ambAlvo.vaz>.04&&t>=proximoPingo){
+pingo(t+.02,.05+.09*ambAlvo.vaz);
+proximoPingo=t+(1.15-0.8*ambAlvo.vaz)*(0.55+Math.random()*.9)}
+if(ambAlvo.vaz>.25&&t>=proximoRangido){
+rangido(t+.05);proximoRangido=t+7+Math.random()*9}}
+function aguaTrovao(){
+if(!AC||!beatOn)return;
+const t=AC.currentTime+.7+Math.random()*1.3;
+const s=AC.createBufferSource();s.buffer=noiseBuf;s.loop=true;
+const lp=AC.createBiquadFilter();lp.type="lowpass";
+lp.frequency.setValueAtTime(190,t);lp.frequency.exponentialRampToValueAtTime(64,t+2.6);
+const g=AC.createGain();g.gain.setValueAtTime(0,t);
+g.gain.linearRampToValueAtTime(.16,t+.28);
+g.gain.exponentialRampToValueAtTime(.0001,t+3.1);
+s.connect(lp);lp.connect(g);g.connect(ambBus);s.start(t);s.stop(t+3.3)}
+/* ducking leve enquanto a caixa de diálogo digita */
+function duckSom(on){
+if(!AC||!musicBus)return;
+musicBus.gain.setTargetAtTime(on?.76:1,AC.currentTime,.18);
+if(ambBus)ambBus.gain.setTargetAtTime(on?.62:.9,AC.currentTime,.18)}
+/* motivo cheio na eleição e nos finais: cavaquinho + harmonia esperançosa */
+function playMotivoAgora(menor){
+if(!AC||!beatOn)return;
+const t0=AC.currentTime+.12,spb=60/Math.max(72,curTempo)/2;
+const notas=menor?MOTIVO_MENOR:MOTIVO;
+for(const k in notas){const t=t0+Number(k)*spb;
+pluck(t,notas[k],.15,buses.pagode);
+tone(t,notas[k]/2,.07,.5,"triangle",buses.pagode)}
+if(!menor)[261.63,329.63,392].forEach(f=>tone(t0,f,.045,2.4,"triangle",buses.pagode))}
 /* --- decisão de clima, com histerese pra não ficar piscando --- */
+/* arco musical da introdução: a cena narrada escolhe clima e arranjo */
+function introArco(){
+if(phase!=="intro"||!introSt)return null;
+const bg=introSt.cenas[introSt.i].bg;
+if(bg===INTRO_BG.caixa)return{mood:"tensao",arranjo:"gotas"};
+if(bg===INTRO_BG.assembleia)return{mood:"pagode",arranjo:"cheio"};
+if(bg===INTRO_BG.escadao)return{mood:"pagode",arranjo:"cavaquinho"};
+return{mood:"pagode",arranjo:"esparso"}}
+function arranjoFor(){
+const arco=introArco();if(arco)return arco.arranjo;
+if(phase==="fim")return"cheio";
+if(mood==="tensao"&&typeof aguaNow!=="undefined"&&aguaNow.vaz>.3)return"gotas";
+return"normal"}
 function moodFor(){
-if(!S||phase==="inicio"||phase==="intro"||phase==="draft"||phase==="ato")return"pagode";
+const arco=introArco();if(arco)return arco.mood;
+if(!S||phase==="inicio"||phase==="draft"||phase==="ato")return"pagode";
 if(phase==="role"&&funkPeek)return"funk";
 if(phase==="role"&&S.role){
 const per=PERIODS[S.role.periodo%3].id;
@@ -3290,10 +3725,11 @@ if(mood==="pagode"?calmStay:calmIn)return"pagode";
 return"beat"}
 function updateMood(){
 const want=moodFor();
-if(want===mood)return;
-moodPrev=mood;mood=want;moodSince=performance.now();
-if(AC&&beatOn){const t=AC.currentTime;fadeUntil=t+1.7;
-for(const k in buses){buses[k].gain.cancelScheduledValues(t);buses[k].gain.setTargetAtTime(k===mood?1:0,t,.45)}}
+arranjo=arranjoFor();
+if(want!==mood){
+moodPrev=mood;mood=want;moodSince=performance.now();viradaPendente=true;
+if(AC&&beatOn){const t=AC.currentTime;fadeUntil=t+2.1;
+for(const k in buses){buses[k].gain.cancelScheduledValues(t);buses[k].gain.setTargetAtTime(k===mood?1:0,t,.62)}}}
 const b=$("beat");if(b&&beatOn)b.textContent="❚❚ "+moodLabel()}
 function setUrgent(u){if(u===urgent)return;urgent=u;updateMood()}
 /* --- instrumentos sintetizados --- */
@@ -3314,6 +3750,14 @@ const PAG_CHORDS=[[261.63,329.63,392,523.25],[220,261.63,329.63,440],[174.61,220
 const PAG_ROOT=[130.81,110,87.31,98];
 function playPagode(st,t,bar,phrase,fill){
 const dest=buses.pagode,chord=PAG_CHORDS[bar%4],root=PAG_ROOT[bar%4];
+/* chegada: pagodinho esparso e melancólico, quase só o coração do surdo */
+if(arranjo==="esparso"){
+if(st===0){surdo(t,.4,dest);tone(t,root,.34,.7,"sine",dest)}
+if(st===8)tone(t,root*1.5,.2,.5,"sine",dest);
+if(st%8===4)pandeiro(t,.1,dest,false);
+const arpE=[0,6,11],idxE=arpE.indexOf(st);
+if(idxE>=0)pluck(t,chord[[3,2,1][idxE]],.11,dest);
+return}
 if(st===0||st===8)surdo(t,st===0?.62:.5,dest);
 if(phrase&&st===14)surdo(t,.34,dest);
 pandeiro(t,st%4===0?.3:st%2===0?.17:.1,dest,st%4===0);
@@ -3324,7 +3768,15 @@ const arp=phrase?[0,2,6,7,10,14]:[0,3,6,8,11,14];
 const idx=arp.indexOf(st);
 if(idx>=0)pluck(t,chord[[0,1,2,3,2,1][idx]],.16,dest);
 if(fill&&st>=12)pluck(t,chord[st-12]*2,.13,dest);
-if(st===3||st===11){noise(t,.13,.04,5200,"bandpass",dest,2);tone(t,1560,.035,.05,"square",dest)}}
+if(st===3||st===11){noise(t,.13,.04,5200,"bandpass",dest,2);tone(t,1560,.035,.05,"square",dest)}
+/* escadão: o cavaquinho entra rasqueando e a rua ganha corpo */
+if(arranjo==="cavaquinho"&&(st===4||st===12))
+chord.slice(1).forEach((f,i)=>pluck(t+i*.018,f*2,.09,dest));
+/* assembleia: harmonia cheia e esperançosa por baixo do pagode */
+if(arranjo==="cheio"){
+if(st===0)chord.forEach(f=>tone(t,f,.042,1.5,"triangle",dest));
+if(phrase&&st===10)surdo(t,.36,dest);
+if(st===6||st===14)chord.slice(1).forEach((f,i)=>pluck(t+i*.016,f*2,.08,dest))}}
 function playBeat(st,t,bar,phrase,fill){
 const dest=buses.beat,party=!!(S&&S.party);
 const kickP=party?[0,4,8,12]:phrase?[0,6,10,11]:[0,7,10];
@@ -3348,7 +3800,10 @@ if(st===0){tone(t,220,.055,1.6,"triangle",dest);tone(t,261.63,.05,1.6,"triangle"
 const sparse=phrase?{6:466.16,14:311.13}:{10:329.63};
 if(sparse[st])pluck(t,sparse[st],.07,dest);
 if(phrase&&st===12)noise(t,.1,.03,3200,"bandpass",dest,3);
-if(urgent&&st%2===0)noise(t,.07,.025,2400,"bandpass",dest,4)}
+if(urgent&&st%2===0)noise(t,.07,.025,2400,"bandpass",dest,4);
+/* caixa d'água: as gotas do vazamento marcam o ritmo da tensão leve */
+if(arranjo==="gotas"&&[0,6,11].includes(st)&&typeof pingo==="function")
+pingo(t,st===0?.13:.09)}
 
 /* funk carioca original: tamborzão/montagem sintetizada — kick sincopado,
    caixa estalada, agogô metálico, baixo de montagem e chop vocal de formante */
@@ -3382,7 +3837,28 @@ const bar=Math.floor(stepCount/16),phrase=Math.floor(bar/4)%2===1,fill=bar%4===3
 const swing=mood==="pagode"?.11:mood==="beat"?.05:mood==="funk"?.02:0;
 const tt=t+(st%2?swing*(60/curTempo/4):0);
 PLAY[mood](st,tt,bar,phrase,fill);
-if(moodPrev&&moodPrev!==mood&&t<fadeUntil)PLAY[moodPrev](st,tt,bar,phrase,fill)}
+if(moodPrev&&moodPrev!==mood&&t<fadeUntil)PLAY[moodPrev](st,tt,bar,phrase,fill);
+/* motivo do Morro da Paz: identidade que volta no menu, no corre e no aperto */
+const ciclo=bar%8;
+if(mood==="pagode"&&(ciclo===6||ciclo===7||(arranjo==="cheio"&&(ciclo===2||ciclo===3)))){
+const nota=MOTIVO[(ciclo%2)*16+st];
+if(nota){pluck(tt,nota,arranjo==="esparso"?.1:.13,buses.pagode);
+tone(tt,nota/2,.05,.45,"triangle",buses.pagode)}}
+else if(mood==="beat"&&ciclo===6&&MOTIVO[st])
+tone(tt,MOTIVO[st],.055,.3,"triangle",buses.beat);
+else if(mood==="tensao"&&ciclo===4&&MOTIVO_MENOR[st])
+pluck(tt,MOTIVO_MENOR[st],.06,buses.tensao);
+/* virada de bateria anunciando a troca de clima */
+if(viradaPendente&&st>=12){
+const dest=buses[mood];
+if(mood==="pagode"){pandeiro(tt,.16+(st-12)*.07,dest,st===15);
+if(st===14)surdo(tt,.4,dest)}
+else if(mood==="funk"){if(st!==13)kick(tt,.7,dest);
+noise(tt,.16,.04,3000,"bandpass",dest,1.8)}
+else if(mood==="beat"){noise(tt,.14+(st-12)*.05,.04,2200,"bandpass",dest,1.6);
+if(st===15)kick(tt,.8,dest)}
+else if(st===12||st===15)kick(tt,.5,dest);
+if(st===15)viradaPendente=false}}
 function scheduler(){
 /* se o relógio do áudio saltou (app em segundo plano, tela bloqueada),
    não agenda milhares de passos no passado — isso trava/derruba o webview
@@ -3397,8 +3873,12 @@ function toggleBeat(){if(!AC)audioInit();AC.resume();beatOn=!beatOn;
 if(beatOn){updateMood();step=0;stepCount=0;curTempo=MOODS[mood].tempo;nextT=AC.currentTime+.06;
 for(const k in buses)buses[k].gain.setTargetAtTime(k===mood?1:0,AC.currentTime,.1);
 beatTimer=setInterval(scheduler,27);
+aguaSom(typeof aguaNow!=="undefined"?aguaNow:{chuva:0,vaz:0},true);
+if(phase==="inicio")setTimeout(()=>{if(beatOn&&phase==="inicio")playMotivoAgora()},900);
 toast("Trilha ligada: pagodinho na calmaria, beat no corre, tensão quando a barra pesar — e funk carioca no beco do baile.")}
-else{clearInterval(beatTimer);beatTimer=null;urgent=false}
+else{clearInterval(beatTimer);beatTimer=null;urgent=false;
+if(chuvaGain){chuvaGain.gain.setTargetAtTime(0,AC.currentTime,.25);
+chuvaAgudoGain.gain.setTargetAtTime(0,AC.currentTime,.25)}}
 document.body.classList.toggle("beatOn",beatOn);draw()}
 document.addEventListener("visibilitychange",()=>{
 if(!AC||!beatOn)return;
