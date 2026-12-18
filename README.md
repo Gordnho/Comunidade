@@ -2,7 +2,7 @@
 
 ### Um relógio. O Morro da Paz. Decisões que voltam.
 
-**[▶ Jogar agora](https://gordnho.github.io/comunidade/)**
+**[▶ Jogar agora](https://gordnho.github.io/Comunidade/)**
 
 Você chega de mala na mão. O Morro da Paz ainda não sabe seu nome — mas vai conhecer suas escolhas.
 
