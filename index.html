@@ -33,6 +33,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .meta{white-space:nowrap;font-size:.88rem;margin-top:9px;display:inline-block;background:rgba(23,15,9,.82);border:2px solid rgba(243,229,195,.9);color:var(--paper);font-family:"Archivo Narrow",sans-serif;font-weight:700;letter-spacing:.04em;padding:5px 11px;transform:rotate(-1deg)}
 #beat{flex:0 0 auto;background:linear-gradient(155deg,#ffc93e,#e8890c);border:2px solid rgba(36,26,18,.65);color:var(--ink);font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:.78rem;padding:12px 14px;white-space:nowrap;border-radius:999px;box-shadow:0 5px 0 #8a5f00,0 10px 22px rgba(0,0,0,.45);transform:rotate(1.5deg);min-height:48px}
 #beat[aria-pressed="true"]{background:linear-gradient(155deg,#e84a9e,#a81f63);color:#fff;box-shadow:0 5px 0 #7a2a55,0 10px 22px rgba(0,0,0,.45)}
+#titleBeat{position:absolute;z-index:5;top:calc(12px + env(safe-area-inset-top,0px));right:14px;background:linear-gradient(155deg,#ffc93e,#e8890c);border:2px solid rgba(36,26,18,.65);color:var(--ink);font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:.78rem;padding:12px 14px;white-space:nowrap;border-radius:999px;box-shadow:0 5px 0 #8a5f00,0 10px 22px rgba(0,0,0,.45);transform:rotate(1.5deg);min-height:48px}
+#titleBeat[aria-pressed="true"]{background:linear-gradient(155deg,#e84a9e,#a81f63);color:#fff;box-shadow:0 5px 0 #7a2a55,0 10px 22px rgba(0,0,0,.45)}
 /* ===== MEDIDORES ===== */
 .meters{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:-34px}
 .meters.hasMil{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -1140,12 +1142,13 @@ const CHAR={
 neide:{n:"Dona Neide",role:"Mercadinho · coração do comércio",img:ASSETS.aa919bce0fe,c:"#f5b301",pos:"36% 10%",quote:"A taxa vence toda semana. Eu não.",alt:"Retrato a óleo de Dona Neide, de turbante colorido"},
 jaque:{n:"Jaque",role:"Agente de saúde · porta em porta",img:ASSETS.aab38d9dc8d,c:"#12b5a5",pos:"56% 14%",quote:"Saúde não espera a fila andar.",alt:"Retrato a óleo de Jaque, agente de saúde"},
 celo:{n:"Celo",role:"Baile · som da quebrada",img:ASSETS.a2197e3c2b2,c:"#e04a9a",pos:"40% 18%",quote:"Se o baile para, a rua apaga.",alt:"Retrato a óleo de Celo, de boné, sorrindo"},
-antonio:{n:"Seu Antônio",role:"Morador antigo · memória viva",img:ASSETS.a6467b8ea86,c:"#7fa3d9",pos:"70% 21%",quote:"Eu vi esse Morro da Paz nascer.",alt:"Retrato a óleo de Seu Antônio, de óculos e barba grisalha"},
+antonio:{n:"Seu Antônio",role:"Morador antigo · memória viva",img:ASSETS.a0f8dd70846,c:"#7fa3d9",pos:"60% 20%",quote:"Eu vi esse Morro da Paz nascer.",alt:"Retrato a óleo de Seu Antônio, homem negro de cabelos e barba brancos, óculos e café na mão"},
+severino:{n:"Severino, o Biu Gambiarra",role:"Faz-tudo · conserta o Morro da Paz rindo",img:ASSETS.a11b66c96c2,c:"#ff8c42",pos:"50% 16%",quote:"Oxente, isso aí eu desenrolo antes do café esfriar!",alt:"Retrato a óleo de Severino, o Biu Gambiarra, de boné e sorriso largo, com varal e caixas d'água atrás"},
 kaique:{n:"Kaique, 16",role:"Estudante · entre o caderno e a esquina",img:ASSETS.ae46cdf2963,c:"#12b5a5",pos:"50% 12%",quote:"Eu quero sair daqui sem sair daqui, tá ligado?",alt:"Retrato a óleo de Kaique, jovem de mochila e caderno"},
 marina:{n:"Tenente Marina",role:"Polícia que dialoga · tenta conter os seus",img:ASSETS.a369ac47ae7,c:"#2f9fd0",pos:"58% 12%",quote:"Operação sem conversa só produz luto. Comigo é diferente.",alt:"Retrato a óleo da Tenente Marina, de farda azul"},
 rangel:{n:"Cabo Rangel",role:"Polícia que ameaça · medo como método",img:ASSETS.aaaf578b25d,c:"#e03a2a",pos:"50% 14%",quote:"Aqui quem manda no relógio sou eu.",alt:"Retrato a óleo do Cabo Rangel, de farda, olhar duro"},
-renan:{n:"Renan",role:"Gerente da firma · a voz do tráfico",img:ASSETS.a143bdb54cd,c:"#c2185b",pos:"52% 14%",quote:"A gente resolve. Só não esquece quem resolveu.",alt:"Retrato a óleo de Renan, de boné preto"}};
-const TRUST=["neide","jaque","celo","antonio","kaique"];
+renan:{n:"Renan",role:"Gerente do movimento · a voz do tráfico",img:ASSETS.a143bdb54cd,c:"#c2185b",pos:"52% 14%",quote:"A gente resolve. Só não esquece quem resolveu.",alt:"Retrato a óleo de Renan, de boné preto"}};
+const TRUST=["neide","jaque","celo","antonio","severino","kaique"];
 /* ===== VOCÊ: origem escolhível na introdução RPG =====
    Sem nome nem gênero impostos — o jogador é sempre VOCÊ.
    Cada origem muda um pouco o começo e é lembrada depois
@@ -1166,10 +1169,10 @@ chegada:"Você desce da van com a prancheta debaixo do braço. No papel, já con
 ajuda:"Visita por visita, balde por balde: quem tinha bebê, quem tomava remédio, quem precisava primeiro. A fila virou lista. A lista virou pressão.",
 assembleia:"Jaque sobe no banco da quadra: “Quem já entrou na casa de todo mundo pra cuidar pode entrar na associação pra representar.”",
 memoria:"Você conheceu o Morro da Paz porta em porta, cuidando. A assembleia só oficializou o que a rua já sabia."},
-comerciante:{n:"Comerciante que perdeu tudo",curta:"recomeçando do zero",desc:"Você tinha uma lojinha no asfalto. Veio a crise, o aluguel, a dívida. Sobrou você, uma mala — e o nome limpo com quem importa.",efeito:"Neide te respeita · +10 Trocados · a firma já ouviu falar de você",
+comerciante:{n:"Comerciante que perdeu tudo",curta:"recomeçando do zero",desc:"Você tinha uma lojinha no asfalto. Veio a crise, o aluguel, a dívida. Sobrou você, uma mala — e o nome limpo com quem importa.",efeito:"Neide te respeita · +10 Trocados · o tráfico já ouviu falar de você",
 chegada:"Você desce da van com o resto do caixa da loja no bolso, contando moeda sem perceber. No morro, um quartinho ainda cabe no que sobrou de você.",
 ajuda:"Você fez a conta em voz alta na fila: o caminhão-pipa, o que cada casa podia, o que a prefeitura devia. Número claro acalma a rua melhor que discurso.",
-assembleia:"Neide bate a palma na coxa: “Quem perdeu tudo e não deve nada pra firma segura nosso caixa sem vender a rua.”",
+assembleia:"Neide bate a palma na coxa: “Quem perdeu tudo e não deve nada pro movimento segura nosso caixa sem vender a rua.”",
 memoria:"Você chegou sem nada e a rua te deu o que o asfalto tirou: um lugar pra recomeçar — e uma comunidade pra representar."}};
 function aplicarOrigem(id){
 if(!S||S.origem||!ORIGENS[id])return false;
@@ -1194,13 +1197,13 @@ function cardForce(card){if(card.nat)return"nat";return FORCE_OF[card.id]||"com"
    kind: cena (sem timer, leitura) · pressao (8s) · ameaca (5s) · eco
    choices: [concordar, meio-termo (sempre custa algo), recusar] */
 const CARDS=[
-{id:"intro",teach:"Primeiro quem pede e a problemática, sem relógio. Arraste ou toque: vêm três respostas, sem etiqueta — você decide.",who:null,kind:"cena",title:"A primeira palavra como representante",text:"Posse feita, a quadra não dispersa: todo mundo quer ouvir como você vai segurar o meio. Comunidade, Estado, Tráfico e Polícia puxam cada um pra um lado — e cada decisão sua volta, cedo ou tarde, pra cobrar ou agradecer.",choices:[
+{id:"intro",teach:"Primeiro, quem pede e qual é o problema, sem relógio. Arraste ou toque: vêm três respostas, sem etiqueta — você decide.",who:null,kind:"cena",title:"A primeira palavra como representante",text:"Posse feita, a quadra não dispersa: todo mundo quer ouvir como você vai manter o equilíbrio. Comunidade, Estado, Tráfico e Polícia puxam, cada um, para um lado — e cada decisão sua volta, cedo ou tarde, pra cobrar ou agradecer.",choices:[
 {l:"“Eu seguro. Mas ninguém decide só.”",fx:{com:4},res:"A quadra aplaude. Dona Neide anota a posse no caderno do fiado — aqui, isso é escritura."},
-{l:"“Seguro por um tempo. Depois a gente revê.”",fx:{com:2,est:2},res:"Honestidade que acalma. Seu Antônio murmura: “tempo aqui é outra moeda.”"},
+{l:"“Seguro por um tempo. Depois a gente revê.”",fx:{com:2,est:2},res:"Honestidade que acalma. Seu Antônio murmura: “Tempo aqui é outra moeda.”"},
 {l:"“Não prometo nada pra ninguém.”",fx:{com:-2,tra:2},res:"Silêncio. Na esquina, alguém já está prometendo por você."}]},
-{id:"neide1",timer:14,teach:"Medidores mostram a força de cada lado; corações, seu relacionamento. Suas escolhas mexem nos dois.",who:"neide",kind:"pressao",title:"A taxa do mercadinho",text:"“A firma subiu a taxa, meu bem. Ou eu pago, ou fecho. E se eu fecho, quem vende fiado pra mãe que espera o Bolsa?”",choices:[
+{id:"neide1",timer:14,teach:"Medidores mostram a força de cada lado; corações, seu relacionamento. Suas escolhas mexem nos dois.",who:"neide",kind:"pressao",title:"A taxa do mercadinho",text:"“O movimento subiu a taxa, meu bem. Ou eu pago, ou fecho. E se eu fecho, quem vende fiado pra mãe que espera o Bolsa?”",choices:[
 {l:"Interceder com o Renan pra aliviar a taxa",fx:{tra:3,com:4},b:{neide:10},echo:["ecoNeide",4],res:"Renan alivia — e guarda o favor no bolso, com seu nome escrito."},
-{l:"Vaquinha da rua pra cobrir o mês",fx:{cash:-8,com:5},b:{neide:7,antonio:3},res:"A rua cobre. Neide chora rindo: “vocês são meu banco.”"},
+{l:"Vaquinha da rua pra cobrir o mês",fx:{cash:-8,com:5},b:{neide:7,antonio:3},res:"A rua cobre. Neide chora rindo: “Vocês são meu banco.”"},
 {l:"“Cada um se vira, Dona Neide.”",fx:{com:-6,tra:4},b:{neide:-12},res:"Ela fecha a porta mais cedo. O beco inteiro percebe."}]},
 {id:"kaique1",teach:"A barra é Estudo × Rua: cada decisão empurra ele pra um lado.",who:"kaique",kind:"cena",title:"O caderno e a esquina",text:"Kaique, 16, mostra a medalha da olimpíada de matemática da escola — e o tênis novo que “um parceiro” ofereceu. “Só entregar umas paradas. Rapidinho, juro.” Ele olha pra você.",choices:[
 {l:"“Medalha vale mais. A gente arruma o tênis.”",fx:{cash:-6,com:3},b:{kaique:10},k:14,res:"Vaquinha relâmpago. Kaique calça o tênis olhando pro chão, segurando o choro."},
@@ -1210,19 +1213,19 @@ const CARDS=[
 {l:"Abrir o diálogo e mapear os pontos de medo",fx:{pol:-5,est:4,com:4},b:{marina:12},res:"Ela anota tudo. “Primeira vez que não me recebem com porta fechada.”"},
 {l:"Ouvir, mas sem compromisso",fx:{pol:-2,est:2},b:{marina:4},res:"Ela entende o recado. “Confiança se constrói. Eu volto.”"},
 {l:"“Polícia aqui só sobe pra bater. Some.”",fx:{com:3,pol:5},b:{marina:-10},res:"Ela sai em silêncio. Quem comemora é o Rangel, no quartel."}]},
-{id:"renan1",timer:9,teach:"Favor da firma nunca é presente: vira eco, e a conta chega com seu nome escrito.",who:"renan",kind:"pressao",title:"O gerente se apresenta",text:"Renan chega de chinelo, cumprimenta todo mundo pelo nome. “A firma mantém a ordem aqui. Só peço respeito — e que o baile não vire bagunça pra polícia subir.”",choices:[
+{id:"renan1",timer:9,teach:"Favor do tráfico nunca é presente: vira eco, e a conta chega com o seu nome escrito.",who:"renan",kind:"pressao",title:"O gerente se apresenta",text:"Renan chega de chinelo, cumprimenta todo mundo pelo nome. “O movimento mantém a ordem aqui. Só peço respeito — e que o baile não vire bagunça para a polícia subir.”",choices:[
 {l:"Aceitar a convivência nos termos dele",fx:{tra:7,pol:-3,com:2},echo:["ecoFirma",5],res:"Paz comprada. O preço vem depois, sempre vem."},
 {l:"Convivência sim, cobrança dos moradores não",fx:{tra:3,cash:-5,com:4},res:"Ele ri: “Você negocia igual gente grande.” Aceita — por ora."},
 {l:"“Aqui quem manda é a assembleia.”",fx:{com:5,tra:-3},b:{neide:4},echo:["ecoUltimato",6],res:"Renan assente devagar. “Beleza. A gente se fala.”"}]},
 {id:"rangel1",who:"rangel",kind:"ameaca",title:"O cabo e o relógio",text:"Rangel para a viatura atravessada no beco. “Toque de recolher às dez, a partir de hoje. Quem tiver na rua, é suspeito. Entendeu ou quer que eu desenhe?”",choices:[
 {l:"Aceitar pra evitar confronto",fx:{pol:8,com:-6},b:{celo:-6},res:"Às dez, a rua morre. Celo desmonta o som olhando pro nada."},
-{l:"Negociar: recolher só no miolo da semana",fx:{pol:4,cash:-4,com:-2},res:"Ele aceita o dinheiro e o acordo. “Sexta eu volto pra conferir.”"},
+{l:"Negociar: recolher só no miolo da semana",fx:{pol:4,cash:-4,com:-2},res:"Ele aceita o arrego e o acordo. “Sexta eu volto para conferir.”"},
 {l:"“Recolher quem? A rua é nossa.”",fx:{com:6,pol:6},b:{celo:6},echo:["ecoRangel",3],res:"A rua aplaude. Rangel anota seu rosto como quem anota um endereço."}]},
 {id:"jaque1",timer:12,teach:"Meio-termo nunca é grátis: custa Trocados, tempo ou a confiança de alguém. É o preço de não escolher um lado só.",who:"jaque",kind:"pressao",title:"Vacina ou ensaio?",text:"Jaque quer a quadra no sábado pra vacinar as crianças. Celo ensaia pro baile no mesmo horário. “Saúde não espera a fila andar — mas eu também não quero guerra com o Celo.”",choices:[
 {l:"Quadra pra vacina, com divulgação no megafone",fx:{com:6,est:3},b:{jaque:10,celo:-5},res:"Fila de criança vacinada, pipoca da Neide. Celo ensaia na laje, emburrado."},
 {l:"Revezar: vacina de manhã, ensaio à tarde",fx:{cash:-4,com:4},b:{jaque:5,celo:3},res:"Cansa todo mundo, funciona pra todo mundo. É assim que se governa beco."},
 {l:"Quadra é do baile, vacina espera",fx:{com:1,tra:2},b:{jaque:-10,celo:8},echo:["ecoDengue",5],res:"Jaque guarda as seringas. “Quando a febre vier, me chama.”"}]},
-{id:"celo1",timer:10,teach:"Festa também é política: o baile enche a Comunidade, mas atrai o olho da Polícia e da firma.",who:"celo",kind:"pressao",title:"O baile maior",text:"Celo quer o baile do ano: som grande, gente de fora, até amanhecer. “Se o baile para, a rua apaga. Deixa eu acender essa porra, vai.”",choices:[
+{id:"celo1",timer:10,teach:"Festa também é política: o baile enche a Comunidade, mas atrai o olho da Polícia e do tráfico.",who:"celo",kind:"pressao",title:"O baile maior",text:"Celo quer o baile do ano: som grande, gente de fora, até amanhecer. “Se o baile para, a rua apaga. Deixa eu acender essa porra, vai.”",choices:[
 {l:"Liberar o baile grande",fx:{com:10,pol:6,tra:4,cash:8},b:{celo:10,jaque:-3},echo:["ecoBaile",3],res:"O Morro da Paz inteiro dança. Do asfalto, dá pra ouvir — e anotar."},
 {l:"Baile sim, menor e até às duas",fx:{com:5,pol:2,cash:3},b:{celo:3,antonio:3},res:"Celo reclama, mas o baile acontece. Seu Antônio dança um samba."},
 {l:"Vetar por causa da vizinhança",fx:{com:-5,pol:-4},b:{celo:-12,antonio:5},res:"Sexta sem som. A rua apaga um pouco, como ele avisou."}]},
@@ -1233,7 +1236,7 @@ const CARDS=[
 {id:"chuva",who:null,kind:"ameaca",nat:"chuva",title:"Chuva forte no Morro da Paz",text:"A chuva desce rasgando o beco, o córrego sobe, três casas na parte alta começam a rachar. O relógio aqui é a água.",choices:[
 {l:"Mutirão de contenção e tirar as famílias",fx:{com:7,cash:-6},b:{antonio:5},res:"Ninguém dorme, ninguém morre. O Morro da Paz cobra, mas não leva."},
 {l:"Chamar Defesa Civil e bombeiros",fx:{est:8,com:2,tra:-2},res:"Chegam tarde, mas chegam. Câmera de TV também."},
-{l:"Aceitar o maquinário que a firma ofereceu",fx:{tra:8,com:5},echo:["ecoFirma",4],res:"A retroescavadeira salva as casas. Renan só observa, contando."}]},
+{l:"Aceitar o maquinário que o movimento ofereceu",fx:{tra:8,com:5},echo:["ecoFirma",4],res:"A retroescavadeira salva as casas. Renan só observa, contando."}]},
 {id:"dengue",who:"jaque",kind:"pressao",title:"Surto de dengue",text:"Fila de febre no posto a quatro ônibus daqui. Jaque, de prancheta: “Água parada em toda laje. Ou a gente limpa junto, ou o mosquito governa.”",choices:[
 {l:"Campanha de limpeza casa a casa",fx:{com:6,cash:-4},b:{jaque:8},res:"Mutirão de balde e vassoura. A febre recua beco a beco."},
 {l:"Exigir agentes e fumacê da prefeitura",fx:{est:7,com:3},b:{jaque:5},res:"O fumacê sobe o Morro da Paz. Criança correndo atrás da fumaça, como sempre."},
@@ -1241,11 +1244,11 @@ const CARDS=[
 {id:"agua",who:null,kind:"pressao",nat:"agua",title:"Sem água há quatro dias",text:"A caixa d'água comunitária secou e a concessionária diz que “a área é irregular”. Fila de balde desde as cinco da manhã.",choices:[
 {l:"Comprar caminhão-pipa com o caixa",fx:{cash:-10,com:6},res:"Água chega, fila anda, panela enche. O caixa sente."},
 {l:"Pressionar a prefeitura com a Jaque e a Neide",fx:{est:6,com:5},b:{jaque:4,neide:4},res:"Pressão com nome e rosto funciona: pipa da prefeitura no dia seguinte."},
-{l:"Aceitar o poço que a firma perfurou",fx:{tra:7,com:4},echo:["ecoFirma",5],res:"Água de graça tem dono. Todo mundo sabe, ninguém fala."}]},
+{l:"Aceitar o poço que o movimento perfurou",fx:{tra:7,com:4},echo:["ecoFirma",5],res:"Água de graça tem dono. Todo mundo sabe, ninguém fala."}]},
 {id:"gas",who:"neide",kind:"pressao",title:"O botijão dobrou",text:"O entregador sumiu e o gás dobrou de preço. Neide: “Fogão apagado não é economia, é fome com outro nome.”",choices:[
 {l:"Compra coletiva direto da distribuidora",fx:{cash:-6,com:6},b:{neide:6},res:"Caminhão sobe escoltado pela rua inteira. Preço justo, panela cheia."},
 {l:"Pedir ponto de gás subsidiado ao Estado",fx:{est:6,com:3},res:"Papelada, fila, promessa. O ponto sai — mês que vem."},
-{l:"Comprar do revendedor ligado à firma",fx:{tra:6,com:3},res:"Gás hoje, dívida amanhã. O fogão acende, a conta também."}]},
+{l:"Comprar do revendedor ligado ao movimento",fx:{tra:6,com:3},res:"Gás hoje, dívida amanhã. O fogão acende, a conta também."}]},
 {id:"crescimento",who:"antonio",kind:"pressao",title:"Casas na área de risco",text:"Famílias novas estão levantando barraco na parte mais íngreme, onde já desceu terra. Antônio: “Não é maldade, é desespero. Mas o Morro da Paz não perdoa desespero.”",choices:[
 {l:"Acolher e ajudar a ocupar área segura",fx:{com:7,cash:-7,est:3},b:{antonio:6},res:"Trabalho de formiga: cada família num chão que aguenta."},
 {l:"Chamar o Estado pra cadastrar e reassentar",fx:{est:8,com:-2},res:"Cadastro feito. Reassentamento, um dia. A chuva, qualquer dia."},
@@ -1256,7 +1259,7 @@ const CARDS=[
 {l:"Expulsar o carro de som do beco",fx:{com:5,est:-4},res:"A rua comemora. A escadaria continua quebrada."}]},
 {id:"edital",who:null,kind:"pressao",title:"Edital da prefeitura",text:"Verba pra obras comunitárias, com prestação de contas rígida e fiscal no pé. Dinheiro que ajuda — e que vigia.",choices:[
 {l:"Concorrer com as contas abertas no mural",fx:{est:7,cash:14,com:4},res:"Verba aprovada. Fiscal vira visita conhecida, quase vizinho."},
-{l:"Concorrer, mas esconder o caixa da firma",fx:{est:5,cash:10,tra:3},echo:["ecoFiscal",5],res:"Dois cadernos, um risco. O fiscal fareja de longe."},
+{l:"Concorrer, mas esconder o caixa do movimento",fx:{est:5,cash:10,tra:3},echo:["ecoFiscal",5],res:"Dois cadernos, um risco. O fiscal fareja de longe."},
 {l:"Deixar passar pra não atrair o Estado",fx:{est:-3,com:1},res:"Sem verba, sem fiscal. Sem obra também."}]},
 {id:"assembleia",who:null,kind:"pressao",title:"A comunidade cobra",text:"Assembleia cheia, microfone aberto: “Agora é você que decide tudo? A gente quer conta do caixa e voz nas decisões.” O beco inteiro olha pra você.",choices:[
 {l:"Abrir as contas e criar conselho de rua",fx:{com:9,cash:-3,est:2},b:{neide:5,antonio:5},res:"Conta no mural, conselho eleito. Você perde poder e ganha comunidade."},
@@ -1269,7 +1272,7 @@ const CARDS=[
 {id:"terreno",who:null,kind:"pressao",title:"Briga por um pedaço de laje",text:"Dois vizinhos, um pedaço de laje, ameaça de porrada. Todo mundo espera sua palavra — ou a do Renan, que já está descendo o beco.",choices:[
 {l:"Julgar na associação, com os dois ouvidos",fx:{com:6,tra:-2},res:"Acordo apertado de mão. Renan volta pra esquina, sem serviço."},
 {l:"Dividir a laje e o custo da obra",fx:{cash:-5,com:5},res:"Meio pra cada um, inteiro pra rua."},
-{l:"Deixar a firma decidir",fx:{tra:7,com:-4},res:"Decisão rápida, justiça da firma. A rua aprende onde recorrer."}]},
+{l:"Deixar o movimento decidir",fx:{tra:7,com:-4},res:"Decisão rápida, justiça do movimento. A rua aprende onde recorrer."}]},
 {id:"obraEscadaria",who:null,kind:"pressao",title:"Escadaria nova",text:"A prefeitura oferece a escadaria que o Morro da Paz pede há dez anos — com placa de obra, fiscal e foto oficial.",choices:[
 {l:"Aceitar a obra com festa de inauguração",fx:{est:7,com:7,cash:-4},res:"Degrau novo, corrimão, criança descendo de papelão. Vitória com placa."},
 {l:"Aceitar, mas sem foto com político",fx:{est:5,com:6},res:"Obra sem palanque. O fiscal anota, a rua aprova."},
@@ -1286,7 +1289,7 @@ const CARDS=[
 {l:"Acompanhar ele na matrícula, na frente de todos",fx:{com:5,est:3},b:{kaique:10},k:16,res:"Você assina como responsável. Na volta, ele anda diferente: mais alto."},
 {l:"Apoiar, mas sem alarde pra não expor",fx:{com:2},b:{kaique:4},k:7,res:"Ele vai quieto, volta quieto. O caderno, esse, volta cheio."},
 {l:"“Colégio de rico não é pra gente.”",fx:{com:-2,tra:4},b:{kaique:-10},k:-15,res:"Ele rasga o papel da bolsa devagar, olhando pra você."}]},
-{id:"kaique3",who:"kaique",kind:"ameaca",title:"O convite da firma",text:"Renan oferece a Kaique um “trabalho leve”: vigiar a entrada, avisar quando a viatura subir. Paga bem. Kaique te procura antes de responder.",choices:[
+{id:"kaique3",who:"kaique",kind:"ameaca",title:"O convite do movimento",text:"Renan oferece a Kaique um “trabalho leve”: ficar de falcão na entrada, avisar quando a viatura subir. Paga bem. Kaique te procura antes de responder.",choices:[
 {l:"“Não. E eu falo com o Renan por você.”",fx:{tra:4,com:5},b:{kaique:9},k:13,echo:["ecoRenanKaique",4],res:"Renan ouve, sorri frio: “Você tá me devendo um moleque.”"},
 {l:"Arrumar um bico pra ele no mercadinho",fx:{cash:-7,com:4},b:{kaique:6,neide:5},k:9,res:"Neide emprega, Kaique entrega compra de bicicleta. Salário menor, sono maior."},
 {l:"“Cada um sabe do seu corre.”",fx:{tra:6,com:-4},b:{kaique:-6},k:-17,res:"Na semana seguinte, Kaique já está de rádio na entrada."}]},
@@ -1299,37 +1302,37 @@ const CARDS=[
 {l:"Pedir calma à rua e negociar a saída dele",fx:{pol:3,cash:-5,com:-2},res:"Ele sai com o bolso cheio e a rua com a humilhação."},
 {l:"Deixar a rua reagir como quiser",fx:{com:4,pol:9},echo:["ecoOperacao",3],res:"Pedra, correria, gás. Ninguém ganha, todo mundo lembra."}]},
 {id:"renan2",who:"renan",kind:"ameaca",title:"A taxa sobe",text:"Renan avisa, sem levantar a voz: a taxa dos comércios sobe esse mês. “A polícia tá apertando, o custo subiu. É assim que funciona.”",choices:[
-{l:"Pagar e repassar o alívio pros comerciantes",fx:{cash:-12,tra:5,com:2},b:{neide:4},res:"Você vira amortecedor entre a firma e a rua. Amortecedor gasta."},
+{l:"Pagar e repassar o alívio pros comerciantes",fx:{cash:-12,tra:5,com:2},b:{neide:4},res:"Você vira amortecedor entre o movimento e a rua. Amortecedor gasta."},
 {l:"Negociar: sobe metade, baile liberado",fx:{tra:6,com:3},b:{celo:4},res:"Acordo de cavalheiros do beco. Celo comemora, Neide calcula."},
 {l:"Recusar e organizar os comerciantes",fx:{com:7,tra:-4},b:{neide:8},echo:["ecoUltimato",4],res:"Comércio de porta aberta e peito aberto. Renan observa de longe."}]},
 {id:"remocao",who:null,kind:"ameaca",title:"Boato de remoção",text:"Chega o boato com papel timbrado: a área entrou em estudo de remoção por risco. Família chorando, especulador rondando, câmera de TV na entrada.",choices:[
 {l:"Assembleia de emergência e advogado popular",fx:{com:8,est:4,cash:-6},b:{antonio:7},res:"A rua se organiza em horas. Remover gente organizada custa caro."},
 {l:"Negociar reassentamento digno com o Estado",fx:{est:9,com:-3},res:"Moradia formal no papel. Território, vizinho e comércio ficam pra trás."},
-{l:"Pedir pra firma “segurar” a remoção",fx:{tra:8,com:2},echo:["ecoFirma",4],res:"Renan promete barricada. Quem deve favor a barricada, mora nela."}]},
-{id:"kaique4",who:"kaique",kind:"pressao",title:"A olimpíada nacional",text:"Kaique passou pra fase nacional da olimpíada de matemática. Precisa de passagem, hospedagem e alguém pra assinar. A firma oferece pagar tudo — “patrocínio da quebrada”.",choices:[
+{l:"Pedir ao movimento que “segure” a remoção",fx:{tra:8,com:2},echo:["ecoFirma",4],res:"Renan promete barricada. Quem deve favor à barricada, mora nela."}]},
+{id:"kaique4",who:"kaique",kind:"pressao",title:"A olimpíada nacional",text:"Kaique passou pra fase nacional da olimpíada de matemática. Precisa de passagem, hospedagem e alguém pra assinar. O movimento oferece pagar tudo — “patrocínio da quebrada”.",choices:[
 {l:"Vaquinha e edital: a rua patrocina",fx:{cash:-9,com:8,est:3},b:{kaique:11,neide:5},k:16,res:"Ônibus fretado, faixa no beco: “Vai, Kaique!” Ele chora na janela."},
-{l:"Aceitar o patrocínio da firma",fx:{tra:6,com:3},b:{kaique:2},k:6,echo:["ecoFirma",4],res:"Ele viaja com a camisa da firma na mala. A medalha, se vier, tem dono."},
+{l:"Aceitar o patrocínio do movimento",fx:{tra:6,com:3},b:{kaique:2},k:6,echo:["ecoFirma",4],res:"Ele viaja com a camisa do movimento na mala. A medalha, se vier, tem dono."},
 {l:"“Longe demais pra gente. Fica.”",fx:{com:-4,tra:3},b:{kaique:-11},k:-14,res:"Ele guarda a convocação na gaveta. A esquina comemora baixinho."}]},
 {id:"marina3",who:"marina",kind:"pressao",title:"Marina pede uma chance de verdade",text:"“Vão transferir o Rangel se eu provar que o diálogo funciona. Preciso de um mês sem ocorrência e da comunidade do meu lado na audiência.”",choices:[
 {l:"Mobilizar a rua e depor a favor dela",fx:{pol:-9,est:6,com:6},b:{marina:12},res:"Audiência cheia de morador. Rangel transferido, Marina fica. A rua respira."},
 {l:"Apoiar em silêncio, sem exposição",fx:{pol:-4,est:3},b:{marina:5},res:"Ela entende. O processo anda devagar, mas anda."},
 {l:"“Problema de vocês, farda.”",fx:{pol:6,com:1},b:{marina:-11},echo:["ecoOperacao",4],res:"Marina perde a audiência. Rangel ganha o Morro da Paz."}]},
-{id:"rangel3",who:"rangel",kind:"ameaca",title:"O ultimato do Rangel",text:"Rangel, sem plateia: “Ou você me entrega os nomes de quem movimenta a firma, ou eu subo com o batalhão inteiro. E aí não tem Marina que segure.”",choices:[
+{id:"rangel3",who:"rangel",kind:"ameaca",title:"O ultimato do Rangel",text:"Rangel, sem plateia: “Ou você me entrega os nomes de quem toca o movimento, ou eu subo com o batalhão inteiro. E aí não tem Marina que segure.”",choices:[
 {l:"Não entregar ninguém e avisar a rua",fx:{com:8,pol:8},b:{kaique:5},echo:["ecoOperacao",2],res:"A rua se prepara: criança na casa da tia, câmera carregada, reza feita."},
 {l:"Entregar nomes velhos, já fora do jogo",fx:{pol:-3,tra:4,com:-4},res:"Ele finge acreditar. Você finge que não vendeu ninguém."},
 {l:"Entregar a lista completa",fx:{pol:-6,tra:-6,com:-12},echo:["ecoListaVaza",3],res:"Silêncio no beco por dias. Ninguém te olha no olho."}]},
 {id:"renan3",who:"renan",kind:"ameaca",title:"Renan cobra lealdade",text:"“A polícia tá vindo forte e tem gente de fora rondando. Preciso da laje da associação pra vigiar a entrada. É pela segurança de todo mundo.”",choices:[
-{l:"Ceder a laje pra firma vigiar",fx:{tra:10,pol:-4,com:-5},res:"A associação vira posto de vigia. A rua entende o recado."},
-{l:"Vigia da própria comunidade, sem firma",fx:{com:7,cash:-6,tra:-3},b:{antonio:5},res:"Turno de vizinho com apito e lanterna. Renan não gosta de concorrência."},
+{l:"Ceder a laje para o movimento vigiar",fx:{tra:10,pol:-4,com:-5},res:"A associação vira posto de vigia. A rua entende o recado."},
+{l:"Vigia da própria comunidade, sem o movimento",fx:{com:7,cash:-6,tra:-3},b:{antonio:5},res:"Turno de vizinho com apito e lanterna. Renan não gosta de concorrência."},
 {l:"Recusar e trancar a associação",fx:{com:4,tra:-5},echo:["ecoUltimato",3],res:"Cadeado novo, tensão velha. A laje vazia vira símbolo."}]},
 {id:"deslizamento",who:null,kind:"ameaca",nat:"terra",title:"A terra desceu",text:"Depois de dias de chuva, o Morro da Paz desce sobre duas casas. Gente cavando com a mão, Jaque organizando os feridos, sirene longe demais.",choices:[
 {l:"Mutirão de resgate e abrigo na quadra",fx:{com:9,cash:-8},b:{jaque:8,antonio:6},res:"Todo mundo sai vivo. A quadra vira casa de quem perdeu a casa."},
 {l:"Esperar bombeiros e Defesa Civil",fx:{est:7,com:-4},res:"Chegam com equipamento e câmera. A rua, essa, já tinha cavado."},
-{l:"Aceitar casas que a firma oferece",fx:{tra:9,com:4},echo:["ecoFirma",4],res:"Telha nova, dívida nova. Quem perde tudo aceita qualquer teto."}]},
+{l:"Aceitar as casas que o movimento oferece",fx:{tra:9,com:4},echo:["ecoFirma",4],res:"Telha nova, dívida nova. Quem perde tudo aceita qualquer teto."}]},
 {id:"calor",who:null,kind:"pressao",nat:"sol",title:"Calor e gato de luz",text:"Quarenta graus, ventilador parado, a rede irregular pegando fogo em dois pontos. A concessionária ameaça cortar tudo.",choices:[
 {l:"Regularizar a rede com o Estado, em mutirão",fx:{est:7,com:5,cash:-6},res:"Fio novo, medidor social, ventilador girando. Fiscal vira conhecido."},
 {l:"Reforçar o gato com eletricista da rua",fx:{com:4,cash:-4,est:3},res:"Funciona, esquenta, preocupa. Como tudo que é provisório aqui."},
-{l:"Deixar cortar e usar gerador da firma",fx:{tra:7,com:1},res:"Luz da firma, preço da firma. A geladeira da Neide agradece e deve."}]},
+{l:"Deixar cortar e usar o gerador do movimento",fx:{tra:7,com:1},res:"Luz do movimento, preço do movimento. A geladeira da Neide agradece — e deve."}]},
 {id:"escola",who:"kaique",kind:"pressao",title:"Vaga na escola técnica",text:"Abriu vaga na escola técnica do bairro vizinho — curso de informática, bolsa-auxílio. Kaique quer, mas o turno bate com o “bico” que a esquina oferece.",choices:[
 {l:"Inscrever ele e bancar o transporte",fx:{cash:-6,com:5,est:3},b:{kaique:9},k:13,res:"Ele volta contando do laboratório como quem conta de outro país."},
 {l:"Inscrever, mas ele que se vire no transporte",fx:{com:2},b:{kaique:3},k:6,res:"Ele vai a pé metade do caminho. Chega. Sempre chega."},
@@ -1342,23 +1345,23 @@ const CARDS=[
 {l:"Criar o grupo de escuta na associação",fx:{com:8,cash:-5},b:{jaque:9},res:"Roda de cadeira, café e choro permitido. O Morro da Paz respira junto."},
 {l:"Pedir psicólogo do Estado uma vez por mês",fx:{est:6,com:4},b:{jaque:5},res:"Vem uma vez, falta duas. Jaque segura o resto no peito."},
 {l:"“Isso é frescura, aqui todo mundo aguenta.”",fx:{com:-7},b:{jaque:-11},res:"Jaque fecha a prancheta. “Aguentar não é viver.”"}]},
-{id:"comercioLocal",who:"neide",kind:"pressao",title:"Feira do Morro da Paz",text:"Neide quer feira semanal na rua principal: barraca de morador, preço justo, dinheiro girando aqui dentro. A firma quer “organizar” e cobrar dos feirantes.",choices:[
+{id:"comercioLocal",who:"neide",kind:"pressao",title:"Feira do Morro da Paz",text:"Neide quer feira semanal na rua principal: barraca de morador, preço justo, dinheiro girando aqui dentro. O movimento quer “organizar” e cobrar dos feirantes.",choices:[
 {l:"Feira da comunidade, sem taxa de ninguém",fx:{com:9,cash:8,tra:-3},b:{neide:9},res:"Pastel, brechó, bolo da tia. O dinheiro dorme no Morro da Paz."},
 {l:"Feira com taxa pequena pro caixa comum",fx:{com:6,cash:12},b:{neide:6},res:"Taxa transparente no mural. Feirante paga sorrindo — quase."},
-{l:"Deixar a firma organizar a feira",fx:{tra:8,cash:6,com:-3},res:"Feira bonita, dono invisível. Neide vende, mas não manda."}]},
+{l:"Deixar o movimento organizar a feira",fx:{tra:8,cash:6,com:-3},res:"Feira bonita, dono invisível. Neide vende, mas não manda."}]},
 
 /* ===== VARIAÇÕES DO CAPÍTULO 1: mesmo sistema ensinado, caso diferente ===== */
-{id:"introB",teach:"Primeiro quem pede e a problemática, sem relógio. Arraste ou toque: vêm três respostas, sem etiqueta — você decide.",who:null,kind:"cena",title:"A ata da primeira assembleia",text:"Eleição feita, falta assinar a ata — e a quadra inteira olha pra você: Comunidade, Estado, Tráfico e Polícia puxam cada um pra um lado, e alguém precisa segurar o meio sem virar dono da rua. Cada decisão sua volta, cedo ou tarde, pra cobrar ou agradecer.",choices:[
+{id:"introB",teach:"Primeiro, quem pede e qual é o problema, sem relógio. Arraste ou toque: vêm três respostas, sem etiqueta — você decide.",who:null,kind:"cena",title:"A ata da primeira assembleia",text:"Eleição feita, falta assinar a ata — e a quadra inteira olha pra você: Comunidade, Estado, Tráfico e Polícia puxam cada um pra um lado, e alguém precisa segurar o meio sem virar dono da rua. Cada decisão sua volta, cedo ou tarde, pra cobrar ou agradecer.",choices:[
 {l:"“Assino assumindo — mas a assembleia manda junto.”",fx:{com:4},res:"A quadra respira. Neide anota a posse no caderno do fiado: aqui, isso é escritura."},
-{l:"“Assumo por um capítulo. Depois a rua revê.”",fx:{com:2,est:2},res:"Prazo dado, cobrança marcada. Seu Antônio murmura: “tempo aqui é outra moeda.”"},
+{l:"“Assumo por um capítulo. Depois a rua revê.”",fx:{com:2,est:2},res:"Prazo dado, cobrança marcada. Seu Antônio murmura: “Tempo aqui é outra moeda.”"},
 {l:"“Não quero o cargo. Se virem.”",fx:{com:-2,tra:2},res:"Silêncio. Na esquina, alguém já está assumindo por você."}]},
-{id:"introC",teach:"Primeiro quem pede e a problemática, sem relógio. Arraste ou toque: vêm três respostas, sem etiqueta — você decide.",who:null,kind:"cena",title:"A cobrança da Dona Neide",text:"Posse feita, Neide te aponta no meio da quadra: “Você conhece cada beco pelo nome. Agora prova.” O Morro da Paz aprova no grito. Comunidade, Estado, Tráfico e Polícia vão puxar cada um pra um lado — e cada decisão sua volta pra cobrar ou agradecer.",choices:[
+{id:"introC",teach:"Primeiro, quem pede e qual é o problema, sem relógio. Arraste ou toque: vêm três respostas, sem etiqueta — você decide.",who:null,kind:"cena",title:"A cobrança da Dona Neide",text:"Posse feita, Neide te aponta no meio da quadra: “Você conhece cada beco pelo nome. Agora prova.” O Morro da Paz aprova no grito. Comunidade, Estado, Tráfico e Polícia vão puxar cada um pra um lado — e cada decisão sua volta pra cobrar ou agradecer.",choices:[
 {l:"“Se a Neide indica, eu seguro. Com a rua junto.”",fx:{com:4},b:{neide:5},res:"Aplauso e abraço. Indicação da Neide vale mais que diploma aqui."},
 {l:"“Seguro, mas quero conselho de rua desde já.”",fx:{com:3,est:1},b:{antonio:4},res:"Você divide o poder antes de sentar. A quadra aprova a desconfiança saudável."},
 {l:"“Indicação não é ordem. Não prometo nada.”",fx:{com:-2,tra:2},b:{neide:-5},res:"Neide fecha a cara. Na esquina, alguém já está prometendo por você."}]},
-{id:"neide1b",timer:14,teach:"Medidores mostram a força de cada lado; corações, seu relacionamento. Suas escolhas mexem nos dois.",who:"neide",kind:"pressao",tags:["cuidado"],title:"O freezer da Neide queimou",text:"“O freezer queimou com a carne do mês dentro, meu bem. O conserto custa o que eu não tenho, e a firma ofereceu um novo — ‘presente’, eles disseram. Presente de firma eu conheço.”",choices:[
-{l:"Vaquinha da rua pro conserto, sem firma no meio",fx:{cash:-8,com:5},b:{neide:8,antonio:3},res:"Moeda a moeda, o freezer volta a roncar. Neide distribui picolé pra quem ajudou."},
-{l:"Aceitar o freezer da firma e anotar a dívida no mural",fx:{tra:4,com:3},b:{neide:5},echo:["ecoNeide",4],res:"Freezer novo, conta aberta no mural pra todo mundo ver. Renan não gosta de plateia."},
+{id:"neide1b",timer:14,teach:"Medidores mostram a força de cada lado; corações, seu relacionamento. Suas escolhas mexem nos dois.",who:"neide",kind:"pressao",tags:["cuidado"],title:"O freezer da Neide queimou",text:"“O freezer queimou com a carne do mês dentro, meu bem. O conserto custa o que eu não tenho, e o movimento ofereceu um novo — ‘presente’, eles disseram. Presente do movimento eu conheço.”",choices:[
+{l:"Vaquinha da rua para o conserto, sem o movimento no meio",fx:{cash:-8,com:5},b:{neide:8,antonio:3},res:"Moeda a moeda, o freezer volta a roncar. Neide distribui picolé pra quem ajudou."},
+{l:"Aceitar o freezer do movimento e anotar a dívida no mural",fx:{tra:4,com:3},b:{neide:5},echo:["ecoNeide",4],res:"Freezer novo, conta aberta no mural pra todo mundo ver. Renan não gosta de plateia."},
 {l:"“Se vira, Dona Neide. Caixa tá curto.”",fx:{com:-6,tra:3},b:{neide:-12},res:"Ela vende a carne pela metade do preço antes de estragar. O beco inteiro percebe."}]},
 {id:"neide1c",timer:14,teach:"Medidores mostram a força de cada lado; corações, seu relacionamento. Suas escolhas mexem nos dois.",who:"neide",kind:"pressao",tags:["cuidado"],title:"O fiado que sustenta a rua",text:"“O fornecedor cortou meu crédito porque o fiado da rua atrasou. Se eu cobro das mães, elas não comem; se não cobro, o mercadinho fecha. Me ajuda a pensar, meu bem.”",choices:[
 {l:"Associação garante o crédito e organiza o fiado",fx:{cash:-7,com:6},b:{neide:9},res:"Caderno do fiado com regra clara e prazo humano. O fornecedor volta a subir."},
@@ -1380,14 +1383,14 @@ const CARDS=[
 {l:"Quadra pra doação, com fila organizada pela rua",fx:{com:6,est:3},b:{jaque:10,celo:-4},res:"Bolsa de sangue cheia e foto no jornal do bairro. Celo ensaia no beco, de fone."},
 {l:"Dividir a quadra: doação num lado, ensaio no outro",fx:{cash:-4,com:5},b:{jaque:6,celo:4},res:"Doando sangue ao som do ensaio. Estranho, bonito, funciona."},
 {l:"Ensaio primeiro, doação outro mês",fx:{com:1,tra:2},b:{jaque:-10,celo:8},echo:["ecoDengue",5],res:"A unidade móvel não volta tão cedo. Jaque anota quem decidiu."}]},
-{id:"celo1b",timer:10,teach:"Festa também é política: a cultura enche a Comunidade, mas atrai o olho da Polícia e da firma.",who:"celo",kind:"pressao",tags:["cultura"],title:"Batalha de rima na quadra",text:"Celo quer batalha de rima com gente de fora, prêmio em dinheiro e o Kaique rimando. “Se a rua não rima, ela só apanha calada. Deixa a molecada falar, vai.”",choices:[
+{id:"celo1b",timer:10,teach:"Festa também é política: a cultura enche a Comunidade, mas atrai o olho da Polícia e do tráfico.",who:"celo",kind:"pressao",tags:["cultura"],title:"Batalha de rima na quadra",text:"Celo quer batalha de rima com gente de fora, prêmio em dinheiro e o Kaique rimando. “Se a rua não rima, ela só apanha calada. Deixa a molecada falar, vai.”",choices:[
 {l:"Liberar a batalha grande, com prêmio da associação",fx:{com:9,pol:4,cash:-4},b:{celo:9,kaique:6},k:6,echo:["ecoBaile",3],res:"Kaique rima sobre a medalha e a esquina. A quadra grita. Do asfalto, dá pra ouvir — e anotar."},
 {l:"Batalha só da rua, sem prêmio em dinheiro",fx:{com:6,pol:2},b:{celo:4,kaique:4},k:4,res:"Rima sem grana, mas com plateia. Antônio julga uma rodada e é aplaudido."},
 {l:"Vetar: “rima atrai polícia”",fx:{com:-5,pol:-4},b:{celo:-11,kaique:-5},k:-4,res:"Sexta sem microfone. A rua apaga um pouco, como ele avisou."}]},
-{id:"celo1c",timer:10,teach:"Festa também é política: a cultura enche a Comunidade, mas atrai o olho da Polícia e da firma.",who:"celo",kind:"pressao",tags:["cultura"],title:"Aniversário da rua",text:"Celo quer comemorar os 40 anos do Morro da Paz: som, bolo gigante da Neide e foto de todo mundo. A firma ofereceu o som de graça — com a logo deles no palco. “E aí, chefe? Festa com dono ou festa menor?”",choices:[
+{id:"celo1c",timer:10,teach:"Festa também é política: a cultura enche a Comunidade, mas atrai o olho da Polícia e do tráfico.",who:"celo",kind:"pressao",tags:["cultura"],title:"Aniversário da rua",text:"Celo quer comemorar os 40 anos do Morro da Paz: som, bolo gigante da Neide e foto de todo mundo. O movimento ofereceu o som de graça — com a logo deles no palco. “E aí, chefe? Festa com dono ou festa menor?”",choices:[
 {l:"Festa da rua, som alugado com o caixa",fx:{com:10,pol:4,cash:-7},b:{celo:9,neide:6,antonio:6},echo:["ecoBaile",3],res:"Bolo, foto e Antônio contando como a rua nasceu. Nenhuma logo no palco."},
 {l:"Festa menor, som da associação e bolo da Neide",fx:{com:6,cash:-3},b:{celo:4,neide:5},res:"Menor no tamanho, inteira no dono. A foto sai linda do mesmo jeito."},
-{l:"Aceitar o som da firma com a logo no palco",fx:{tra:7,com:5,cash:4},b:{celo:5},echo:["ecoFirma",4],res:"Som potente, festa cheia — e a foto dos 40 anos com a marca da firma atrás."}]},
+{l:"Aceitar o som do movimento com a logo no palco",fx:{tra:7,com:5,cash:4},b:{celo:5},echo:["ecoFirma",4],res:"Som potente, festa cheia — e a foto dos 40 anos com a marca do movimento atrás."}]},
 {id:"antonio1b",timer:10,teach:"Decisão antiga volta como eco. O que você promete ou adia hoje pode cobrar daqui a algumas decisões — mutirão também é resposta.",who:"antonio",kind:"pressao",tags:["obra"],title:"O corrimão da escadaria",text:"Seu Antônio segura o corrimão solto da escadaria principal: “Velho, criança e grávida sobem aqui todo dia. Um dia esse ferro solta de vez — e aí não é rachadura, é gente no chão.”",choices:[
 {l:"Chamar a prefeitura pra trocar a escadaria inteira",fx:{est:7,com:3},b:{antonio:6},echo:["ecoLaudo",4],res:"Técnicos fotografam cada degrau. A comunidade prende a respiração."},
 {l:"Soldar e reforçar em mutirão no sábado",fx:{cash:-6,com:7},b:{antonio:9},res:"Ferro, solda e feijoada. O corrimão aguenta — e a rua também."},
@@ -1396,11 +1399,11 @@ const CARDS=[
 {l:"Chamar a concessionária e a Defesa Civil",fx:{est:7,com:2},b:{antonio:6},echo:["ecoLaudo",4],res:"Coletes, fotos e promessa de laudo. A rua anota o número do protocolo no mural."},
 {l:"Esvaziar, impermeabilizar e reforçar em mutirão",fx:{cash:-7,com:7},b:{antonio:9,jaque:4},res:"Sábado de laje e domingo de água limpa. A trinca vira cicatriz, não ferida."},
 {l:"Deixar vazar: “sempre vazou”",fx:{com:-3},b:{antonio:-9},echo:["ecoChuva",4],res:"O fio vira goteira, a goteira vira caminho. O Morro da Paz não espera."}]},
-{id:"renan1b",timer:9,teach:"Favor da firma nunca é presente: vira eco, e a conta chega com seu nome escrito.",who:"renan",kind:"pressao",title:"O campeonato da firma",text:"Renan chega de chinelo, cumprimenta todo mundo pelo nome. “A firma quer bancar o campeonato da quadra: uniforme, troféu, churrasco. Só peço respeito — e que a associação assine junto.”",choices:[
+{id:"renan1b",timer:9,teach:"Favor do tráfico nunca é presente: vira eco, e a conta chega com o seu nome escrito.",who:"renan",kind:"pressao",title:"O campeonato do movimento",text:"Renan chega de chinelo, cumprimenta todo mundo pelo nome. “O movimento quer bancar o campeonato da quadra: uniforme, troféu, churrasco. Só peço respeito — e que a associação assine junto.”",choices:[
 {l:"Aceitar o campeonato nos termos dele",fx:{tra:7,pol:-3,com:4},echo:["ecoFirma",5],res:"Uniforme bonito, troféu brilhante, assinatura sua no cartaz. O preço vem depois."},
-{l:"Campeonato sim, sem assinatura nem logo da firma",fx:{tra:3,cash:-5,com:5},b:{celo:4},res:"Ele ri: “Você negocia igual gente grande.” Aceita — por ora."},
+{l:"Campeonato sim, sem assinatura nem logo do movimento",fx:{tra:3,cash:-5,com:5},b:{celo:4},res:"Ele ri: “Você negocia igual gente grande.” Aceita — por ora."},
 {l:"“Campeonato da rua se banca na rua.”",fx:{com:5,tra:-3},b:{neide:4},echo:["ecoUltimato",6],res:"Renan assente devagar. “Beleza. A gente se fala.”"}]},
-{id:"renan1c",timer:9,teach:"Favor da firma nunca é presente: vira eco, e a conta chega com seu nome escrito.",who:"renan",kind:"pressao",title:"A internet do Morro da Paz",text:"Renan oferece internet barata pra rua inteira, antena na laje da associação. “Criança estuda, mãe trabalha, todo mundo conectado. Só não mexe no meu equipamento.”",choices:[
+{id:"renan1c",timer:9,teach:"Favor do tráfico nunca é presente: vira eco, e a conta chega com o seu nome escrito.",who:"renan",kind:"pressao",title:"A internet do Morro da Paz",text:"Renan oferece internet barata pra rua inteira, antena na laje da associação. “Criança estuda, mãe trabalha, todo mundo conectado. Só não mexe no meu equipamento.”",choices:[
 {l:"Aceitar a antena na laje da associação",fx:{tra:7,com:5,est:-2},b:{kaique:4},k:4,echo:["ecoFirma",5],res:"Internet voando e a laje com dono novo. O preço vem depois, sempre vem."},
 {l:"Internet sim, equipamento fora da associação",fx:{tra:3,cash:-4,com:4},res:"Ele aceita a distância. “Você é desconfiado, hein?” É elogio aqui."},
 {l:"“A gente espera a internet pública.”",fx:{com:3,tra:-3,est:3},echo:["ecoUltimato",6],res:"Renan assente devagar. A rua segue no 4G emprestado — e livre da antena."}]},
@@ -1413,15 +1416,15 @@ const CARDS=[
 {l:"Testar uma vez, sem compromisso",fx:{pol:-2,est:3},b:{marina:5},res:"Ela entende o recado. “Confiança se constrói. Eu volto.”"},
 {l:"“Papel de polícia aqui só serve pra marcar gente.”",fx:{com:3,pol:5},b:{marina:-10},res:"Ela sai em silêncio. Quem comemora é o Rangel, no quartel."}]},
 /* ===== JULGAMENTOS ALTERNATIVOS DO CAPÍTULO 1 ===== */
-{id:"climaxD",climax:"D",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique tá assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"A merenda que faltava",text:"Descobriram: Dona Cida, merendeira voluntária há dez anos, desviava parte da merenda do projeto e vendia no bairro vizinho. Criança com prato menor, quadra lotada — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
+{id:"climaxD",climax:"D",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"A merenda que faltava",text:"Descobriram: Dona Cida, merendeira voluntária há dez anos, desviava parte da merenda do projeto e vendia no bairro vizinho. Criança com prato menor, quadra lotada — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
 {l:"Expulsar Dona Cida da comunidade e expor o nome no mural",fx:{com:2,tra:6,pol:2},b:{kaique:-6,neide:3,antonio:-6},k:-10,echo:["ecoJusticaExemplar",5],res:"Cida sai com uma sacola e dez anos de serviço virando vergonha. Parte da rua aplaude; outra parte baixa a cabeça. Kaique murmura: “Então é assim que resolve?”"},
 {l:"Devolver o valor, cozinhar de graça por meses e pedir perdão em público",fx:{com:6,cash:-4,tra:-3},b:{kaique:10,jaque:5,neide:-3},k:12,echo:["ecoJusticaRestaurativa",5],res:"Cida encara a quadra, pede perdão chorando e volta pra cozinha sem salário e sem esconderijo. Quem queria castigo reclama de moleza. Kaique ajuda a servir — reparação também se aprende."},
 {l:"Entregar Dona Cida à polícia, com a Marina conduzindo",fx:{est:6,pol:5,com:-4},b:{kaique:-4,marina:5,antonio:-5},k:-5,echo:["ecoJusticaPolicia",5],res:"Marina conduz sem humilhação, mas Rangel faz questão de algemar na frente das crianças. A rua se divide. Kaique assiste calado."}]},
-{id:"climaxE",climax:"E",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique tá assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"A taxa falsa da água",text:"Era o Seu Naldo, zelador da caixa d'água: cobrava uma “taxa de manutenção” que nunca existiu e embolsava moeda a moeda de quem já paga caro por água. A quadra lotou — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
+{id:"climaxE",climax:"E",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"A taxa falsa da água",text:"Era o Seu Naldo, zelador da caixa d'água: cobrava uma “taxa de manutenção” que nunca existiu e embolsava moeda a moeda de quem já paga caro por água. A quadra lotou — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
 {l:"Expulsar Seu Naldo da comunidade e expor o nome no mural",fx:{com:2,tra:6,pol:2},b:{kaique:-6,neide:4,antonio:-5},k:-10,echo:["ecoJusticaExemplar",5],res:"Naldo sai com uma mala e a família chorando na porta. Parte da rua aplaude; outra parte baixa a cabeça. Kaique murmura: “Então é assim que resolve?” Da esquina, Renan aprova a lógica."},
 {l:"Devolver cada moeda, cuidar da caixa de graça e pedir perdão em público",fx:{com:6,cash:-4,tra:-3},b:{kaique:10,jaque:5,neide:-3},k:12,echo:["ecoJusticaRestaurativa",5],res:"Naldo encara a quadra, pede perdão e passa meses abrindo a caixa sem cobrar de ninguém. Quem queria castigo reclama de moleza. Kaique ajuda na fila do balde — reparação também se aprende."},
 {l:"Entregar Seu Naldo à polícia, com a Marina conduzindo",fx:{est:6,pol:5,com:-4},b:{kaique:-4,marina:5,antonio:-4},k:-5,echo:["ecoJusticaPolicia",5],res:"Marina conduz sem humilhação, mas Rangel faz questão de algemar na frente de todo mundo. A rua se divide: metade aliviada, metade com medo do precedente. Kaique assiste calado."}]},
-{id:"climaxF",climax:"F",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique tá assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"A bolsa dos alunos",text:"Bruno, monitor do curso da associação, falsificava a lista de presença e ficava com a bolsa-auxílio dos alunos — inclusive a de quem quase desistiu por falta de condução. A quadra lotou — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
+{id:"climaxF",climax:"F",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"A bolsa dos alunos",text:"Bruno, monitor do curso da associação, falsificava a lista de presença e ficava com a bolsa-auxílio dos alunos — inclusive a de quem quase desistiu por falta de condução. A quadra lotou — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
 {l:"Expulsar Bruno da comunidade e expor o nome no mural",fx:{com:2,tra:6,pol:2},b:{kaique:-6,neide:4,antonio:-5},k:-10,echo:["ecoJusticaExemplar",5],res:"Bruno sai com uma mochila e a mãe chorando na porta. Parte da rua aplaude; outra parte baixa a cabeça. Kaique murmura: “Então é assim que resolve?” Da esquina, Renan aprova a lógica."},
 {l:"Devolver as bolsas, dar aula de graça e pedir perdão em público",fx:{com:6,cash:-4,tra:-3},b:{kaique:11,jaque:5,neide:-3},k:13,echo:["ecoJusticaRestaurativa",5],res:"Bruno encara a quadra, pede perdão e vira monitor voluntário vigiado pela rua inteira. Quem queria castigo reclama de moleza. Kaique volta pra aula — reparação também se aprende."},
 {l:"Entregar Bruno à polícia, com a Marina conduzindo",fx:{est:6,pol:5,com:-4},b:{kaique:-4,marina:5,antonio:-4},k:-5,echo:["ecoJusticaPolicia",5],res:"Marina conduz sem humilhação, mas Rangel faz questão de algemar na frente dos alunos. A rua se divide: metade aliviada, metade com medo do precedente. Kaique assiste calado."}]},
@@ -1438,16 +1441,16 @@ const CARDS=[
 {l:"Aceitar e apresentar os policiais à rua",fx:{pol:-8,est:5,com:5},b:{marina:10},res:"Policial de câmera no peito tomando café na Neide. Estranho, frágil, real."},
 {l:"Aceitar por um mês, em teste",fx:{pol:-4,cash:-3,com:2},b:{marina:5},res:"Um mês de trégua filmada. Todo mundo contando os dias — e os arquivos."},
 {l:"Recusar: “câmera aqui vira prova contra a gente”",fx:{com:3,pol:5},b:{marina:-9},echo:["ecoRangel",4],res:"Marina perde o argumento no quartel. Rangel ganha o dele."}]},
-{id:"kaique3b",who:"kaique",kind:"ameaca",title:"A mochila pra guardar",text:"Um parceiro da firma pede pra Kaique guardar uma mochila “só por uma noite”, pagando bem. Kaique te procura antes de responder, com a mochila ainda na mão do outro.",choices:[
+{id:"kaique3b",who:"kaique",kind:"ameaca",title:"A mochila pra guardar",text:"Um parceiro do movimento pede a Kaique que guarde uma mochila “só por uma noite”, pagando bem. Kaique te procura antes de responder, com a mochila ainda na mão do outro.",choices:[
 {l:"“Não. E eu falo com o Renan por você.”",fx:{tra:4,com:5},b:{kaique:9},k:13,echo:["ecoRenanKaique",4],res:"Renan ouve, sorri frio: “Você tá me devendo um moleque.”"},
 {l:"Arrumar um bico pra ele no mercadinho",fx:{cash:-7,com:4},b:{kaique:6,neide:5},k:9,res:"Neide emprega, Kaique entrega compra de bicicleta. Salário menor, sono maior."},
 {l:"“Cada um sabe do seu corre.”",fx:{tra:6,com:-4},b:{kaique:-6},k:-16,res:"Na semana seguinte, a mochila já dormiu na casa dele duas vezes."}]},
-{id:"kaique4b",who:"kaique",kind:"pressao",title:"A feira nacional",text:"O projeto do Kaique passou pra feira nacional de ciências. Precisa de passagem, hospedagem e alguém pra assinar. A firma oferece pagar tudo — “patrocínio da quebrada”.",choices:[
+{id:"kaique4b",who:"kaique",kind:"pressao",title:"A feira nacional",text:"O projeto do Kaique passou pra feira nacional de ciências. Precisa de passagem, hospedagem e alguém pra assinar. O movimento oferece pagar tudo — “patrocínio da quebrada”.",choices:[
 {l:"Vaquinha e edital: a rua patrocina",fx:{cash:-9,com:8,est:3},b:{kaique:11,neide:5},k:15,res:"Ônibus fretado, faixa no beco: “Vai, Kaique!” Ele chora na janela."},
-{l:"Aceitar o patrocínio da firma",fx:{tra:6,com:3},b:{kaique:2},k:6,echo:["ecoFirma",4],res:"Ele viaja com a camisa da firma na mala. O prêmio, se vier, tem dono."},
+{l:"Aceitar o patrocínio do movimento",fx:{tra:6,com:3},b:{kaique:2},k:6,echo:["ecoFirma",4],res:"Ele viaja com a camisa do movimento na mala. O prêmio, se vier, tem dono."},
 {l:"“Longe demais pra gente. Fica.”",fx:{com:-4,tra:3},b:{kaique:-11},k:-13,res:"Ele guarda a convocação na gaveta. A esquina comemora baixinho."}]},
 {id:"marina3b",who:"marina",kind:"pressao",title:"O depoimento que transfere o Rangel",text:"“A corregedoria abriu processo contra o Rangel. Preciso de morador depondo com nome e rosto — sem isso, ele fica e eu saio.” Marina espera, sem farda de gala, só com a verdade.",choices:[
-{l:"Mobilizar a rua e depor a favor dela",fx:{pol:-9,est:6,com:6},b:{marina:12},res:"Depoimento cheio de morador. Rangel transferido, Marina fica. A rua respira."},
+{l:"Mobilizar a rua e depor a favor dela",fx:{pol:-9,est:6,com:6},b:{marina:12},res:"Depoimento com a quadra cheia de moradores. Rangel transferido, Marina fica. A rua respira."},
 {l:"Depor em sigilo, sem exposição",fx:{pol:-5,est:4},b:{marina:6},res:"Sigilo protege, mas demora. Marina trabalha com o que tem."},
 {l:"“Problema de vocês, farda.”",fx:{pol:6,com:1},b:{marina:-11},echo:["ecoOperacao",4],res:"Marina perde o processo. Rangel ganha o Morro da Paz."}]},
 {id:"rangel3b",who:"rangel",kind:"ameaca",title:"Quem filmou a blitz?",text:"Rangel, sem plateia: “Ou você me entrega quem filmou a blitz e espalhou o vídeo, ou eu subo com o batalhão inteiro. E aí não tem Marina que segure.”",choices:[
@@ -1485,8 +1488,8 @@ const CARDS=[
 {l:"“Cultura não paga conta. Depois a gente vê.”",fx:{com:-6},b:{celo:-9,kaique:-4},k:-4,res:"Contraturno vazio, esquina cheia. Como sempre."}]},
 {id:"celo3",who:"celo",kind:"ameaca",tags:["cultura"],title:"O som apreendido",text:"A polícia apreendeu o som do Celo numa blitz, sem auto de apreensão. Ele quer o equipamento de volta antes do baile de sábado — e a rua inteira espera sua palavra.",choices:[
 {l:"Ir com a Marina e o papel da associação exigir o som",fx:{pol:-5,est:5,com:6},b:{celo:8,marina:6},res:"Som devolvido com auto assinado. Sábado tem baile — e precedente."},
-{l:"Pagar a “taxa” pra liberar o equipamento",fx:{pol:6,cash:-8,com:-3},b:{celo:3},res:"Som de volta, bolso vazio, lição aprendida do pior jeito."},
-{l:"Cancelar o baile e aceitar a apreensão",fx:{com:-7,pol:-2},b:{celo:-11},res:"Sábado muda. O medo governa melhor que você."}]},
+{l:"Pagar o arrego para liberar o equipamento",fx:{pol:6,cash:-8,com:-3},b:{celo:3},res:"Som de volta, bolso vazio: o arrego ensina a rua a pagar para existir."},
+{l:"Cancelar o baile e aceitar a apreensão",fx:{com:-7,pol:-2},b:{celo:-11},res:"Sábado sem baile. O medo governa melhor que você."}]},
 {id:"antonio2",who:"antonio",kind:"cena",tags:["cultura"],title:"O álbum do Morro da Paz",text:"Seu Antônio traz uma caixa de fotos antigas: a primeira casa, o primeiro baile, a rua de terra. “Se a gente não conta nossa história, os outros contam por nós — e contam errado.”",choices:[
 {l:"Montar o mural de memória na associação",fx:{com:8,cash:-3},b:{antonio:10,celo:4},res:"Foto antiga ao lado da foto nova. Criança apontando: “Olha, vó, é você!”"},
 {l:"Digitalizar tudo com a ajuda do Kaique",fx:{com:6},b:{antonio:7,kaique:6},k:6,res:"Kaique escaneia, Antônio narra. A memória ganha backup e herdeiro."},
@@ -1499,9 +1502,9 @@ const CARDS=[
 {l:"Emprestar o tablet da associação pra pesquisa",fx:{com:4},b:{kaique:7},k:9,res:"Pesquisa feita na associação, com Neide servindo café. Trabalho entregue no prazo."},
 {l:"Negociar com a escola o uso pra estudo",fx:{est:4,com:3},b:{kaique:5},k:6,res:"A diretora abre exceção pra quem pesquisa. Regra com rosto humano."},
 {l:"“Pega o do parceiro, ninguém vai saber.”",fx:{tra:5,com:-3},b:{kaique:-6},k:-12,res:"Aparelho novo, dívida nova. Alguém sempre sabe."}]},
-{id:"kaique6",who:"kaique",kind:"ameaca",title:"O amigo recrutado",text:"O melhor amigo do Kaique entrou pra firma e agora chama ele todo dia: “Vem comigo, a gente se protege.” Kaique te procura à noite, sem o caderno, sem a medalha — só com a dúvida.",choices:[
-{l:"“Você protege ele ficando fora. Eu seguro com você.”",fx:{com:5,tra:-2},b:{kaique:9},k:12,echo:["ecoRenanKaique",4],res:"Ele chora sem fazer barulho. Amizade também dói quando escolhe caminho."},
-{l:"Arrumar curso e bico pros dois, juntos",fx:{cash:-8,com:6},b:{kaique:7,neide:4},k:9,res:"Dois moleques no curso, um deles ainda devendo explicação pra firma. Mas fora."},
+{id:"kaique6",who:"kaique",kind:"ameaca",title:"O amigo recrutado",text:"O melhor amigo do Kaique entrou para o movimento e agora o chama todo dia: “Vem comigo, a gente se protege.” Kaique te procura à noite, sem o caderno, sem a medalha — só com a dúvida.",choices:[
+{l:"“Você o protege ficando fora. Eu seguro com você.”",fx:{com:5,tra:-2},b:{kaique:9},k:12,echo:["ecoRenanKaique",4],res:"Ele chora sem fazer barulho. Amizade também dói quando escolhe caminho."},
+{l:"Arrumar curso e bico pros dois, juntos",fx:{cash:-8,com:6},b:{kaique:7,neide:4},k:9,res:"Dois moleques no curso, um deles ainda devendo explicação ao movimento. Mas fora."},
 {l:"“Amigo é amigo. Segue ele.”",fx:{tra:6,com:-4},b:{kaique:-7},k:-15,res:"Na semana seguinte, os dois estão de rádio na entrada."}]},
 {id:"marina4",who:"marina",kind:"pressao",title:"Escolta do ônibus escolar",text:"O ônibus escolar parou de subir depois de um assalto na entrada. Marina propõe escolta discreta no horário da escola, combinada com a associação e sem revista em criança.",choices:[
 {l:"Aceitar a escolta combinada com a rua",fx:{pol:-6,est:4,com:6},b:{marina:9,kaique:4},k:4,res:"Ônibus subindo, criança chegando. Presença com nome não assusta."},
@@ -1511,12 +1514,12 @@ const CARDS=[
 {l:"Filmar tudo e chamar a Marina e a imprensa",fx:{pol:-4,est:6,com:7},b:{marina:6},res:"Câmera ligada, blitz desmonta. Rangel promete voltar sem plateia."},
 {l:"Pedir calma e negociar a saída dele",fx:{pol:3,cash:-5,com:-2},res:"Ele sai com o bolso cheio e a rua com a humilhação."},
 {l:"Deixar a rua reagir como quiser",fx:{com:4,pol:9},echo:["ecoOperacao",3],res:"Pedra, correria, gás. Ninguém ganha, todo mundo lembra."}]},
-{id:"renan4",who:"renan",kind:"ameaca",title:"A taxa da van",text:"Renan avisa, sem levantar a voz: a van que leva o povo pro trabalho agora paga taxa pra firma. “A polícia tá apertando, o custo subiu. É assim que funciona.”",choices:[
-{l:"Pagar e proteger o preço da passagem",fx:{cash:-10,tra:5,com:3},res:"Você vira amortecedor entre a firma e o trabalhador. Amortecedor gasta."},
+{id:"renan4",who:"renan",kind:"ameaca",title:"A taxa da van",text:"Renan avisa, sem levantar a voz: a van que leva o povo para o trabalho agora paga taxa para o movimento. “A polícia tá apertando, o custo subiu. É assim que funciona.”",choices:[
+{l:"Pagar e proteger o preço da passagem",fx:{cash:-10,tra:5,com:3},res:"Você vira amortecedor entre o movimento e o trabalhador. Amortecedor gasta."},
 {l:"Negociar: taxa menor, baile liberado",fx:{tra:6,com:3},b:{celo:4},res:"Acordo de cavalheiros do beco. Celo comemora, o motorista calcula."},
 {l:"Recusar e organizar motoristas e passageiros",fx:{com:7,tra:-4},echo:["ecoUltimato",4],res:"Van de porta aberta e peito aberto. Renan observa de longe."}]},
-{id:"renan5",who:"renan",kind:"pressao",title:"O patrocínio do time",text:"Renan quer patrocinar o time do Morro da Paz: uniforme novo, chuteira, transporte. “Só o nome da firma no peito. A molecada merece, né?” Kaique joga nesse time.",choices:[
-{l:"Aceitar o patrocínio com o nome no peito",fx:{tra:7,com:4},b:{kaique:2},k:-4,echo:["ecoFirma",4],res:"Uniforme bonito, foto oficial, peito de criança virando outdoor da firma."},
+{id:"renan5",who:"renan",kind:"pressao",title:"O patrocínio do time",text:"Renan quer patrocinar o time do Morro da Paz: uniforme novo, chuteira, transporte. “Só o nome do movimento no peito. A molecada merece, né?” Kaique joga nesse time.",choices:[
+{l:"Aceitar o patrocínio com o nome no peito",fx:{tra:7,com:4},b:{kaique:2},k:-4,echo:["ecoFirma",4],res:"Uniforme bonito, foto oficial, peito de criança virando outdoor do movimento."},
 {l:"Patrocínio sim, nome da rua no peito",fx:{tra:3,cash:-5,com:6},b:{kaique:6},k:5,res:"Ele ri: “Você negocia igual gente grande.” O peito fica do Morro da Paz."},
 {l:"“Time da rua se banca na rua.”",fx:{com:6,tra:-3},b:{neide:4,kaique:4},k:4,echo:["ecoUltimato",5],res:"Vaquinha, rifa e uniforme simples. Renan assente devagar."}]},
 {id:"biblioteca",who:null,kind:"pressao",tags:["cultura","cuidado"],title:"Biblioteca no beco",text:"Uma doação de livros chegou sem aviso: caixa atrás de caixa na associação. Falta estante, luz e alguém pra abrir todo dia. Criança já está folheando no chão.",choices:[
@@ -1530,7 +1533,7 @@ const CARDS=[
 {id:"iluminacao",who:null,kind:"pressao",tags:["obra","papelada"],title:"Rua escura",text:"Metade dos postes do Morro da Paz está apagada há meses. Mulher voltando do trabalho no escuro, criança com medo do beco. A prefeitura diz que “a área aguarda vistoria”.",choices:[
 {l:"Mutirão com eletricista da rua e material do caixa",fx:{cash:-7,com:8,est:2},b:{antonio:5},res:"Beco aceso em um sábado. Segurança que não precisa de viatura."},
 {l:"Cobrar a prefeitura com abaixo-assinado e imprensa",fx:{est:7,com:6},res:"Vistoria aparece com a câmera da TV. Poste acende na mesma semana."},
-{l:"Aceitar a iluminação que a firma instalou",fx:{tra:6,com:4},echo:["ecoFirma",4],res:"Rua clara, dono invisível. Quem acende a luz, manda na noite."}]},
+{l:"Aceitar a iluminação que o movimento instalou",fx:{tra:6,com:4},echo:["ecoFirma",4],res:"Rua clara, dono invisível. Quem acende a luz, manda na noite."}]},
 {id:"cadastro",who:null,kind:"pressao",tags:["papelada","cuidado"],title:"Mutirão do CadÚnico",text:"Metade das famílias do Morro da Paz está fora do CadÚnico e perde benefício por falta de documento e ônibus. O CRAS topou subir um dia — se a associação organizar a fila.",choices:[
 {l:"Organizar fila, documento e lanche pra todo mundo",fx:{cash:-4,com:8,est:5},b:{jaque:6,neide:4},res:"Fila andando, benefício destravando. Papel também é comida."},
 {l:"Pedir ônibus pra levar o povo ao CRAS",fx:{est:6,com:4,cash:-3},res:"Ônibus fretado pelo Estado, povo cadastrado. Demora, mas chega."},
@@ -1549,7 +1552,7 @@ const CARDS=[
 {l:"Aceitar as caixas pra proteger a Neide",fx:{tra:8,com:-3,pol:4},b:{neide:3},res:"Caixa entra de madrugada. Neide não dorme, você também não."},
 {l:"Pagar o favor em dinheiro do caixa",fx:{cash:-12,tra:2},b:{neide:7},res:"Favor quitado em espécie. Renan respeita quem paga."},
 {l:"Recusar e assumir o risco junto com ela",fx:{com:7,tra:-4},b:{neide:10},echo:["ecoUltimato",4],res:"Neide segura sua mão: “Então a gente cai junto, meu bem.”"}]},
-{id:"ecoFirma",who:"renan",kind:"eco",title:"Eco: a firma cobra",text:"Favor antigo, conta nova. Renan: “A gente ajudou quando precisou. Agora preciso da associação pra uma reunião… fechada.”",choices:[
+{id:"ecoFirma",who:"renan",kind:"eco",title:"Eco: o movimento cobra",text:"Favor antigo, conta nova. Renan: “A gente ajudou quando precisou. Agora preciso da associação pra uma reunião… fechada.”",choices:[
 {l:"Ceder a associação pra reunião",fx:{tra:8,com:-6,pol:3},res:"Porta fechada, rua de fora. Todo mundo entende o que aconteceu."},
 {l:"Pagar a dívida em dinheiro e encerrar",fx:{cash:-14,tra:-2,com:2},res:"Caro, mas limpo. Renan conta as notas devagar."},
 {l:"“Favor não é coleira, Renan.”",fx:{com:6,tra:-5},echo:["ecoUltimato",3],res:"Ele sorri sem mostrar os dentes. “Anotado.”"}]},
@@ -1572,7 +1575,7 @@ const CARDS=[
 {id:"ecoChuva",who:null,kind:"ameaca",nat:"chuva",title:"Eco: a chuva que você adiou",text:"A chuva que todo mundo previu chegou na casa que todo mundo conhecia. Água entrando, telha voando, gente no telhado.",choices:[
 {l:"Resgate em mutirão, sem pensar no custo",fx:{com:8,cash:-9},b:{antonio:6,jaque:5},res:"Ninguém fica pra trás. O caixa, esse, fica vazio."},
 {l:"Chamar o Estado e cobrar na câmera",fx:{est:8,com:3},res:"Ajuda chega com a TV. Cobrança pública funciona, às vezes."},
-{l:"Aceitar a ajuda da firma, de novo",fx:{tra:8,com:4},echo:["ecoFirma",4],res:"Renan salva o dia. De novo. A conta cresce com juros."}]},
+{l:"Aceitar a ajuda do movimento, de novo",fx:{tra:8,com:4},echo:["ecoFirma",4],res:"Renan salva o dia. De novo. A conta cresce com juros."}]},
 {id:"ecoDengue",who:"jaque",kind:"eco",title:"Eco: a febre chegou",text:"Jaque, exausta: “Eu avisei da vacina, avisei da água parada. Agora tem criança internada. O que a gente faz, chefe?”",choices:[
 {l:"Mutirão total e pedido de desculpas público",fx:{com:7,cash:-6},b:{jaque:9},res:"Você assume o erro na quadra. A rua perdoa quem assume."},
 {l:"Cobrar o Estado com a imprensa junto",fx:{est:7,com:4},b:{jaque:5},res:"Fumacê, agente e câmera. Tarde, mas chega."},
@@ -1596,49 +1599,49 @@ const CARDS=[
 {id:"ecoRenanKaique",who:"renan",kind:"ameaca",title:"Eco: Renan não esqueceu o moleque",text:"Renan te para na esquina: “Você me tirou um vigia. Ou me arruma outro, ou o Kaique paga a diferença.”",choices:[
 {l:"“Nenhum moleque meu vira vigia. Nenhum.”",fx:{com:8,tra:-5},b:{kaique:8},k:10,res:"Ele mede você por um tempo. “Você é problema, sabia?”"},
 {l:"Pagar a “diferença” em dinheiro",fx:{cash:-13,tra:3},b:{kaique:5},k:6,res:"Kaique livre, caixa furado. Preço de gente é assim."},
-{l:"Deixar o Kaique decidir sozinho",fx:{tra:6,com:-5},b:{kaique:-8},k:-15,res:"Sozinho, aos 16, contra a firma. Você sabe como termina."}]},
-{id:"ecoOperacao",who:null,kind:"ameaca",title:"Operação sem controle",text:"O batalhão sobe de madrugada, sem Marina, sem aviso. Porta arrombada, grito, tiro pro alto — e depois, o silêncio mais pesado que o Morro da Paz já ouviu. Há luto na rua.",choices:[
+{l:"Deixar o Kaique decidir sozinho",fx:{tra:6,com:-5},b:{kaique:-8},k:-15,res:"Sozinho, aos 16, contra o movimento. Você sabe como termina."}]},
+{id:"ecoOperacao",who:null,kind:"ameaca",title:"Operação sem controle",text:"O batalhão sobe de madrugada, sem Marina, sem aviso. Porta arrombada, grito, tiro para o alto — e depois, o silêncio mais pesado que o Morro da Paz já ouviu. Há luto na rua.",choices:[
 {l:"Acolher as famílias e registrar tudo pra justiça",fx:{com:6,est:8,pol:-8,cash:-8},b:{jaque:7,marina:6},res:"Velório, advogado, câmera. A rua chora junta e cobra junta."},
 {l:"Fechar a comunidade em luto e protesto",fx:{com:9,pol:-5,est:5},b:{celo:6,antonio:6},res:"Rua fechada, vela acesa, nome gritado. Ninguém esquece."},
-{l:"Pedir pra firma “responder” à polícia",fx:{tra:10,pol:8,com:-8},res:"Guerra declarada no beco. Quem mora no meio, paga o meio."}]},
+{l:"Pedir ao movimento que “responda” à polícia",fx:{tra:10,pol:8,com:-8},res:"Guerra declarada no beco. Quem mora no meio, paga o meio."}]},
 /* ===== MILÍCIA: só depois de emergir ===== */
 {id:"miliciaNasce",who:null,kind:"cena",title:"Os homens de fora",text:"Polícia apertando, Estado vigiando, tráfico cobrando — ao mesmo tempo, por tempo demais. No vácuo, aparecem homens de fora oferecendo “segurança” pra rua inteira. A milícia chegou. E ela não pede licença: ela vende medo organizado.",choices:[
 {l:"“Aqui não. A rua se protege sozinha.”",fx:{mil:-6,com:7,cash:-6},res:"Eles sorriem como quem já ouviu isso em outros morros. “A gente volta.”"},
 {l:"Ouvir a proposta sem aceitar nada",fx:{mil:4,com:-2},res:"Preço, tabela, regra. Segurança com boleto e ameaça embutida."},
-{l:"Aceitar a proteção por um mês",fx:{mil:12,tra:-6,pol:-4,cash:-10,com:-4},res:"A rua fica “segura”. E devendo pra quem cobra com fuzil."}]},
+{l:"Aceitar a proteção por um mês",fx:{mil:12,tra:-6,pol:-4,cash:-10,com:-4},res:"A rua fica “segura” — e devendo para quem cobra com fuzil."}]},
 {id:"miliciaTaxa",who:null,kind:"ameaca",title:"A taxa da milícia",text:"A milícia cobra de todo comércio, do gás, da van, da internet. Neide: “Antes era uma taxa. Agora são duas — e essa aqui não negocia.”",choices:[
 {l:"Organizar os comerciantes pra recusar juntos",fx:{com:8,mil:-6},b:{neide:8},res:"Recusa coletiva é mais difícil de punir. Eles anotam os nomes, mesmo assim."},
 {l:"Pagar pelo comércio pra proteger a rua",fx:{cash:-14,mil:6,com:2},res:"Você vira escudo e caixa. Escudo racha."},
-{l:"Pedir pra firma expulsar a milícia",fx:{tra:8,mil:-8,com:-6},echo:["ecoGuerra",3],res:"Guerra de facções na sua rua. Você acendeu o pavio."}]},
+{l:"Pedir ao movimento que expulse a milícia",fx:{tra:8,mil:-8,com:-6},echo:["ecoGuerra",3],res:"Guerra de facções na sua rua. Você acendeu o pavio."}]},
 {id:"miliciaRangel",who:"rangel",kind:"ameaca",title:"Rangel e a milícia",text:"Rangel aparece com gente que não é do batalhão — é da milícia. “A gente fez um acordo, eu e eles. Você devia fazer o mesmo.” A polícia ruim pariu a milícia, e agora anda de braço dado com ela.",choices:[
 {l:"Denunciar a aliança com a Marina e a imprensa",fx:{mil:-7,pol:-6,est:7,com:6},b:{marina:8},res:"Escândalo, investigação, Rangel afastado. A milícia, essa, fica."},
 {l:"Negociar um corredor de paz pra rua",fx:{mil:5,pol:4,cash:-8,com:-2},res:"Paz alugada de quem vende guerra. Todo mês vence."},
 {l:"Aceitar a “segurança” dos dois",fx:{mil:11,pol:7,com:-9},res:"A rua vira território ocupado com dois donos e nenhum direito."}]},
-{id:"ecoGuerra",who:null,kind:"ameaca",title:"Eco: guerra por território",text:"Firma e milícia trocam tiro na entrada do Morro da Paz. Escola fechada, comércio de porta baixa, criança dormindo no chão da sala.",choices:[
+{id:"ecoGuerra",who:null,kind:"ameaca",title:"Eco: guerra por território",text:"Tráfico e milícia trocam tiros na entrada do Morro da Paz. Escola fechada, comércio de porta baixa, criança dormindo no chão da sala.",choices:[
 {l:"Corredor humanitário com Jaque e Marina",fx:{com:8,est:6,mil:-5,tra:-5,cash:-7},b:{jaque:8,marina:7},res:"Comida e remédio atravessam a linha. A rua sobrevive entre fogos."},
 {l:"Fechar a comunidade e esperar passar",fx:{com:-5,cash:-6},res:"Dias de porta fechada. A fome também atira."},
 {l:"Escolher um lado pra “proteger” a rua",fx:{com:-10,mil:6,tra:6},res:"Lado escolhido, alvo pintado. O Morro da Paz vira trincheira."}]},
 /* ===== CHEFES: sequências de ameaça ===== */
-{id:"bossTra1",who:"renan",kind:"ameaca",boss:"tra",title:"Presságio: a firma se move",text:"Renan dobra a vigia, fecha a entrada e avisa: “Semana de acerto. Quem deve, paga. Quem não deve, fica em casa.”",choices:[
+{id:"bossTra1",who:"renan",kind:"ameaca",boss:"tra",title:"Presságio: o tráfico se move",text:"Renan dobra a vigia, fecha a entrada e avisa: “Semana de acerto. Quem deve, paga. Quem não deve, fica em casa.”",choices:[
 {l:"Avisar a rua e organizar o caixa de emergência",fx:{com:6,cash:-6,tra:2},res:"Rua avisada, caixa pronto. Medo organizado vira preparo."},
 {l:"Negociar uma trégua com Renan",fx:{tra:6,cash:-8},res:"Trégua comprada. O acerto adia, não cancela."},
 {l:"Ignorar: “é só pressão”",fx:{com:-4,tra:5},res:"Não era só pressão."}]},
-{id:"bossTra2",who:"renan",kind:"ameaca",boss:"tra",title:"Acerto de contas",text:"A firma cobra de porta em porta. Neide, o bar, a van. Você é chamado pra “acompanhar e garantir”.",choices:[
+{id:"bossTra2",who:"renan",kind:"ameaca",boss:"tra",title:"Acerto de contas",text:"O tráfico cobra de porta em porta: Neide, o bar, a van. Você é chamado para “acompanhar e garantir”.",choices:[
 {l:"Acompanhar pra ninguém se machucar",fx:{tra:7,com:-5},b:{neide:-4},res:"Você vira testemunha e escudo. A rua não sabe se agradece ou cobra."},
-{l:"Pagar a parte dos mais pobres",fx:{cash:-15,com:5,tra:4},b:{neide:6},res:"Seu caixa sangra pra rua não sangrar."},
-{l:"Esconder quem deve e enfrentar Renan",fx:{com:8,tra:-6},echo:["ecoUltimato",3],res:"Porta fechada pra firma. Renan guarda seu rosto na lista dele."}]},
-{id:"bossTra3",who:"renan",kind:"ameaca",boss:"tra",title:"A firma quer o baile",text:"“O baile agora é nosso: a gente organiza, a gente lucra, você só assina.” Celo olha pra você com o som desligado.",choices:[
-{l:"Entregar o baile pra firma",fx:{tra:11,com:-7,cash:8},b:{celo:-10},res:"Baile cheio, dono novo. Celo vira funcionário da própria festa."},
-{l:"Baile da comunidade, com taxa pra firma",fx:{tra:6,com:3,cash:-6},b:{celo:3},res:"Meio-termo com pedágio. A festa continua, a conta também."},
+{l:"Pagar a parte dos mais pobres",fx:{cash:-15,com:5,tra:4},b:{neide:6},res:"Seu caixa sangra para a rua não sangrar."},
+{l:"Esconder quem deve e enfrentar Renan",fx:{com:8,tra:-6},echo:["ecoUltimato",3],res:"Porta fechada para o tráfico. Renan guarda o seu rosto na lista dele."}]},
+{id:"bossTra3",who:"renan",kind:"ameaca",boss:"tra",title:"O movimento quer o baile",text:"“O baile agora é nosso: a gente organiza, a gente lucra, você só assina.” Celo olha pra você com o som desligado.",choices:[
+{l:"Entregar o baile ao movimento",fx:{tra:11,com:-7,cash:8},b:{celo:-10},res:"Baile cheio, dono novo. Celo vira funcionário da própria festa."},
+{l:"Baile da comunidade, com taxa para o movimento",fx:{tra:6,com:3,cash:-6},b:{celo:3},res:"Meio-termo com pedágio. A festa continua, a conta também."},
 {l:"“Baile é da rua. Ponto.”",fx:{com:9,tra:-7},b:{celo:10},res:"A rua dança em cima da decisão. Renan observa da esquina."}]},
 {id:"bossPol1",who:"rangel",kind:"ameaca",boss:"pol",title:"Presságio: o batalhão se move",text:"Viatura rondando, drone sobre o Morro da Paz, Rangel sorrindo no rádio. Marina avisa por mensagem: “Segura a rua. Vem operação.”",choices:[
 {l:"Preparar a rua: câmera, advogado, criança protegida",fx:{com:7,pol:3,cash:-5},b:{marina:5},res:"Rua preparada sofre menos. Preparo também é cuidado."},
 {l:"Pedir pra Marina segurar a operação",fx:{pol:-5,est:4},b:{marina:7},res:"Ela segura por dias. Rangel ferve no quartel."},
-{l:"Pedir pra firma esconder tudo e todos",fx:{tra:7,pol:-3,com:-3},res:"A firma some com o problema — e com a sua autonomia junto."}]},
+{l:"Pedir ao movimento que esconda tudo e todos",fx:{tra:7,pol:-3,com:-3},res:"O movimento some com o problema — e com a sua autonomia junto."}]},
 {id:"bossPol2",who:"rangel",kind:"ameaca",boss:"pol",title:"Operação no Morro da Paz",text:"O batalhão sobe às cinco da manhã. Porta batendo, nome gritado, Kaique encostado na parede. Rangel te procura no meio da rua.",choices:[
 {l:"Mediar na frente de todo mundo, câmera ligada",fx:{com:8,pol:-6,est:5},b:{kaique:7,marina:5},k:7,res:"Câmera ligada muda o comportamento de farda. A operação recua."},
 {l:"Colaborar pra acabar rápido",fx:{pol:6,com:-8,tra:-5},b:{kaique:-6},k:-8,res:"Acaba rápido. A humilhação, essa, fica morando aqui."},
-{l:"Deixar a firma reagir",fx:{tra:8,pol:10,com:-10},echo:["ecoOperacao",2],res:"Tiroteio no Morro da Paz. Quem paga é quem mora."}]},
+{l:"Deixar o tráfico reagir",fx:{tra:8,pol:10,com:-10},echo:["ecoOperacao",2],res:"Tiroteio no Morro da Paz. Quem paga é quem mora."}]},
 {id:"bossPol3",who:"marina",kind:"pressao",boss:"pol",title:"Marina presta contas",text:"Depois da operação, Marina vem sozinha, sem farda de gala: “Eu tentei segurar. Preciso que a comunidade fale — ou o Rangel vira o dono daqui.”",choices:[
 {l:"Falar: depoimento coletivo e público",fx:{pol:-9,est:7,com:7},b:{marina:11},res:"A rua fala com nome e rosto. Rangel perde o quartel e o Morro da Paz."},
 {l:"Falar em sigilo, sem exposição",fx:{pol:-5,est:4},b:{marina:6},res:"Sigilo protege, mas demora. Marina trabalha com o que tem."},
@@ -1656,32 +1659,32 @@ const CARDS=[
 {l:"Negociar um acordo técnico nos bastidores",fx:{est:8,com:3,cash:-4},res:"Acordo frio que salva casas. A rua queria calor, ganhou teto."},
 {l:"Boicotar a audiência",fx:{com:3,est:-7},res:"Cadeira vazia, decisão dos outros. A conta vem sem você."}]},
 {id:"bossNat1",who:null,kind:"ameaca",boss:"nat",nat:"chuva",title:"Presságio: o céu fecha",text:"Semana de chuva anunciada, córrego alto, Morro da Paz encharcado. Seu Antônio olha pro céu: “Ele tá avisando de novo.”",choices:[
-{l:"Preparar abrigo, comida e rota de fuga",fx:{com:7,cash:-7},b:{antonio:6,jaque:5},res:"Preparo é o nome que o pobre dá pra sorte."},
+{l:"Preparar abrigo, comida e rota de fuga",fx:{com:7,cash:-7},b:{antonio:6,jaque:5},res:"Preparo é o nome que o pobre dá para a sorte."},
 {l:"Cobrar contenção emergencial do Estado",fx:{est:7,com:3},res:"Lona, saco de areia e promessa. Ajuda, mas não resolve."},
 {l:"Confiar que o Morro da Paz aguenta",fx:{com:-3},echo:["deslizamento",2],res:"O Morro da Paz ouve. E responde do jeito dele."}]},
 {id:"bossNat2",who:null,kind:"ameaca",boss:"nat",nat:"chuva",title:"A noite da água",text:"A água entra pelas casas de baixo, a luz acaba, o beco vira rio. Gente no telhado chamando pelo nome.",choices:[
 {l:"Resgate de barco improvisado e corda humana",fx:{com:10,cash:-6},b:{celo:6,kaique:6},k:6,res:"Corda humana salva todo mundo. Kaique vira herói da rua."},
 {l:"Esperar o resgate oficial no ponto alto",fx:{est:6,com:-3},res:"Resgate chega de manhã. A noite foi longa demais."},
-{l:"Aceitar o gerador e os barcos da firma",fx:{tra:8,com:5},echo:["ecoFirma",4],res:"A firma salva a noite. A manhã cobra."}]},
+{l:"Aceitar o gerador e os barcos do movimento",fx:{tra:8,com:5},echo:["ecoFirma",4],res:"O movimento salva a noite. A manhã cobra."}]},
 {id:"bossNat3",who:"jaque",kind:"pressao",boss:"nat",title:"Depois da água",text:"Lama, móvel perdido, criança tossindo. Jaque organiza a lista do prejuízo: “Reconstruir do mesmo jeito é marcar o próximo desastre.”",choices:[
 {l:"Reconstruir com drenagem e área segura",fx:{com:8,cash:-10,est:4},b:{jaque:8,antonio:6},res:"Reconstrução com memória. A próxima chuva encontra o Morro da Paz de pé, diferente."},
 {l:"Reconstruir rápido, do mesmo jeito",fx:{com:4,cash:-5},res:"Telha de volta, risco de volta. Pressa também mora aqui."},
 {l:"Esperar a verba do Estado pra tudo",fx:{est:8,com:-4},res:"Verba demora, lama não. A rua espera de bota."}]},
 /* ===== CLÍMAX DO CAPÍTULO 1: o julgamento (varia a cada run) ===== */
-{id:"climaxA",climax:"A",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique tá assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"O julgamento na quadra",text:"Descobriram: Jorge, funcionário da associação, desviava cestas e botijões das doações e revendia no asfalto. A quadra lotou, a assembleia pede punição — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
+{id:"climaxA",climax:"A",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"O julgamento na quadra",text:"Descobriram: Jorge, funcionário da associação, desviava cestas e botijões das doações e revendia no asfalto. A quadra lotou, a assembleia pede punição — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
 {l:"Expulsar Jorge da comunidade e expor o nome no mural",fx:{com:2,tra:6,pol:2},b:{kaique:-6,neide:4,antonio:-5},k:-10,echo:["ecoJusticaExemplar",5],res:"Jorge sai com uma mala e a família chorando na porta. Parte da rua aplaude; outra parte baixa a cabeça. Kaique murmura: “Então é assim que resolve?” Da esquina, Renan aprova a lógica."},
 {l:"Devolver tudo, trabalhar no mutirão e pedir perdão em público",fx:{com:6,cash:-4,tra:-3},b:{kaique:10,jaque:5,neide:-3},k:12,echo:["ecoJusticaRestaurativa",5],res:"Jorge devolve o que restou, encara a quadra e pede perdão com a voz falhando. Quem queria castigo reclama de moleza. Kaique ajuda a carregar as cestas de volta — reparação também se aprende."},
 {l:"Entregar Jorge à polícia, com a Marina conduzindo",fx:{est:6,pol:5,com:-4},b:{kaique:-4,marina:5,antonio:-4},k:-5,echo:["ecoJusticaPolicia",5],res:"Marina conduz sem humilhação, mas Rangel faz questão de algemar na frente de todo mundo. A rua se divide: metade aliviada, metade com medo do precedente. Kaique assiste calado."}]},
-{id:"climaxB",climax:"B",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique tá assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"O gás que sumia",text:"Era o Edson, entregador da rua: botijão subsidiado pra família sem fogão virava revenda no bairro vizinho. Mãe cozinhando no álcool, assembleia fervendo — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
+{id:"climaxB",climax:"B",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"O gás que sumia",text:"Era o Edson, entregador da rua: botijão subsidiado para família sem fogão virava revenda no bairro vizinho. Mãe cozinhando no álcool, assembleia fervendo — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
 {l:"Expulsar Edson da comunidade e expor o nome no mural",fx:{com:2,tra:6,pol:2},b:{kaique:-6,neide:4,antonio:-5},k:-10,echo:["ecoJusticaExemplar",5],res:"Edson sai empurrando a moto do gás, a mulher chorando na porta. Parte da rua aplaude; outra parte baixa a cabeça. Kaique murmura: “Então é assim que resolve?” Da esquina, Renan aprova a lógica."},
 {l:"Devolver o gás, entregar de graça por um mês e pedir perdão em público",fx:{com:6,cash:-4,tra:-3},b:{kaique:10,jaque:5,neide:-3},k:12,echo:["ecoJusticaRestaurativa",5],res:"Edson encara a quadra, pede perdão e passa o mês subindo botijão sem cobrar de quem ficou sem fogão. Quem queria castigo reclama de moleza. Kaique ajuda numa entrega — reparação também se aprende."},
 {l:"Entregar Edson à polícia, com a Marina conduzindo",fx:{est:6,pol:5,com:-4},b:{kaique:-4,marina:5,antonio:-4},k:-5,echo:["ecoJusticaPolicia",5],res:"Marina conduz sem humilhação, mas Rangel faz questão de algemar na frente de todo mundo. A rua se divide: metade aliviada, metade com medo do precedente. Kaique assiste calado."}]},
-{id:"climaxC",climax:"C",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique tá assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"A vaquinha da escadaria",text:"Valdir, tesoureiro voluntário, desviou a vaquinha da obra da escadaria — moeda a moeda de quem tem pouco. A quadra lotou, a assembleia pede punição — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
+{id:"climaxC",climax:"C",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"A vaquinha da escadaria",text:"Valdir, tesoureiro voluntário, desviou a vaquinha da obra da escadaria — moeda a moeda de quem tem pouco. A quadra lotou, a assembleia pede punição — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
 {l:"Expulsar Valdir da comunidade e expor o nome no mural",fx:{com:2,tra:6,pol:2},b:{kaique:-6,neide:4,antonio:-5},k:-10,echo:["ecoJusticaExemplar",5],res:"Valdir sai com uma mala e a família chorando na porta. Parte da rua aplaude; outra parte baixa a cabeça. Kaique murmura: “Então é assim que resolve?” Da esquina, Renan aprova a lógica."},
 {l:"Devolver cada centavo trabalhando na obra e pedir perdão em público",fx:{com:6,cash:-4,tra:-3},b:{kaique:10,jaque:5,neide:-3},k:12,echo:["ecoJusticaRestaurativa",5],res:"Valdir encara a quadra, pede perdão e vira servente da escadaria que ele mesmo atrasou. Quem queria castigo reclama de moleza. Kaique carrega balde junto — reparação também se aprende."},
 {l:"Entregar Valdir à polícia, com a Marina conduzindo",fx:{est:6,pol:5,com:-4},b:{kaique:-4,marina:5,antonio:-4},k:-5,echo:["ecoJusticaPolicia",5],res:"Marina conduz sem humilhação, mas Rangel faz questão de algemar na frente de todo mundo. A rua se divide: metade aliviada, metade com medo do precedente. Kaique assiste calado."}]},
 {id:"ecoJusticaExemplar",who:"renan",kind:"eco",title:"Eco: o precedente da expulsão",text:"Renan cita seu julgamento: “Vocês expulsaram o cara, a gente só segue a regra da casa.” E a família dele pede pra voltar — os filhos não roubaram nada.",choices:[
-{l:"Acolher a família e desenhar o limite pra firma",fx:{com:7,tra:-4},b:{kaique:6,antonio:5},k:6,res:"Família de volta, regra clara: punição não é herança. Renan guarda a frase — e o recado."},
+{l:"Acolher a família e marcar o limite com o movimento",fx:{com:7,tra:-4},b:{kaique:6,antonio:5},k:6,res:"Família de volta, regra clara: punição não é herança. Renan guarda a frase — e o recado."},
 {l:"Pagar um aluguel pra família morar fora",fx:{cash:-10,com:2},res:"Você compra a distância. A rua percebe que justiça, aqui, também tem preço."},
 {l:"Manter a expulsão de todo mundo",fx:{com:-5,tra:5},b:{kaique:-6},k:-6,res:"A porta continua fechada pra família inteira. Kaique atravessa a rua sem te olhar."}]},
 {id:"ecoJusticaRestaurativa",who:"jaque",kind:"eco",title:"Eco: reparação em andamento",text:"Quem roubou a comunidade agora carrega cesta, entrega gás, encara vizinho todo dia. Parte da rua chama de moleza; outra parte começou a confiar de novo. Jaque: “E aí, chefe, sustenta?”",choices:[
@@ -1697,22 +1700,46 @@ const CARDS=[
 {l:"Acolher em área segura, com mutirão pra levantar a casa",fx:{cash:-6,com:6,pop:12},b:{neide:6,antonio:5},res:"Chão firme, parede subindo em mutirão, criança matriculada. O Morro da Paz cresce pra dentro, não pra beira do abismo."},
 {l:"Deixar construir onde der, no alto do Morro da Paz",fx:{com:2,pop:18},echo:["ecoChuva",5],res:"Casa nova na parte íngreme, vista bonita, risco antigo. Antônio olha a rachadura vizinha e não diz nada."},
 {l:"Cadastrar a família no Estado e pedir moradia formal",fx:{est:6,com:-2,pop:6},res:"Papel, fila e promessa. A família fica de favor enquanto o Estado decide se ela existe."}]},
-{id:"despedidaFamilia",who:"antonio",kind:"cena",teach:"Medo e decepção esvaziam o Morro da Paz: casa vazia é renda, cultura e gente a menos. Se o êxodo continuar, a comunidade acaba sem ninguém precisar removê-la.",title:"A casa que esvaziou",text:"A família da casa azul tá de mudança: colchão amarrado, criança chorando, chave devolvida. Antônio: “Não é só uma casa que fecha. É um pedaço da rua que apaga.”",choices:[
+{id:"despedidaFamilia",who:"antonio",kind:"cena",teach:"Medo e decepção esvaziam o Morro da Paz: casa vazia é renda, cultura e gente a menos. Se o êxodo continuar, a comunidade acaba sem ninguém precisar removê-la.",title:"A casa que esvaziou",text:"A família da casa azul está de mudança: colchão amarrado, criança chorando, chave devolvida. Antônio: “Não é só uma casa que fecha. É um pedaço da rua que apaga.”",choices:[
 {l:"Tentar segurar a família: ajuda com aluguel e trabalho na rua",fx:{cash:-8,com:5,pop:8},b:{antonio:6,neide:4},res:"Eles desamarram o colchão devagar. Ficar também é uma decisão — e hoje ela venceu."},
 {l:"Despedir com dignidade e guardar a casa pra quem precisar",fx:{com:3,pop:-6},b:{antonio:4},res:"Abraço, marmita pra viagem e a chave na associação. A casa espera outra história, não o abandono."},
 {l:"“Quem quer ir, que vá. Não vou implorar.”",fx:{com:-6,pop:-12},b:{antonio:-6},res:"O caminhão desce o Morro da Paz. Na janela da casa azul, nenhuma luz acende à noite."}]},
+{id:"biu1",timer:10,teach:"Quem conserta a rua conhece todo mundo — inclusive quem você ainda não pode conhecer. Amizade também é ponte, e ponte também cobra pedágio.",who:"severino",kind:"pressao",tags:["obra"],title:"O homem da caixa vermelha",text:"A luz da associação cai no meio da reunião. Antes do segundo grito, um homem de boné entra com uma caixa de ferramentas vermelha, sobe na cadeira e ri: “Vixe Maria, quem fez essa instalação foi um inimigo da humanidade.” Dois minutos depois, a luz volta. “Severino, mas pode chamar de Biu. Biu Gambiarra, ao seu dispor.”",choices:[
+{l:"Oficializar: material do caixa e Biu como faz-tudo da associação",fx:{cash:-6,com:7},b:{severino:10,antonio:3},echo:["ecoBiu",6],res:"Biu ganha prateleira, material e um caderno de pedidos. “Agora sim: gambiarra com endereço fixo.”"},
+{l:"Deixar o Biu resolver do jeito dele, sem papel",fx:{com:5,tra:2},b:{severino:7},res:"Ele conserta a fiação, o ventilador e o humor da reunião. De onde veio o fio novo, ninguém pergunta."},
+{l:"“Conserto só com nota, orçamento e licitação.”",fx:{est:4,com:-3},b:{severino:-8},res:"Biu guarda a chave de fenda devagar. “Tá certo, chefe. Quando a luz cair de novo, a licitação acende a vela.”"}]},
+{id:"biu2",who:"severino",kind:"pressao",tags:["obra","cultura"],title:"O gerador do baile",text:"Sábado, seis da tarde: o gerador do baile tosse e morre. Celo entra em pânico; Biu, deitado embaixo do bicho, só levanta a mão: “Calma, que gerador também tem sentimento. Oxente, isso aí eu desenrolo antes do café esfriar!” Falta uma peça que custa o que o caixa não tem sobrando.",choices:[
+{l:"Comprar a peça com o caixa: baile salvo, Biu com ferramenta nova",fx:{cash:-8,com:8},b:{severino:8,celo:6},res:"Peça trocada, paredão respirando. Biu dança um samba com a chave inglesa na mão."},
+{l:"Gambiarra do Biu com o que tem na oficina",fx:{com:6,pol:2},b:{severino:6,celo:4},echo:["ecoBiu",4],res:"“Gambiarra boa é gambiarra que dura — a minha dura mais que obra da prefeitura.” O baile acontece. O gerador, esse, fica devendo uma explicação."},
+{l:"Cancelar o baile por segurança",fx:{com:-6},b:{celo:-9,severino:-5},res:"Sábado em silêncio. Biu fecha a caixa vermelha: “Segurança eu respeito. Silêncio, nem tanto.”"}]},
+{id:"biu3",who:"severino",kind:"ameaca",tags:["obra"],title:"O favor do movimento",text:"Biu te procura no fim da tarde, rindo — mas é riso nervoso. “Arre égua, até o movimento me chama para trocar lâmpada. Só que dessa vez não é lâmpada, chefe: o Renan quer que eu instale uma câmera na entrada. Disse que é só manutenção.” Ele gira a chave de fenda na mão, esperando você.",choices:[
+{l:"“Câmera, não. Eu falo com o Renan e te protejo.”",fx:{com:6,tra:-4},b:{severino:10},echo:["ecoUltimato",5],res:"Biu solta o ar e ri de verdade: “Deixa com Biu o resto, então.” Renan ouve o recado sem sorrir."},
+{l:"Desenrolo: luz nova na entrada, câmera nenhuma",fx:{tra:4,com:3},b:{severino:6},res:"Entrada iluminada, câmera esquecida no papel. Biu piscou para você do alto da escada: ponte também sabe dizer não rindo."},
+{l:"“Você é amigo de todo mundo. Resolve com ele.”",fx:{tra:7,com:-4},b:{severino:-7},res:"A câmera aparece na entrada dias depois. Biu não faz graça quando passa por ela. Nem olha para cima."}]},
+{id:"biu4",who:"severino",kind:"pressao",tags:["obra"],title:"A desconfiança da blitz",text:"Rangel para o Biu na entrada e abre a caixa vermelha no chão: alicate, chave, fio, fita isolante. “Material de arrombamento, é?” Biu, de mãos levantadas, ainda tenta: “Se arrombar fosse meu ofício, eu cobrava mais caro, seu cabo.” A rua inteira está olhando.",choices:[
+{l:"Intervir e chamar a Marina na hora",fx:{pol:-4,com:6},b:{severino:9,marina:4},res:"Marina chega, olha a caixa e devolve ferramenta por ferramenta. Biu agradece fazendo reverência com o boné."},
+{l:"Negociar a saída dele sem escândalo",fx:{pol:3,cash:-5,com:-2},b:{severino:3},res:"Biu sai inteiro, caixa fechada, bolso seu mais leve. “Obrigado, chefe. Da próxima, eu trago nota fiscal até do parafuso.”"},
+{l:"Deixar revistar: “quem não deve, não teme”",fx:{pol:4,com:-5},b:{severino:-10,neide:-4},res:"A revista acaba sem achar nada além de vergonha alheia. Biu fecha a caixa em silêncio — e silêncio, vindo dele, é grito."}]},
+{id:"biu5",who:"severino",kind:"cena",nat:"agua",tags:["obra","cuidado"],title:"A caixa d'água, de novo",text:"A trinca da caixa d'água volta de madrugada, com a rua dormindo. Quem aparece primeiro, de lanterna na testa e caixa vermelha na mão, é o Biu: “A caixa sentiu saudade de mim, foi isso.” Quando a barra pesa, ele é o primeiro a chegar — e, todo mundo sabe, o último a ir embora.",choices:[
+{l:"Mutirão com o Biu comandando e material do caixa",fx:{cash:-6,com:9},b:{severino:10,antonio:4,jaque:3},res:"Amanhece com água na torneira e Biu servindo café para o mutirão inteiro, como se a noite tivesse sido festa."},
+{l:"Chamar a concessionária e cobrar o reparo definitivo",fx:{est:6,com:2},b:{severino:3},res:"Protocolo, prazo, promessa. Biu anota o número no mural e desenha um relógio do lado, para ninguém esquecer."},
+{l:"Gambiarra emergencial do Biu e torcer",fx:{com:4},b:{severino:6},echo:["ecoChuva",4],res:"O vazamento para. Biu bate na caixa como quem bate em ombro de amigo: “Aguenta aí, comadre. A gente conversa depois.”"}]},
+{id:"ecoBiu",who:"severino",kind:"eco",title:"Eco: a gambiarra cobrou",text:"A peça improvisada do Biu quebra no pior dia possível, com a rua inteira olhando. Ele coça a cabeça, sem perder o riso: “Eu avisei que durava mais que obra da prefeitura. Não avisei que durava para sempre, né, chefe?”",choices:[
+{l:"Bancar o conserto definitivo, sem culpar o Biu",fx:{cash:-9,com:6},b:{severino:8},res:"Conserto de verdade, amizade intacta. Biu pendura a peça velha na oficina como troféu de guerra."},
+{l:"Mutirão de emergência com a rua inteira",fx:{com:7,cash:-3},b:{severino:6,neide:3},res:"Cada um segura uma ponta e o problema vira festa de novo. Biu comanda rindo, como sempre."},
+{l:"Cobrar do Biu: “gambiarra sua, prejuízo seu”",fx:{cash:4,com:-6},b:{severino:-11},res:"Ele paga em parcelas e em silêncio. Na semana seguinte, conserta a sua torneira sem cobrar — e sem fazer graça."}]},
 {id:"kaiqueFinalEstudo",who:"kaique",kind:"cena",title:"Kaique: a medalha",text:"Kaique volta com a medalha no peito e o nome no jornal do bairro. A bolsa, a olimpíada, o caderno gasto. Ele te entrega a medalha: “Guarda pra mim. Ainda tenho muito pra estudar.”",choices:[
 {l:"Pendurar a medalha na associação, com festa",fx:{com:10,cash:-4},b:{kaique:12,neide:6,celo:5},k:10,res:"O Morro da Paz inteiro na foto. Kaique no meio, sorrindo sem medo."},
-{l:"Devolver: “É sua. Você é o exemplo agora.”",fx:{com:7},b:{kaique:10},k:8,res:"Ele vira monitor dos menores. O ciclo gira pro lado certo."},
+{l:"Devolver: “É sua. Você é o exemplo agora.”",fx:{com:7},b:{kaique:10},k:8,res:"Ele vira monitor dos menores. O ciclo gira para o lado certo."},
 {l:"Guardar quieto, sem alarde",fx:{com:3},b:{kaique:5},k:4,res:"Medalha na gaveta, orgulho no peito. A rua sabe, mesmo assim."}]},
 {id:"kaiqueFinalRua",who:"kaique",kind:"cena",title:"Kaique: a esquina venceu",text:"Kaique aparece de rádio na cintura e olhar duro. Não é mais o menino do caderno — ou é, escondido em algum lugar. “Não me olha assim. Eu fiz o que deu.”",choices:[
 {l:"“Ainda dá tempo de voltar. Eu te espero.”",fx:{com:4,tra:-3},b:{kaique:8},k:12,res:"Ele não responde. Mas guarda o número da associação no bolso."},
-{l:"Pedir pra ele proteger a rua, já que está lá",fx:{tra:7,com:-4},b:{kaique:-4},k:-8,res:"Ele vira escudo da firma e da rua ao mesmo tempo. Peso demais pra 16 anos."},
+{l:"Pedir pra ele proteger a rua, já que está lá",fx:{tra:7,com:-4},b:{kaique:-4},k:-8,res:"Ele vira escudo do movimento e da rua ao mesmo tempo. Peso demais para os 16 anos dele."},
 {l:"Virar as costas: “Você escolheu.”",fx:{com:-6},b:{kaique:-10},k:-10,res:"Ele assente como quem já esperava. A esquina fecha a porta."}]},
 {id:"kaiqueFinalMeio",who:"kaique",kind:"cena",title:"Kaique: entre dois mundos",text:"Kaique segue entre o caderno e a esquina, sem medalha e sem rádio. “Tô tentando, tá? Um dia de cada vez.” É pouco. É tudo.",choices:[
 {l:"“Um dia de cada vez, junto.”",fx:{com:6},b:{kaique:9},k:10,res:"Ele sorri de lado. A história dele ainda está sendo escrita."},
 {l:"Arrumar curso e bico ao mesmo tempo",fx:{cash:-7,com:5},b:{kaique:7},k:8,res:"Agenda cheia, cabeça ocupada. A esquina perde horário."},
-{l:"Cobrar uma decisão definitiva dele",fx:{com:-3},b:{kaique:-6},k:-6,res:"Pressão demais empurra pro lado errado. Ele some por dias."}]}
+{l:"Cobrar uma decisão definitiva dele",fx:{com:-3},b:{kaique:-6},k:-6,res:"Pressão demais empurra para o lado errado. Ele some por dias."}]}
 ];
 const CARD_BY_ID={};CARDS.forEach(c=>CARD_BY_ID[c.id]=c);
 /* ===== BARALHO POR RUN (seed) =====
@@ -1732,6 +1759,7 @@ const CH1_BEATS=[
 {key:"policia",pool:["marina1","marina1b","marina1c"],slot:[6,8]}];
 const CLIMAX_POOL=["climaxA","climaxB","climaxC","climaxD","climaxE","climaxF"];
 const ARC_BEATS=[
+{key:"biuIntro",pool:["biu1"],at:[10,12]},
 {key:"rangelIntro",pool:["rangel1","rangel1b"],at:[10,11]},
 {key:"kaiqueBolsa",pool:["kaique2","kaique2b"],at:[11,13]},
 {key:"marinaPatrulha",pool:["marina2","marina2b"],at:[15,17]},
@@ -1741,7 +1769,7 @@ const ARC_BEATS=[
 {key:"rangelUltimato",pool:["rangel3","rangel3b"],at:[25,27]}];
 const RESERVED_IDS=new Set([].concat(CH1_OPEN,CLIMAX_POOL,
 CH1_BEATS.flatMap(b=>b.pool),ARC_BEATS.flatMap(b=>b.pool)));
-const WHO_TAG={neide:"cuidado",jaque:"cuidado",celo:"cultura",antonio:"obra",kaique:"cultura"};
+const WHO_TAG={neide:"cuidado",jaque:"cuidado",celo:"cultura",antonio:"obra",severino:"obra",kaique:"cultura"};
 /* RNG da run (mulberry32): mesma seed = mesma sequência; seed nova a cada
    run = baralho novo. O estado vive no save, então Continuar não reembaralha. */
 function rand(){if(!S||S.rng===undefined)return Math.random();
@@ -1776,13 +1804,13 @@ cozinha:{n:"Cozinha de Domingo",tags:["cuidado","cultura"],fx:{com:3},ben:"Comun
 agentes:{n:"Agentes da Quebrada",tags:["cuidado","papelada"],fx:{com:2,est:1},ben:"Comunidade +2 e Estado +1 a cada 3 decisões.",cost:"O Estado olha mais: Estado +1 extra.",fl:"Saúde que conhece o beco pelo nome."},
 baileEstrutura:{n:"Baile com Estrutura",tags:["cultura","sombra"],fx:{com:3,cash:3},ben:"Comunidade +3 e +3 Trocados a cada 3 decisões.",cost:"Pedágio: Tráfico +1 e Polícia +1.",fl:"Som, banheiro, segurança — festa profissional cobra pedágio."},
 radio:{n:"Rádio da Laje",tags:["cultura","voz"],fx:{com:3,est:1},ben:"Comunidade +3 e Estado +1 a cada 3 decisões.",cost:"Visibilidade atrai Polícia +1.",fl:"A comunidade contando a própria história, alto."},
-cinema:{n:"Cinema e Memória",tags:["cultura","cuidado"],fx:{com:2},ben:"Comunidade +2 a cada 3 decisões; Kaique pende pro estudo.",cost:"Tempo de gente: −2 Trocados.",fl:"Projetor na laje e os mais velhos contando como tudo começou."},
+cinema:{n:"Cinema e Memória",tags:["cultura","cuidado"],fx:{com:2},ben:"Comunidade +2 a cada 3 decisões; Kaique pende para o estudo.",cost:"Tempo de gente: −2 Trocados.",fl:"Projetor na laje e os mais velhos contando como tudo começou."},
 mutirao:{n:"Mutirão Permanente",tags:["obra","cuidado"],fx:{com:3,est:-1},ben:"Comunidade +3 e Estado −1 a cada 3 decisões.",cost:"Esforço: −2 Trocados.",fl:"Sábado é dia de laje, sempre."},
 banco:{n:"Banco de Materiais",tags:["obra","sombra"],fx:{cash:4,com:1},ben:"+4 Trocados e Comunidade +1 a cada 3 decisões.",cost:"Material barato tem dono: Tráfico +1.",fl:"O dono lembra. Sempre lembra."},
 caixa:{n:"Caixa Transparente",tags:["papelada","voz"],fx:{cash:4,com:1},ben:"+4 Trocados e Comunidade +1 a cada 3 decisões.",cost:"Fiscalização: Estado +2.",fl:"Conta aberta no mural — confiança e fiscalização juntas."},
-conselho:{n:"Conselho de Rua",tags:["voz","papelada"],fx:{com:2,est:2},ben:"Comunidade +2 e Estado +2 a cada 3 decisões.",cost:"A firma não gosta: Tráfico +1.",fl:"Representação com ata, pauta e cobrança pública."},
+conselho:{n:"Conselho de Rua",tags:["voz","papelada"],fx:{com:2,est:2},ben:"Comunidade +2 e Estado +2 a cada 3 decisões.",cost:"O movimento não gosta: Tráfico +1.",fl:"Representação com ata, pauta e cobrança pública."},
 silencio:{n:"Acordo de Silêncio",tags:["sombra","cuidado"],fx:{tra:-2,pol:-1},ben:"Tráfico −2 e Polícia −1 a cada 3 decisões.",cost:"Voz mais baixa: Comunidade −1.",fl:"Paz comprada com discrição."},
-olho:{n:"Olho da Firma",tags:["sombra","obra"],fx:{tra:-1,com:2},ben:"Tráfico −1 e Comunidade +2 a cada 3 decisões.",cost:"O Estado se afasta: Estado −1.",fl:"Proteção de verdade, com a conta sempre aberta."}};
+olho:{n:"Olho do Movimento",tags:["sombra","obra"],fx:{tra:-1,com:2},ben:"Tráfico −1 e Comunidade +2 a cada 3 decisões.",cost:"O Estado se afasta: Estado −1.",fl:"Proteção de verdade, com a conta sempre aberta."}};
 const PROJ_COST={rede:{cash:-2},cozinha:{pol:1},agentes:{est:1},baileEstrutura:{tra:1,pol:1},radio:{pol:1},cinema:{cash:-2},mutirao:{cash:-2},banco:{tra:1},caixa:{est:2},conselho:{tra:1},silencio:{com:-1},olho:{est:-1}};
 const RECIPES=[
 {a:"radio",b:"conselho",n:"Voz da Comunidade",d:"Comunidade +1 extra a cada 3 decisões."},
@@ -1798,7 +1826,7 @@ const CHAPTER_END=[9,21,30];
 /* Dificuldade roguelite: Capítulo 1 sempre gentil; o nível aperta depois dele. */
 const DIFF={
 morador:{n:"Morador",desc:"Sem pressa — o relógio perdoa.",timer:1.5,fx:.8,cash:45,pop:380,echoDelay:2,ameacaW:.7},
-lideranca:{n:"Liderança",desc:"O Morro do jeito que ele é — pra começar.",timer:1,fx:1,cash:30,pop:340,echoDelay:0,ameacaW:1},
+lideranca:{n:"Liderança",desc:"O Morro do jeito que ele é — para começar.",timer:1,fx:1,cash:30,pop:340,echoDelay:0,ameacaW:1},
 encosta:{n:"Morro da Paz",desc:"Relógio curto, barra pesando.",timer:.7,fx:1.2,cash:20,pop:310,echoDelay:-1,ameacaW:1.8}};
 /* Escada Pressão (ascensão): modificadores cumulativos, desbloqueia ao fechar run. */
 const PRESSAO=[null,
@@ -1806,7 +1834,7 @@ const PRESSAO=[null,
 {n:"Rangel mais presente",d:"O Cabo aparece mais e aperta mais a Polícia."},
 {n:"Tráfico recrutando cedo",d:"A esquina puxa o Kaique com mais força e o tráfico cresce sozinho."},
 {n:"Estado cobrando papelada",d:"O Estado avança devagar e a burocracia come Trocados."},
-{n:"Vácuo mais curto",d:"A milícia precisa de menos conflito simultâneo pra nascer."}];
+{n:"Vácuo mais curto",d:"A milícia precisa de menos conflito simultâneo para nascer."}];
 function diffCfg(){return DIFF[S&&S.dificuldade]||DIFF.lideranca}
 /* Capítulo 1 (decisões 1–8): onboarding diegético, um sistema por vez —
    card/arrastar, relacionamento, Estudo×Rua, meio-termo, baile, eco, firma,
@@ -1820,7 +1848,7 @@ const dc=DIFF[dificuldade]||DIFF.lideranca;
 /* seed nova a cada run (número = seed fixa, pra teste/simulação) */
 const seed=(typeof variant==="number"?variant:Date.now()^Math.floor(Math.random()*1e9))>>>0;
 S={dec:0,com:55,est:40,tra:35,pol:30,mil:0,milOn:false,vacuo:0,cash:dc.cash,seed,rng:(seed^0x9E3779B9)>>>0,
-trust:{neide:50,jaque:50,celo:50,antonio:50,kaique:50,marina:40,renan:40,rangel:30},hist:{},
+trust:{neide:50,jaque:50,celo:50,antonio:50,severino:55,kaique:50,marina:40,renan:40,rangel:30},hist:{},
 kaique:50,pop:dc.pop,popTrend:0,popPeak:dc.pop,exodo:0,pressao:pressao||0,memoria:memoria||"nenhuma",proj:[],seen:{},echoes:[],queue:[],log:[],chap:{},flags:{},
 origem:null,semPressa:!!semPressa,teachOn:teachOn!==false,dificuldade:DIFF[dificuldade]?dificuldade:"lideranca",draft:null,ended:null,lastFx:{},presage:"",act:1,bossDone:{},party:false,nat:"",lastWho:"",lastKind:"",lastBossForce:""};
 for(let i=0;i<4;i++)rand();
@@ -1909,7 +1937,7 @@ if(!S.seen[due.id])return CARD_BY_ID[due.id];return nextCard()}
 const bossAt=(S.bossAt||[13,19,26]).filter(k=>nd>=k&&nd<=27&&!S.bossDone[k]).sort((a,b)=>a-b)[0];
 if(bossAt){S.bossDone[bossAt]=1;const f=bossForce();
 const seq={tra:["bossTra1","bossTra2","bossTra3"],pol:["bossPol1","bossPol2","bossPol3"],est:["bossEst1","bossEst2","bossEst3"],nat:["bossNat1","bossNat2","bossNat3"]}[f];
-S.presage={tra:"Presságio: a firma está se movendo. Três decisões de ameaça vêm aí.",pol:"Presságio: o batalhão está se movendo. Três decisões de ameaça vêm aí.",est:"Presságio: o Estado está se movendo. Três decisões de ameaça vêm aí.",nat:"Presságio: o céu está fechando sobre o Morro da Paz. Três decisões de ameaça vêm aí."}[f];
+S.presage={tra:"Presságio: o tráfico está se movendo. Três decisões de ameaça vêm aí.",pol:"Presságio: o batalhão está se movendo. Três decisões de ameaça vêm aí.",est:"Presságio: o Estado está se movendo. Três decisões de ameaça vêm aí.",nat:"Presságio: o céu está fechando sobre o Morro da Paz. Três decisões de ameaça vêm aí."}[f];
 S.queue.push(seq[1],seq[2]);return CARD_BY_ID[seq[0]]}
 return pickRandom()}
 function applyFx(fx){
@@ -1942,7 +1970,7 @@ function endingCheck(){
 if(S.milOn&&S.mil>=100)return{title:"Domínio da milícia",text:"A milícia cobra de tudo: gás, van, internet, silêncio. O Morro da Paz virou território ocupado com boleto. O maior perigo do jogo venceu — porque Polícia, Estado e Tráfico foram geridos no grito, ao mesmo tempo, até abrir o vácuo onde ela nasceu."};
 if(S.pop<=170||S.exodo>=3)return{title:"Êxodo",text:"Ninguém removeu a comunidade: ela foi embora, família a família, até sobrar casa vazia e janela apagada. Medo e decepção fizeram o que nenhum trator precisou fazer. O Morro da Paz continua lá — esperando quem queira morar nele."};
 if(S.com<=0)return{title:"A comunidade se desfez",text:"Sem confiança, cada um por si. A associação fechou, o mercadinho baixou a porta, o baile não voltou. O Morro da Paz continua lá — a comunidade, não."};
-if(S.tra>=100)return{title:"Domínio do tráfico",text:"A firma decide tudo: quem vende, quem dança, quem mora. Há ordem, proteção e medo em doses iguais. Nada se decide sem a aprovação da esquina."};
+if(S.tra>=100)return{title:"Domínio do tráfico",text:"O tráfico decide tudo: quem vende, quem dança, quem mora. Há ordem, proteção e medo em doses iguais. Nada se decide sem a aprovação da esquina."};
 if(S.pol>=100)return{title:"Ocupação policial",text:"Base fixa, revista diária, toque de recolher permanente. O Morro da Paz virou quartel com casas em volta. Segurança sem liberdade, medo sem pausa."};
 if(S.est>=100)return{title:"Remoção e reassentamento",text:"Moradia formal, escritura, água e esgoto — longe daqui. Vizinhos separados, comércio morto, território desfeito com carimbo oficial."};
 if(S.dec>=30){
@@ -1987,7 +2015,7 @@ const tick=projectTick();
 const milMsg=checkMilitia();
 /* população viva: atrai quem vê futuro, perde quem só vê medo */
 const prevPop=S.pop;
-const avgTrust=(S.trust.neide+S.trust.jaque+S.trust.celo+S.trust.antonio)/4;
+const avgTrust=(S.trust.neide+S.trust.jaque+S.trust.celo+S.trust.antonio+(S.trust.severino===undefined?55:S.trust.severino))/5;
 const appeal=(S.com-50)*.8+(avgTrust-50)*.3+S.proj.length*3+tagN("cultura")*3+tagN("cuidado")*2+tagN("obra")*2
 -Math.max(0,S.tra-45)*.7-Math.max(0,S.pol-45)*.7-(S.milOn?Math.max(0,S.mil-35)*.9:0)-Math.max(0,S.est-65)*.5;
 let popDelta=0;
@@ -2036,16 +2064,17 @@ function epilogues(){
 const out=[];
 const t=S.trust;
 out.push(["Dona Neide",t.neide>=65?"O mercadinho virou banco, correio e confessionário do Morro da Paz. Neide guarda a medalha do Kaique atrás do balcão.":t.neide<=30?"Neide fechou o mercadinho e foi morar com a filha. O fiado da rua morreu com a porta baixada.":"Neide segue vendendo fiado e cobrando a taxa com o mesmo sorriso cansado."]);
-out.push(["Jaque",t.jaque>=65?"Jaque entrou pro conselho de saúde e a UBS do Morro da Paz saiu do papel. Porta em porta, ela venceu.":t.jaque<=30?"Jaque pediu transferência. O Morro da Paz perdeu quem conhecia cada beco pelo nome.":"Jaque continua de prancheta na mão, segurando a saúde da rua no peito."]);
+out.push(["Jaque",t.jaque>=65?"Jaque entrou para o conselho de saúde e a UBS do Morro da Paz saiu do papel. Porta em porta, ela venceu.":t.jaque<=30?"Jaque pediu transferência. O Morro da Paz perdeu quem conhecia cada beco pelo nome.":"Jaque continua de prancheta na mão, segurando a saúde da rua no peito."]);
 out.push(["Celo",t.celo>=65?"O baile do Celo virou patrimônio do Morro da Paz: estrutura, horário e alegria com dono — a rua.":t.celo<=30?"Celo parou de organizar o baile. Sexta-feira no Morro da Paz virou só sexta-feira.":"Celo segue com o som, negociando cada sexta como quem negocia a paz."]);
-out.push(["Seu Antônio",t.antonio>=65?"Antônio viu o Morro da Paz nascer — e, dessa vez, viu ele ficar. Ele conta a história pra quem chega.":t.antonio<=30?"Antônio foi morar com a família no interior. A memória do Morro da Paz foi junto.":"Antônio continua olhando a rachadura, o céu e a rua, nessa ordem."]);
-out.push(["Kaique",S.kaique>=65?"Kaique, estudante premiado, virou monitor dos menores. A medalha na associação lembra todo moleque que outro caminho existe.":S.kaique<=35?"Kaique entrou pra firma. A rua ainda guarda o caderno dele na associação, esperando ele voltar pra buscar.":"Kaique segue entre o caderno e a esquina, um dia de cada vez. A história dele não acabou."]);
+out.push(["Seu Antônio",t.antonio>=65?"Antônio viu o Morro da Paz nascer — e, dessa vez, o viu ficar. Ele conta a história para quem chega.":t.antonio<=30?"Antônio foi morar com a família no interior. A memória do Morro da Paz foi junto.":"Antônio continua olhando a rachadura, o céu e a rua, nessa ordem."]);
+out.push(["Severino, o Biu Gambiarra",t.severino>=65?"A oficina do Biu virou ponto oficial do Morro da Paz: fila de conserto, café passado e graça para todo mundo. Quando a barra pesa, ele continua sendo o primeiro a chegar e o último a ir embora.":t.severino<=30?"Biu fechou a oficina e foi consertar a vida em outro morro. A rua sente falta do riso — e de quem resolvia tudo antes do café esfriar.":"Biu segue com a caixa vermelha debaixo do braço, amigo de todo mundo, desenrolando o Morro da Paz um conserto de cada vez."]);
+out.push(["Kaique",S.kaique>=65?"Kaique, estudante premiado, virou monitor dos menores. A medalha na associação lembra a todo moleque que outro caminho existe.":S.kaique<=35?"Kaique entrou para o movimento. A rua ainda guarda o caderno dele na associação, esperando que ele volte para buscar.":"Kaique segue entre o caderno e a esquina, um dia de cada vez. A história dele não acabou."]);
 out.push(["Tenente Marina",t.marina>=65?"Marina ficou, Rangel saiu. Patrulha com nome virou rotina — frágil, real, defendida pela rua.":t.marina<=25?"Marina foi transferida. Sem ela, a polícia do Morro da Paz tem um nome só: Rangel.":"Marina continua tentando provar que diálogo também é farda."]);
-const JUST_EPI={exemplar:"Sua justiça foi exemplar — e a rua aprendeu que errar aqui custa o território. A firma aprendeu junto.",restaurativa:"Sua justiça reparou em vez de expulsar. Nem todo mundo aprovou, mas o Kaique viu outro caminho — e a rua, também.",policia:"Você entregou o caso ao Estado. A comunidade se dividiu sobre o precedente, e a polícia nunca esqueceu o convite.",omissao:"No julgamento, você travou e a multidão decidiu. O Morro da Paz lembra quem não segurou a quadra."};
+const JUST_EPI={exemplar:"Sua justiça foi exemplar — e a rua aprendeu que errar aqui custa o território. O tráfico aprendeu junto.",restaurativa:"Sua justiça reparou em vez de expulsar. Nem todo mundo aprovou, mas o Kaique viu outro caminho — e a rua, também.",policia:"Você entregou o caso ao Estado. A comunidade se dividiu sobre o precedente, e a polícia nunca esqueceu o convite.",omissao:"No julgamento, você travou e a multidão decidiu. O Morro da Paz lembra quem não segurou a quadra."};
 if(S.flags.justica&&JUST_EPI[S.flags.justica])out.push(["Sua justiça",JUST_EPI[S.flags.justica]]);
 if(S.origem&&ORIGENS[S.origem])out.push(["VOCÊ",ORIGENS[S.origem].memoria]);
 out.push(["A população",S.pop>=450?"O Morro da Paz encheu: "+S.pop+" moradores, janela acesa em todo beco. Crescer trouxe vida — e a conta de moradia, água e chão seguro continua chegando.":S.pop<=240?"Sobraram "+S.pop+" moradores e muita casa vazia. Quem ficou, ficou por teimosia e amor — os dois combustíveis mais raros do Morro da Paz.":"São "+S.pop+" moradores segurando o Morro da Paz: gente que chega, gente que fica, janela acesa o bastante pra rua continuar rua."]);
-if(S.role&&S.role.stats.paradas)out.push(["O rolê","Foram "+S.role.stats.paradas+" paradas pelos becos, "+S.role.stats.ajuda+" ajudando de mão na massa"+(S.role.stats.sustos?", "+S.role.stats.sustos+" susto(s) no caminho":"")+". A comunidade se conhece andando — e você andou."]);
+if(S.role&&S.role.stats.paradas)out.push(["O rolê","Foram "+S.role.stats.paradas+" paradas pelos becos, "+S.role.stats.ajuda+" ajudando de mão na massa"+(S.role.stats.sustos?", "+S.role.stats.sustos+" sustos no caminho":"")+". A comunidade se conhece andando — e você andou."]);
 if(S.milOn)out.push(["A milícia","Ela nasceu do vácuo entre Polícia, Estado e Tráfico — e não vai embora sozinha. A próxima história começa com ela dentro."]);
 return out}
 /* ===== ROLÊ PELOS BECOS (motor puro) =====
@@ -2066,12 +2095,14 @@ laje:{n:"Laje do som",act:"cultura",x:67,y:42,c:"#e04a9a",icon:'<rect x="6" y="3
 becoBaile:{n:"Beco do baile",act:"cultura",x:88,y:27,c:"#c2185b",icon:'<rect x="7" y="12" width="34" height="31" rx="2" fill="#3a2438"/><path d="M7 20h34M7 28h34M7 36h34" stroke="#241a2e" stroke-width="1.6" fill="none"/><g class="anim-speaker"><rect x="11" y="15" width="11" height="24" rx="1.6" fill="#17141f"/><circle cx="16.5" cy="22" r="3.6" fill="#e04a9a"/><circle cx="16.5" cy="22" r="1.5" fill="#f3e5c3" stroke="none"/><circle cx="16.5" cy="33" r="4.4" fill="#2f9fd0"/><circle cx="16.5" cy="33" r="1.8" fill="#f3e5c3" stroke="none"/></g><g class="anim-speaker d2"><rect x="26" y="15" width="11" height="24" rx="1.6" fill="#17141f"/><circle cx="31.5" cy="22" r="3.6" fill="#f5b301"/><circle cx="31.5" cy="22" r="1.5" fill="#f3e5c3" stroke="none"/><circle cx="31.5" cy="33" r="4.4" fill="#c2185b"/><circle cx="31.5" cy="33" r="1.8" fill="#f3e5c3" stroke="none"/></g><path d="M4 8c6 4 12 5.4 20 5.4S38 12 44 8" fill="none" stroke="#f3e5c3" stroke-width="1.5"/><circle cx="11" cy="11" r="2" fill="#ffd45e" stroke="none"/><circle cx="19" cy="12.6" r="2" fill="#e04a9a" stroke="none"/><circle cx="27" cy="12.8" r="2" fill="#12b5a5" stroke="none"/><circle cx="35" cy="11.8" r="2" fill="#ff7a2e" stroke="none"/><path d="M5 43h38" stroke="#c2185b" stroke-width="2.6" stroke-linecap="round" fill="none"/>'},
 encostaAlta:{n:"Alto do Morro da Paz",act:"esperto",x:52,y:15,c:"#7db8e8",icon:'<circle cx="38" cy="10" r="5" fill="#ffd45e"/><path d="M38 2v3M45 5l-2 2M31 5l2 2" stroke="#f5b301" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M3 43 16 18l9 10 7-8 13 23z" fill="#3f7d4e"/><path d="M16 18l9 10 7-8-4 12-9-3z" fill="#2e5d3a" stroke="none"/><rect x="13" y="27" width="8" height="7" rx="1" fill="#f5b301"/><rect x="15.6" y="29.4" width="2.8" height="2.8" fill="#fff3b0" stroke="none"/><rect x="24" y="33" width="8" height="7" rx="1" fill="#e04a9a"/><rect x="26.6" y="35.4" width="2.8" height="2.8" fill="#fff3b0" stroke="none"/><rect x="33" y="37" width="7" height="6" rx="1" fill="#2f9fd0"/><g class="anim-kite"><path d="M11 6l4.5 6L11 19 6.5 12z" fill="#e84a2e"/><path d="M11 6v13M6.5 12h9" stroke="#f3e5c3" stroke-width="1.2" fill="none"/><path d="M11 19c-1 3 1.4 4 .4 7" fill="none" stroke="#f3e5c3" stroke-width="1.3"/></g>'},
 viela:{n:"Viela escura",act:"esperto",x:13,y:33,c:"#9a7fd0",icon:'<path d="M5 43V8l13 4v31z" fill="#5a4668"/><path d="M43 43V8L30 12v31z" fill="#463654"/><path d="M5 16l13 3M5 25l13 2.6M5 34l13 2M43 16l-13 3M43 25l-13 2.6M43 34l-13 2" stroke="#33263f" stroke-width="1.6" fill="none"/><rect x="8.5" y="19" width="4.6" height="5.4" fill="#ffd45e" transform="skewY(7)"/><path d="M18 43l4-22h4l4 22z" fill="#241a2e"/><g class="anim-lamp"><circle cx="24" cy="12" r="3.2" fill="#fff3b0"/><path d="M18 6h12" stroke="#d8dee8" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M24 15.5 17 34h14z" fill="#ffd45e" opacity=".28" stroke="none"/></g><ellipse cx="24" cy="40" rx="4.6" ry="1.6" fill="#120c18" stroke="none"/><circle cx="24" cy="31" r="2.6" fill="#120c18"/><path d="M21.4 40c0-4 1-6.4 2.6-6.4S26.6 36 26.6 40z" fill="#120c18"/>'},
+oficina:{n:"Oficina do Biu",act:"mutirao",x:17,y:47,c:"#ff8c42",icon:'<rect x="5" y="20" width="38" height="20" rx="3" fill="#c0392b"/><rect x="5" y="27" width="38" height="4" fill="#7d1a10" stroke="none"/><path d="M17 20v-4a7 5 0 0 1 14 0v4" fill="none" stroke="#f3e5c3" stroke-width="3"/><rect x="20" y="29" width="8" height="6" rx="1" fill="#f5b301"/><path d="M36 8l3 3-8 8-3-3z" fill="#d9dee6"/>'},
 horta:{n:"Horta da dona",act:"cuidar",x:29,y:17,c:"#35a862",icon:'<path d="M4 43h40l-4-13H8z" fill="#6b4423"/><path d="M8 34.5h32M10 39h28" stroke="#4a2e16" stroke-width="2" fill="none"/><path d="M7 30V19M15 30V19M33 30V19M41 30V19M5 22.5h38M5 27h38" stroke="#b5762e" stroke-width="2.2" fill="none" stroke-linecap="round"/><g class="anim-leaf"><path d="M15 30c0-6-1-9-4-12 4.4-.4 7 2 7.6 6.4C19.4 20 22 17.6 26 18c-1 4-3.4 6.4-7 7 2.8.6 4.6 2.4 5 5z" fill="#35a862"/><path d="M18.6 30V21" stroke="#1e6b3c" stroke-width="1.8" fill="none"/></g><g class="anim-leaf d2"><path d="M33 30c-.4-5-2-7.6-5-10 3.8-.6 6.4 1.4 7.4 5 .6-3.4 2.8-5.6 6.4-5.8-.6 3.8-2.6 6-5.8 6.8 2.4.8 3.8 2.2 4.2 4z" fill="#57c47e"/><path d="M36 30v-7" stroke="#1e6b3c" stroke-width="1.8" fill="none"/></g><circle cx="12" cy="35.5" r="2" fill="#e84a2e" stroke="none"/><circle cx="24" cy="36.5" r="2" fill="#f5b301" stroke="none"/><circle cx="36" cy="35.5" r="2" fill="#e04a9a" stroke="none"/>'}};
 const EDGES=[["associacao","mercadinho"],["associacao","quadra"],["associacao","ponto"],["mercadinho","escadao"],["mercadinho","viela"],["mercadinho","ponto"],["quadra","laje"],["quadra","ponto"],["escadao","laje"],["escadao","encostaAlta"],["escadao","horta"],["escadao","viela"],["laje","becoBaile"],["laje","encostaAlta"],["becoBaile","encostaAlta"],["viela","horta"],["horta","encostaAlta"],
 /* caminhos de quem apresenta: o atalho do Kaique liga a viela à associação,
    quadra e beco são o corredor da cultura, e a horta abastece o mercadinho —
    assim todo lugar apresentado já nasce alcançável no mapa conhecido */
-["associacao","viela"],["quadra","becoBaile"],["mercadinho","horta"]];
+["associacao","viela"],["quadra","becoBaile"],["mercadinho","horta"],
+["associacao","oficina"],["mercadinho","oficina"],["escadao","oficina"]];
 const PROJ_PLACE={rede:"mercadinho",cozinha:"associacao",agentes:"quadra",baileEstrutura:"becoBaile",radio:"laje",cinema:"laje",mutirao:"escadao",banco:"mercadinho",caixa:"associacao",conselho:"associacao",silencio:"viela",olho:"viela"};
 function neighborsOf(id){const out=[];EDGES.forEach(([a,b])=>{if(a===id)out.push(b);if(b===id)out.push(a)});return out}
 /* ===== LUGARES APRESENTADOS (meta-progressão) =====
@@ -2082,7 +2113,7 @@ function neighborsOf(id){const out=[];EDGES.forEach(([a,b])=>{if(a===id)out.push
    o mapa inteiro. Renan e Rangel não apresentam lugar nenhum: eles
    deixam lugar perigoso, ou fechado por hoje, conforme a pressão. */
 const PLACE_UNLOCK={neide:["mercadinho"],jaque:["horta"],celo:["becoBaile","quadraNoite"],
-antonio:["escadao","laje","encostaAlta"],kaique:["viela"],marina:["ponto"]};
+antonio:["escadao","laje","encostaAlta"],severino:["oficina"],kaique:["viela"],marina:["ponto"]};
 const PLACE_HOST={};Object.keys(PLACE_UNLOCK).forEach(who=>PLACE_UNLOCK[who].forEach(id=>{if(PLACES[id])PLACE_HOST[id]=who}));
 function placeKnown(id){return !S||!S.lugares||!!S.lugares[id]}
 function quadraNoiteKnown(){return !S||!S.lugares||!!S.lugares.quadraNoite}
@@ -2100,8 +2131,8 @@ return novos}
 function placeDanger(id){
 if(!S)return null;
 if(id==="becoBaile"){
-if(S.tra>=80)return{nivel:"fechado",quem:"renan",badge:"fechado · firma",txt:"A firma fechou o beco hoje: Renan mandou baixar o som e ninguém entra."};
-if(S.tra>=62)return{nivel:"perigoso",quem:"renan",badge:"⚠ firma",txt:"A firma tá de olho no beco — entrar é decisão, não passeio."}}
+if(S.tra>=80)return{nivel:"fechado",quem:"renan",badge:"fechado · movimento",txt:"O movimento fechou o beco hoje: Renan mandou baixar o som e ninguém entra."};
+if(S.tra>=62)return{nivel:"perigoso",quem:"renan",badge:"⚠ movimento",txt:"O movimento está de olho no beco — entrar é decisão, não passeio."}}
 if(id==="ponto"){
 if(S.pol>=80)return{nivel:"fechado",quem:"rangel",badge:"fechado · blitz",txt:"Blitz do Rangel fechou o ponto da van. Hoje ninguém embarca sem revista."};
 if(S.pol>=(S.pressao>=2?52:62))return{nivel:"perigoso",quem:"rangel",badge:"⚠ blitz",txt:"Blitz rondando o ponto — olho aberto em quem sobe e desce."}}
@@ -2116,9 +2147,9 @@ associacao:[
 {t:"Você organiza a caixa e o mural de contas. Quem passa, lê. Quem lê, confia um pouco mais.",fx:{cash:2}},
 {t:"Reunião rápida com as lideranças de beco: pauta curta, café forte, nenhum grito.",fx:{},b:{neide:2,antonio:2}}],
 mercadinho:[
-{t:"Você ajuda a descarregar a mercadoria e ouve o preço de tudo — inclusive do que não tá na prateleira.",fx:{cash:2},rumor:{who:"renan",txt:"A firma andou sondando quem tá atrasado na taxa."}},
+{t:"Você ajuda a descarregar a mercadoria e ouve o preço de tudo — inclusive do que não está na prateleira.",fx:{cash:2},rumor:{who:"renan",txt:"O movimento andou sondando quem está atrasado na taxa."}},
 {t:"Cesta básica montada com o que sobrou da semana, entregue sem foto e sem alarde.",fx:{com:2,cash:-2},b:{neide:2}},
-{t:"Conversa de balcão: quem tá doente, quem sumiu, quem voltou. A quebrada se conta aqui.",fx:{},b:{neide:2,jaque:2},rumor:{who:"jaque",txt:"Tem criança faltando na vacina do posto móvel."}}],
+{t:"Conversa de balcão: quem está doente, quem sumiu, quem voltou. A quebrada se conta aqui.",fx:{},b:{neide:2,jaque:2},rumor:{who:"jaque",txt:"Tem criança faltando na vacina do posto móvel."}}],
 quadra:[
 {t:"Pelada dos moleques até a luz cair. Você apita, separa briga e sai com a moral em alta.",fx:{com:1},k:1,rumor:{who:"kaique",txt:"O Kaique tem faltado no treino — e aparecido de tênis novo."}},
 {t:"Você ajuda a pintar as linhas da quadra. Tinta no tênis, rua olhando, orgulho subindo.",fx:{com:1,cash:-1},b:{celo:2}},
@@ -2138,7 +2169,7 @@ laje:[
 becoBaile:[
 {t:"Você ajuda a montar a estrutura do baile: som, luz, banheiro químico. Festa com dono — a rua.",fx:{com:1,cash:2,tra:1},b:{celo:2}},
 {t:"Grafite novo no muro do beco, com a molecada assinando junto. Muro vivo, rua viva.",fx:{com:1},k:1},
-{t:"O beco ferve e você fica esperto: quem vende, quem vigia, quem só dança.",fx:{tra:1},intel:"tra",rumor:{who:"renan",txt:"A firma quer uma parte maior do baile esse mês."}}],
+{t:"O beco ferve e você fica esperto: quem vende, quem vigia, quem só dança.",fx:{tra:1},intel:"tra",rumor:{who:"renan",txt:"O movimento quer uma parte maior do baile neste mês."}}],
 encostaAlta:[
 {t:"Do alto você lê o Morro da Paz inteiro: rachadura, telhado novo, fumaça onde não devia.",fx:{},intel:"nat",rumor:{force:"nat",txt:"A rachadura do muro alto cresceu depois da última chuva."}},
 {t:"Você marca com tinta os pontos de risco do Morro da Paz. Quem mora perto, agradece em silêncio.",fx:{com:1,cash:-1},b:{antonio:2}},
@@ -2147,6 +2178,10 @@ viela:[
 {t:"Atalho pela viela: você corta caminho e ouve o que a rua principal não conta.",fx:{},intel:"tra",rumor:{who:"renan",txt:"Na viela, o movimento trocou de horário."},atalho:true},
 {t:"Você atravessa a viela de olho aberto e sai do outro lado sabendo quem vigia o quê.",fx:{},intel:"pol",atalho:true},
 {t:"Na viela, conversa baixa com quem mora ali: medo, taxa e um pedido de luz no poste.",fx:{com:1},rumor:{force:"tra",txt:"Morador da viela anda sendo cobrado em dobro."}}],
+oficina:[
+{t:"Você segura a lanterna enquanto o Biu troca a fiação da associação, contando caso do interior entre um fio e outro.",fx:{com:2},b:{severino:2},rumor:{who:"severino",txt:"O Biu ouviu o movimento sondando quem instala câmera na entrada."}},
+{t:"Fila de conserto na porta da oficina: ventilador, bicicleta, panela de pressão. Biu resolve rindo, um por um.",fx:{com:1,cash:1},b:{severino:2,neide:1}},
+{t:"Aula de gambiarra segura para a molecada: o que pode improvisar, o que nunca se improvisa.",fx:{com:1},k:1,b:{severino:2,kaique:1}}],
 horta:[
 {t:"Mão na terra na horta: couve, cheiro-verde e conversa boa com as mais velhas.",fx:{com:1,pop:1},b:{jaque:2}},
 {t:"Você ajuda a montar as cestas da horta pras famílias do beco de baixo.",fx:{com:1,cash:-1},b:{neide:2,jaque:2}},
@@ -2164,6 +2199,7 @@ laje:{manha:"Varal cheio, caixa d'água enchendo e a antena captando a cidade �
 becoBaile:{manha:"Paredão desligado e o beco varrendo a noite passada: grafite novo secando no muro.",tarde:"Estrutura subindo: som, luz e banheiro químico — o beco se arrumando pra festa, luzinha acendendo.",noite:"O paredão pulsa e o beco ferve: quem vende, quem vigia, quem só dança — chega mais pra curiar."},
 encostaAlta:{manha:"Vista limpa do alto: pipa no céu, rachadura conferida e a cidade inteira lá embaixo.",tarde:"Sol baixando no Morro da Paz e as primeiras janelas acendendo — dá pra ler o morro inteiro daqui.",noite:"Janela acesa em todo beco e o silêncio do alto: bonito, e um pouco perigoso de descer."},
 viela:{manha:"Atalho de quem tem pressa: conversa baixa, porta entreaberta e o que a rua principal não conta.",tarde:"Sombra boa e olho aberto: a viela guarda quem mora nela e cobra pedágio de quem não conhece.",noite:"Lâmpada piscando e sombra parada na esquina — atravessar aqui é decisão, não passeio."},
+oficina:{manha:"A oficina acorda com cheiro de café e som de chave catraca: Biu já está de boné, rindo e com a fila de conserto se formando.",tarde:"Ventilador aberto, bicicleta de cabeça para baixo e o Biu explicando a gambiarra como quem conta piada — todo mundo aprende rindo.",noite:"Luz da oficina acesa até tarde: quando a barra pesa no Morro da Paz, o Biu é o último a fechar a caixa vermelha."},
 horta:{manha:"Mão na terra cedo: couve, cheiro-verde e as mais velhas regando antes do sol apertar.",tarde:"Cesta sendo montada pras famílias do beco de baixo e criança plantando muda com nome.",noite:"Horta dormindo, cheiro de terra molhada — amanhã tem colheita e conversa boa."}};
 function makeRole(){
 const jitter={};Object.keys(PLACES).forEach(id=>{jitter[id]=[Math.round((rand()-.5)*4),Math.round((rand()-.5)*4)]});
@@ -2257,9 +2293,9 @@ periodoAntes,periodoDepois:PERIODS[r.periodo].id,restantes:r.restantes,milMsg,en
 r.ultimo=res;
 return res}
 function rolePresage(){
-if(S.dec+1===CHAPTER_END[0])return"A assembleia te espera pra julgar quem roubou a comunidade. O Kaique vai estar olhando.";
+if(S.dec+1===CHAPTER_END[0])return"A assembleia espera você para julgar quem roubou a comunidade. O Kaique vai estar olhando.";
 if(S.dec+1>=30)return"O arco fecha: o destino do Kaique e do Morro da Paz se decide no próximo encontro.";
-if(S.queue&&S.queue.length)return"Tem conta antiga chegando: alguém do Morro da Paz já tá te procurando.";
+if(S.queue&&S.queue.length)return"Tem conta antiga chegando: alguém do Morro da Paz já está procurando você.";
 const pool=["Alguém do Morro da Paz quer falar com você — e não é papo de calçada.",
 "O movimento tá estranho. O próximo encontro promete.",
 "Recado na associação: tem gente esperando você pra decidir.",
@@ -2270,10 +2306,10 @@ return pool[S.dec%pool.length]}
 /* ===== INTERFACE ===== */
 const $=id=>document.getElementById(id);
 let phase="inicio",current=null,currentRumor=null,currentIntelBonus=0,timerId=null,timerEnd=0,timerTotal=0,pausedAt=0,resultTimer=null,actShown=1,advancing=false;
-const ACTS_TXT={1:["Capítulo 1 — Chegada","A primeira assembleia escolheu você como representante. Agora aprende a rua andando por ela: rolê pelos becos entre um encontro e outro — mercadinho, quadra, escadão, viela — até a assembleia te pedir justiça."],
+const ACTS_TXT={1:["Capítulo 1 — Chegada","A primeira assembleia escolheu você como representante. Agora aprende a rua andando por ela: rolê pelos becos entre um encontro e outro — mercadinho, quadra, escadão, viela — até a assembleia pedir justiça a você."],
 2:["Capítulo 2 — A Ameaça","O Morro da Paz aperta: chuva, taxa, blitz, ultimato. Cada favor antigo começa a cobrar. E no vácuo entre as forças, algo de fora observa."],
 3:["Capítulo 3 — A Conta","Tudo que você decidiu volta pra cobrar — eco, promessa, lista, favor. Segura a rua até o fim deste arco."]};
-const JUST_TXT={exemplar:"Você fechou o capítulo com punição exemplar. A rua aprovou em parte, o medo subiu — e a firma anotou o precedente.",restaurativa:"Você fechou o capítulo reparando em vez de expulsar. Custou a confiança de quem queria castigo, mas o Kaique aprendeu outro caminho.",policia:"Você fechou o capítulo entregando o caso à polícia. Marina e Rangel reagiram cada um do seu jeito — e a rua se dividiu.",omissao:"Você fechou o capítulo travando no julgamento, e a assembleia decidiu sem você. A conta dessa omissão ainda vem."};
+const JUST_TXT={exemplar:"Você fechou o capítulo com punição exemplar. A rua aprovou em parte, o medo subiu — e o tráfico anotou o precedente.",restaurativa:"Você fechou o capítulo reparando em vez de expulsar. Custou a confiança de quem queria castigo, mas o Kaique aprendeu outro caminho.",policia:"Você fechou o capítulo entregando o caso à polícia. Marina e Rangel reagiram cada um do seu jeito — e a rua se dividiu.",omissao:"Você fechou o capítulo travando no julgamento, e a assembleia decidiu sem você. A conta dessa omissão ainda vem."};
 const OPT=(()=>{try{const o=Object.assign({som:true,semPressa:false,reduzir:false,dificuldade:"lideranca",pressao:0,memoria:"nenhuma",memoriaProj:"rede",tema:"padrao"},JSON.parse(localStorage.getItem("comunidade-opcoes")||"{}"));
 o.dificuldade={facil:"morador",normal:"lideranca",dificil:"encosta"}[o.dificuldade]||o.dificuldade;
 if(!DIFF[o.dificuldade])o.dificuldade="lideranca";return o}catch(e){return{som:true,semPressa:false,reduzir:false,dificuldade:"lideranca",pressao:0,memoria:"nenhuma",memoriaProj:"rede",tema:"padrao"}}})();
@@ -2284,7 +2320,7 @@ function legacy(){try{const l=Object.assign({runs:0,endings:[],best:0,pressaoMax
 l.lugares=l.lugares&&typeof l.lugares==="object"?l.lugares:{};
 /* quem já fechou uma run conhece a quebrada: o mapa nasce aberto e
    nenhum lugar volta a fechar (vale pra save antigo, de antes da mecânica) */
-if(l.runs>=1){Object.keys(PLACES).forEach(id=>l.lugares[id]=1);l.lugares.quadraNoite=1}
+if(l.runs>=1){const oficinaConhecida=l.lugares.oficina;Object.keys(PLACES).forEach(id=>l.lugares[id]=1);l.lugares.quadraNoite=1;if(!oficinaConhecida)delete l.lugares.oficina}
 return l}catch(e){return{runs:0,endings:[],best:0,pressaoMax:0,lugares:{},introVisto:false,ultimaOrigem:null}}}
 /* desbloqueio gravado na hora no legado: mesmo abandonando a run no
    meio, o lugar apresentado continua aberto nas próximas */
@@ -2293,6 +2329,7 @@ localStorage.setItem("comunidade-legado",JSON.stringify(l))}catch(e){}}
 /* completa S.lugares em save antigo: legado + quem já foi conhecido nesta
    run (S.chap) — ninguém perde caminho que já tinha aberto */
 function ensureLugares(){if(!S)return;
+S.trust=S.trust||{};if(S.trust.severino===undefined)S.trust.severino=55;
 S.lugares=Object.assign({associacao:1,quadra:1},legacy().lugares,S.lugares||{});
 S.lugaresNovos=S.lugaresNovos||{};
 Object.keys(PLACE_UNLOCK).forEach(who=>{if(S.chap&&S.chap[who]>0)PLACE_UNLOCK[who].forEach(id=>S.lugares[id]=1)})}
@@ -2301,9 +2338,9 @@ function knownMeta(id){return placeKnown(id)||!!legacy().lugares[id]}
 function lugaresMetaConhecidos(){return Object.keys(PLACES).filter(id=>knownMeta(id)).length}
 function memoriaUnlocks(leg){
 return[{id:"nenhuma",n:"Sem memória",d:"Começar do zero, como toda primeira vez.",ok:true},
-{id:"projeto",n:"Projeto herdado",d:"Começar com um projeto da comunidade já de pé.",ok:leg.runs>=1,lock:"Feche uma run pra desbloquear."},
-{id:"relacao",n:"Relações antigas",d:"Neide e Jaque começam lembrando de você (+10 de vínculo).",ok:leg.endings.length>=2,lock:"Veja 2 finais diferentes pra desbloquear."},
-{id:"caixa",n:"Caixa de guerra",d:"+12 Trocados no começo, mas 20 moradores a menos.",ok:leg.runs>=2,lock:"Feche 2 runs pra desbloquear."}]}
+{id:"projeto",n:"Projeto herdado",d:"Começar com um projeto da comunidade já de pé.",ok:leg.runs>=1,lock:"Feche uma run para desbloquear."},
+{id:"relacao",n:"Relações antigas",d:"Neide e Jaque começam lembrando de você (+10 de vínculo).",ok:leg.endings.length>=2,lock:"Veja 2 finais diferentes para desbloquear."},
+{id:"caixa",n:"Caixa de guerra",d:"+12 Trocados no começo, mas 20 moradores a menos.",ok:leg.runs>=2,lock:"Feche 2 runs para desbloquear."}]}
 function saveLegacy(endTitle){const l=legacy();l.runs++;if(endTitle&&!l.endings.includes(endTitle))l.endings.push(endTitle);l.best=Math.max(l.best,S.dec);l.pressaoMax=Math.max(l.pressaoMax||0,Math.min(PRESSAO.length-1,(S.pressao||0)+1));try{localStorage.setItem("comunidade-legado",JSON.stringify(l))}catch(e){}}
 function save(){try{localStorage.setItem("comunidade-save",JSON.stringify(S))}catch(e){}}
 function loadSave(){try{const s=JSON.parse(localStorage.getItem("comunidade-save")||"null");return s&&(s.dec>0||s.emRole)&&s.dec<30&&!s.ended?s:null}catch(e){return null}}
@@ -2965,7 +3002,7 @@ const proj=known?S.proj.filter(pid=>PROJ_PLACE[pid]===id):[];
 const keyIdx=isOpen?open.indexOf(id)+1:0;
 if(!known){
 const host=PLACE_HOST[id]?CHAR[PLACE_HOST[id]].n:"um morador";
-const label="Lugar ainda não apresentado — conhece "+host+" de verdade pra abrir esse caminho";
+const label="Lugar ainda não apresentado — conheça "+host+" de verdade para abrir esse caminho";
 return '<button class="node unmet" data-node="'+id+'"'+
 ' style="left:'+pos.x+"%;top:"+pos.y+"%;--nc:"+p.c+'" aria-label="'+label+'" title="'+label+'">'+
 '<span class="pin"><svg viewBox="0 0 48 48" aria-hidden="true">'+p.icon+"</svg></span>"+
@@ -3026,10 +3063,10 @@ else h+='<button class="roleBtn" id="roleNextBtn">Ir ao encontro ▸</button>';
 const teach=S.dec===0&&S.role.stats.paradas===0;
 const faltam=Object.keys(PLACES).length-lugaresConhecidos();
 h+='<section class="rolePanel"><span class="kick2">Rolê pelos becos</span><h3>'+
-(teach?"Conhece a quebrada primeiro":"Escolhe o caminho")+"</h3><p>"+
-(teach?"Antes de decidir pela comunidade, anda por ela. Toque num lugar pra abrir a janela dele e ver o que tá rolando naquela hora; lugar aceso dá pra ir. Ajudar, cuidar, fazer cultura, resolver papelada ou ficar esperto no movimento. Cada parada passa um período do dia — e o que você ouvir na rua alimenta o encontro que vem depois."
-:"Toque num lugar pra ver o que tá acontecendo lá agora e confirmar a ida na janela. A rota é sua: atalho escuro rende tempo e risco, quadra rende rumor, mutirão rende confiança — e o beco do baile tem funk pra curiar.")+
-(faltam?" Lugar em <b>silhueta</b> ainda não te apresentaram: conhece os moradores de verdade que eles te levam até lá — e o caminho fica aberto pra sempre.":"")+
+(teach?"Conheça a quebrada primeiro":"Escolha o caminho")+"</h3><p>"+
+(teach?"Antes de decidir pela comunidade, ande por ela. Toque em um lugar para abrir a janela dele e ver o que está rolando naquela hora; lugar aceso, dá para ir. Ajudar, cuidar, fazer cultura, resolver papelada ou ficar esperto no movimento. Cada parada passa um período do dia — e o que você ouvir na rua alimenta o encontro que vem depois."
+:"Toque em um lugar para ver o que está acontecendo lá agora e confirmar a ida na janela. A rota é sua: atalho escuro rende tempo e risco, quadra rende rumor, mutirão rende confiança — e o beco do baile tem funk para curiar.")+
+(faltam?" Lugar em <b>silhueta</b> ainda não te apresentaram: conheça os moradores de verdade, que eles levam você até lá — e o caminho fica aberto para sempre.":"")+
 "</p></section>"}
 h+='<div class="roleMeta"><span>Dia <b>'+r.dia+"</b> · "+per.n+"</span>"+
 "<span>Paradas restantes <b>"+r.restantes+"</b></span>"+
@@ -3084,7 +3121,7 @@ veil.innerHTML='<section class="placeSheet" role="dialog" aria-modal="true" aria
 '<p class="psLive"><b>'+per.n+" no Morro da Paz.</b> "+PLACE_LIFE[id][per.id]+"</p>"+
 '<p class="psLive" style="font-size:.9rem;opacity:.85">'+ACT_DESC[p.act]+"</p>"+
 '<div class="psMeta"><span>'+per.n+" · dia "+S.role.dia+"</span>"+
-(here?'<span class="good">Você está aqui</span>':fechado?'<span class="warn">Fechado por hoje</span>':open?'<span class="good">Dá pra ir agora</span>':"<span>Longe daqui</span>")+
+(here?'<span class="good">Você está aqui</span>':fechado?'<span class="warn">Fechado por hoje</span>':open?'<span class="good">Dá para ir agora</span>':"<span>Longe daqui</span>")+
 '<span class="'+rc+'">'+risk+"</span>"+
 (perigo?'<span class="warn">'+perigo.badge+"</span>":"")+
 (S.lugaresNovos&&S.lugaresNovos[id]?'<span class="info">lugar novo</span>':"")+
@@ -3094,7 +3131,7 @@ veil.innerHTML='<section class="placeSheet" role="dialog" aria-modal="true" aria
 (open||fechado?"":'<p class="psLive"><i>Não dá pra chegar direto daqui — o caminho passa por: '+vizinhos+".</i></p>")+
 '<div class="psActs"><button class="psBack" id="psBack">Voltar</button>'+
 '<button class="psGo'+(id==="becoBaile"?" baile":"")+'" id="psGo" '+(open?"":"disabled")+">"+
-(here?"Ficar aqui ▸":fechado?"Fechado hoje":id==="becoBaile"?"Ir pro beco do baile ♪":"Ir pra lá ▸")+"</button></div></section>";
+(here?"Ficar aqui ▸":fechado?"Fechado hoje":id==="becoBaile"?"Ir pro beco do baile ♪":"Ir para lá ▸")+"</button></div></section>";
 veil.hidden=false;
 if(id==="becoBaile"&&!fechado)setFunk(true,S.role.pos!=="becoBaile"); /* curiar: funk abafado já na janela */
 $("psClose").onclick=closePlaceSheet;
@@ -3229,21 +3266,21 @@ texto:"“Vi esse morro nascer, degrau por degrau. Quer morar aqui? Aprende o no
 {quem:"narrador",bg:INTRO_BG.caixa,pos:"56% 40%",lift:10,cls:"tensao",fx:"gota",agua:1,
 texto:"Três dias. É o tempo que a caixa d'água comunitária, trincada de alto a baixo, deixou a rua sem água. Fila de balde desde as cinco, bebê no colo, panela vazia."},
 {quem:"narrador",bg:INTRO_BG.caixa,pos:"56% 40%",lift:10,cls:"tensao",fx:"tinta",agua:.85,
-texto:"A prefeitura chama a área de “irregular” e some. A firma oferece caminhão-pipa “de graça”. Na rua, todo mundo sabe: presente da firma vem com recibo."},
+texto:"A prefeitura chama a área de “irregular” e some. O tráfico oferece caminhão-pipa “de graça”. Na rua, todo mundo sabe: presente do movimento vem com recibo."},
 {quem:"voce",bg:INTRO_BG.caixa,pos:"66% 40%",lift:10,fx:"pincelada",agua:.28,texto:()=>o().ajuda+" Sem cargo. Sem microfone. Só você, no meio da fila, com a manga arregaçada."},
 {quem:"narrador",bg:INTRO_BG.caixa,pos:"56% 40%",lift:10,cls:"noite",fx:"tinta",agua:0,
-texto:"À noite, a viatura desce o beco devagar, farol varrendo as portas. Na esquina, um recado da firma chega sem assinatura. Ajudar em público, você descobre, é se apresentar pra todo mundo."},
+texto:"À noite, a viatura desce o beco devagar, farol varrendo as portas. Na esquina, um recado do movimento chega sem assinatura. Ajudar em público, você descobre, é se apresentar para todo mundo."},
 {quem:"assembleia",bg:INTRO_BG.assembleia,pos:"50% 42%",lift:14,fx:"spray",
-texto:"Sábado. Quadra lotada, cadeira emprestada, criança no ombro. A pauta era a água. Mas a associação está sem direção há meses — e quem fala pela rua é quem grita mais alto, ou quem tem firma e farda atrás."},
+texto:"Sábado. Quadra lotada, cadeira emprestada, criança no ombro. A pauta era a água. Mas a associação está sem direção há meses — e quem fala pela rua é quem grita mais alto, ou quem tem o movimento e a farda atrás."},
 {quem:"assembleia",bg:INTRO_BG.assembleia,pos:"72% 42%",lift:14,fx:"spray",
-texto:"Seu Antônio bate a bengala no chão. O barulho da quadra cai de uma vez. Todo mundo olha pra você."},
+texto:"Seu Antônio bate a bengala no chão. O barulho da quadra cai de uma vez. Todo mundo olha para você."},
 {quem:"assembleia",bg:INTRO_BG.assembleia,pos:"82% 42%",lift:14,fx:"spray",texto:()=>o().assembleia},
 {quem:"voce",bg:INTRO_BG.assembleia,pos:"58% 42%",lift:14,fx:"luz",
 texto:"Você procura a palavra certa e não acha. Acha outra coisa: Neide de braço cruzado, Jaque segurando o choro, Kaique na primeira fila, de caderno no colo. Não é um cargo. É a rua emprestando a voz dela."},
 {quem:"narrador",bg:INTRO_BG.assembleia,pos:"50% 42%",lift:14,fx:"luz",motivo:true,
 texto:"Mão levantada. Contagem em voz alta, nome por nome. Quando o aplauso sobe, janela acende morro acima, uma atrás da outra. Você é representante da comunidade do Morro da Paz."},
 {quem:"narrador",bg:INTRO_BG.assembleia,pos:"50% 42%",lift:14,cls:"amanhecer",fx:"luz",
-texto:"A partir de agora, Comunidade, Estado, Tráfico e Polícia puxam cada um pra um lado. E cada decisão sua volta — pra cobrar, ou pra agradecer."}]}
+texto:"A partir de agora, Comunidade, Estado, Tráfico e Polícia puxam, cada um, para um lado. E cada decisão sua volta — para cobrar, ou para agradecer."}]}
 function showIntroRPG(curta,leg){
 phase="intro";document.body.classList.remove("onTitle");document.body.classList.add("onIntro");
 introSt={cenas:introCenas(curta,leg),i:0,curta:!!curta,digitando:false,timer:null,full:""};
@@ -3302,7 +3339,7 @@ $("introStage").innerHTML='<div class="introDots" aria-hidden="true">'+dots+'</d
 '<div class="dlgBox'+(c.escolha?" escolhaBox":"")+'" style="--dc:'+sp.cor+'" aria-label="'+sp.nome+': '+texto.replace(/"/g,"&quot;")+'">'+
 '<span class="dlgName'+(sp.voce?" voce":"")+'">'+(sp.img?'<img src="'+sp.img+'" alt="" style="object-position:'+sp.pos+'">':"")+sp.nome+'</span>'+
 '<p class="dlgTxt" id="dlgTxt" aria-hidden="true"></p>'+origens+
-'<div class="dlgNext"><span>'+(c.escolha?"Escolha de onde VOCÊ vem":"Toque, clique ou Enter pra continuar")+'</span><span class="arr" aria-hidden="true">▼</span></div>'+
+'<div class="dlgNext"><span>'+(c.escolha?"Escolha de onde VOCÊ vem":"Toque, clique ou Enter para continuar")+'</span><span class="arr" aria-hidden="true">▼</span></div>'+
 "</div>";
 document.querySelectorAll("[data-origem]").forEach(b=>b.onclick=e=>{e.stopPropagation();introEscolherOrigem(b.dataset.origem)});
 const el=$("dlgTxt");
@@ -3334,7 +3371,7 @@ if(!introSt||phase!=="intro")return;
 if(!S.origem){
 const k=introSt.cenas.findIndex(c=>c.escolha);
 if(k>=0&&k!==introSt.i){introSt.i=k;introCena();toast("Só falta dizer de onde VOCÊ vem.");return}
-toast("Escolha de onde VOCÊ vem pra subir o Morro da Paz.");return}
+toast("Escolha de onde VOCÊ vem para subir o Morro da Paz.");return}
 finishIntro()}
 function finishIntro(){
 if(!introSt)return;
@@ -3372,7 +3409,7 @@ phase="fim";S.ended=end;clearSave();saveLegacy(end.title);draw();
 /* o motivo fecha a run: esperançoso se a comunidade ficou de pé */
 if(typeof playMotivoAgora==="function")
 setTimeout(()=>playMotivoAgora(S.com<=0||(S.milOn&&S.mil>=70)),650);
-const epiImg={"Dona Neide":"neide","Jaque":"jaque","Celo":"celo","Seu Antônio":"antonio","Kaique":"kaique","Tenente Marina":"marina"};
+const epiImg={"Dona Neide":"neide","Jaque":"jaque","Celo":"celo","Seu Antônio":"antonio","Severino, o Biu Gambiarra":"severino","Kaique":"kaique","Tenente Marina":"marina"};
 const eps=epilogues().map(([n,t])=>{const k=epiImg[n];const img=k?'<img src="'+CHAR[k].img+'" alt="'+CHAR[k].alt+'" style="--pc:'+CHAR[k].c+';object-position:'+CHAR[k].pos+'">':'<img src=ASSETS.ab035d9b7e8 alt="O Morro da Paz" style="--pc:#9a7fd0">';
 return '<div class="epi">'+img+"<div><h3>"+n+"</h3><p>"+t+"</p></div></div>"}).join("");
 $("main").innerHTML='<section class="end"><div class="mural"><img src=ASSETS.ab035d9b7e8 alt="Mural do Morro da Paz ao entardecer"></div><div class="in"><h2>'+end.title+"</h2><p>"+end.text+"</p><p><b>Decisões tomadas:</b> "+S.dec+" · <b>Paradas no rolê:</b> "+((S.role&&S.role.stats.paradas)||0)+" · <b>Comunidade</b> "+S.com+" · <b>Estado</b> "+S.est+" · <b>Tráfico</b> "+S.tra+" · <b>Polícia</b> "+S.pol+(S.milOn?" · <b>Milícia</b> "+S.mil:"")+" · <b>Trocados</b> "+S.cash+"</p>"+(S.proj.length?"<p><b>Projetos:</b> "+S.proj.map(id=>PROJ[id].n).join(", ")+"</p>":"")+"<h3>Epílogo do Morro da Paz</h3>"+eps+'<button class="bigBtn" id="againBtn">Nova run — só mais uma</button></div></section>';
@@ -3407,19 +3444,21 @@ mural:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" 
 ajuste:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 12h2M12 12h8M4 17h10M20 17h0"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg></span>',
 ficha:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18zM14.5 6.5l3 3"/></svg></span>'};
 const contBtn=saved?'<button class="m-continuar" id="continueBtn" style="--i:1">'+MI.volta+'<span class="mt">Continuar<small>'+ACTS_TXT[actOf(saved.dec+1)][0]+(saved.emRole?' · no rolê pelos becos':'')+' · população '+(saved.pop||340)+'</small></span><span class="pixo" aria-hidden="true">volta</span></button>':"";
-$("main").innerHTML='<section class="titleScreen" id="titleScreen"><img class="artBlur" src=ASSETS.a6f997b5580 alt="" aria-hidden="true"><img class="art" src=ASSETS.a6f997b5580 alt="Comunidade: logo em grafite sobre o Morro da Paz a óleo, murais, pipas e baile ao fundo"><div class="veil"></div><div class="titleIn" id="titleIn">'+
+$("main").innerHTML='<section class="titleScreen" id="titleScreen"><img class="artBlur" src=ASSETS.a6f997b5580 alt="" aria-hidden="true"><img class="art" src=ASSETS.a6f997b5580 alt="Comunidade: logo em grafite sobre o Morro da Paz a óleo, murais, pipas e baile ao fundo"><div class="veil"></div><button id="titleBeat" aria-pressed="'+beatOn+'" aria-label="Ligar ou desligar a trilha sonora">'+(beatOn?"❚❚ "+moodLabel():"▶ Som")+'</button><div class="titleIn" id="titleIn">'+
 '<p class="tagline">Um relógio. O Morro da Paz. Decisões que voltam.</p>'+
 '<nav class="menu" aria-label="Menu principal">'+
 '<button class="primary m-inicio" id="newBtn" style="--i:0">'+MI.play+'<span class="mt">Início<small>Nova run · Capítulo 1 ensina jogando</small></span><span class="pixo" aria-hidden="true">vai!</span></button>'+contBtn+
 '<button class="m-capitulos" data-panel="capitulos" style="--i:2">'+MI.livro+'<span class="mt">Capítulos</span><span class="pixo" aria-hidden="true">atos</span></button>'+
 '<button class="m-personagens" data-panel="personagens" style="--i:3">'+MI.elenco+'<span class="mt">Personagens</span><span class="pixo" aria-hidden="true">elenco</span></button>'+
-'<button class="m-mural" data-panel="mural" style="--i:4">'+MI.mural+'<span class="mt">Mural de finais'+(leg.runs?'<small>'+leg.runs+' run(s) · '+leg.endings.length+' final(is) visto(s)</small>':"")+'</span><span class="pixo" aria-hidden="true">finais</span></button>'+
+'<button class="m-mural" data-panel="mural" style="--i:4">'+MI.mural+'<span class="mt">Mural de finais'+(leg.runs?'<small>'+leg.runs+' runs · '+leg.endings.length+' finais vistos</small>':"")+'</span><span class="pixo" aria-hidden="true">finais</span></button>'+
 '<button class="m-opcoes" data-panel="opcoes" style="--i:5">'+MI.ajuste+'<span class="mt">Opções</span><span class="pixo" aria-hidden="true">ajusta</span></button>'+
 '<button class="m-creditos" data-panel="creditos" style="--i:6">'+MI.ficha+'<span class="mt">Créditos</span><span class="pixo" aria-hidden="true">ficha</span></button></nav>'+
-'<p class="menuFoot">Entre um encontro e outro, rolê pelos becos: conhecer a quebrada, ajudar e ficar esperto no movimento. Conhecer os moradores abre lugares do mapa — uma vez abertos, ficam abertos. No encontro, primeiro o card de quem pede, sem relógio — arraste ou toque pra ver as escolhas, só então o tempo corre.<span class="deskKeys">Teclas: 1 · 2 · 3 escolhem &nbsp; Enter / setas avançam &nbsp; Esc pausa &nbsp; M som</span></p>'+
+'<p class="menuFoot">Entre um encontro e outro, rolê pelos becos: conhecer a quebrada, ajudar e ficar esperto no movimento. Conhecer os moradores abre lugares do mapa — uma vez abertos, ficam abertos. No encontro, primeiro o card de quem pede, sem relógio — arraste ou toque para ver as escolhas, só então o tempo corre.<span class="deskKeys">Teclas: 1 · 2 · 3 escolhem &nbsp; Enter / setas avançam &nbsp; Esc pausa &nbsp; M som</span></p>'+
 '</div></section>';
 const enter=fn=>{const ts=$("titleScreen");if(ts&&!reducedMotion())ts.classList.add("leaving");setTimeout(()=>{if(phase==="inicio")fn()},reducedMotion()?0:280)};
 $("newBtn").onclick=()=>showTitlePanel("inicio",saved,leg);
+$("titleBeat").addEventListener("pointerdown",e=>e.stopPropagation());
+$("titleBeat").onclick=()=>toggleSound();
 const cb=$("continueBtn");if(cb)cb.onclick=()=>enter(()=>{document.body.classList.remove("onTitle");brushWipe();S=saved;actShown=actOf(S.dec+1);ensureLugares();ensureRole();log("Run retomada: "+ACTS_TXT[actOf(S.dec+1)][0]+(S.emRole?", no rolê pelos becos":", decisão "+(S.dec+1))+".");if(S.emRole&&S.role.restantes>0)showRole();else if(S.emRole)showCard();else showCard()});
 document.querySelectorAll("[data-panel]").forEach(b=>b.onclick=()=>{if(titlePanel)return;showTitlePanel(b.dataset.panel,saved,leg)});
 window.scrollTo(0,0);}
@@ -3446,37 +3485,37 @@ html="<h2>Antes de subir o Morro da Paz</h2>"+
 else if(panel==="capitulos"){
 html="<h2>Capítulos</h2>"+
 [1,2,3].map(n=>'<div class="chapLine"><b>'+ACTS_TXT[n][0]+"</b><p>"+ACTS_TXT[n][1]+"</p></div>").join("")+
-"<p>Novos capítulos estão em construção — o Morro da Paz tem mais história pra contar. Finais diferentes esperam conforme o que você construir, romper ou deixar emergir: força da comunidade, destino do Kaique, emergência da milícia, êxodo.</p>"}
+"<p>Novos capítulos estão em construção — o Morro da Paz tem mais história para contar. Finais diferentes esperam conforme o que você construir, romper ou deixar emergir: força da comunidade, destino do Kaique, emergência da milícia, êxodo.</p>"}
 else if(panel==="personagens"){
 html='<h2>Personagens do Morro da Paz</h2><div class="codexGrid">'+Object.keys(CHAR).map(k=>{const c=CHAR[k];
 const apresenta=PLACE_UNLOCK[k]?PLACE_UNLOCK[k].filter(id=>PLACES[id]&&knownMeta(id)).map(id=>PLACES[id].n):[];
-const linha=PLACE_UNLOCK[k]?(apresenta.length?"<small>Te apresentou: "+apresenta.join(", ")+(k==="celo"&&(quadraNoiteKnown()||legacy().lugares.quadraNoite)?" e a quadra à noite":"")+"</small>":"<small>Ainda vai te apresentar um canto do Morro da Paz</small>"):
+const linha=PLACE_UNLOCK[k]?(apresenta.length?"<small>Apresentou a você: "+apresenta.join(", ")+(k==="celo"&&(quadraNoiteKnown()||legacy().lugares.quadraNoite)?" e a quadra à noite":"")+"</small>":"<small>Ainda vai apresentar a você um canto do Morro da Paz</small>"):
 (k==="renan"?"<small>Não apresenta lugar — deixa o beco perigoso</small>":"<small>Não apresenta lugar — deixa o ponto perigoso</small>");
 return '<figure style="--pc:'+c.c+'"><img src="'+c.img+'" alt="'+c.alt+'" style="object-position:'+c.pos+'"><figcaption><b>'+c.n+"</b><small>"+c.role+"</small>"+linha+"<em>“"+c.quote+"”</em></figcaption></figure>"}).join("")+"</div>"}
 else if(panel==="mural"){
-html="<h2>Mural de finais</h2>"+(leg.runs?"<p>"+leg.runs+" run(s) jogada(s). O Morro da Paz lembra de você.</p>":"<p>Nenhuma run terminada ainda. O mural espera a primeira história.</p>")+
+html="<h2>Mural de finais</h2>"+(leg.runs?"<p>"+leg.runs+" runs jogadas. O Morro da Paz lembra de você.</p>":"<p>Nenhuma run terminada ainda. O mural espera a primeira história.</p>")+
 "<p><b>Pressão</b> desbloqueada até o nível "+(leg.pressaoMax||0)+" de "+(PRESSAO.length-1)+". <b>Memória do Morro da Paz:</b> "+memoriaUnlocks(leg).filter(m=>m.ok).map(m=>m.n).join(", ")+".</p>"+
-"<p><b>Lugares do Morro da Paz</b> — apresentados pelos moradores, abertos pra sempre: "+lugaresMetaConhecidos()+"/"+Object.keys(PLACES).length+".</p>"+
+"<p><b>Lugares do Morro da Paz</b> — apresentados pelos moradores, abertos para sempre: "+lugaresMetaConhecidos()+"/"+Object.keys(PLACES).length+".</p>"+
 Object.keys(PLACES).map(id=>'<div class="muralLine"><span class="'+(knownMeta(id)?"":"locked")+'">'+(knownMeta(id)?PLACES[id].n+(PLACE_HOST[id]?" · apresentado por "+CHAR[PLACE_HOST[id]].n:" · lugar óbvio"):"Ainda não te apresentaram")+"</span><span>"+(knownMeta(id)?"★":"☆")+"</span></div>").join("")+
 "<p><b>Finais</b></p>"+
 ENDINGS_LIST.map(t=>'<div class="muralLine"><span class="'+(leg.endings.includes(t)?"":"locked")+'">'+(leg.endings.includes(t)?t:"Final ainda não visto")+"</span><span>"+(leg.endings.includes(t)?"★":"☆")+"</span></div>").join("")}
 else if(panel==="opcoes"){
 const dif=Object.keys(DIFF).map(k=>[k,DIFF[k].n]);
 html="<h2>Opções</h2>"+
-'<p><b>Som</b> — trilha adaptativa original: pagodinho no rolê tranquilo, beat no corre, tensão no beco escuro e quando a barra pesar, e funk carioca original pra curiar o beco do baile.'+(beatOn?" Tocando agora: "+moodLabel()+".":"")+"</p>"+
+'<p><b>Som</b> — trilha adaptativa original, composta no navegador: lo-fi brasileiro nos menus e no rolê tranquilo; no card de encontro, a roda de samba acorda — samba com beat de hip hop no corre, desmontando quando a barra pesar, e funk carioca original para curiar o beco do baile.'+(beatOn?" Tocando agora: "+moodLabel()+".":"")+"</p>"+
 '<div class="optRow"><button id="optSom" class="'+(OPT.som?"on":"")+'" aria-pressed="'+OPT.som+'">Som: '+(OPT.som?"ligado":"desligado")+"</button></div>"+
 "<p><b>Modo sem pressa</b> — nenhum relógio corre nas decisões.</p>"+
 '<div class="optRow"><button id="optCalma" class="'+(OPT.semPressa?"on":"")+'" aria-pressed="'+OPT.semPressa+'">Sem pressa: '+(OPT.semPressa?"ligado":"desligado")+"</button></div>"+
 "<p><b>Reduzir movimento</b> — corta transições e animações.</p>"+
 '<div class="optRow"><button id="optMov" class="'+(OPT.reduzir?"on":"")+'" aria-pressed="'+OPT.reduzir+'">Reduzir movimento: '+(OPT.reduzir?"ligado":"desligado")+"</button></div>"+
-"<p><b>Dificuldade</b> — vale pra próxima run; trocar no meio, não. O Capítulo 1 é gentil em qualquer nível.</p>"+
+"<p><b>Dificuldade</b> — vale para a próxima run; trocar no meio, não. O Capítulo 1 é gentil em qualquer nível.</p>"+
 '<div class="optRow">'+dif.map(([v,l])=>'<button data-dif="'+v+'" class="'+(OPT.dificuldade===v?"on":"")+'" aria-pressed="'+(OPT.dificuldade===v)+'">'+l+"</button>").join("")+"</div>"}
 else{
 html="<h2>Créditos</h2>"+
 "<p><b>Comunidade</b> — roguelike de bolso narrativo, criado por <b>Gordinho Gamer</b>.</p>"+
-"<p>Entre os encontros, o rolê pelos becos: mapa da quebrada, manhã, tarde e noite, rumores e intel que alimentam a próxima decisão. Na primeira run, os lugares abrem conforme você conhece os moradores — depois, o mapa fica aberto pra sempre.</p>"+
-"<p>Arte a óleo expressionista fundida a grafite, pixo e cultura urbana. Trilha original gerada no navegador: pagodinho, beat hip hop com samba, tensão sinistra e funk carioca de tamborzão no beco do baile, trocando conforme o clima do Morro da Paz.</p>"+
-"<p>História de uma comunidade que decide por si — com a Tenente Marina, o Cabo Rangel, a firma, a milícia que só nasce do vácuo e o Kaique entre a medalha e a esquina.</p>"+
+"<p>Entre os encontros, o rolê pelos becos: mapa da quebrada, manhã, tarde e noite, rumores e intel que alimentam a próxima decisão. Na primeira run, os lugares abrem conforme você conhece os moradores — depois, o mapa fica aberto para sempre.</p>"+
+"<p>Arte a óleo expressionista fundida a grafite, pixo e cultura urbana. Trilha original composta e gerada no navegador: lo-fi brasileiro de cavaquinho, piano elétrico e vinil nos menus; samba e pagode com surdo, tamborim, pandeiro, cavaquinho e violão de sete cordas nos encontros; hip hop da periferia com o samba por baixo; tensão com a roda desmontando; e funk carioca de tamborzão no beco do baile — trocando conforme o clima do Morro da Paz.</p>"+
+"<p>História de uma comunidade que decide por si — com a Tenente Marina, o Cabo Rangel, o tráfico, a milícia que só nasce do vácuo, o Biu Gambiarra consertando tudo rindo e o Kaique entre a medalha e a esquina.</p>"+
 "<p><i>Quando fizer sucesso, a gente pede as trilhas pro Emicida, pro Criolo e pros Racionais.</i></p>"}
 box.innerHTML='<div class="sheet'+(panel==="inicio"?" startSheet":"")+'" role="dialog" aria-label="'+panel+'"><div class="sheetBody">'+html+'</div><button class="backBtn" id="backBtn">Voltar</button></div>';
 $("backBtn").onclick=()=>{if(phase!=="inicio")return;transFX("pincelada",{back:true});showStart()};
@@ -3505,6 +3544,7 @@ let pauseOpen=false,resultAdvance=null;
 function syncPauseSound(){$("pauseSound").querySelector(".mt").firstChild.textContent="Som: "+(beatOn?"ligado":"desligado")}
 function toggleSound(){OPT.som=!beatOn;saveOpt();toggleBeat();
 const b=$("beat");if(b){b.setAttribute("aria-pressed",beatOn);b.textContent=beatOn?"❚❚ "+moodLabel():"▶ Som"}
+const tb=$("titleBeat");if(tb){tb.setAttribute("aria-pressed",beatOn);tb.textContent=beatOn?"❚❚ "+moodLabel():"▶ Som"}
 syncPauseSound()}
 function openPause(){if(pauseOpen||phase==="inicio"||phase==="fim"||phase==="intro")return;pauseOpen=true;
 if(timerId){pausedAt=Math.max(0,timerEnd-performance.now());stopTimer()}else pausedAt=0;
@@ -3572,13 +3612,18 @@ const picks=document.querySelectorAll("[data-pick]");
 if(picks[+k-1])picks[+k-1].click();return}
 if(phase==="ato"&&advanceKey&&!onButton){e.preventDefault();const b=$("actBtn");if(b)b.click();return}
 if(phase==="fim"&&k==="Enter"&&!onButton){const b=$("againBtn");if(b)b.click()}});
-/* pagodinho do menu entra na primeira interação (autoplay só com gesto) */
+/* lo-fi do menu entra na primeira interação (autoplay só com gesto) */
 ["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{
 if((phase==="inicio"||phase==="intro")&&OPT.som&&!beatOn)toggleBeat()},{passive:true}));
 /* ===== TRILHA ADAPTATIVA ORIGINAL via WebAudio =====
-   Climas gerados no navegador, sem faixa de artista nenhum:
-   pagodinho (calmaria) · beat hip hop + samba (corre) · tensão (barra
-   pesada) · funk do baile. O clima lê medidores, carta atual, ato e
+   Padrões originais programados passo a passo, como um MIDI composto
+   aqui mesmo — sem baixar arquivo nem copiar melodia alheia. Samba e
+   pagode em 2/4 (surdo de primeira no tempo 2, resposta no 1,
+   tamborim teleco-teco, pandeiro grave-ponta-tapa, tantã, repique,
+   agogô de duas bocas, cuíca, cavaquinho sincopado e violão de sete
+   cordas com baixaria cromática sobre I–VI7–ii–V7) na calmaria;
+   samba com boom bap por baixo no corre; a roda desmontando na
+   tensão; funk de tamborzão no baile. O clima lê medidores, carta, ato e
    relógio; a troca é crossfade entre barramentos com virada de bateria,
    e o andamento desliza junto. Por cima, a camada ambiente da água
    (chuva, goteira com eco de laje, trovão distante, rangido da caixa)
@@ -3588,9 +3633,9 @@ if((phase==="inicio"||phase==="intro")&&OPT.som&&!beatOn)toggleBeat()},{passive:
    com cavaquinho, caixa d'água em tensão leve com as gotas marcando o
    ritmo, assembleia abrindo em harmonia cheia. */
 let AC=null,master,musicBus,ambBus,noiseBuf,beatOn=false,step=0,stepCount=0,nextT=0,beatTimer=null,curTempo=96;
-let mood="pagode",moodPrev=null,fadeUntil=0,moodSince=0,urgent=false,arranjo="normal",viradaPendente=false;
+let mood="lofi",moodPrev=null,fadeUntil=0,moodSince=0,urgent=false,arranjo="normal",viradaPendente=false;
 const buses={};
-const MOODS={pagode:{label:"♪ pagodinho",tempo:97},beat:{label:"♪ beat",tempo:92},tensao:{label:"♪ tensão",tempo:72},funk:{label:"♪ funk do baile",tempo:130}};
+const MOODS={lofi:{label:"♪ lo-fi BR",tempo:76},pagode:{label:"♪ roda de samba",tempo:96},beat:{label:"♪ samba + beat",tempo:92},tensao:{label:"♪ tensão",tempo:78},funk:{label:"♪ funk do baile",tempo:130}};
 let funkPeek=false,funkFilter=null;
 /* motivo do Morro da Paz: frase cantável em lá, 2 compassos de 16 passos */
 const MOTIVO={0:659.25,3:783.99,6:880,10:783.99,12:659.25,16:587.33,20:523.25,24:587.33,28:659.25};
@@ -3615,7 +3660,12 @@ else buses[k].connect(musicBus)}
 noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=noiseBuf.getChannelData(0);
 let ultimo=0;for(let i=0;i<d.length;i++){const branco=Math.random()*2-1;
 ultimo=(ultimo+.02*branco)/1.02;d[i]=branco*.55+ultimo*1.6}
-ambInit()}
+ambInit();
+/* chiado de vinil do lo-fi: ruído quente e baixinho, só nesse clima */
+const hiss=AC.createBufferSource();hiss.buffer=noiseBuf;hiss.loop=true;
+const hissLp=AC.createBiquadFilter();hissLp.type="lowpass";hissLp.frequency.value=3400;
+const hissG=AC.createGain();hissG.gain.value=.014;
+hiss.connect(hissLp);hissLp.connect(hissG);hissG.connect(buses.lofi);hiss.start()}
 /* --- camada ambiente da água: chuva filtrada, goteira com eco de laje --- */
 let chuvaGain,chuvaAgudoGain,ecoDelay,proximoPingo=0,proximoRangido=0,ambAlvo={chuva:0,vaz:0};
 function ambInit(){
@@ -3675,8 +3725,8 @@ s.connect(lp);lp.connect(g);g.connect(ambBus);s.start(t);s.stop(t+3.3)}
 /* ducking leve enquanto a caixa de diálogo digita */
 function duckSom(on){
 if(!AC||!musicBus)return;
-musicBus.gain.setTargetAtTime(on?.76:1,AC.currentTime,.18);
-if(ambBus)ambBus.gain.setTargetAtTime(on?.62:.9,AC.currentTime,.18)}
+musicBus.gain.setTargetAtTime(on?.68:1,AC.currentTime,.18);
+if(ambBus)ambBus.gain.setTargetAtTime(on?.55:.9,AC.currentTime,.18)}
 /* motivo cheio na eleição e nos finais: cavaquinho + harmonia esperançosa */
 function playMotivoAgora(menor){
 if(!AC||!beatOn)return;
@@ -3702,13 +3752,13 @@ if(mood==="tensao"&&typeof aguaNow!=="undefined"&&aguaNow.vaz>.3)return"gotas";
 return"normal"}
 function moodFor(){
 const arco=introArco();if(arco)return arco.mood;
-if(!S||phase==="inicio"||phase==="draft"||phase==="ato")return"pagode";
+if(!S||phase==="inicio"||phase==="draft"||phase==="ato")return"lofi";
 if(phase==="role"&&funkPeek)return"funk";
 if(phase==="role"&&S.role){
 const per=PERIODS[S.role.periodo%3].id;
 if(S.role.pos==="viela"||(per==="noite"&&(S.tra>=58||S.pol>=58||(S.milOn&&S.mil>=50))))return"tensao";
 if(S.role.pos==="becoBaile")return"funk";
-if(Math.max(S.tra,S.pol)<=50&&S.com>=45)return"pagode";
+if(Math.max(S.tra,S.pol)<=50&&S.com>=45)return"lofi";
 return"beat"}
 if(phase==="fim")return(S.milOn&&S.mil>=70)||S.com<=0?"tensao":"pagode";
 const pressure=Math.max(S.tra,S.pol,S.milOn?S.mil:0);
@@ -3730,7 +3780,8 @@ if(want!==mood){
 moodPrev=mood;mood=want;moodSince=performance.now();viradaPendente=true;
 if(AC&&beatOn){const t=AC.currentTime;fadeUntil=t+2.1;
 for(const k in buses){buses[k].gain.cancelScheduledValues(t);buses[k].gain.setTargetAtTime(k===mood?1:0,t,.62)}}}
-const b=$("beat");if(b&&beatOn)b.textContent="❚❚ "+moodLabel()}
+const b=$("beat");if(b&&beatOn)b.textContent="❚❚ "+moodLabel();
+const tb=$("titleBeat");if(tb&&beatOn)tb.textContent="❚❚ "+moodLabel()}
 function setUrgent(u){if(u===urgent)return;urgent=u;updateMood()}
 /* --- instrumentos sintetizados --- */
 function env(g,t,a,peak,dec){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dec)}
@@ -3745,62 +3796,173 @@ function pluck(t,freq,v,dest){[1,1.004].forEach(m=>{const o=AC.createOscillator(
 noise(t,v*.35,.02,4200,"highpass",dest)}
 function pandeiro(t,v,dest,accent){noise(t,v,.07,6800,"highpass",dest);
 if(accent){tone(t,6300,v*.32,.09,"sine",dest);tone(t,8400,v*.2,.07,"sine",dest)}}
+
+/* --- bateria de samba sintetizada, com corpo: tom + pele --- */
+/* surdo de primeira: o grave que marca o tempo 2 */
+function surdoPrim(t,v,dest){const o=AC.createOscillator(),g=AC.createGain();
+o.frequency.setValueAtTime(92,t);o.frequency.exponentialRampToValueAtTime(47,t+.26);
+env(g,t,.004,v,.42);o.connect(g);g.connect(dest);o.start(t);o.stop(t+.55);
+noise(t,v*.22,.05,420,"lowpass",dest)}
+/* surdo de resposta: mais agudo, conversa no tempo 1 */
+function surdoResp(t,v,dest){const o=AC.createOscillator(),g=AC.createGain();
+o.frequency.setValueAtTime(124,t);o.frequency.exponentialRampToValueAtTime(66,t+.18);
+env(g,t,.003,v,.3);o.connect(g);g.connect(dest);o.start(t);o.stop(t+.4);
+noise(t,v*.18,.04,520,"lowpass",dest)}
+/* tamborim: baqueta na pele fina, estalo curto e brilhante */
+function tamborim(t,v,dest,accent){noise(t,v,accent?.06:.04,5600,"bandpass",dest,1.1);
+tone(t,accent?2350:1950,v*.35,.035,"sine",dest)}
+/* tantã: mão no couro, grave redondo com altura */
+function tantan(t,v,dest,f){const o=AC.createOscillator(),g=AC.createGain();
+o.frequency.setValueAtTime(f*1.35,t);o.frequency.exponentialRampToValueAtTime(f,t+.09);
+env(g,t,.003,v,.3);o.connect(g);g.connect(dest);o.start(t);o.stop(t+.4);
+noise(t,v*.25,.04,900,"bandpass",dest,1)}
+/* repique de mão: tapa seco que chama a virada */
+function repique(t,v,dest){noise(t,v,.07,2100,"bandpass",dest,1.3);
+tone(t,340,v*.4,.07,"triangle",dest)}
+/* pandeiro completo: grave (polegar), ponta (platinela), tapa */
+function pandGrave(t,v,dest){tone(t,185,v,.16,"sine",dest);noise(t,v*.5,.05,700,"bandpass",dest,1);
+noise(t,v*.35,.06,7200,"highpass",dest)}
+function pandTapa(t,v,dest){noise(t,v,.06,2600,"bandpass",dest,1.4);
+tone(t,520,v*.3,.05,"triangle",dest);noise(t,v*.4,.05,7600,"highpass",dest)}
+function pandPonta(t,v,dest){noise(t,v,.045,7800,"highpass",dest);
+tone(t,6600,v*.22,.06,"sine",dest);tone(t,8900,v*.14,.05,"sine",dest)}
+/* cuíca: o gemido que ri por cima da roda, só de vez em quando */
+function cuica(t,v,dest){const o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();
+o.type="sawtooth";o.frequency.setValueAtTime(430,t);
+o.frequency.exponentialRampToValueAtTime(780,t+.13);
+o.frequency.exponentialRampToValueAtTime(520,t+.3);
+f.type="bandpass";f.Q.value=6;f.frequency.setValueAtTime(900,t);
+f.frequency.exponentialRampToValueAtTime(1900,t+.13);
+f.frequency.exponentialRampToValueAtTime(1100,t+.3);
+env(g,t,.03,v,.3);o.connect(f);f.connect(g);g.connect(dest);o.start(t);o.stop(t+.42)}
+/* cavaquinho rasqueado: palheta varrendo as cordas, ataque primeiro */
+function cavaStab(t,chord,v,dest,muted){chord.forEach((fr,i)=>{
+const tt=t+i*.014;[1,1.003].forEach(m=>{const o=AC.createOscillator(),g=AC.createGain();
+o.type="triangle";o.frequency.value=fr*m;env(g,tt,.0015,v*(muted?.55:1),muted?.07:.19);
+o.connect(g);g.connect(dest);o.start(tt);o.stop(tt+.3)})});
+noise(t,v*.5,.025,4600,"highpass",dest)}
+/* violão de sete cordas: bordão com corpo, pra baixaria cromática */
+function violao(t,freq,v,dest,longo){const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();
+o.type="triangle";o.frequency.value=freq;o2.type="sine";o2.frequency.value=freq*2;
+lp.type="lowpass";lp.frequency.value=900;env(g,t,.004,v,longo?.55:.34);
+o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(dest);
+o.start(t);o2.start(t);o.stop(t+.75);o2.stop(t+.75);
+noise(t,v*.18,.02,2400,"bandpass",dest,2)}
+/* caixa seca do boom bap: estalo curto, sem cauda de estádio */
+function caixaSeca(t,v,dest){noise(t,v,.09,1850,"bandpass",dest,1.1);
+tone(t,192,v*.42,.07,"triangle",dest);noise(t,v*.35,.04,5200,"highpass",dest)}
+/* baixo redondo do hip hop: sub com harmônico macio */
+function baixoRedondo(t,freq,v,dest){tone(t,freq,v,.42,"sine",dest);
+tone(t,freq*2,v*.32,.3,"triangle",dest,520)}
+
 /* --- padrões por clima (16 passos por compasso) --- */
-const PAG_CHORDS=[[261.63,329.63,392,523.25],[220,261.63,329.63,440],[174.61,220,261.63,349.23],[196,246.94,293.66,392]];
-const PAG_ROOT=[130.81,110,87.31,98];
+/* Harmonia do samba em dó: I–VI7–ii–V7 (Dó – Lá7 – Ré menor – Sol7),
+   com dominante secundário e diminuto de passagem na baixaria.
+   16 passos = 2 compassos de 2/4: tempo 1 nos passos 0 e 8,
+   tempo 2 nos passos 4 e 12. */
+const SAMBA_CHORDS=[
+{cava:[523.25,659.25,783.99,1046.5],root:130.81,baixo:65.41},
+{cava:[440,554.37,659.25,783.99],root:110,baixo:55},
+{cava:[440,587.33,698.46,880],root:146.83,baixo:73.42},
+{cava:[493.88,587.33,698.46,783.99],root:98,baixo:49}];
+/* baixaria: aproximação cromática (semitom abaixo) do acorde seguinte */
+const SAMBA_APPROACH=[103.83,138.59,92.5,123.47];
+/* diminuto de passagem antes do V7 */
+const DIM_PASS=[370,440,523.25,622.25];
+/* teleco-teco do tamborim: acentos no agrupamento 2+2+3+2+2+2+3 */
+const TELECO=[1,0,1,0,1,0,0,1,0,1,0,1,0,1,0,0];
+function sambaComp(st,bar){return bar*2+(st>=8?1:0)}
 function playPagode(st,t,bar,phrase,fill){
-const dest=buses.pagode,chord=PAG_CHORDS[bar%4],root=PAG_ROOT[bar%4];
-/* chegada: pagodinho esparso e melancólico, quase só o coração do surdo */
-if(arranjo==="esparso"){
-if(st===0){surdo(t,.4,dest);tone(t,root,.34,.7,"sine",dest)}
-if(st===8)tone(t,root*1.5,.2,.5,"sine",dest);
-if(st%8===4)pandeiro(t,.1,dest,false);
-const arpE=[0,6,11],idxE=arpE.indexOf(st);
-if(idxE>=0)pluck(t,chord[[3,2,1][idxE]],.11,dest);
+const dest=buses.pagode,comp=sambaComp(st,bar),ch=SAMBA_CHORDS[comp%4],sb=st%8;
+const cheio=arranjo==="cheio",esparso=arranjo==="esparso";
+/* surdos: resposta no 1, primeira marcando o 2 — o coração do 2/4 */
+if(sb===0)surdoResp(t,esparso?.34:.52,dest);
+if(sb===4)surdoPrim(t,esparso?.42:.78,dest);
+if(phrase&&sb===7)surdoResp(t,.3,dest);
+if(fill&&st>=13)surdoPrim(t,.34+(st-13)*.12,dest);
+if(esparso){
+/* chegada: roda longe, quase só coração, cavaquinho e bordão */
+if(sb===0)violao(t,ch.root,.3,dest,true);
+if(sb===6)violao(t,SAMBA_APPROACH[comp%4],.2,dest);
+if(sb===2||sb===5)pandPonta(t,.07,dest);
+const arpE={0:3,3:2,6:1};
+if(arpE[sb]!==undefined)pluck(t,ch.cava[arpE[sb]],.1,dest);
 return}
-if(st===0||st===8)surdo(t,st===0?.62:.5,dest);
-if(phrase&&st===14)surdo(t,.34,dest);
-pandeiro(t,st%4===0?.3:st%2===0?.17:.1,dest,st%4===0);
-if(st===0)tone(t,root,.42,.5,"sine",dest);
-if(st===8)tone(t,root*1.5,.3,.4,"sine",dest);
-if(st===14)tone(t,root*2,.26,.3,"sine",dest);
-const arp=phrase?[0,2,6,7,10,14]:[0,3,6,8,11,14];
-const idx=arp.indexOf(st);
-if(idx>=0)pluck(t,chord[[0,1,2,3,2,1][idx]],.16,dest);
-if(fill&&st>=12)pluck(t,chord[st-12]*2,.13,dest);
-if(st===3||st===11){noise(t,.13,.04,5200,"bandpass",dest,2);tone(t,1560,.035,.05,"square",dest)}
-/* escadão: o cavaquinho entra rasqueando e a rua ganha corpo */
-if(arranjo==="cavaquinho"&&(st===4||st===12))
-chord.slice(1).forEach((f,i)=>pluck(t+i*.018,f*2,.09,dest));
-/* assembleia: harmonia cheia e esperançosa por baixo do pagode */
-if(arranjo==="cheio"){
-if(st===0)chord.forEach(f=>tone(t,f,.042,1.5,"triangle",dest));
-if(phrase&&st===10)surdo(t,.36,dest);
-if(st===6||st===14)chord.slice(1).forEach((f,i)=>pluck(t+i*.016,f*2,.08,dest))}}
+/* tamborim teleco-teco por cima de tudo, fantasma entre os acentos */
+tamborim(t,TELECO[st]?(cheio?.21:.18):.065,dest,!!TELECO[st]);
+/* pandeiro grave-ponta-tapa */
+if(sb===0)pandGrave(t,.34,dest);
+else if(sb===4)pandTapa(t,.3,dest);
+else if(sb%2===0)pandPonta(t,.15,dest);
+else pandPonta(t,.08,dest);
+if(phrase&&sb===7)pandTapa(t,.2,dest);
+/* tantã e repique conversando nos contratempos */
+if(sb===0||sb===6)tantan(t,sb===0?.3:.24,dest,ch.root*.75);
+if(phrase&&(sb===3||sb===7))repique(t,.17,dest);
+if(fill&&st>=12)repique(t,.15+(st-12)*.05,dest);
+/* agogô de duas bocas: grave e agudo se respondendo */
+const ago=phrase?{2:1174.7,5:1568,10:1174.7,13:1568,15:1174.7}:{2:1568,6:1174.7,10:1568,14:1174.7};
+if(ago[st])agogo(t,ago[st],cheio?.085:.065,dest);
+/* cuíca ocasional: só no fim do ciclo de 4 compassos */
+if(comp%4===3&&sb===6&&phrase)cuica(t,.05,dest);
+/* cavaquinho na levada sincopada, com abafado entre os acentos */
+if(sb===0||sb===3||sb===6)cavaStab(t,ch.cava,sb===0?.15:.13,dest,false);
+else if(sb===2||sb===5)cavaStab(t,ch.cava,.07,dest,true);
+if(comp%4===2&&sb===7)cavaStab(t,DIM_PASS,.11,dest,false);
+if(arranjo==="cavaquinho"&&(sb===4))cavaStab(t,ch.cava,.12,dest,false);
+/* violão de sete: bordão no 1 e baixaria cromática ligando os acordes */
+if(sb===0)violao(t,ch.root,.4,dest,true);
+if(sb===3)violao(t,ch.root*1.5,.2,dest);
+if(sb===6)violao(t,SAMBA_APPROACH[comp%4],.3,dest);
+if(phrase&&sb===7)violao(t,SAMBA_CHORDS[(comp+1)%4].root,.22,dest);
+/* assembleia/final: harmonia cheia respirando por baixo da roda */
+if(cheio&&sb===0)ch.cava.forEach(f=>tone(t,f/2,.04,1.5,"triangle",dest))}
 function playBeat(st,t,bar,phrase,fill){
-const dest=buses.beat,party=!!(S&&S.party);
+/* samba com boom bap por baixo: surdo e tamborim conversando com
+   bumbo, caixa seca e chimbal com swing; cavaquinho picotado como
+   sample brasileiro e baixo redondo seguindo a harmonia do samba */
+const dest=buses.beat,party=!!(S&&S.party),comp=sambaComp(st,bar),ch=SAMBA_CHORDS[comp%4],sb=st%8;
 const kickP=party?[0,4,8,12]:phrase?[0,6,10,11]:[0,7,10];
-if(kickP.includes(st))kick(t,.85,dest);
-if(st===4||st===12){noise(t,.42,.14,1400,"bandpass",dest,1);tone(t,190,.15,.08,"triangle",dest);
-if(party)noise(t,.2,.09,2600,"bandpass",dest,1.4)}
-if(st%2===0)noise(t,st%4===2?.14:.09,.04,7500,"highpass",dest);
-else if(phrase&&st===15)noise(t,.06,.03,8000,"highpass",dest);
-if([3,6,11,14].includes(st)){noise(t,.19,.05,5200,"bandpass",dest,2);tone(t,1560,.045,.05,"square",dest)}
-const bassP={0:55,6:55,8:65.41,14:49};
-if(bassP[st])tone(t,bassP[st],.46,.34,"sine",dest);
-const riff=phrase?{0:659.25,6:587.33,10:523.25,14:440}:{0:880,10:659.25};
-if(riff[st])tone(t,riff[st],party?.09:.065,.16,"triangle",dest);
-if(fill&&st===15)noise(t,.16,.05,1800,"bandpass",dest,1)}
+if(kickP.includes(st))kick(t,.82,dest);
+if(st===4||st===12)caixaSeca(t,.46,dest);
+/* o samba não some no corre: surdos sob a caixa, tamborim fantasma */
+if(sb===0)surdoResp(t,.34,dest);
+if(sb===4)surdoPrim(t,party?.62:.44,dest);
+tamborim(t,TELECO[st]?(party?.17:.11):.04,dest,!!TELECO[st]);
+if(sb===0)pandGrave(t,.2,dest);
+else if(sb===4)pandTapa(t,.18,dest);
+/* chimbal com swing (o atraso mora no scheduler) */
+if(st%2===0)noise(t,st%4===2?.13:.085,.04,7600,"highpass",dest);
+else if(phrase&&st===15)noise(t,.1,.16,8200,"highpass",dest);
+/* sample de cavaquinho picotado; nos ciclos pares, piano brasileiro */
+const cicloPar=Math.floor(bar/2)%2===0;
+if(cicloPar){if(st===0||st===6||st===10)cavaStab(t,ch.cava,st===0?.14:.11,dest,st===10)}
+else if(st===3||st===11)ch.cava.slice(0,3).forEach(f=>{tone(t,f,.055,.34,"triangle",dest);tone(t,f*2,.02,.2,"sine",dest)});
+/* poeira de vinil, bem baixinha, só na frase */
+if(phrase&&(st===5||st===13))noise(t,.028,.03,3400,"bandpass",dest,2);
+/* baixo redondo amarrado no bumbo, raiz da harmonia do samba */
+if(st===0||st===10)baixoRedondo(t,ch.baixo,.5,dest);
+if(st===7)baixoRedondo(t,SAMBA_CHORDS[(comp+1)%4].baixo,.36,dest);
+if(phrase&&st===14)baixoRedondo(t,ch.baixo*1.5,.3,dest);
+if(fill&&st===15)caixaSeca(t,.3,dest)}
 function playTensao(st,t,bar,phrase,fill){
-const dest=buses.tensao;
-if(st===0){kick(t,.55,dest);tone(t,55,.5,1.1,"sawtooth",dest,220);tone(t,110,.2,1.1,"sine",dest)}
-if(st===3)kick(t,.3,dest);
-if(st===8){kick(t,.45,dest);tone(t,49,.42,.9,"sawtooth",dest,200)}
-if(st===0){tone(t,220,.055,1.6,"triangle",dest);tone(t,261.63,.05,1.6,"triangle",dest);tone(t,233.08,.028,1.6,"triangle",dest)}
+/* o samba desmontando: o surdo some, o tamborim fica nervoso e
+   deslocado, o cavaquinho só abafa, o baixo pesa e a harmonia azeda */
+const dest=buses.tensao,comp=sambaComp(st,bar),sb=st%8;
+if(st===0){kick(t,.5,dest);tone(t,55,.46,1.2,"sawtooth",dest,210);tone(t,110,.16,1.2,"sine",dest)}
+if(st===8){kick(t,.4,dest);tone(t,49,.4,1,"sawtooth",dest,190)}
+if(st===0){tone(t,220,.05,1.7,"triangle",dest);tone(t,311.13,.042,1.7,"triangle",dest);tone(t,233.08,.026,1.7,"triangle",dest)}
+/* teleco-teco fora do lugar: acento escorregando um passo */
+const nervoso=[0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1][st];
+tamborim(t,nervoso?.13:.045,dest,!!nervoso);
+if(urgent&&st%2===1)noise(t,.06,.025,2600,"bandpass",dest,4);
+if(sb===4)pandTapa(t,.14,dest);
+if(phrase&&sb===7)repique(t,.12,dest);
+/* cavaquinho abafado em diminuto: a roda tentando lembrar o acorde */
+if(st===6||st===14)cavaStab(t,DIM_PASS,.07,dest,true);
 const sparse=phrase?{6:466.16,14:311.13}:{10:329.63};
-if(sparse[st])pluck(t,sparse[st],.07,dest);
-if(phrase&&st===12)noise(t,.1,.03,3200,"bandpass",dest,3);
-if(urgent&&st%2===0)noise(t,.07,.025,2400,"bandpass",dest,4);
+if(sparse[st])pluck(t,sparse[st],.06,dest);
+if(phrase&&st===10)agogo(t,987.8,.05,dest);
 /* caixa d'água: as gotas do vazamento marcam o ritmo da tensão leve */
 if(arranjo==="gotas"&&[0,6,11].includes(st)&&typeof pingo==="function")
 pingo(t,st===0?.13:.09)}
@@ -3831,10 +3993,48 @@ const riff=phrase?{0:440,6:523.25,10:659.25,12:587.33}:{4:440,12:523.25};
 if(riff[st])tone(t,riff[st],.07,.14,"square",dest,2600);
 if(phrase&&[1,9].includes(st))chop(t,st===1?196:164.8,.11,dest);
 if(fill&&st>=13){noise(t,.14,.04,2600,"bandpass",dest,1.6);if(st===15)chop(t,220,.12,dest)}}
-const PLAY={pagode:playPagode,beat:playBeat,tensao:playTensao,funk:playFunk};
+/* piano elétrico suave, com wow/flutter de fita no desafino */
+function epiano(t,freq,v,dest){[1,2].forEach((m,i)=>{const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();
+o.type=i?"sine":"triangle";o.frequency.value=freq*m;
+const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.45;lg.gain.value=5;
+lfo.connect(lg);lg.connect(o.detune);
+lp.type="lowpass";lp.frequency.value=2100;env(g,t,.012,v*(i?.3:1),1.25);
+o.connect(lp);lp.connect(g);g.connect(dest);o.start(t);lfo.start(t);o.stop(t+1.5);lfo.stop(t+1.5)})}
+/* LO-FI BR dos menus e do rolê tranquilo: loop preguiçoso de
+   cavaquinho e violão de nylon sobre harmonia brasileira
+   (maj7, m7, dominante secundário), piano elétrico, boom bap
+   deitado com swing, baixo redondo e poeira de vinil. */
+const LOFI_CHORDS=[
+{ep:[523.25,659.25,783.99,987.77],root:130.81,baixo:65.41},
+{ep:[440,523.25,659.25,783.99],root:110,baixo:55},
+{ep:[587.33,698.46,880,1046.5],root:146.83,baixo:73.42},
+{ep:[493.88,587.33,698.46,830.61],root:98,baixo:49}];
+function playLofi(st,t,bar,phrase,fill){
+const dest=buses.lofi,comp=sambaComp(st,bar),ch=LOFI_CHORDS[comp%4],sb=st%8;
+/* piano elétrico respirando no começo de cada compasso */
+if(sb===0)ch.ep.forEach((f,i)=>epiano(t+i*.03,f,.045,dest));
+if(phrase&&sb===6)epiano(t,ch.ep[3],.04,dest);
+/* cavaquinho preguiçoso, picotado e espaçado */
+if(st===0||st===6||st===11)pluck(t,ch.ep[st===6?2:1],.075,dest);
+if(phrase&&st===14)pluck(t,ch.ep[3],.06,dest);
+/* violão de nylon: bordão e aproximação cromática, sem pressa */
+if(sb===0)violao(t,ch.root,.26,dest,true);
+if(sb===7)violao(t,SAMBA_APPROACH[comp%4],.16,dest);
+/* boom bap deitado: bumbo macio, caixa abafada, chimbal fantasma */
+if(st===0||st===10)kick(t,.5,dest);
+if(phrase&&st===7)kick(t,.34,dest);
+if(st===4||st===12){noise(t,.2,.08,950,"lowpass",dest);tone(t,175,.1,.07,"triangle",dest)}
+if(st%2===0)noise(t,.045,.035,6800,"highpass",dest);
+else if(phrase&&st===15)noise(t,.05,.12,7200,"highpass",dest);
+/* baixo redondo amarrado no bumbo */
+if(st===0||st===10)baixoRedondo(t,ch.baixo,.42,dest);
+if(phrase&&st===14)baixoRedondo(t,ch.baixo*1.5,.24,dest);
+/* estalinhos de vinil por cima do chiado */
+if(phrase&&(st===3||st===9||st===13))noise(t,.03,.025,3600,"bandpass",dest,2)}
+const PLAY={lofi:playLofi,pagode:playPagode,beat:playBeat,tensao:playTensao,funk:playFunk};
 function playStep(st,t){
 const bar=Math.floor(stepCount/16),phrase=Math.floor(bar/4)%2===1,fill=bar%4===3;
-const swing=mood==="pagode"?.11:mood==="beat"?.05:mood==="funk"?.02:0;
+const swing=mood==="lofi"?.13:mood==="pagode"?.07:mood==="beat"?.1:mood==="funk"?.02:0;
 const tt=t+(st%2?swing*(60/curTempo/4):0);
 PLAY[mood](st,tt,bar,phrase,fill);
 if(moodPrev&&moodPrev!==mood&&t<fadeUntil)PLAY[moodPrev](st,tt,bar,phrase,fill);
@@ -3845,18 +4045,22 @@ const nota=MOTIVO[(ciclo%2)*16+st];
 if(nota){pluck(tt,nota,arranjo==="esparso"?.1:.13,buses.pagode);
 tone(tt,nota/2,.05,.45,"triangle",buses.pagode)}}
 else if(mood==="beat"&&ciclo===6&&MOTIVO[st])
-tone(tt,MOTIVO[st],.055,.3,"triangle",buses.beat);
+pluck(tt,MOTIVO[st],.09,buses.beat);
+else if(mood==="lofi"&&(ciclo===6||ciclo===7)&&MOTIVO[(ciclo%2)*16+st])
+epiano(tt,MOTIVO[(ciclo%2)*16+st],.07,buses.lofi);
 else if(mood==="tensao"&&ciclo===4&&MOTIVO_MENOR[st])
 pluck(tt,MOTIVO_MENOR[st],.06,buses.tensao);
 /* virada de bateria anunciando a troca de clima */
 if(viradaPendente&&st>=12){
 const dest=buses[mood];
-if(mood==="pagode"){pandeiro(tt,.16+(st-12)*.07,dest,st===15);
-if(st===14)surdo(tt,.4,dest)}
+if(mood==="pagode"){tamborim(tt,.14+(st-12)*.05,dest,st===15);
+repique(tt,.12+(st-12)*.04,dest);
+if(st===14)surdoPrim(tt,.55,dest)}
 else if(mood==="funk"){if(st!==13)kick(tt,.7,dest);
 noise(tt,.16,.04,3000,"bandpass",dest,1.8)}
-else if(mood==="beat"){noise(tt,.14+(st-12)*.05,.04,2200,"bandpass",dest,1.6);
+else if(mood==="beat"){caixaSeca(tt,.16+(st-12)*.07,dest);
 if(st===15)kick(tt,.8,dest)}
+else if(mood==="lofi"){pandPonta(tt,.14-(st-12)*.03,dest);if(st===15)epiano(tt,659.25,.05,dest)}
 else if(st===12||st===15)kick(tt,.5,dest);
 if(st===15)viradaPendente=false}}
 function scheduler(){
@@ -3875,7 +4079,7 @@ for(const k in buses)buses[k].gain.setTargetAtTime(k===mood?1:0,AC.currentTime,.
 beatTimer=setInterval(scheduler,27);
 aguaSom(typeof aguaNow!=="undefined"?aguaNow:{chuva:0,vaz:0},true);
 if(phase==="inicio")setTimeout(()=>{if(beatOn&&phase==="inicio")playMotivoAgora()},900);
-toast("Trilha ligada: pagodinho na calmaria, beat no corre, tensão quando a barra pesar — e funk carioca no beco do baile.")}
+toast("Trilha ligada: lo-fi BR nos menus e no rolê tranquilo; no encontro, a roda de samba acorda — samba com beat no corre, desmontando na tensão, funk carioca no beco do baile.")}
 else{clearInterval(beatTimer);beatTimer=null;urgent=false;
 if(chuvaGain){chuvaGain.gain.setTargetAtTime(0,AC.currentTime,.25);
 chuvaAgudoGain.gain.setTargetAtTime(0,AC.currentTime,.25)}}
