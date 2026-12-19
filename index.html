@@ -1411,6 +1411,32 @@ body[data-phase="role"] #pauseBtn,body[data-phase="carta"] #pauseBtn,body[data-p
 .miniStamp{display:inline-block;font-family:"Rubik Spray Paint","Archivo Black",sans-serif;font-size:1.55rem;transform:rotate(-3deg);padding:4px 16px;border:3px solid currentColor;border-radius:8px;animation:pop .4s cubic-bezier(.2,1.6,.4,1) both}
 .miniStamp.top{color:#b97a06}.miniStamp.ok{color:#17633a}.miniStamp.miss{color:#a81f10}
 .miniSkip{display:block;margin:11px auto 0;background:none;color:var(--ink);font-family:"Archivo Narrow",sans-serif;font-weight:700;text-decoration:underline;opacity:.75;min-height:40px;padding:6px 12px}
+/* cena pintada a óleo do trabalho: impasto, chiaroscuro e grafite também no minigame */
+.miniArt{position:relative;margin:-16px -18px 12px;height:clamp(150px,27vh,224px);overflow:hidden;border-bottom:3px solid rgba(36,26,18,.8);border-radius:14px 4px 0 0;background:#140d08}
+.miniArt.game{height:clamp(82px,15vh,128px)}
+.miniArt img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;animation:miniArtPan 14s ease-in-out infinite alternate}
+.miniArt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,10,.08),transparent 42%,rgba(10,6,10,.52)),repeating-linear-gradient(112deg,rgba(255,226,170,.05) 0 3px,transparent 3px 10px);pointer-events:none}
+@keyframes miniArtPan{from{transform:scale(1.05) translate(0,0)}to{transform:scale(1.13) translate(-1.4%,-2%)}}
+.miniStage{background:linear-gradient(180deg,rgba(16,9,5,.58),rgba(16,9,5,.78)),var(--mini-art,linear-gradient(165deg,#2b1c11,#140d08)) center/cover;box-shadow:inset 0 0 0 2px rgba(243,229,195,.16),inset 0 -34px 54px rgba(0,0,0,.55)}
+.miniStage.burst::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 46%,rgba(255,212,94,.85),rgba(232,74,46,.35) 34%,transparent 62%);animation:miniBurst .45s ease-out both}
+@keyframes miniBurst{from{opacity:1;transform:scale(.72)}to{opacity:0;transform:scale(1.18)}}
+.miniFx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.miniFx i{position:absolute;bottom:-8px;width:7px;height:7px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%;background:radial-gradient(circle at 35% 30%,#fff3b0,#f2a007 68%,transparent);opacity:.75;animation:miniFloat 3.6s ease-in infinite}
+@keyframes miniFloat{0%{transform:translateY(0) rotate(0);opacity:0}18%{opacity:.85}100%{transform:translateY(-150px) translateX(18px) rotate(160deg);opacity:0}}
+.miniZone{background:repeating-linear-gradient(100deg,rgba(255,255,255,.28) 0 4px,transparent 4px 9px),linear-gradient(180deg,#7dffb0,#17633a);box-shadow:0 0 18px rgba(53,168,98,.75)}
+.miniZone.perfeito{background:repeating-linear-gradient(100deg,rgba(255,255,255,.4) 0 3px,transparent 3px 7px),linear-gradient(180deg,#ffe9a8,#f2a007);box-shadow:0 0 22px rgba(242,160,7,.9)}
+.miniPad{background-image:repeating-linear-gradient(112deg,rgba(120,80,30,.14) 0 3px,transparent 3px 9px);box-shadow:0 5px 0 rgba(0,0,0,.5),inset 0 -10px 18px rgba(36,26,18,.28),inset 0 8px 14px rgba(255,255,255,.35);font-size:1.08rem}
+.miniHow{display:grid;gap:8px;margin:0 0 12px}
+.miniHowItem{display:flex;gap:10px;align-items:flex-start;background:rgba(36,26,18,.08);border:2px dashed rgba(36,26,18,.4);border-radius:12px 4px 13px 5px;padding:9px 12px;font-family:Georgia,serif;font-size:.95rem;line-height:1.4}
+.miniHowItem b{flex:0 0 auto;font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.05em;font-size:.74rem;background:#241a12;color:#ffd45e;padding:3px 9px;border-radius:999px;transform:rotate(-1.5deg);margin-top:2px}
+.miniActions{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:stretch}
+.miniActions .miniBig{margin-top:0}
+.miniSkipBtn{min-height:62px;padding:10px 18px;font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.92rem;color:var(--ink);background:rgba(255,248,234,.75);border:2.5px solid rgba(36,26,18,.7);border-radius:7px;box-shadow:0 5px 0 rgba(36,26,18,.55)}
+.miniSkipBtn:active{transform:scale(.97)}
+.miniNoShow{display:block;margin:10px auto 0;background:none;color:var(--ink);font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:.86rem;opacity:.72;min-height:40px;padding:6px 12px;text-decoration:underline}
+.miniNoShow[aria-pressed="true"]{opacity:1;color:#17633a}
+@media (max-width:520px){.miniArt{height:clamp(112px,20vh,168px)}.miniArt.game{height:clamp(76px,13vh,112px)}.miniHow{gap:7px;margin-bottom:10px}.miniHowItem{padding:7px 10px;font-size:.9rem}.miniSheet .miniTxt{margin-bottom:9px}.miniNoShow{margin-top:6px;min-height:36px}}
+@media (prefers-reduced-motion:reduce){.miniArt img,.miniFx i,.miniStage.burst::after{animation:none}.miniFx{display:none}}
 @media (prefers-reduced-motion:reduce){.titleScreen>img.art,.mapCloud,.mapBirds,.node.open .pin::after{animation:none!important}}
 
 /* ===== LOOP DE DERROTAS: game over com rosto, lição e retorno ===== */
@@ -1540,40 +1566,41 @@ jaque:{n:"Jaque",role:"Agente de saúde · porta em porta",img:ASSETS.aab38d9dc8
 celo:{n:"Celo",role:"Baile · som da quebrada",img:ASSETS.a2197e3c2b2,c:"#e04a9a",pos:"40% 18%",quote:"Se o baile para, a rua apaga.",alt:"Retrato a óleo de Celo, de boné, sorrindo"},
 antonio:{n:"Seu Antônio",role:"Morador antigo · memória viva",img:ASSETS.a0f8dd70846,c:"#7fa3d9",pos:"60% 20%",quote:"Eu vi esse Morro da Paz nascer.",alt:"Retrato a óleo de Seu Antônio, homem negro de cabelos e barba brancos, óculos e café na mão"},
 severino:{n:"Severino, o Biu Gambiarra",role:"Faz-tudo · conserta o Morro da Paz rindo",img:ASSETS.a11b66c96c2,c:"#ff8c42",pos:"50% 16%",quote:"Oxente, isso aí eu desenrolo antes do café esfriar!",alt:"Retrato a óleo de Severino, o Biu Gambiarra, de boné e sorriso largo, com varal e caixas d'água atrás"},
+lurdes:{n:"Dona Lurdes",role:"Janela do morro · sabe de tudo antes",img:ASSETS.a1c5364927c,c:"#d6336c",pos:"58% 18%",quote:"Eu já sabia. Eu sempre já sabia.",alt:"Retrato a óleo de Dona Lurdes, de turbante colorido e celular na mão, na janela com cortina de renda"},
 kaique:{n:"Kaique, 16",role:"Estudante · entre o caderno e a esquina",img:ASSETS.ae46cdf2963,c:"#12b5a5",pos:"50% 12%",quote:"Eu quero sair daqui sem sair daqui, tá ligado?",alt:"Retrato a óleo de Kaique, jovem de mochila e caderno"},
 marina:{n:"Tenente Marina",role:"Polícia que dialoga · tenta conter os seus",img:ASSETS.a369ac47ae7,c:"#2f9fd0",pos:"58% 12%",quote:"Operação sem conversa só produz luto. Comigo é diferente.",alt:"Retrato a óleo da Tenente Marina, de farda azul"},
 rangel:{n:"Cabo Rangel",role:"Polícia que ameaça · medo como método",img:ASSETS.aaaf578b25d,c:"#e03a2a",pos:"50% 14%",quote:"Aqui quem manda no relógio sou eu.",alt:"Retrato a óleo do Cabo Rangel, de farda, olhar duro"},
 renan:{n:"Renan",role:"Gerente do movimento · a voz do tráfico",img:ASSETS.a143bdb54cd,c:"#c2185b",pos:"52% 14%",quote:"A gente resolve. Só não esquece quem resolveu.",alt:"Retrato a óleo de Renan, de boné preto"}};
-const TRUST=["neide","jaque","celo","antonio","severino","kaique"];
+const TRUST=["neide","jaque","celo","antonio","severino","lurdes","kaique"];
 /* ===== VOCÊ: origem escolhível na introdução RPG =====
    Sem nome nem gênero impostos — o jogador é sempre VOCÊ.
    Cada origem muda um pouco o começo e é lembrada depois
    (chip no HUD, capítulo 2, preságio do rolê e epílogo). */
 const ORIGENS={
-volta:{n:"De volta à quebrada",curta:"voltou pra quebrada",desc:"Você cresceu nesses becos, saiu pra tentar a vida lá fora e voltou com uma mala só. A memória, essa veio cheia.",efeito:"Neide e Seu Antônio lembram de você · Comunidade +3 · Trocados −4",
-chegada:"O beco reconhece seu passo antes do seu rosto. De uma janela, uma voz da infância: “Olha quem voltou…” Você ri, sem saber se é alegria ou vergonha.",
+volta:{n:"Voltou pra cuidar da mãe",curta:"voltou pra cuidar da mãe",desc:"Você cresceu nesses becos, saiu pra tentar a vida lá fora e voltou porque a mãe não sobe mais o escadão sozinha. A casa é a mesma. Você, não.",efeito:"Neide e Seu Antônio lembram de você · Comunidade +3 · Trocados −4",
+chegada:"O beco reconhece seu passo antes do seu rosto. Da janela do mercadinho, Neide grita seu apelido de criança — e o morro inteiro fica sabendo que você voltou.",
 ajuda:"Você chamou pelo nome quem conhecia de criança, pegou o balde mais pesado e, em vinte minutos, a fila da água tinha virado mutirão.",
-assembleia:"Neide aponta pra você no meio da quadra: “Cresceu aqui, voltou pra cá. Quem conhece a rua pelo nome não entrega a rua pra ninguém.”",
-memoria:"Você voltou pra quebrada e a quebrada te elegeu. O Morro da Paz cobra de quem é de casa — mas também protege."},
-professor:{n:"Docência na escola pública",curta:"docência na rede pública",desc:"Você dá aula na escola do bairro de baixo. Subiu atrás dos alunos que somem da sala — e encontrou o lugar de onde eles vêm.",efeito:"Kaique confia em você · Estudo do Kaique +6 · Comunidade +2",
-chegada:"Você desce da van com a mochila cheia de caderno e a lista de chamada dobrada no bolso. Metade daqueles nomes mora morro acima.",
+assembleia:"Neide aponta pra você no meio da quadra: “Voltou pra cuidar da mãe e cuidou da rua inteira na fila da água. Quem cuida assim pode falar por nós.”",
+memoria:"Você voltou pra cuidar da mãe e a quebrada te elegeu. O Morro da Paz cobra de quem é de casa — mas também protege."},
+professor:{n:"Voltou com diploma",curta:"voltou com diploma",desc:"Você saiu pra estudar, virou professor da rede pública e voltou com o diploma enrolado na mala. Ensinar longe perdeu o sentido.",efeito:"Kaique confia em você · Estudo do Kaique +6 · Comunidade +2",
+chegada:"Você desce da van com a mala e o diploma debaixo do braço. No escadão, um moleque crescido te encara: é o Kaique, que era criança quando você saiu.",
 ajuda:"Você organizou a fila como organiza a sala: nome, ordem, ninguém furando. E anotou, casa por casa, quem precisava de balde na porta.",
-assembleia:"Uma mãe se levanta, com o filho pela mão: “É quem sobe o morro quando meu menino falta. Quem cuida dos nossos pode falar por nós.”",
-memoria:"Você chegou pelo caderno de chamada e ficou pela assembleia. O Kaique nunca esqueceu quem subiu o morro atrás dele."},
-saude:{n:"Agente de saúde",curta:"agente de saúde",desc:"Você trabalhava no posto e conhecia o Morro da Paz pelas fichas: pressão alta, gestante, criança sem vacina. Resolveu conhecer pelas portas.",efeito:"Jaque vira sua aliada · Comunidade +3 · População +10",
-chegada:"Você desce da van com a prancheta debaixo do braço. No papel, já conhecia cada rua. Faltava o cheiro do café, o nome dos becos, o resto.",
+assembleia:"Uma mãe se levanta, com o filho pela mão: “Saiu pra estudar e voltou pra ensinar aqui. Quem volta com diploma pra quebrada não entrega a rua pra ninguém.”",
+memoria:"Você voltou com diploma e ficou pela assembleia. O Kaique nunca esqueceu quem estudou lá fora e escolheu voltar."},
+saude:{n:"Voltou porque a quebrada chamou",curta:"a quebrada chamou",desc:"Você trabalhava como agente de saúde no posto de baixo. Aí a vizinha ligou, a Jaque ligou, a rua ligou. Você atendeu.",efeito:"Jaque vira sua aliada · Comunidade +3 · População +10",
+chegada:"Você desce da van com a prancheta debaixo do braço, mas não precisa dela: conhece cada beco pelo nome, cada casa pela história.",
 ajuda:"Visita por visita, balde por balde: quem tinha bebê, quem tomava remédio, quem precisava primeiro. A fila virou lista. A lista virou pressão.",
-assembleia:"Jaque sobe no banco da quadra: “Quem já entrou na casa de todo mundo pra cuidar pode entrar na associação pra representar.”",
-memoria:"Você conheceu o Morro da Paz porta em porta, cuidando. A assembleia só oficializou o que a rua já sabia."},
-comerciante:{n:"Comerciante que perdeu tudo",curta:"recomeçando do zero",desc:"Você tinha uma lojinha no asfalto. Veio a crise, o aluguel, a dívida. Sobrou você, uma mala — e o nome limpo com quem importa.",efeito:"Neide te respeita · +10 Trocados · o tráfico já ouviu falar de você",
-chegada:"Você desce da van com o resto do caixa da loja no bolso, contando moeda sem perceber. No morro, um quartinho ainda cabe no que sobrou de você.",
+assembleia:"Jaque sobe no banco da quadra: “A quebrada chamou e a resposta subiu o morro. Quem já entrou na casa de todo mundo pra cuidar pode representar.”",
+memoria:"Você voltou porque a quebrada chamou, cuidando porta em porta. A assembleia só oficializou o que a rua já sabia."},
+comerciante:{n:"Voltou depois de perder o emprego",curta:"recomeçando em casa",desc:"Você tinha uma lojinha no asfalto. Veio a crise, o aluguel, a dívida. Sobrou você, uma mala — e a casa da família morro acima.",efeito:"Neide te respeita · +10 Trocados · o tráfico já ouviu falar de você",
+chegada:"Você desce da van contando moeda sem perceber, igual fazia no caixa da loja. Neide percebe, não comenta e põe o café na sua mão. “Em casa ninguém conta moeda.”",
 ajuda:"Você fez a conta em voz alta na fila: o caminhão-pipa, o que cada casa podia, o que a prefeitura devia. Número claro acalma a rua melhor que discurso.",
-assembleia:"Neide bate a palma na coxa: “Quem perdeu tudo e não deve nada pro movimento segura nosso caixa sem vender a rua.”",
-memoria:"Você chegou sem nada e a rua te deu o que o asfalto tirou: um lugar pra recomeçar — e uma comunidade pra representar."},
+assembleia:"Neide bate a palma na coxa: “Perdeu tudo lá fora e não deve nada pro movimento. Quem segura o próprio caixa segura o nosso sem vender a rua.”",
+memoria:"Você voltou depois de perder o emprego e a rua te deu o que o asfalto tirou: um lugar pra recomeçar — e uma comunidade pra representar."},
 retorno:{n:"Quem voltou pra lutar",curta:"voltou pra lutar",desc:"Você já saiu daqui uma vez, quando homens de fora fecharam o cerco. Voltou porque o Morro da Paz não é endereço: é gente chamando pelo nome.",efeito:"Neide e Seu Antônio te reconhecem · Comunidade +2 · intel da milícia · Trocados −2",
 chegada:"A van para no mesmo ponto, mas você desce olhando as esquinas antes das casas. Neide aparece na porta do mercadinho e não pergunta nada: só põe o café na sua mão. “Sabia que tu voltava.”",
 ajuda:"Você não espera cargo pra agir: marca quem cobra, quem vigia, quem some quando a rua aperta — e ajuda na fila da água como quem conhece o preço de ir embora.",
-assembleia:"Seu Antônio se levanta devagar: “Essa pessoa já perdeu esse morro uma vez e voltou. Quem volta pra lutar não entrega a rua por medo.” A quadra responde antes da contagem.",
+assembleia:"Seu Antônio se levanta devagar: “Essa pessoa já perdeu esse morro uma vez e voltou. Quem volta pra lutar não entrega a rua por medo.” Até a Dona Lurdes anota.",
 memoria:"Você voltou pra lutar pelo Morro da Paz depois de conhecer a saída. A rua sabe: quem retorna por escolha segura a voz com outra mão."}};
 function aplicarOrigem(id){
 if(!S||S.origem||!ORIGENS[id])return false;
@@ -1635,6 +1662,22 @@ const CARDS=[
 {l:"Chamar a Defesa Civil pra vistoriar",fx:{est:7,com:2},b:{antonio:6},echo:["ecoLaudo",4],res:"Técnicos de colete fotografam tudo. A comunidade prende a respiração."},
 {l:"Reforçar o muro em mutirão no sábado",fx:{cash:-7,com:7},b:{antonio:9},res:"Cimento, suor e feijoada. O muro aguenta — e a rua também."},
 {l:"Esperar a próxima chuva pra ver",fx:{com:-3},b:{antonio:-9},echo:["ecoChuva",4],res:"Antônio balança a cabeça. “O Morro da Paz não espera, não.”"}]},
+{id:"lurdes1",timer:12,teach:"Dona Lurdes é o termômetro do morro: o que ela espalha vira verdade da rua. Ouvir ela é inteligência — e também é política.",who:"lurdes",kind:"pressao",title:"A janela da Dona Lurdes",text:"Ela te chama da janela, celular na mão: “Meu bem, o fiscal volta essa semana e o movimento andou sondando quem tá atrasado. Eu sei de tudo antes. Só quero ser ouvida na assembleia — ou a notícia sai do meu jeito.”",choices:[
+{l:"Ouvir e dar palavra a ela na assembleia",fx:{com:4,est:2},b:{lurdes:10},echo:["ecoLurdes",5],res:"Ela conta tudo, com nome e horário. Na assembleia, fala três minutos e senta satisfeita: oposição ouvida vira fonte."},
+{l:"Ouvir, mas conferir antes de espalhar",fx:{com:2,cash:-3},b:{lurdes:4},res:"Metade era verdade, metade era tempero. Ela respeita quem confere: “Você aprende rápido, meu bem.”"},
+{l:"“Fofoca não é pauta, Dona Lurdes.”",fx:{com:-4},b:{lurdes:-12},echo:["ecoLurdes",4],res:"Ela sorri e fecha a cortina de renda. À noite, o morro inteiro já tem uma versão da história — e não é a sua."}]},
+{id:"lurdes2",who:"lurdes",kind:"cena",title:"O termômetro do morro",text:"Lurdes desce da janela com uma lista no celular: beco escuro, fila do posto, cano vazando. “Chamam de fofoca porque vem de mim. Mas é a rua falando, meu bem. Quer ouvir ou quer que eu espalhe?”",choices:[
+{l:"Resolver um item da lista em mutirão",fx:{cash:-6,com:6},b:{lurdes:8,jaque:3},res:"Luz no beco em uma tarde. Lurdes anuncia a vitória como se fosse dela — e, de certo modo, foi."},
+{l:"Levar a lista ao conselho, com ela junto",fx:{com:3,est:2},b:{lurdes:5},res:"Ela senta na primeira fila, de turbante e caderno. A lista vira pauta, não boato."},
+{l:"Arquivar a lista e seguir o plano",fx:{com:-5},b:{lurdes:-10},res:"A lista volta pra janela. Semana que vem, cada item vira uma história maior."}]},
+{id:"lurdes3",timer:10,who:"lurdes",kind:"pressao",title:"A oposição cobra",text:"Assembleia cheia, Lurdes de pé com o celular gravando: “Na eleição, prometeram conta aberta. Cadê? Eu perdi por pouco, meu bem — e oposição também é cuidado.” A quadra olha pra você.",choices:[
+{l:"Abrir as contas com ela conferindo",fx:{com:7,cash:-2},b:{lurdes:9,antonio:3},res:"Ela confere número por número e anuncia: “Tá certo.” Vindo dela, vale mais que carimbo."},
+{l:"“Semana que vem, no mural.”",fx:{com:1},b:{lurdes:-3},echo:["ecoLurdes",4],res:"Ela anota a data em voz alta. Prazo dado pra Lurdes é prazo cobrado em público."},
+{l:"Atacar ela pessoalmente",fx:{com:-7},b:{lurdes:-14},res:"Você perde o debate e a quadra. Ela só sorri: “Viu, meu bem? Eu avisei que ele ia gritar.”"}]},
+{id:"ecoLurdes",who:"lurdes",kind:"eco",title:"Eco: a notícia correu",text:"A versão da Dona Lurdes correu o morro antes da sua: metade verdade, metade tempero, tudo com plateia. Na esquina, já contam a história com detalhes que nem aconteceram.",choices:[
+{l:"Corrigir com verdade e humor, na frente dela",fx:{com:4},b:{lurdes:6},res:"Ela ri e corrige a própria notícia. “Tá vendo? Comigo, a verdade também corre.”"},
+{l:"Deixar correr e torcer pra esquecerem",fx:{com:-5},res:"Notícia sem resposta vira verdade oficial da rua."},
+{l:"Ameaçar silenciar a janela dela",fx:{com:-6,pol:3},b:{lurdes:-10},res:"A cortina fecha. O celular, não. Agora a notícia sai com raiva."}]},
 {id:"chuva",who:null,kind:"ameaca",nat:"chuva",title:"Chuva forte no Morro da Paz",text:"A chuva desce rasgando o beco, o córrego sobe, três casas na parte alta começam a rachar. O relógio aqui é a água.",choices:[
 {l:"Mutirão de contenção e tirar as famílias",fx:{com:7,cash:-6},b:{antonio:5},res:"Ninguém dorme, ninguém morre. O Morro da Paz cobra, mas não leva."},
 {l:"Chamar Defesa Civil e bombeiros",fx:{est:8,com:2,tra:-2},res:"Chegam tarde, mas chegam. Câmera de TV também."},
@@ -2261,7 +2304,7 @@ const ARC_BEATS=[
 {key:"rangelUltimato",pool:["rangel3","rangel3b"],at:[25,27]}];
 const RESERVED_IDS=new Set([].concat(CH1_OPEN,CLIMAX_POOL,
 CH1_BEATS.flatMap(b=>b.pool),ARC_BEATS.flatMap(b=>b.pool)));
-const WHO_TAG={neide:"cuidado",jaque:"cuidado",celo:"cultura",antonio:"obra",severino:"obra",kaique:"cultura"};
+const WHO_TAG={neide:"cuidado",jaque:"cuidado",celo:"cultura",antonio:"obra",severino:"obra",lurdes:"voz",kaique:"cultura"};
 /* RNG da run (mulberry32): mesma seed = mesma sequência; seed nova a cada
    run = baralho novo. O estado vive no save, então Continuar não reembaralha. */
 function rand(){if(!S||S.rng===undefined)return Math.random();
@@ -2340,7 +2383,7 @@ const dc=DIFF[dificuldade]||DIFF.lideranca;
 /* seed nova a cada run (número = seed fixa, pra teste/simulação) */
 const seed=(typeof variant==="number"?variant:Date.now()^Math.floor(Math.random()*1e9))>>>0;
 S={dec:0,com:55,est:40,tra:35,pol:30,mil:0,milOn:false,vacuo:0,cash:dc.cash,seed,rng:(seed^0x9E3779B9)>>>0,
-trust:{neide:50,jaque:50,celo:50,antonio:50,severino:55,kaique:50,marina:40,renan:40,rangel:30},hist:{},
+trust:{neide:50,jaque:50,celo:50,antonio:50,severino:55,lurdes:42,kaique:50,marina:40,renan:40,rangel:30},hist:{},
 kaique:50,pop:dc.pop,popTrend:0,popPeak:dc.pop,exodo:0,pressao:pressao||0,memoria:memoria||"nenhuma",proj:[],seen:{},echoes:[],queue:[],log:[],chap:{},flags:{},
 origem:null,semPressa:!!semPressa,teachOn:teachOn!==false,dificuldade:DIFF[dificuldade]?dificuldade:"lideranca",draft:null,ended:null,lastFx:{},presage:"",act:1,bossDone:{},party:false,nat:"",lastWho:"",lastKind:"",lastBossForce:"",exaustao:0,hesitacoes:0,trilha:[],avisos:{},licoes:[],ultimaDerrota:null,origensDesbloqueadas:[],legadoGravado:false};
 for(let i=0;i<4;i++)rand();
@@ -2477,7 +2520,9 @@ S.trilha=Array.isArray(S.trilha)?S.trilha:[];
 S.avisos=S.avisos&&typeof S.avisos==="object"?S.avisos:{};
 S.licoes=Array.isArray(S.licoes)?S.licoes:[];
 if(S.ultimaDerrota===undefined)S.ultimaDerrota=null;
-S.origensDesbloqueadas=Array.isArray(S.origensDesbloqueadas)?S.origensDesbloqueadas:[]}
+S.origensDesbloqueadas=Array.isArray(S.origensDesbloqueadas)?S.origensDesbloqueadas:[];
+S.flags=S.flags&&typeof S.flags==="object"?S.flags:{};S.trust=S.trust||{};
+if(S.trust.lurdes===undefined)S.trust.lurdes=42}
 /* presságio legível: a rua avisa antes do extremo — derrota injusta, não */
 function dangerList(){
 if(!S)return[];ensureDerrotaFields();
@@ -2711,6 +2756,7 @@ out.push(["Jaque",t.jaque>=65?"Jaque entrou para o conselho de saúde e a UBS do
 out.push(["Celo",t.celo>=65?"O baile do Celo virou patrimônio do Morro da Paz: estrutura, horário e alegria com dono — a rua.":t.celo<=30?"Celo parou de organizar o baile. Sexta-feira no Morro da Paz virou só sexta-feira.":"Celo segue com o som, negociando cada sexta como quem negocia a paz."]);
 out.push(["Seu Antônio",t.antonio>=65?"Antônio viu o Morro da Paz nascer — e, dessa vez, o viu ficar. Ele conta a história para quem chega.":t.antonio<=30?"Antônio foi morar com a família no interior. A memória do Morro da Paz foi junto.":"Antônio continua olhando a rachadura, o céu e a rua, nessa ordem."]);
 out.push(["Severino, o Biu Gambiarra",t.severino>=65?"A oficina do Biu virou ponto oficial do Morro da Paz: fila de conserto, café passado e graça para todo mundo. Quando a barra pesa, ele continua sendo o primeiro a chegar e o último a ir embora.":t.severino<=30?"Biu fechou a oficina e foi consertar a vida em outro morro. A rua sente falta do riso — e de quem resolvia tudo antes do café esfriar.":"Biu segue com a caixa vermelha debaixo do braço, amigo de todo mundo, desenrolando o Morro da Paz um conserto de cada vez."]);
+out.push(["Dona Lurdes",t.lurdes>=65?"A janela da Lurdes virou central de informação da comunidade: ela avisa antes, cobra depois e, no fundo, torce. A oposição virou cuidado com celular na mão.":t.lurdes<=30?"Lurdes nunca perdoou a eleição. Cada decisão sua vira notícia antes de virar fato — e a versão dela chega primeiro.":"Lurdes segue na janela, de turbante e celular, sabendo de tudo antes de acontecer. Oposição, termômetro e memória do morro, tudo ao mesmo tempo."]);
 out.push(["Kaique",S.kaique>=65?"Kaique, estudante premiado, virou monitor dos menores. A medalha na associação lembra a todo moleque que outro caminho existe.":S.kaique<=35?"Kaique entrou para o movimento. A rua ainda guarda o caderno dele na associação, esperando que ele volte para buscar.":"Kaique segue entre o caderno e a esquina, um dia de cada vez. A história dele não acabou."]);
 out.push(["Tenente Marina",t.marina>=65?"Marina ficou, Rangel saiu. Patrulha com nome virou rotina — frágil, real, defendida pela rua.":t.marina<=25?"Marina foi transferida. Sem ela, a polícia do Morro da Paz tem um nome só: Rangel.":"Marina continua tentando provar que diálogo também é farda."]);
 const JUST_EPI={exemplar:"Sua justiça foi exemplar — e a rua aprendeu que errar aqui custa o território. O tráfico aprendeu junto.",restaurativa:"Sua justiça reparou em vez de expulsar. Nem todo mundo aprovou, mas o Kaique viu outro caminho — e a rua, também.",policia:"Você entregou o caso ao Estado. A comunidade se dividiu sobre o precedente, e a polícia nunca esqueceu o convite.",omissao:"No julgamento, você travou e a multidão decidiu. O Morro da Paz lembra quem não segurou a quadra."};
@@ -2792,7 +2838,8 @@ associacao:[
 mercadinho:[
 {t:"Você ajuda a descarregar a mercadoria e ouve o preço de tudo — inclusive do que não está na prateleira.",fx:{cash:2},rumor:{who:"renan",txt:"O movimento andou sondando quem está atrasado na taxa."}},
 {t:"Cesta básica montada com o que sobrou da semana, entregue sem foto e sem alarde.",fx:{com:2,cash:-2},b:{neide:2}},
-{t:"Conversa de balcão: quem está doente, quem sumiu, quem voltou. A quebrada se conta aqui.",fx:{},b:{neide:2,jaque:2},rumor:{who:"jaque",txt:"Tem criança faltando na vacina do posto móvel."}}],
+{t:"Conversa de balcão: quem está doente, quem sumiu, quem voltou. A quebrada se conta aqui.",fx:{},b:{neide:2,jaque:2},rumor:{who:"jaque",txt:"Tem criança faltando na vacina do posto móvel."}},
+{t:"Na janela de cortina de renda, Dona Lurdes te atualiza de tudo: quem chegou, quem saiu, quem tá devendo. Metade fofoca, metade mapa do morro.",fx:{com:1},b:{lurdes:2},rumor:{who:"lurdes",txt:"A Lurdes jura que o fiscal volta essa semana — e ela raramente erra a semana."}}],
 quadra:[
 {t:"Pelada dos moleques até a luz cair. Você apita, separa briga e sai com a moral em alta.",fx:{com:1},k:1,rumor:{who:"kaique",txt:"O Kaique tem faltado no treino — e aparecido de tênis novo."}},
 {t:"Você ajuda a pintar as linhas da quadra. Tinta no tênis, rua olhando, orgulho subindo.",fx:{com:1,cash:-1},b:{celo:2}},
@@ -2957,7 +3004,7 @@ return pool[S.dec%pool.length]}
 /* ===== INTERFACE ===== */
 const $=id=>document.getElementById(id);
 let phase="inicio",current=null,currentRumor=null,currentIntelBonus=0,timerId=null,timerEnd=0,timerTotal=0,pausedAt=0,resultTimer=null,actShown=1,advancing=false;
-const ACTS_TXT={1:["Capítulo 1 — Chegada","A primeira assembleia escolheu você como representante. Agora aprende a rua andando por ela: rolê pelos becos entre um encontro e outro — mercadinho, quadra, escadão, viela — até a assembleia pedir justiça a você."],
+const ACTS_TXT={1:["Capítulo 1 — O retorno","Você voltou, resolveu a água na frente de todo mundo e venceu a eleição contra Dona Lurdes por uma margem apertada. Agora aprende a rua andando por ela: rolê pelos becos entre um encontro e outro — mercadinho, quadra, escadão, viela — até a assembleia pedir justiça a você."],
 2:["Capítulo 2 — A Ameaça","O Morro da Paz aperta: chuva, taxa, blitz, ultimato. Cada favor antigo começa a cobrar. E no vácuo entre as forças, algo de fora observa."],
 3:["Capítulo 3 — A Conta","Tudo que você decidiu volta pra cobrar — eco, promessa, lista, favor. Segura a rua até o fim deste arco."]};
 const JUST_TXT={exemplar:"Você fechou o capítulo com punição exemplar. A rua aprovou em parte, o medo subiu — e o tráfico anotou o precedente.",restaurativa:"Você fechou o capítulo reparando em vez de expulsar. Custou a confiança de quem queria castigo, mas o Kaique aprendeu outro caminho.",policia:"Você fechou o capítulo entregando o caso à polícia. Marina e Rangel reagiram cada um do seu jeito — e a rua se dividiu.",omissao:"Você fechou o capítulo travando no julgamento, e a assembleia decidiu sem você. A conta dessa omissão ainda vem."};
@@ -4030,11 +4077,49 @@ operacao:[["marina","“Dessa vez, protocolo antes da viatura: câmera, advogado
 remocao:[["antonio","“Papel na mão antes do papel deles. Foto, nome e história de cada casa — arquivo vivo.”"],["neide","“Meu mercadinho não cabe em caminhão, meu bem. Dessa vez, a gente prova que mora aqui.”"]],
 milicia:[["severino","“Arre égua, tu voltou mesmo. Homem de fora gosta de vácuo — a gente fecha o meio rindo, mas fecha.”"],["neide","“Sabia que tu voltava. Agora luta direito: ninguém paga a primeira taxa sozinho.”"]],
 burnout:[["jaque","“Voltou? Ótimo. Dessa vez dorme também. Escala de descanso não é enfeite.”"],["severino","“Gambiarra boa sabe parar, chefe. Até eu fecho a caixa vermelha de vez em quando.”"]]};
+/* discursos da eleição: promessa ganha margem e cobra depois;
+   verdade aperta a margem e ganha respeito; humor ganha a Lurdes */
+const DISCURSOS={
+promessa:{n:"Promessa",desc:"“Água, luz e conta aberta. Eu garanto.” A quadra quer acreditar — e a Lurdes anota cada palavra.",efeito:"Margem maior · ela vai cobrar",margem:8,lurdes:34,
+fala:"Você promete água sem fila, luz no beco e conta aberta no mural. A quadra aplaude antes de você terminar. Na primeira fila, Dona Lurdes anota tudo no celular, sorrindo: promessa anotada é promessa cobrada.",
+perdeu:"“Parabéns, meu bem. Prometeu bonito. Eu vou estar na primeira fila de cada assembleia — com o celular carregado.”"},
+verdade:{n:"Verdade",desc:"“Não garanto milagre. Garanto presença e conta aberta.” Pouca promessa, muita rua.",efeito:"Margem apertada · ela respeita",margem:4,lurdes:47,
+fala:"Você diz a verdade: não tem milagre, tem presença. Silêncio — depois um aplauso que cresce devagar. Dona Lurdes baixa o celular. “Essa eu não esperava”, ela murmura. Quase um elogio.",
+perdeu:"“Ganhou sem prometer o céu. Isso eu respeito. Mas não se acostuma, meu bem: oposição também é cuidado.”"},
+humor:{n:"Humor",desc:"“A Lurdes sabe de tudo. Eu só quero saber junto.” A quadra ri — ela também.",efeito:"Margem boa · ela ri junto",margem:6,lurdes:55,
+fala:"Você começa reconhecendo a adversária: “Se é pra saber de tudo, a Dona Lurdes já ganhou. Eu só peço pra governar com a informação dela.” A quadra gargalha. Ela ri também — e ri de quem respeita.",
+perdeu:"“Perdi rindo, que é o pior jeito de perder. Agora governa direito, meu bem, que eu conto tudo — inclusive o que você fizer de bom.”"}};
+function aplicarDiscurso(tom){
+ensureDerrotaFields();
+if(!S||S.flags.discurso||!DISCURSOS[tom])return false;
+const d=DISCURSOS[tom];
+const bonus={volta:2,professor:2,retorno:2}[S.origem]||0;
+const margem=d.margem+bonus,voce=45+margem/2;
+S.flags.discurso=tom;S.flags.eleicao={voce,lurdes:90-voce,margem};
+S.trust.lurdes=d.lurdes;
+S.com=cl(S.com+(margem>=8?3:margem>=6?2:1));
+return true}
+function contagemTxt(){
+const e=(S.flags&&S.flags.eleicao)||{voce:48,lurdes:42,margem:6};
+return "Contagem mão a mão, nome por nome. Quarenta a quarenta. Silêncio na quadra. Aí as mãos da fila da água sobem uma atrás da outra: "+e.voce+" a "+e.lurdes+". Margem de "+e.margem+" votos — disputadíssima, como tinha que ser."}
 function introCenas(curta,leg){
 const o=()=>ORIGENS[S.origem]||ORIGENS.volta;
+const d=()=>DISCURSOS[(S.flags&&S.flags.discurso)||"humor"];
 const escolha={quem:"voce",bg:INTRO_BG.chegada,pos:"34% 36%",lift:6,cls:"amanhecer",escolha:true,fx:"spray",
-texto:curta?"Outra chegada, a mesma pergunta da rua: de onde VOCÊ vem desta vez?"
-:"Antes do primeiro degrau, a pergunta que a rua faz pra todo mundo que chega: de onde VOCÊ vem?"};
+texto:curta?"Outra volta, a mesma pergunta da rua: por que VOCÊ voltou desta vez?"
+:"Antes do primeiro degrau, a pergunta que a rua faz pra quem volta: por que VOCÊ voltou?"};
+const discurso={quem:"voce",bg:INTRO_BG.assembleia,pos:"58% 42%",lift:14,discurso:true,fx:"spray",
+texto:"Sua vez. A quadra inteira olha pra você — e a Dona Lurdes, de celular na mão, espera o discurso. Qual é o seu tom?"};
+const eleicao=[
+{quem:"lurdes",bg:INTRO_BG.assembleia,pos:"72% 42%",lift:14,fx:"spray",
+texto:"“Eu conheço cada beco, cada nome e cada apelido. Sei quem tá doente, quem tá devendo e quem tá mentindo. Líder comunitária tem que saber de tudo — e disso, meu bem, ninguém entende mais que eu.” A quadra ri, aplaude e concorda. Ela é forte."},
+{quem:"assembleia",bg:INTRO_BG.assembleia,pos:"82% 42%",lift:14,fx:"spray",texto:()=>o().assembleia},
+discurso,
+{quem:"voce",bg:INTRO_BG.assembleia,pos:"58% 42%",lift:14,fx:"luz",texto:()=>d().fala},
+{quem:"narrador",bg:INTRO_BG.assembleia,pos:"50% 42%",lift:14,cls:"tensao",fx:"tinta",texto:()=>contagemTxt()},
+{quem:"lurdes",bg:INTRO_BG.assembleia,pos:"72% 42%",lift:14,fx:"spray",texto:()=>d().perdeu},
+{quem:"narrador",bg:INTRO_BG.assembleia,pos:"50% 42%",lift:14,fx:"luz",motivo:true,
+texto:"Vitória apertada, mandato emprestado pela rua. Você é representante da comunidade do Morro da Paz — e já nasce com uma oposição que sabe de tudo antes de acontecer."}];
 if(curta){
 const memTxt={projeto:"Na quadra, um projeto da comunidade já está de pé, herdado das suas histórias.",relacao:"Neide já deixou o café passado. Jaque já sabe seu nome.",caixa:"O caixa começa reforçado. A rua, um pouco mais vazia."}[S.memoria]||"";
 const ultima=S.ultimaDerrota&&DEFEATS[S.ultimaDerrota]?DEFEATS[S.ultimaDerrota]:null;
@@ -4042,42 +4127,47 @@ const deja=(S.ultimaDerrota&&DEJA_VU[S.ultimaDerrota]?DEJA_VU[S.ultimaDerrota]:[
 {quem,bg:INTRO_BG.escadao,pos:quem==="antonio"?"85% 36%":"70% 36%",lift:4,fx:"spray",texto}));
 return[
 {quem:"narrador",bg:INTRO_BG.chegada,pos:"26% 38%",lift:6,cls:"amanhecer",fx:"luz",
-texto:ultima?ultima.retorno:"A van para no mesmo ponto. A mala pesa igual. Mas o Morro da Paz lembra de você — e rua que lembra, cobra diferente."+(memTxt?" "+memTxt:"")},
+texto:ultima?ultima.retorno:"Outra volta. A van para no mesmo ponto, a mala pesa igual — mas o Morro da Paz lembra de você, e rua que lembra, cobra diferente."+(memTxt?" "+memTxt:"")},
 escolha,
 {quem:"narrador",bg:INTRO_BG.chegada,pos:"30% 38%",lift:6,fx:"pincelada",texto:()=>o().chegada},
 ...deja,
-{quem:"assembleia",bg:INTRO_BG.assembleia,pos:"68% 42%",lift:14,fx:"spray",texto:()=>o().assembleia},
-{quem:"narrador",bg:INTRO_BG.assembleia,pos:"50% 42%",lift:14,fx:"luz",motivo:true,
-texto:"Mão levantada, contagem em voz alta, aplauso subindo o morro. Representante de novo — pela primeira vez. A rua espera sua primeira decisão."}]}
+{quem:"lurdes",bg:INTRO_BG.escadao,pos:"70% 36%",lift:4,fx:"spray",
+texto:"Da janela de cortina de renda, Dona Lurdes já espalhou a notícia: “Voltou. E eu já sabia.” Sábado tem assembleia, a vaga de líder comunitário está aberta — e ela se candidatou de novo."},
+{quem:"narrador",bg:INTRO_BG.caixa,pos:"56% 40%",lift:10,cls:"tensao",fx:"gota",agua:.85,
+texto:"E, como da outra vez, a caixa d'água escolhe a sua chegada pra vazar. Fila de balde, bebê no colo, a rua olhando: quem resolve em público se apresenta pra todo mundo."},
+{quem:"voce",bg:INTRO_BG.caixa,pos:"66% 40%",lift:10,fx:"pincelada",agua:.2,texto:()=>o().ajuda+" Sem cargo. Sem microfone. Só você, no meio da fila, com a manga arregaçada."},
+{quem:"assembleia",bg:INTRO_BG.assembleia,pos:"50% 42%",lift:14,fx:"spray",
+texto:"Sábado. Quadra lotada, cadeira emprestada, criança no ombro. A pauta era a água. Virou eleição: você contra a Dona Lurdes, a fofoqueira do morro — que de boba não tem nada."},
+...eleicao,
+{quem:"narrador",bg:INTRO_BG.assembleia,pos:"50% 42%",lift:14,cls:"amanhecer",fx:"luz",
+texto:"Comunidade, Estado, Tráfico e Polícia puxam, cada um, para um lado. E cada decisão sua volta — para cobrar, ou para agradecer."}]}
 return[
 {quem:"narrador",bg:INTRO_BG.chegada,pos:"26% 38%",lift:6,cls:"amanhecer",fx:"luz",
-texto:"A van para, a porta chia, e você desce com uma mala só. Morro acima: janela acendendo, café passando em alguma cozinha, um escadão que não acaba. O Morro da Paz ainda não sabe seu nome."},
+texto:"A van para, a porta chia, e você desce com uma mala só. Você não é estranho aqui: cresceu nesses becos, saiu faz anos e agora voltou. O beco mudou — casa nova, fio novo, grafite novo. E não mudou nada."},
 escolha,
 {quem:"narrador",bg:INTRO_BG.chegada,pos:"30% 38%",lift:6,fx:"pincelada",texto:()=>o().chegada},
 {quem:"narrador",bg:INTRO_BG.escadao,pos:"40% 36%",lift:4,fx:"pincelada",
-texto:"Você sobe contando degrau e perdendo a conta. Pipa no céu, pagode vazando da laje, cheiro de feijoada, tinta fresca no muro. Cada beco tem nome. Cada nome, gente reparando em você."},
+texto:"Você sobe contando degrau e perdendo a conta, igual quando era criança. Pipa no céu, pagode vazando da laje, cheiro de feijoada. Cada beco tem nome. Cada nome, gente reparando que você voltou."},
 {quem:"neide",bg:INTRO_BG.escadao,pos:"70% 36%",lift:4,fx:"spray",
-texto:"“Senta, meu bem. Café primeiro, problema depois. Aqui a gente se apresenta comendo — e você tá com cara de quem veio ajudar.”"},
+texto:"Neide te reconhece de longe, antes de você chegar no mercadinho: “Olha quem voltou! Senta, meu bem. Café primeiro, problema depois — que problema aqui não falta.”"},
 {quem:"antonio",bg:INTRO_BG.escadao,pos:"85% 36%",lift:4,fx:"spray",
-texto:"“Vi esse morro nascer, degrau por degrau. Quer morar aqui? Aprende o nome dos becos e das pessoas. E aprende depressa: a água não espera.”"},
+texto:"Seu Antônio, memória viva do morro, te olha por cima dos óculos: “Eu lembro de você criança, correndo esse escadão. Vi esse Morro da Paz nascer, degrau por degrau. Voltou pra ficar ou pra visitar?”"},
+{quem:"narrador",bg:INTRO_BG.escadao,pos:"52% 36%",lift:4,fx:"pincelada",
+texto:"A Jaque, agora agente de saúde, te abraça de prancheta na mão. O Celo manda um salve do beco do baile. O Kaique, que era moleque quando você saiu, já tem 16 anos, medalha de matemática e um tênis novo demais pra quem não trabalha."},
 {quem:"narrador",bg:INTRO_BG.caixa,pos:"56% 40%",lift:10,cls:"tensao",fx:"gota",agua:1,
-texto:"Três dias. É o tempo que a caixa d'água comunitária, trincada de alto a baixo, deixou a rua sem água. Fila de balde desde as cinco, bebê no colo, panela vazia."},
+texto:"Três dias depois da sua chegada, a caixa d'água comunitária, trincada de alto a baixo, estoura de vez. Fila de balde desde as cinco, bebê no colo, panela vazia. A problemática escolheu a pior hora — ou a melhor."},
 {quem:"narrador",bg:INTRO_BG.caixa,pos:"56% 40%",lift:10,cls:"tensao",fx:"tinta",agua:.85,
 texto:"A prefeitura chama a área de “irregular” e some. O tráfico oferece caminhão-pipa “de graça”. Na rua, todo mundo sabe: presente do movimento vem com recibo."},
 {quem:"voce",bg:INTRO_BG.caixa,pos:"66% 40%",lift:10,fx:"pincelada",agua:.28,texto:()=>o().ajuda+" Sem cargo. Sem microfone. Só você, no meio da fila, com a manga arregaçada."},
 {quem:"narrador",bg:INTRO_BG.caixa,pos:"56% 40%",lift:10,cls:"noite",fx:"tinta",agua:0,
-texto:"À noite, a viatura desce o beco devagar, farol varrendo as portas. Na esquina, um recado do movimento chega sem assinatura. Ajudar em público, você descobre, é se apresentar para todo mundo."},
+texto:"O vazamento para, a fila anda, a panela enche. E o burburinho corre o morro mais rápido que a água: “voltou e já resolveu”. Ajudar em público, você descobre, é se apresentar para todo mundo."},
+{quem:"lurdes",bg:INTRO_BG.escadao,pos:"70% 36%",lift:4,fx:"spray",
+texto:"Quem espalha a notícia é ela: Dona Lurdes, turbante, celular na mão, janela com cortina de renda. “Eu já sabia que ele ia resolver. Eu sempre já sabia.” Ela sabe de tudo antes de acontecer — inclusive de você."},
 {quem:"assembleia",bg:INTRO_BG.assembleia,pos:"50% 42%",lift:14,fx:"spray",
-texto:"Sábado. Quadra lotada, cadeira emprestada, criança no ombro. A pauta era a água. Mas a associação está sem direção há meses — e quem fala pela rua é quem grita mais alto, ou quem tem o movimento e a farda atrás."},
-{quem:"assembleia",bg:INTRO_BG.assembleia,pos:"72% 42%",lift:14,fx:"spray",
-texto:"Seu Antônio bate a bengala no chão. O barulho da quadra cai de uma vez. Todo mundo olha para você."},
-{quem:"assembleia",bg:INTRO_BG.assembleia,pos:"82% 42%",lift:14,fx:"spray",texto:()=>o().assembleia},
-{quem:"voce",bg:INTRO_BG.assembleia,pos:"58% 42%",lift:14,fx:"luz",
-texto:"Você procura a palavra certa e não acha. Acha outra coisa: Neide de braço cruzado, Jaque segurando o choro, Kaique na primeira fila, de caderno no colo. Não é um cargo. É a rua emprestando a voz dela."},
-{quem:"narrador",bg:INTRO_BG.assembleia,pos:"50% 42%",lift:14,fx:"luz",motivo:true,
-texto:"Mão levantada. Contagem em voz alta, nome por nome. Quando o aplauso sobe, janela acende morro acima, uma atrás da outra. Você é representante da comunidade do Morro da Paz."},
+texto:"Sábado. Quadra lotada, cadeira emprestada, criança no ombro. A pauta era a água. Mas a associação está sem direção há meses, a vaga de líder comunitário está aberta — e a Dona Lurdes se candidatou. A rua olha pra você."},
+...eleicao,
 {quem:"narrador",bg:INTRO_BG.assembleia,pos:"50% 42%",lift:14,cls:"amanhecer",fx:"luz",
-texto:"A partir de agora, Comunidade, Estado, Tráfico e Polícia puxam, cada um, para um lado. E cada decisão sua volta — para cobrar, ou para agradecer."}]}
+texto:"A partir de agora, Comunidade, Estado, Tráfico e Polícia puxam, cada um, para um lado. A Dona Lurdes observa da janela. E cada decisão sua volta — para cobrar, ou para agradecer."}]}
 function showIntroRPG(curta,leg){
 phase="intro";document.body.classList.remove("onTitle");document.body.classList.add("onIntro");
 introSt={cenas:introCenas(curta,leg),i:0,curta:!!curta,digitando:false,timer:null,full:""};
@@ -4085,9 +4175,9 @@ draw();
 Object.values(INTRO_BG).forEach(src=>{const im=new Image();im.src=src});
 /* palco fixo: o fundo vive em camadas próprias e sobrevive à troca de diálogo,
    pra cena anterior dissolver na próxima em vez de piscar */
-$("main").innerHTML='<section class="introRpg" id="introRpg" role="dialog" aria-label="Introdução: a chegada de VOCÊ ao Morro da Paz">'+
+$("main").innerHTML='<section class="introRpg" id="introRpg" role="dialog" aria-label="Prólogo: o retorno de VOCÊ ao Morro da Paz e a eleição contra Dona Lurdes">'+
 '<div class="introBg" id="introBg" aria-hidden="true"></div><div class="veil"></div>'+aguaCanvas("intro")+
-'<div class="introTop"><span class="introCap">'+(curta?"Outra chegada ao Morro da Paz":"A chegada ao Morro da Paz")+'</span>'+
+'<div class="introTop"><span class="introCap">'+(curta?"Outra volta ao Morro da Paz":"O retorno ao Morro da Paz")+'</span>'+
 '<button class="introSkip" id="introSkip">Pular introdução ▸▸</button></div>'+
 '<div class="introStage" id="introStage"></div></section>';
 $("introSkip").onclick=e=>{e.stopPropagation();introPular()};
@@ -4127,19 +4217,22 @@ if(c.fx==="spray")transFX("spray",{cor:sp.cor,tag:c.quem==="voce"?"você!":undef
 else if(c.fx)transFX(c.fx,{noite:c.cls==="noite"});
 const dots=introSt.cenas.map((_,k)=>'<i class="'+(k===introSt.i?"on":k<introSt.i?"done":"")+'"></i>').join("");
 const origensLista=origensDisponiveis();
-const origens=c.escolha?'<div class="origemGrid'+(origensLista.length>4?" muitas":"")+'" role="group" aria-label="De onde VOCÊ vem">'+origensLista.map((id,k)=>{
-const og=ORIGENS[id];return '<button class="origemBtn" data-origem="'+id+'"><span class="oKey" aria-hidden="true">'+(k+1)+'</span><span><b>'+og.n+'</b><small>'+og.desc+'</small><em>'+og.efeito+'</em></span></button>'}).join("")+"</div>":"";
+const origens=c.escolha?'<div class="origemGrid'+(origensLista.length>4?" muitas":"")+'" role="group" aria-label="Por que VOCÊ voltou">'+origensLista.map((id,k)=>{
+const og=ORIGENS[id];return '<button class="origemBtn" data-origem="'+id+'"><span class="oKey" aria-hidden="true">'+(k+1)+'</span><span><b>'+og.n+'</b><small>'+og.desc+'</small><em>'+og.efeito+'</em></span></button>'}).join("")+"</div>"
+:c.discurso?'<div class="origemGrid" role="group" aria-label="Tom do seu discurso contra Dona Lurdes">'+Object.keys(DISCURSOS).map((id,k)=>{
+const dc=DISCURSOS[id];return '<button class="origemBtn" data-discurso="'+id+'"><span class="oKey" aria-hidden="true">'+(k+1)+'</span><span><b>'+dc.n+'</b><small>'+dc.desc+'</small><em>'+dc.efeito+'</em></span></button>'}).join("")+"</div>":"";
 introBgCena(c);
 /* a cena narrada manda no clima: água na tela, arco musical acompanhando */
 updateMood();aguaScan();
 if(c.motivo&&typeof playMotivoAgora==="function")playMotivoAgora();
 $("introStage").innerHTML='<div class="introDots" aria-hidden="true">'+dots+'</div>'+
-'<div class="dlgBox'+(c.escolha?" escolhaBox":"")+'" style="--dc:'+sp.cor+'" aria-label="'+sp.nome+': '+texto.replace(/"/g,"&quot;")+'">'+
+'<div class="dlgBox'+(c.escolha||c.discurso?" escolhaBox":"")+'" style="--dc:'+sp.cor+'" aria-label="'+sp.nome+': '+texto.replace(/"/g,"&quot;")+'">'+
 '<span class="dlgName'+(sp.voce?" voce":"")+'">'+(sp.img?'<img src="'+sp.img+'" alt="" style="object-position:'+sp.pos+'">':"")+sp.nome+'</span>'+
 '<p class="dlgTxt" id="dlgTxt" aria-hidden="true"></p>'+origens+
-'<div class="dlgNext"><span>'+(c.escolha?"Escolha de onde VOCÊ vem":"Toque, clique ou Enter para continuar")+'</span><span class="arr" aria-hidden="true">▼</span></div>'+
+'<div class="dlgNext"><span>'+(c.escolha?"Escolha por que VOCÊ voltou":c.discurso?"Escolha o tom do seu discurso":"Toque, clique ou Enter para continuar")+'</span><span class="arr" aria-hidden="true">▼</span></div>'+
 "</div>";
 document.querySelectorAll("[data-origem]").forEach(b=>b.onclick=e=>{e.stopPropagation();introEscolherOrigem(b.dataset.origem)});
+document.querySelectorAll("[data-discurso]").forEach(b=>b.onclick=e=>{e.stopPropagation();introEscolherDiscurso(b.dataset.discurso)});
 const el=$("dlgTxt");
 if(reducedMotion()){introCompletarTexto();return}
 if(typeof duckSom==="function")duckSom(true);
@@ -4156,6 +4249,7 @@ if(!introSt||phase!=="intro")return;
 if(introSt.digitando){introCompletarTexto();return}
 const c=introSt.cenas[introSt.i];
 if(c.escolha&&!S.origem)return;
+if(c.discurso&&!(S.flags&&S.flags.discurso))return;
 if(introSt.i>=introSt.cenas.length-1){finishIntro();return}
 introSt.i++;introCena()}
 function introEscolherOrigem(id){
@@ -4164,12 +4258,22 @@ transFX("spray",{cor:"#ffd23e",tag:"você!"});
 log("VOCÊ vem de: "+ORIGENS[id].n+".");
 toast("VOCÊ · "+ORIGENS[id].n+" — "+ORIGENS[id].efeito);
 introSt.i++;introCena()}
+function introEscolherDiscurso(tom){
+if(!introSt||phase!=="intro"||!aplicarDiscurso(tom))return;
+transFX("spray",{cor:"#d6336c",tag:"eleição!"});
+const e=S.flags.eleicao;
+log("Eleição contra Dona Lurdes: discurso de "+DISCURSOS[tom].n.toLowerCase()+", vitória por "+e.voce+" a "+e.lurdes+".");
+introSt.i++;introCena()}
 function introPular(){
 if(!introSt||phase!=="intro")return;
 if(!S.origem){
 const k=introSt.cenas.findIndex(c=>c.escolha);
 if(k>=0&&k!==introSt.i){introSt.i=k;introCena();toast("Só falta dizer de onde VOCÊ vem.");return}
-toast("Escolha de onde VOCÊ vem para subir o Morro da Paz.");return}
+toast("Escolha por que VOCÊ voltou para subir o Morro da Paz.");return}
+if(!(S.flags&&S.flags.discurso)){
+const k=introSt.cenas.findIndex(c=>c.discurso);
+if(k>=0&&k!==introSt.i){introSt.i=k;introCena();toast("Só falta o discurso contra a Dona Lurdes.");return}
+toast("Escolha o tom do discurso para a contagem começar.");return}
 finishIntro()}
 function finishIntro(){
 if(!introSt)return;
@@ -4177,7 +4281,7 @@ clearInterval(introSt.timer);introSt=null;
 try{const l=legacy();l.introVisto=true;if(S.origem)l.ultimaOrigem=S.origem;
 localStorage.setItem("comunidade-legado",JSON.stringify(l))}catch(e){}
 document.body.classList.remove("onIntro");
-log("Primeira assembleia: VOCÊ é representante da comunidade do Morro da Paz.");
+log("Eleição vencida contra Dona Lurdes"+(S.flags.eleicao?" por "+S.flags.eleicao.voce+" a "+S.flags.eleicao.lurdes:"")+": VOCÊ é representante da comunidade do Morro da Paz.");
 save();showAct(1)}
 
 function showAct(act){brushWipe();saveCheckpoint(act);save();
@@ -4209,7 +4313,7 @@ draw();
 /* o motivo fecha a run: esperançoso se a comunidade ficou de pé */
 if(typeof playMotivoAgora==="function")
 setTimeout(()=>playMotivoAgora(!!end.derrota||S.com<=0||(S.milOn&&S.mil>=70)),650);
-const epiImg={"Dona Neide":"neide","Jaque":"jaque","Celo":"celo","Seu Antônio":"antonio","Severino, o Biu Gambiarra":"severino","Kaique":"kaique","Tenente Marina":"marina","Renan":"renan"};
+const epiImg={"Dona Neide":"neide","Jaque":"jaque","Celo":"celo","Seu Antônio":"antonio","Severino, o Biu Gambiarra":"severino","Dona Lurdes":"lurdes","Kaique":"kaique","Tenente Marina":"marina","Renan":"renan"};
 const epiHTML=([n,t])=>{const k=epiImg[n];const img=k?'<img src="'+CHAR[k].img+'" alt="'+CHAR[k].alt+'" style="--pc:'+CHAR[k].c+';object-position:'+CHAR[k].pos+'">':'<img src=ASSETS.ab035d9b7e8 alt="O Morro da Paz" style="--pc:#9a7fd0">';
 return '<div class="epi">'+img+"<div><h3>"+n+"</h3><p>"+t+"</p></div></div>"};
 const eps=((end.vozes||[]).concat(epilogues())).map(epiHTML).join("");
@@ -4460,6 +4564,8 @@ quadra:{title:"Linha da quadra",txt:"Pintando a linha com a molecada olhando: tr
 laje:{title:"Rádio da laje",txt:"Sintoniza a rádio da comunidade: gira o dial e para na faixa verde, sem chiado.",btn:"Sintoniza! 📻"},
 associacao:{title:"Carimbo, carimbo!"},mercadinho:{title:"A cesta da Neide"},horta:{title:"A cesta da horta"},
 viela:{title:"Olho na viela"},encostaAlta:{title:"Lendo o morro"},ponto:{title:"Olho no ponto"}};
+const MINI_ART={mutirao:ASSETS.a0a936fe74e,cultura:ASSETS.a70dad7c6c1,papelada:ASSETS.a00348724c9,cuidar:ASSETS.aa919bce0fe,esperto:ASSETS.ab035d9b7e8};
+const MINI_ART_PLACE={oficina:ASSETS.a5f41921513,horta:ASSETS.aab38d9dc8d,mercadinho:ASSETS.aa919bce0fe,becoBaile:ASSETS.a70dad7c6c1,associacao:ASSETS.a00348724c9};
 function miniGradeTxt(g,placeId){
 const nome=PLACES[placeId].n;
 if(g==="top")return"🏆 Capricho — "+nome+": trabalho de mestre, a rua viu e aprovou.";
@@ -4477,20 +4583,25 @@ ov.hidden=true;ov.innerHTML="";miniCleanup=null;done(g)};
 miniCleanup=()=>close(null);
 const gradeOf=score=>score>=.8?"top":score>=.45?"ok":"miss";
 const verdict=(score,frase)=>{if(finished)return;const g=gradeOf(score);
-ov.innerHTML='<section class="miniSheet"><span class="miniKick">Mão na massa · '+PLACES[placeId].n+'</span>'+
+ov.innerHTML='<section class="miniSheet">'+artHTML("game")+'<span class="miniKick">Mão na massa · '+PLACES[placeId].n+'</span>'+
 '<div class="miniVerdict"><span class="miniStamp '+g+'">'+(g==="top"?"CAPRICHO!":g==="ok"?"FEITO!":"ESCORREGOU…")+'</span>'+
 '<p class="miniTxt" style="margin-top:12px">'+frase+'</p></div>'+
 '<button class="miniBig" id="miniDone">Seguir o rolê ▸</button></section>';
 $("miniDone").onclick=()=>close(g);$("miniDone").focus({preventScroll:true});
 if(typeof transFX==="function"&&g==="top")transFX("spray",{cor:"#ffd45e",tag:"capricho!"})};
-const head='<section class="miniSheet"><span class="miniKick">Mão na massa · '+PLACES[placeId].n+' · '+ACT_N[act]+'</span>'+
+const art=MINI_ART_PLACE[placeId]||MINI_ART[act]||ASSETS.ab035d9b7e8;
+const artHTML=cls=>'<div class="miniArt '+cls+'"><img src="'+art+'" alt="Pintura a óleo do trabalho: '+def.title+'"></div>';
+const fxHTML='<div class="miniFx" aria-hidden="true">'+[8,22,38,55,70,84,93].map((x,i)=>'<i style="left:'+x+'%;animation-delay:'+(-i*.53)+'s"></i>').join("")+"</div>";
+const burst=()=>{const st=ov.querySelector(".miniStage");if(!st||slow)return;st.classList.remove("burst");void st.offsetWidth;st.classList.add("burst")};
+const head='<section class="miniSheet">'+artHTML("game")+'<span class="miniKick">Mão na massa · '+PLACES[placeId].n+' · '+ACT_N[act]+'</span>'+
 '<h3>'+def.title+'</h3><p class="miniTxt">'+def.txt+'</p>';
 const skip='<button class="miniSkip" id="miniSkip">Deixar pra lá (sem bônus)</button></section>';
+const startGame=()=>{
 if(def.kind==="tempo"){
 const rounds=def.rounds;let round=0,score=0,pos=0,dir=1,last=performance.now(),zoneC=50;
 const newZone=()=>{zoneC=18+Math.random()*64};
 newZone();
-ov.innerHTML=head+'<div class="miniStage"><div class="miniBar"><div class="miniZone" id="miniZone"></div><div class="miniZone perfeito" id="miniZoneTop"></div><div class="miniNeedle" id="miniNeedle"></div></div>'+
+ov.innerHTML=head+'<div class="miniStage" style="--mini-art:url('+art+')">'+fxHTML+'<div class="miniBar"><div class="miniZone" id="miniZone"></div><div class="miniZone perfeito" id="miniZoneTop"></div><div class="miniNeedle" id="miniNeedle"></div></div>'+
 '<div class="miniPips" id="miniPips">'+'<i></i>'.repeat(rounds)+'</div></div>'+
 '<button class="miniBig" id="miniHit">'+def.btn+'</button>'+skip;
 const paintZone=()=>{const z=$("miniZone"),zt=$("miniZoneTop");if(!z)return;
@@ -4503,7 +4614,7 @@ if(pos>=100){pos=100;dir=-1}if(pos<=0){pos=0;dir=1}
 const n=$("miniNeedle");if(n)n.style.left=pos+"%";
 raf=requestAnimationFrame(tick)};
 raf=requestAnimationFrame(tick);
-$("miniHit").onclick=()=>{if(finished||round>=rounds)return;
+$("miniHit").onclick=()=>{if(finished||round>=rounds)return;burst();
 const d=Math.abs(pos-zoneC);
 const pts=d<=3.5?1:d<=def.zone/2?.72:d<=def.zone?.34:0;
 score+=pts;
@@ -4516,13 +4627,13 @@ else{newZone();paintZone()}};
 $("miniHit").focus({preventScroll:true});
 }else if(def.kind==="carimbo"){
 const secs=slow?def.secs+3:def.secs;let taps=0,left=secs*10;
-ov.innerHTML=head+'<div class="miniStage"><div class="miniMeter"><i id="miniFill"></i></div>'+
+ov.innerHTML=head+'<div class="miniStage" style="--mini-art:url('+art+')">'+fxHTML+'<div class="miniMeter"><i id="miniFill"></i></div>'+
 '<div class="miniClock" id="miniClock">'+secs.toFixed(1)+'s · 0 carimbos</div></div>'+
 '<button class="miniBig" id="miniHit">'+def.btn+'</button>'+skip;
 const meta=slow?16:22;
 timer=setInterval(()=>{left--;const c=$("miniClock");if(c)c.textContent=Math.max(0,left/10).toFixed(1)+"s · "+taps+" carimbos";
 if(left<=0){clearInterval(timer);verdict(Math.min(1,taps/meta),miniGradeTxt(gradeOf(Math.min(1,taps/meta)),placeId)+" Foram "+taps+" carimbos.")}},100);
-$("miniHit").onclick=()=>{if(finished||left<=0)return;taps++;
+$("miniHit").onclick=()=>{if(finished||left<=0)return;burst();taps++;
 const f=$("miniFill");if(f)f.style.width=Math.min(100,taps/meta*100)+"%";
 const c=$("miniClock");if(c)c.textContent=Math.max(0,left/10).toFixed(1)+"s · "+taps+" carimbos"};
 $("miniHit").focus({preventScroll:true});
@@ -4530,7 +4641,7 @@ $("miniHit").focus({preventScroll:true});
 const itens=[["🍞 Pão","#ffd45e"],["🥛 Leite","#bfe8ff"],["🍌 Banana","#ffe97a"],["🧀 Queijo","#ffb35e"]];
 const seqLen=slow?3:4,seq=Array.from({length:seqLen},()=>Math.floor(Math.random()*4));
 let step=0,erros=0,mostrando=true;
-ov.innerHTML=head+'<div class="miniStage"><div class="miniPads">'+itens.map((it,i)=>'<button class="miniPad" data-pad="'+i+'" style="background:'+it[1]+'">'+it[0]+'</button>').join("")+'</div>'+
+ov.innerHTML=head+'<div class="miniStage" style="--mini-art:url('+art+')">'+fxHTML+'<div class="miniPads">'+itens.map((it,i)=>'<button class="miniPad" data-pad="'+i+'" style="background:'+it[1]+'">'+it[0]+'</button>').join("")+'</div>'+
 '<div class="miniSeq" id="miniSeq">'+'<i></i>'.repeat(seqLen)+'</div>'+
 '<div class="miniClock" id="miniClock">Olha a ordem…</div></div>'+skip;
 const pads=[...ov.querySelectorAll("[data-pad]")];
@@ -4540,13 +4651,40 @@ setTimeout(()=>{if(finished)return;mostrando=false;
 const c=$("miniClock");if(c)c.textContent="Agora repete a cesta!"},650+seqLen*620);
 pads.forEach(b=>b.onclick=()=>{if(finished||mostrando)return;
 const i=+b.dataset.pad;flash(i,220);
-if(i===seq[step]){const dot=$("miniSeq").children[step];if(dot)dot.className="ok";step++;
+if(i===seq[step]){burst();const dot=$("miniSeq").children[step];if(dot)dot.className="ok";step++;
 if(step>=seqLen){const score=Math.max(0,1-erros*.34);
 timer=setTimeout(()=>verdict(score,miniGradeTxt(gradeOf(score),placeId)),380)}}
 else{erros++;const c=$("miniClock");if(c)c.textContent="Opa, esse não era o próximo… tenta de novo"}});
 }
 ov.hidden=false;
 const sk=$("miniSkip");if(sk)sk.onclick=()=>close(null);
+};
+/* tela de explicação no mesmo capricho: o que fazer, como tocar,
+   o que rende — Começar ou Pular (resultado normal, sem bônus) */
+const fxTxt=fx=>{const nomes={com:"Comunidade",cash:"Trocados",est:"Estado",pol:"Polícia",tra:"Tráfico"};
+const partes=Object.keys(fx||{}).map(k=>(fx[k]>0?"+":"−")+Math.abs(fx[k])+" "+(nomes[k]||k));
+return partes.length?partes.join(" · "):"moral com a rua"};
+const como=def.kind==="tempo"?"Toque no botão grande quando a agulha passar pela faixa verde. O centro dourado é capricho. São "+def.rounds+" rodadas — a agulha acelera."
+:def.kind==="carimbo"?"Toque no botão o mais rápido que conseguir antes do relógio zerar ("+(slow?def.secs+3:def.secs)+" segundos). Cada toque é um carimbo na papelada."
+:"Memorize a ordem em que os itens da cesta acendem e repita tocando neles na mesma ordem. Errar não apaga o que você já acertou.";
+const rende="Capricho: "+fxTxt(def.bonus.top)+" · Feito: "+fxTxt(def.bonus.ok)+(def.bonus.miss&&Object.keys(def.bonus.miss).length?" · Escorregou: "+fxTxt(def.bonus.miss):" · Escorregou: sem bônus, sem punição pesada")+".";
+let explicados={};try{explicados=JSON.parse(localStorage.getItem("comunidade-mini-explicado")||"{}")}catch(e){}
+if(explicados[act]){startGame();return}
+let naoMostrar=false;
+ov.innerHTML='<section class="miniSheet">'+artHTML("")+'<span class="miniKick">Mão na massa · '+PLACES[placeId].n+' · '+ACT_N[act]+'</span>'+
+'<h3>'+def.title+'</h3><p class="miniTxt">'+def.txt+'</p>'+
+'<div class="miniHow"><div class="miniHowItem"><b>Como tocar</b><span>'+como+'</span></div>'+
+'<div class="miniHowItem"><b>O que rende</b><span>'+rende+'</span></div>'+
+'<div class="miniHowItem"><b>Pular</b><span>Resultado normal do trabalho, sem bônus e sem punição. A história segue igual.</span></div></div>'+
+'<div class="miniActions"><button class="miniBig" id="miniStart">Começar ▸</button>'+
+'<button class="miniSkipBtn" id="miniSkipExplain">Pular</button></div>'+
+'<button class="miniNoShow" id="miniNoShow" aria-pressed="false">Não mostrar de novo neste trabalho</button></section>';
+ov.hidden=false;
+$("miniStart").onclick=()=>{if(naoMostrar){explicados[act]=1;try{localStorage.setItem("comunidade-mini-explicado",JSON.stringify(explicados))}catch(e){}}startGame()};
+$("miniSkipExplain").onclick=()=>close(null);
+$("miniNoShow").onclick=e=>{naoMostrar=!naoMostrar;e.currentTarget.setAttribute("aria-pressed",naoMostrar);
+e.currentTarget.textContent=naoMostrar?"✓ Não mostrar de novo neste trabalho":"Não mostrar de novo neste trabalho"};
+$("miniStart").focus({preventScroll:true});
 }
 
 /* ===== CHECKPOINT DE CAPÍTULO (reiniciar da pausa) ===== */
