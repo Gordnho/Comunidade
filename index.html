@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Comunidade — roguelike de bolso</title>
+<title>Comunidade — temporada narrativa</title>
 <link rel="preload" as="image" href=ASSETS.a6f997b5580>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rubik+Spray+Paint&family=Archivo+Narrow:wght@600;700&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -347,6 +347,20 @@ body[data-tema="cordel"] .scene img.bg,body[data-tema="cordel"] .titleScreen>img
 #inkDrip i{position:absolute;top:0;width:14px;border-radius:0 0 9px 9px;background:linear-gradient(180deg,#1c0f30,#4a2a7a);animation:drip 1.6s cubic-bezier(.5,0,.8,1) both}
 @keyframes inkIn{from{opacity:0}25%{opacity:1}100%{opacity:0}}
 @keyframes drip{from{height:0}60%{height:72%}100%{height:88%;opacity:.25}}
+.epQuem{font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.epClimax{background:rgba(36,26,18,.88);color:var(--paper);padding:11px 14px;transform:rotate(-.4deg)}
+.epTermoLabel{font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem;margin-bottom:2px}
+.caminho{display:grid;gap:9px;margin:14px 0}
+.caminhoItem{background:rgba(255,255,255,.5);border-left:5px solid var(--com);padding:10px 13px;box-shadow:3px 4px 0 rgba(0,0,0,.22)}
+.caminhoItem b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.02rem;line-height:1.15}
+.caminhoItem span{display:block;margin-top:3px;font-family:Georgia,serif;line-height:1.4}
+.caminhoItem .lembra{display:block;margin-top:6px;font-family:"Archivo Narrow",sans-serif;font-weight:700;letter-spacing:.03em;text-transform:uppercase;font-size:.72rem;color:#a81f10}
+.sheet .caminhoItem{background:rgba(255,255,255,.45)}
+.epLine .epMeta{display:block;margin-top:5px;font-family:"Archivo Narrow",sans-serif;font-weight:700;opacity:.75}
+.epStatus{display:inline-block;margin-top:8px;font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.78rem;background:var(--ink);color:var(--paper);padding:5px 11px;border-radius:999px}
+.epStatus.locked{background:transparent;color:var(--ink);border:2px dashed rgba(36,26,18,.5)}
+.epFim .epMenu{position:static}.end .bigBtn{position:static}
+.epReplay{display:block;margin-top:9px;min-height:48px;padding:11px 16px;font-weight:700;background:linear-gradient(155deg,#ffc93e,#e8890c);box-shadow:3px 4px 0 rgba(0,0,0,.4);border:2px solid rgba(36,26,18,.5)}
 .sprayTag{font-family:"Rubik Spray Paint","Archivo Black",sans-serif;font-size:clamp(1.1rem,5vw,1.6rem);color:#a81f10;transform:rotate(-2deg);display:inline-block;text-shadow:2px 2px 0 rgba(245,179,1,.75)}
 .card{animation:lambe .5s cubic-bezier(.2,1.35,.4,1) both}
 @keyframes lambe{from{opacity:0;transform:translateY(52px) rotate(3deg) skewX(-2deg)}60%{transform:translateY(-4px) rotate(-.6deg)}to{opacity:1;transform:none}}
@@ -1791,9 +1805,9 @@ text-shadow:4px 4px 0 rgba(10,6,16,.8);min-height:1.2em}
 <nav class="menu" aria-label="Menu de pausa">
 <button class="primary" id="pauseResume"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg></span><span class="mt">Continuar<small>Voltar pra decisão · Esc</small></span><span class="pixo" aria-hidden="true">volta</span></button>
 <button class="m-opcoes" id="pauseSound"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6l-5 4H4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg></span><span class="mt">Som: ligado<small>Trilha adaptativa · M</small></span><span class="pixo" aria-hidden="true">som</span></button>
-<button class="m-capitulos" id="pauseRestart"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></span><span class="mt">Reiniciar capítulo<small id="pauseRestartSub">Volta ao começo do capítulo</small></span><span class="pixo" aria-hidden="true">de novo</span></button>
-<button class="m-personagens" id="pauseQuitRun"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span><span class="mt">Sair da partida<small>Abandona esta run · o legado fica</small></span><span class="pixo" aria-hidden="true">sai</span></button>
-<button class="m-creditos" id="pauseMenu"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6.5 9.5V20h11V9.5"/></svg></span><span class="mt">Menu principal<small>A run fica salva pra continuar</small></span><span class="pixo" aria-hidden="true">casa</span></button>
+<button class="m-capitulos" id="pauseRestart"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></span><span class="mt">Reiniciar episódio<small id="pauseRestartSub">Volta ao começo do episódio</small></span><span class="pixo" aria-hidden="true">de novo</span></button>
+<button class="m-personagens" id="pauseQuitRun"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span><span class="mt">Sair da temporada<small>Abandona esta temporada · episódios e finais ficam</small></span><span class="pixo" aria-hidden="true">sai</span></button>
+<button class="m-creditos" id="pauseMenu"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6.5 9.5V20h11V9.5"/></svg></span><span class="mt">Menu principal<small>O episódio fica salvo pra continuar</small></span><span class="pixo" aria-hidden="true">casa</span></button>
 </nav>
 <p class="pauseWhere" id="pauseWhere"></p><p class="pauseKeys">Teclas: <b>1 · 2 · 3</b> escolhem e andam no rolê &nbsp; <b>Enter / setas</b> avançam o card &nbsp; <b>Esc</b> pausa &nbsp; <b>M</b> som</p>
 </div></div>
@@ -1811,7 +1825,7 @@ text-shadow:4px 4px 0 rgba(10,6,16,.8);min-height:1.2em}
 </div>
 <script>
 "use strict";
-/* ================= COMUNIDADE — roguelike de bolso =================
+/* ================= COMUNIDADE — jogo narrativo episódico (temporada de 5 episódios) =================
    Run em capítulos de decisões cronometradas, sem teto anunciado: novos capítulos entram na lista CHAPTER_END. Medidores = influência de cada força.
    Comunidade alta é força; Estado/Tráfico/Polícia altos são pressão.
    A milícia nasce oculta: só emerge se Polícia + Tráfico + Estado
@@ -2131,15 +2145,15 @@ const CARDS=[
 {l:"Testar uma vez, sem compromisso",fx:{pol:-2,est:3},b:{marina:5},res:"Ela entende o recado. “Confiança se constrói. Eu volto.”"},
 {l:"“Papel de polícia aqui só serve pra marcar gente.”",fx:{com:3,pol:5},b:{marina:-10},res:"Ela sai em silêncio. Quem comemora é o Rangel, no quartel."}]},
 /* ===== JULGAMENTOS ALTERNATIVOS DO CAPÍTULO 1 ===== */
-{id:"climaxD",climax:"D",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"A merenda que faltava",text:"Descobriram: Dona Cida, merendeira voluntária há dez anos, desviava parte da merenda do projeto e vendia no bairro vizinho. Criança com prato menor, quadra lotada — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
+{id:"climaxD",climax:"D",who:"kaique",kind:"ameaca",timer:7,teach:"O Episódio 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"A merenda que faltava",text:"Descobriram: Dona Cida, merendeira voluntária há dez anos, desviava parte da merenda do projeto e vendia no bairro vizinho. Criança com prato menor, quadra lotada — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
 {l:"Expulsar Dona Cida da comunidade e expor o nome no mural",fx:{com:2,tra:6,pol:2},b:{kaique:-6,neide:3,antonio:-6},k:-10,echo:["ecoJusticaExemplar",5],res:"Cida sai com uma sacola e dez anos de serviço virando vergonha. Parte da rua aplaude; outra parte baixa a cabeça. Kaique murmura: “Então é assim que resolve?”"},
 {l:"Devolver o valor, cozinhar de graça por meses e pedir perdão em público",fx:{com:6,cash:-4,tra:-3},b:{kaique:10,jaque:5,neide:-3},k:12,echo:["ecoJusticaRestaurativa",5],res:"Cida encara a quadra, pede perdão chorando e volta pra cozinha sem salário e sem esconderijo. Quem queria castigo reclama de moleza. Kaique ajuda a servir — reparação também se aprende."},
 {l:"Entregar Dona Cida à polícia, com a Marina conduzindo",fx:{est:6,pol:5,com:-4},b:{kaique:-4,marina:5,antonio:-5},k:-5,echo:["ecoJusticaPolicia",5],res:"Marina conduz sem humilhação, mas Rangel faz questão de algemar na frente das crianças. A rua se divide. Kaique assiste calado."}]},
-{id:"climaxE",climax:"E",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"A taxa falsa da água",text:"Era o Seu Naldo, zelador da caixa d'água: cobrava uma “taxa de manutenção” que nunca existiu e embolsava moeda a moeda de quem já paga caro por água. A quadra lotou — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
+{id:"climaxE",climax:"E",who:"kaique",kind:"ameaca",timer:7,teach:"O Episódio 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"A taxa falsa da água",text:"Era o Seu Naldo, zelador da caixa d'água: cobrava uma “taxa de manutenção” que nunca existiu e embolsava moeda a moeda de quem já paga caro por água. A quadra lotou — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
 {l:"Expulsar Seu Naldo da comunidade e expor o nome no mural",fx:{com:2,tra:6,pol:2},b:{kaique:-6,neide:4,antonio:-5},k:-10,echo:["ecoJusticaExemplar",5],res:"Naldo sai com uma mala e a família chorando na porta. Parte da rua aplaude; outra parte baixa a cabeça. Kaique murmura: “Então é assim que resolve?” Da esquina, Renan aprova a lógica."},
 {l:"Devolver cada moeda, cuidar da caixa de graça e pedir perdão em público",fx:{com:6,cash:-4,tra:-3},b:{kaique:10,jaque:5,neide:-3},k:12,echo:["ecoJusticaRestaurativa",5],res:"Naldo encara a quadra, pede perdão e passa meses abrindo a caixa sem cobrar de ninguém. Quem queria castigo reclama de moleza. Kaique ajuda na fila do balde — reparação também se aprende."},
 {l:"Entregar Seu Naldo à polícia, com a Marina conduzindo",fx:{est:6,pol:5,com:-4},b:{kaique:-4,marina:5,antonio:-4},k:-5,echo:["ecoJusticaPolicia",5],res:"Marina conduz sem humilhação, mas Rangel faz questão de algemar na frente de todo mundo. A rua se divide: metade aliviada, metade com medo do precedente. Kaique assiste calado."}]},
-{id:"climaxF",climax:"F",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"A bolsa dos alunos",text:"Bruno, monitor do curso da associação, falsificava a lista de presença e ficava com a bolsa-auxílio dos alunos — inclusive a de quem quase desistiu por falta de condução. A quadra lotou — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
+{id:"climaxF",climax:"F",who:"kaique",kind:"ameaca",timer:7,teach:"O Episódio 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"A bolsa dos alunos",text:"Bruno, monitor do curso da associação, falsificava a lista de presença e ficava com a bolsa-auxílio dos alunos — inclusive a de quem quase desistiu por falta de condução. A quadra lotou — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
 {l:"Expulsar Bruno da comunidade e expor o nome no mural",fx:{com:2,tra:6,pol:2},b:{kaique:-6,neide:4,antonio:-5},k:-10,echo:["ecoJusticaExemplar",5],res:"Bruno sai com uma mochila e a mãe chorando na porta. Parte da rua aplaude; outra parte baixa a cabeça. Kaique murmura: “Então é assim que resolve?” Da esquina, Renan aprova a lógica."},
 {l:"Devolver as bolsas, dar aula de graça e pedir perdão em público",fx:{com:6,cash:-4,tra:-3},b:{kaique:11,jaque:5,neide:-3},k:13,echo:["ecoJusticaRestaurativa",5],res:"Bruno encara a quadra, pede perdão e vira monitor voluntário vigiado pela rua inteira. Quem queria castigo reclama de moleza. Kaique volta pra aula — reparação também se aprende."},
 {l:"Entregar Bruno à polícia, com a Marina conduzindo",fx:{est:6,pol:5,com:-4},b:{kaique:-4,marina:5,antonio:-4},k:-5,echo:["ecoJusticaPolicia",5],res:"Marina conduz sem humilhação, mas Rangel faz questão de algemar na frente dos alunos. A rua se divide: metade aliviada, metade com medo do precedente. Kaique assiste calado."}]},
@@ -2418,15 +2432,15 @@ const CARDS=[
 {l:"Reconstruir rápido, do mesmo jeito",fx:{com:4,cash:-5},res:"Telha de volta, risco de volta. Pressa também mora aqui."},
 {l:"Esperar a verba do Estado pra tudo",fx:{est:8,com:-4},res:"Verba demora, lama não. A rua espera de bota."}]},
 /* ===== CLÍMAX DO CAPÍTULO 1: o julgamento (varia a cada run) ===== */
-{id:"climaxA",climax:"A",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"O julgamento na quadra",text:"Descobriram: Jorge, funcionário da associação, desviava cestas e botijões das doações e revendia no asfalto. A quadra lotou, a assembleia pede punição — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
+{id:"climaxA",climax:"A",who:"kaique",kind:"ameaca",timer:7,teach:"O Episódio 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"O julgamento na quadra",text:"Descobriram: Jorge, funcionário da associação, desviava cestas e botijões das doações e revendia no asfalto. A quadra lotou, a assembleia pede punição — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
 {l:"Expulsar Jorge da comunidade e expor o nome no mural",fx:{com:2,tra:6,pol:2},b:{kaique:-6,neide:4,antonio:-5},k:-10,echo:["ecoJusticaExemplar",5],res:"Jorge sai com uma mala e a família chorando na porta. Parte da rua aplaude; outra parte baixa a cabeça. Kaique murmura: “Então é assim que resolve?” Da esquina, Renan aprova a lógica."},
 {l:"Devolver tudo, trabalhar no mutirão e pedir perdão em público",fx:{com:6,cash:-4,tra:-3},b:{kaique:10,jaque:5,neide:-3},k:12,echo:["ecoJusticaRestaurativa",5],res:"Jorge devolve o que restou, encara a quadra e pede perdão com a voz falhando. Quem queria castigo reclama de moleza. Kaique ajuda a carregar as cestas de volta — reparação também se aprende."},
 {l:"Entregar Jorge à polícia, com a Marina conduzindo",fx:{est:6,pol:5,com:-4},b:{kaique:-4,marina:5,antonio:-4},k:-5,echo:["ecoJusticaPolicia",5],res:"Marina conduz sem humilhação, mas Rangel faz questão de algemar na frente de todo mundo. A rua se divide: metade aliviada, metade com medo do precedente. Kaique assiste calado."}]},
-{id:"climaxB",climax:"B",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"O gás que sumia",text:"Era o Edson, entregador da rua: botijão subsidiado para família sem fogão virava revenda no bairro vizinho. Mãe cozinhando no álcool, assembleia fervendo — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
+{id:"climaxB",climax:"B",who:"kaique",kind:"ameaca",timer:7,teach:"O Episódio 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"O gás que sumia",text:"Era o Edson, entregador da rua: botijão subsidiado para família sem fogão virava revenda no bairro vizinho. Mãe cozinhando no álcool, assembleia fervendo — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
 {l:"Expulsar Edson da comunidade e expor o nome no mural",fx:{com:2,tra:6,pol:2},b:{kaique:-6,neide:4,antonio:-5},k:-10,echo:["ecoJusticaExemplar",5],res:"Edson sai empurrando a moto do gás, a mulher chorando na porta. Parte da rua aplaude; outra parte baixa a cabeça. Kaique murmura: “Então é assim que resolve?” Da esquina, Renan aprova a lógica."},
 {l:"Devolver o gás, entregar de graça por um mês e pedir perdão em público",fx:{com:6,cash:-4,tra:-3},b:{kaique:10,jaque:5,neide:-3},k:12,echo:["ecoJusticaRestaurativa",5],res:"Edson encara a quadra, pede perdão e passa o mês subindo botijão sem cobrar de quem ficou sem fogão. Quem queria castigo reclama de moleza. Kaique ajuda numa entrega — reparação também se aprende."},
 {l:"Entregar Edson à polícia, com a Marina conduzindo",fx:{est:6,pol:5,com:-4},b:{kaique:-4,marina:5,antonio:-4},k:-5,echo:["ecoJusticaPolicia",5],res:"Marina conduz sem humilhação, mas Rangel faz questão de algemar na frente de todo mundo. A rua se divide: metade aliviada, metade com medo do precedente. Kaique assiste calado."}]},
-{id:"climaxC",climax:"C",who:"kaique",kind:"ameaca",timer:7,teach:"O Capítulo 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"A vaquinha da escadaria",text:"Valdir, tesoureiro voluntário, desviou a vaquinha da obra da escadaria — moeda a moeda de quem tem pouco. A quadra lotou, a assembleia pede punição — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
+{id:"climaxC",climax:"C",who:"kaique",kind:"ameaca",timer:7,teach:"O Episódio 1 fecha aqui — e o Kaique está assistindo. Ele aprende com o que você fizer.",kinds:["Punição exemplar","Justiça restaurativa · custa tempo e confiança","Entregar à polícia"],title:"A vaquinha da escadaria",text:"Valdir, tesoureiro voluntário, desviou a vaquinha da obra da escadaria — moeda a moeda de quem tem pouco. A quadra lotou, a assembleia pede punição — e o Kaique, na primeira fila, não tira o olho de você. O que a comunidade faz com quem rouba a comunidade?",hesita:{res:"Você travou — e a assembleia decidiu sem você: expulsão aos gritos, sem defesa. Kaique viu a comunidade virar multidão. E viu você não segurar a quadra.",fx:{com:-4,tra:5},b:{kaique:-8},k:-10,echo:["ecoJusticaExemplar",5]},choices:[
 {l:"Expulsar Valdir da comunidade e expor o nome no mural",fx:{com:2,tra:6,pol:2},b:{kaique:-6,neide:4,antonio:-5},k:-10,echo:["ecoJusticaExemplar",5],res:"Valdir sai com uma mala e a família chorando na porta. Parte da rua aplaude; outra parte baixa a cabeça. Kaique murmura: “Então é assim que resolve?” Da esquina, Renan aprova a lógica."},
 {l:"Devolver cada centavo trabalhando na obra e pedir perdão em público",fx:{com:6,cash:-4,tra:-3},b:{kaique:10,jaque:5,neide:-3},k:12,echo:["ecoJusticaRestaurativa",5],res:"Valdir encara a quadra, pede perdão e vira servente da escadaria que ele mesmo atrasou. Quem queria castigo reclama de moleza. Kaique carrega balde junto — reparação também se aprende."},
 {l:"Entregar Valdir à polícia, com a Marina conduzindo",fx:{est:6,pol:5,com:-4},b:{kaique:-4,marina:5,antonio:-4},k:-5,echo:["ecoJusticaPolicia",5],res:"Marina conduz sem humilhação, mas Rangel faz questão de algemar na frente de todo mundo. A rua se divide: metade aliviada, metade com medo do precedente. Kaique assiste calado."}]},
@@ -2576,7 +2590,38 @@ const KNOWLEDGE_CARDS=[
 {id:"memBurnout",licao:"burnout",who:"jaque",kind:"cena",title:"Tu já viu esse filme: o fôlego",text:"Jaque te encontra cochilando sentado na associação e cruza os braços: “Da outra vez, o corpo cobrou tudo de uma vez. Escala de descanso, chefe. Liderança que desmaia não lidera.”",choices:[
 {l:"Escala de descanso e delegar de verdade",fx:{com:4},b:{jaque:8,neide:4},cansaco:-20,res:"Você dorme, a rua segura, e descobre que delegar também é mandar bem."},
 {l:"Pedir ajuda e dividir a semana com as lideranças",fx:{com:5},b:{jaque:6,antonio:4,severino:4},cansaco:-14,res:"Cada um segura uma ponta. O peso, dividido, vira só trabalho."},
-{l:"“Eu aguento. Sempre aguentei.”",fx:{com:-2},b:{jaque:-6},cansaco:8,res:"Jaque anota na prancheta sem dizer nada. Ela já sabe a data da cobrança."}]}];
+{l:"“Eu aguento. Sempre aguentei.”",fx:{com:-2},b:{jaque:-6},cansaco:8,res:"Jaque anota na prancheta sem dizer nada. Ela já sabe a data da cobrança."}]},
+/* ===== EPISÓDIO 2: O GATONET (clandestino barato × empresa oficial) ===== */
+{id:"gatonet1",who:"severino",kind:"cena",tags:["obra","voz"],title:"O fio que segura o morro",text:"Biu sobe no poste com a caixa vermelha e aponta a teia de fios: “Isso aqui é o gatonet, chefe. Internet de todo mundo por vinte conto, puxada no improviso. Cai quando chove, volta quando eu subo. A empresa oficial quer entrar — mas quer cobrar noventa e pedir documento que metade da rua não tem.” Na calçada, Kaique faz lição no celular emprestado, grudado no sinal do vizinho.",choices:[
+{l:"Defender o gatonet: internet barata é direito da rua",fx:{com:6,est:-3,tra:2},b:{severino:8,kaique:5},flag:["gatonetDefesa","clandestino"],echo:["gatonet2",2],res:"A rua aplaude. Biu desce do poste sorrindo: “Então segura essa teia comigo, chefe.” O sinal volta — e a empresa anota seu nome."},
+{l:"Ouvir a empresa, mas exigir preço e cadastro pra todos",fx:{est:5,com:2},b:{severino:-2,kaique:3},flag:["gatonetDefesa","negociar"],echo:["gatonet2",2],res:"Você pede proposta por escrito, com preço social e sem exigir o que a rua não tem. O técnico da empresa pisca: ninguém tinha pedido isso antes."},
+{l:"“Isso é problema de cada um. Não vou me meter.”",fx:{com:-5},b:{severino:-6,kaique:-5},flag:["gatonetDefesa","omissao"],echo:["gatonet2",2],res:"Biu guarda a chave de fenda devagar. À noite, o sinal cai na hora da lição do Kaique — e a rua lembra quem se omitiu."}]},
+{id:"gatonet2",kind:"pressao",tags:["papelada","voz"],title:"A proposta da empresa",text:"A empresa volta com papel timbrado: fibra ótica, instalação grátis no primeiro mês — e depois R$ 89,90, com CPF, comprovante de residência e corte em 15 dias de atraso. Do outro lado, o rapaz do gatonet cobra vinte, aceita fiado e conserta no mesmo dia. Dona Lurdes resume da janela: “Um é barato e ilegal, meu bem. O outro é legal e impossível. Escolhe aí.”",choices:[
+{l:"Negociar tarifa social e cadastro simplificado",fx:{est:4,com:4,cash:-4},b:{lurdes:5,jaque:3},flag:["gatonetMesa","tarifa"],res:"Três reuniões depois, a empresa aceita testar tarifa social num trecho do morro. Vitória parcial — e a rua inteira assistindo se funciona."},
+{l:"Regularizar o gatonet como cooperativa da comunidade",fx:{com:7,est:-2,cash:-6},b:{severino:10,antonio:4},flag:["gatonetMesa","cooperativa"],res:"Biu vira técnico oficial da cooperativa, com crachá e tudo. O fio continua torto, mas agora tem dono, nota e assembleia."},
+{l:"Deixar a empresa entrar e cada um se virar",fx:{est:7,com:-6},b:{lurdes:-7,kaique:-4},flag:["gatonetMesa","empresa"],res:"A fibra sobe o morro em uma semana. Metade das casas fica de fora olhando a luzinha verde do roteador do vizinho."}]},
+{id:"gatonetFinal",who:"kaique",kind:"ameaca",timer:8,teach:"Escolha impossível do episódio: não dá pra salvar o preço, a lei e todo mundo ao mesmo tempo. Alguém vai lembrar disso.",title:"O dia do corte",text:"A fiscalização marca o dia: vão cortar o gatonet na sexta, com escolta. A empresa oferece ligar quem assinar na hora — quem não assinar, fica sem internet, inclusive o Kaique em semana de prova e a Jaque, que marca vacina pelo celular. Renan manda recado: “Foguete, se quiser, meu povo segura o poste. Mas aí o fio passa a ser nosso.” Todo mundo olhando pra você.",hesita:{res:"Você travou — e a sexta chegou. Cortaram o fio com a rua assistindo, Kaique sem sinal na véspera da prova. Lurdes resumiu: “Quem não escolhe, meu bem, é escolhido.”",fx:{com:-7,est:4},b:{kaique:-9,lurdes:-6},k:-8,flag:["gatonet","cortado"],echo:["ecoGatonet",5]},choices:[
+{l:"Mutirão pra assinar todo mundo na tarifa social, custe o que custar",fx:{com:5,est:5,cash:-10},b:{kaique:9,jaque:6,severino:-4},k:8,flag:["gatonet","oficial"],echo:["ecoGatonet",5],res:"Você passa a noite cadastrando vizinho por vizinho, emprestando documento, pagando a primeira mensalidade de quem não tinha. Na sexta, o fio velho cai — mas quase todo mundo já tem sinal novo. Quase. Quem ficou de fora, ficou olhando."},
+{l:"Esconder a rede: gatonet vira cooperativa e enfrenta o corte",fx:{com:7,est:-6,tra:3},b:{severino:11,kaique:6,lurdes:5},k:6,flag:["gatonet","cooperativa"],echo:["ecoGatonet",5],res:"Biu reroteia a teia pelos fundos, a cooperativa apresenta papel e a fiscalização recua pra “estudar o caso”. O sinal fica, o preço fica — e o Estado marca seu nome na lista dos difíceis."},
+{l:"Aceitar a proteção do Renan: o fio fica, com dono novo",fx:{com:3,tra:9,pol:3},b:{kaique:-6,renan:8},k:-10,flag:["gatonet","movimento"],echo:["ecoGatonet",5],res:"Ninguém corta nada na sexta. O sinal continua barato, o Kaique faz a prova — e agora cada casa conectada deve um favor que não aparece na fatura. Renan sorri: “A gente resolve, Foguete.”"}]},
+{id:"ecoGatonet",who:"lurdes",kind:"eco",title:"Eco: o sinal que ficou",text:"Dona Lurdes te chama da janela com o celular na mão — e, pela primeira vez, o sinal dela não caiu a semana inteira. “Meu bem, internet aqui virou igual água: quando falta, todo mundo sabe de quem é a culpa. E quando tem, todo mundo sabe também.” A escolha do fio virou parte da sua reputação na rua.",choices:[
+{l:"Assumir a conta em público, sem fugir",fx:{com:5},b:{lurdes:8},res:"Você fala na assembleia o que decidiu e por quê. Parte discorda, mas ninguém pode dizer que você escondeu. Lurdes anota: “Transparência, meu bem. Anotado.”"},
+{l:"Cobrar de quem prometeu e não cumpriu",fx:{est:4,com:2},b:{lurdes:4},res:"Você volta na empresa, na fiscalização, em quem for preciso, com a lista de quem ficou sem sinal. Cobrança com nome e endereço anda mais rápido."},
+{l:"“Já passou. Bola pra frente.”",fx:{com:-4},b:{lurdes:-7},res:"Lurdes fecha a cortina de renda. A versão que corre o morro não é a sua — de novo."}]},
+/* ===== EPISÓDIO 4: MOVIMENTO × POLÍCIA ===== */
+{id:"conflito1",kind:"ameaca",timer:8,title:"A operação fecha o comércio",text:"Seis da manhã: viatura atravessada, helicóptero baixo, operação sem aviso. O mercadinho da Neide baixa a porta com a mercadoria perecendo dentro, o baile de sábado está ameaçado e o movimento manda recado pra ninguém sair de casa. Comércio fechado é finança da comunidade sangrando: fiado parado, cesta atrasada, aluguel vencendo. Marina liga: “Não fui eu que autorizei. Mas se a rua reagir, vira guerra — e quem paga é vocês.”",choices:[
+{l:"Mediar: rua calma, comércio reabre, Marina segura os dela",fx:{pol:-3,com:5,cash:-4},b:{marina:8,neide:6},flag:["conflito","mediacao"],res:"Você anda o beco inteiro pedindo calma, porta por porta. Ao meio-dia o mercadinho reabre. Neide conta o prejuízo em silêncio — e te entrega um café sem cobrar."},
+{l:"Fechar tudo e proteger a rua: ninguém na esquina hoje",fx:{com:3,cash:-9,tra:4},b:{neide:-3,celo:-5},flag:["conflito","fechou"],res:"A rua some, a operação passa, ninguém se machuca. Mas o caixa da comunidade sente: um dia de comércio fechado é uma semana de fiado apertado."},
+{l:"Chamar a imprensa e expor a operação",fx:{est:5,pol:6,com:4},b:{lurdes:7,marina:-5},flag:["conflito","imprensa"],res:"Câmera na entrada do morro muda o tom da operação na hora. A rua respira — e o batalhão anota seu nome em outra lista."}]},
+{id:"conflitoFinal",who:"marina",kind:"ameaca",timer:7,teach:"Escolha impossível do episódio: proteger a rua, o comércio ou a verdade — não dá pra proteger os três.",title:"A noite em que o morro prendeu a respiração",text:"O movimento anuncia que vai “responder” à operação no sábado do baile. Marina te procura fora de farda: “Se eu souber onde eles vão estar, eu evito o confronto. Mas a fonte vira alvo — e você sabe de quem eu estou falando.” Renan, do outro lado: “Foguete, só me diz se a polícia sobe sábado. Só isso. Pela nossa infância.” Neide, Biu e Lurdes esperam na associação: o comércio, o baile e a rua inteira dependem do que você fizer com essas duas conversas.",hesita:{res:"Você não disse nada pra ninguém — e o sábado chegou sozinho. Confronto na entrada do baile, comércio fechado por uma semana, Kaique trancado em casa ouvindo tiro de longe. Marina e Renan, cada um do seu lado, anotaram o mesmo: você travou.",fx:{com:-8,pol:6,tra:6,cash:-8},b:{marina:-8,renan:-8,kaique:-8},k:-10,flag:["conflitoFinal","omissao"],echo:["ecoConflito",4]},choices:[
+{l:"Passar a informação pra Marina e evitar o confronto",fx:{pol:-4,com:4,tra:7},b:{marina:10,renan:-12,neide:5},k:4,flag:["conflitoFinal","marina"],echo:["ecoConflito",4],res:"Sábado sem tiro: a polícia desvia, o baile acontece pequeno, o comércio vende. Renan não te chama de Foguete na semana seguinte. Nem na outra. A paz custou a amizade — e você sabe o preço exato."},
+{l:"Avisar o Renan e tirar a rua do caminho",fx:{tra:-3,com:3,pol:8},b:{renan:10,marina:-12,celo:4},k:-6,flag:["conflitoFinal","renan"],echo:["ecoConflito",4],res:"O movimento some antes da operação, ninguém se machuca, o baile rola. Marina descobre — porque sempre descobre — e a ponte com a polícia que dialoga racha. “Você escolheu um lado, representante.”"},
+{l:"Não entregar ninguém: cancelar o baile e fechar a rua por conta própria",fx:{com:-3,cash:-10,pol:-2,tra:-2},b:{celo:-9,neide:-5,kaique:5,marina:3,renan:3},k:6,flag:["conflitoFinal","rua"],echo:["ecoConflito",4],res:"Sem baile, sem comércio, sem confronto. A comunidade paga a conta em dinheiro e moral — mas ninguém foi entregue, ninguém morreu, e Kaique dormiu sem ouvir tiro. Às vezes, liderar é escolher qual prejuízo é seu."}]},
+{id:"ecoConflito",who:"severino",kind:"eco",title:"Eco: o Biu conserta o que sobrou",text:"Depois daquela noite, Biu passa a semana consertando porta amassada, fio cortado e gerador queimado, sem cobrar de ninguém. “Oxente, chefe… morro é igual instalação velha: se puxar forte dos dois lados, quem queima é o meio. E o meio somos nós.” Ele ri, mas o olho está cansado.",choices:[
+{l:"Pagar o Biu do caixa, mesmo apertado",fx:{cash:-6,com:6},b:{severino:10,neide:3},res:"Biu tenta recusar, você insiste. “Gambiarra com salário, chefe? Aí eu viro firma.” A rua vê quem cuida de quem cuida dela."},
+{l:"Mutirão pra reconstruir junto com ele",fx:{com:7,cash:-3},b:{severino:8,antonio:5,kaique:4},res:"Sábado de mutirão: porta, fio e gerador de volta, com Kaique segurando a escada. Reconstruir junto também é recado."},
+{l:"Deixar pra depois: o caixa não aguenta",fx:{com:-5},b:{severino:-6},res:"Biu assente e guarda a caixa vermelha. Na semana seguinte, ele conserta a casa de todo mundo — menos a da associação. Recado recebido."}]},
+];
 const CARD_BY_ID={};CARDS.forEach(c=>CARD_BY_ID[c.id]=c);
 KNOWLEDGE_CARDS.forEach(c=>CARD_BY_ID[c.id]=c);
 /* ===== BARALHO POR RUN (seed) =====
@@ -2606,7 +2651,7 @@ const ARC_BEATS=[
 {key:"marinaChance",pool:["marina3","marina3b"],at:[23,25]},
 {key:"rangelUltimato",pool:["rangel3","rangel3b"],at:[25,27]},
 {key:"jaqueUbs",pool:["ubs1"],at:[12,13]}];
-const RESERVED_IDS=new Set([].concat(CH1_OPEN,CLIMAX_POOL,["ubs1","ubs2","ubs3","ubs4","ubs5","ubs5b","ubsAdiada","ecoUbs"],
+const RESERVED_IDS=new Set([].concat(CH1_OPEN,CLIMAX_POOL,["ubs1","ubs2","ubs3","ubs4","ubs5","ubs5b","ubsAdiada","ecoUbs","gatonet1","gatonet2","gatonetFinal","ecoGatonet","conflito1","conflitoFinal","ecoConflito"],
 CH1_BEATS.flatMap(b=>b.pool),ARC_BEATS.flatMap(b=>b.pool)));
 const WHO_TAG={neide:"cuidado",jaque:"cuidado",celo:"cultura",antonio:"obra",severino:"obra",lurdes:"voz",kaique:"cultura"};
 /* RNG da run (mulberry32): mesma seed = mesma sequência; seed nova a cada
@@ -2662,7 +2707,7 @@ const RECIPES=[
 /* Capítulos: fim de cada capítulo em decisões. Pra ampliar o jogo, some um
    capítulo aqui (e os beats dele em STAGED/BOSS_AT/DRAFT_AFTER) — o HUD e as
    transições leem desta lista, sem teto anunciado pro jogador. */
-const CHAPTER_END=[9,21,30];
+const CHAPTER_END=[6,12,18,24,30]; /* 5 episódios × 6 decisões */
 /* Dificuldade roguelite: Capítulo 1 sempre gentil; o nível aperta depois dele. */
 const DIFF={
 morador:{n:"Morador",desc:"Sem pressa — o relógio perdoa e o cerco demora.",timer:1.5,fx:.8,cash:45,pop:380,echoDelay:2,ameacaW:.7,cerco:62,cercoHi:80,cansaco:1.5},
@@ -2675,13 +2720,13 @@ const PRESSAO=[null,
 {n:"Tráfico recrutando cedo",d:"A esquina puxa o Kaique com mais força e o tráfico cresce sozinho."},
 {n:"Estado cobrando papelada",d:"O Estado avança devagar e a burocracia come Trocados."},
 {n:"Vácuo mais curto",d:"A milícia precisa de menos conflito simultâneo para nascer."}];
-function diffCfg(){return DIFF[S&&S.dificuldade]||DIFF.lideranca}
+function diffCfg(){return{timer:1,fx:1,cash:30,pop:340,echoDelay:0,ameacaW:1,cerco:58,cercoHi:76,cansaco:2.4}} /* sem dificuldade roguelite: a dificuldade é o peso das escolhas */
 /* Capítulo 1 (decisões 1–8): onboarding diegético, um sistema por vez —
    card/arrastar, relacionamento, Estudo×Rua, meio-termo, baile, eco, firma,
    polícia de duas caras. Decisão 9: julgamento que fecha o capítulo. */
 /* posições de chefe sorteadas por run (janelas em newRun); arcos e
    Capítulo 1 vêm do plano da seed — nada de mesma sequência toda run */
-const DRAFT_AFTER=[6,16,22,26];
+const DRAFT_AFTER=[3,9,15,21]; /* obra narrativa: uma por episódio (Ep.5 fecha a temporada) */
 let S=null,memoriaProjPick=null;
 function newRun(semPressa,variant,teachOn,dificuldade,pressao,memoria,lugaresMeta,metaLegado){
 const dc=DIFF[dificuldade]||DIFF.lideranca;
@@ -2737,7 +2782,7 @@ const base=CARDS.filter(c=>!c.boss&&!c.climax&&!RESERVED_IDS.has(c.id)&&
 !c.id.startsWith("chegadaFamilia")&&!c.id.startsWith("despedidaFamilia")&&!c.id.startsWith("eco")&&
 !c.id.startsWith("milicia")&&!c.id.startsWith("kaiqueFinal"));
 const milPool=S.milOn?CARDS.filter(c=>c.id==="miliciaTaxa"||c.id==="miliciaRangel"):[] ;
-/* carta vista não volta nesta run; só repete se o baralho acabar */
+/* carta vista não volta nesta temporada; só repete se o baralho acabar */
 let pool=base.concat(milPool).filter(c=>!S.seen[c.id]&&(S.renanRevelado||c.who!=="renan"));
 if(!pool.length)pool=base.concat(milPool).filter(c=>S.renanRevelado||c.who!=="renan");
 let best=null,bw=-1;
@@ -2769,7 +2814,7 @@ if(!S.plan){S.seed=S.seed||((Date.now()^Math.floor(Math.random()*1e9))>>>0);S.rn
 if(nd>=30){return CARD_BY_ID[S.kaique>=65?"kaiqueFinalEstudo":S.kaique<=35?"kaiqueFinalRua":"kaiqueFinalMeio"]}
 /* fechamento do Capítulo 1: o julgamento sorteado desta run */
 if(nd===CHAPTER_END[0]&&!S.flags.justica)return CARD_BY_ID[S.plan.climax];
-/* Capítulo 1: espinha de aprendizado, caso e ordem sorteados pela seed */
+/* Episódio 1: espinha de aprendizado, caso e ordem sorteados pela seed */
 if(nd<CHAPTER_END[0]){const id=S.plan.ch1[nd-1];
 if(id&&!S.seen[id])return CARD_BY_ID[id];
 const beat=CH1_BEATS.find(b=>b.pool.includes(id));
@@ -2778,7 +2823,17 @@ if(alt.length)return CARD_BY_ID[pickOf(alt)]}
 /* o cara a cara com Renan tem hora marcada no Capítulo 2: antes disso
    ele é só nome, recado e rádio — nenhum chefe/eco fura a revelação */
 ensureDerrotaFields();
-if(nd>=11&&!S.renanRevelado&&!["renan1","renan1b","renan1c"].some(id=>S.seen[id])){
+/* espinha da temporada: cada episódio apresenta um personagem, desenvolve
+   o tema dele e fecha em escolha impossível — o resto é eco e rua */
+const script={8:"gatonet1",10:"gatonet2",12:"gatonetFinal",13:"ubs1",15:"ubs2",16:"ubs3",17:"ubs4",19:"conflito1",24:"conflitoFinal"};
+if(nd===18){const forte=(S.flags.ubsPontos||0)>=3&&S.com>=40;return CARD_BY_ID[S.flags.ubs?"ecoUbs":forte?"ubs5":"ubs5b"]}
+if(script[nd]&&!S.seen[script[nd]])return CARD_BY_ID[script[nd]];
+if(nd===20){const id=["biu2","biu3","biu4","biu1"].find(x=>!S.seen[x]);if(id)return CARD_BY_ID[id]}
+if(nd===21){const id=["lurdes2","lurdes3","lurdes1"].find(x=>!S.seen[x]);if(id)return CARD_BY_ID[id]}
+if(nd===25){const id=["kaique5","kaique4","kaique4b","kaique3"].find(x=>!S.seen[x]);if(id)return CARD_BY_ID[id]}
+if(nd===27){const id=["deslizamento","chuva","bossNat2"].find(x=>!S.seen[x]);if(id)return CARD_BY_ID[id]}
+if(nd===28){const id=["kaique6","kaique5","ecoRenanKaique"].find(x=>!S.seen[x]&&(!CARD_BY_ID[x]||CARD_BY_ID[x].who!=="renan"||S.renanRevelado));if(id)return CARD_BY_ID[id]}
+if(nd>=7&&!S.renanRevelado&&!["renan1","renan1b","renan1c"].some(id=>S.seen[id])){
 const pool=["renan1","renan1b","renan1c"].filter(id=>!S.seen[id]);
 return CARD_BY_ID[pool[Math.floor(rand()*pool.length)]]}
 /* sequência de chefe/milícia na fila não é interrompida por eco */
@@ -2795,7 +2850,7 @@ if(due){S.echoes=S.echoes.filter(e=>e!==due);
 if(due.id==="ubs5"&&!S.flags.ubs){const forte=(S.flags.ubsPontos||0)>=4&&S.com>=42&&S.est>=30;
 return CARD_BY_ID[forte?"ubs5":"ubs5b"]}
 if(!S.seen[due.id])return CARD_BY_ID[due.id];return nextCard()}
-const bossAt=(S.bossAt||[13,19,26]).filter(k=>nd>=k&&nd<=27&&!S.bossDone[k]).sort((a,b)=>a-b)[0];
+const bossAt=null; /* sem sequência de chefe: o clímax de cada episódio é escrito, não sorteado */
 if(bossAt){S.bossDone[bossAt]=1;const f=bossForce();
 const seq={tra:["bossTra1","bossTra2","bossTra3"],pol:["bossPol1","bossPol2","bossPol3"],est:["bossEst1","bossEst2","bossEst3"],nat:["bossNat1","bossNat2","bossNat3"]}[f];
 S.presage={tra:"Presságio: o tráfico está se movendo. Três decisões de ameaça vêm aí.",pol:"Presságio: o batalhão está se movendo. Três decisões de ameaça vêm aí.",est:"Presságio: o Estado está se movendo. Três decisões de ameaça vêm aí.",nat:"Presságio: o céu está fechando sobre o Morro da Paz. Três decisões de ameaça vêm aí."}[f];
@@ -2858,7 +2913,7 @@ if(S.tra>=72)add("movimento",S.tra-71,S.tra>=84,"Presságio: o movimento tá est
 if(S.pol>=72)add("operacao",S.pol-71,S.pol>=84,"Presságio: viatura rondando e Rangel solto. Polícia em "+S.pol+" — Marina avisa que operação sem conversa produz luto.");
 if(S.est>=72)add("remocao",S.est-71,S.est>=84,"Presságio: fiscal, topógrafo e papel timbrado. Estado em "+S.est+" — remoção “humanizada” também remove.");
 if(S.milOn&&S.mil>=62)add("milicia",S.mil-61,S.mil>=78,"Presságio: homem de fora cobrando e vigiando. Milícia em "+S.mil+" — o cerco fecha pelo vácuo.");
-if(S.dec===CHAPTER_END[0]-1&&S.hesitacoes>=2)add("destituido",18,true,"Presságio: você já hesitou "+S.hesitacoes+" vezes e o julgamento vem aí. Travar de novo diante da assembleia pode custar o cargo já no Capítulo 1.");
+if(S.dec===CHAPTER_END[0]-1&&S.hesitacoes>=2)add("destituido",18,true,"Presságio: você já hesitou "+S.hesitacoes+" vezes e o julgamento vem aí. Travar de novo diante da assembleia pode custar o cargo já no Episódio 1.");
 if(S.exaustao>=65)add("burnout",S.exaustao-64,S.exaustao>=82,"Presságio: Jaque anda te olhando torto. Seu fôlego está em "+Math.max(0,100-S.exaustao)+" — descansar também é decisão.");
 return out.sort((a,b)=>(b.crit-a.crit)||(b.sev-a.sev))}
 function currentPresage(){
@@ -2952,36 +3007,51 @@ if(ecos.length)out.push("Eco que cobrou: "+ecos.slice(-2).map(e=>"“"+e.titulo+
 const aviso=S.avisos[tipo];
 if(aviso&&aviso.vezes)out.push("Presságio apareceu "+aviso.vezes+(aviso.vezes===1?" vez":" vezes")+" antes da queda — a rua avisou, o cerco apertou mesmo assim.");
 if(tipo==="destituido"&&S.dec===CHAPTER_END[0]&&S.flags&&S.flags.justica==="omissao")out.push("No julgamento do Capítulo 1, você travou de novo — "+S.hesitacoes+" hesitações no total. A assembleia decidiu sem você, e depois decidiu sem o seu cargo.");
-if(tipo==="burnout"&&S.hesitacoes)out.push("Foram "+S.hesitacoes+(S.hesitacoes===1?" hesitação":" hesitações")+" nesta run, somadas a ameaça atrás de ameaça sem respiro bastante no rolê.");
+if(tipo==="burnout"&&S.hesitacoes)out.push("Foram "+S.hesitacoes+(S.hesitacoes===1?" hesitação":" hesitações")+" nesta temporada, somadas a ameaça atrás de ameaça sem respiro bastante no rolê.");
 if(out.length<3)out.push("Não foi uma escolha só: foi o acúmulo — medidor pesado ganhando momentum depois do Capítulo 1, chefe cobrando e pouco contrapeso.");
 return out.slice(0,5)}
 function makeDefeat(tipo){
 const d=DEFEATS[tipo];
 return{title:d.title,text:d.text,tipo,derrota:true,who:d.who,quote:d.quote,causa:d.causa,
 licao:d.licao,aprendeu:d.aprendeu,retorno:d.retorno,vozes:d.vozes,explicacao:explicacaoDerrota(tipo)}}
+/* Queda não reseta história: medidor no extremo vira consequência grave
+   que a temporada carrega (custo legível, marca no final), nunca game over. */
+function consequenciaGrave(){
+ensureDerrotaFields();S.flags.grave=S.flags.grave||{};
+if(S.flags.ultimaGrave&&S.dec-S.flags.ultimaGrave<4)return null; /* grave é marcante, não imposto */
+const marca=(tipo,txt)=>{S.flags.grave[tipo]=(S.flags.grave[tipo]||0)+1;S.flags.ultimaGrave=S.dec;log(txt);return txt};
+if(S.com<=8){S.com=24;S.cash=Math.max(0,S.cash-6);for(const k in S.trust)S.trust[k]=cl(S.trust[k]-4);
+return marca("destituido","Consequência grave: a assembleia quase te destituiu. Neide segurou a quadra por pouco — confiança abalada, caixa cobrado, e a rua de olho.")}
+if(S.tra>=92){S.tra=78;S.cash=Math.max(0,S.cash-8);S.com=cl(S.com-5);
+return marca("movimento","Consequência grave: o movimento mandou no morro por uma semana — taxa dobrada, porta baixada. Você negociou a volta, mas a conta ficou.")}
+if(S.pol>=92){S.pol=78;S.com=cl(S.com-6);S.cash=Math.max(0,S.cash-8);S.pop=Math.max(60,S.pop-14);
+return marca("operacao","Consequência grave: operação grande, comércio fechado, gente ferida de medo. Marina conteve o pior — o prejuízo, não.")}
+if(S.est>=92){S.est=78;S.com=cl(S.com-6);S.pop=Math.max(60,S.pop-18);
+return marca("remocao","Consequência grave: a remoção começou numa ponta do morro. Famílias saíram com colchão amarrado antes da liminar chegar.")}
+if(S.milOn&&S.mil>=88){S.mil=72;S.cash=Math.max(0,S.cash-10);S.com=cl(S.com-5);
+return marca("milicia","Consequência grave: a milícia cobrou a primeira taxa em público. Recuar custou caro — e ela sabe o caminho agora.")}
+if(S.pop<=208){S.pop=238;S.com=cl(S.com-4);
+return marca("exodo","Consequência grave: o êxodo apertou — janela apagando casa a casa. Quem ficou, ficou por você. Não desperdiça.")}
+if(S.exaustao>=100){S.exaustao=45;S.com=cl(S.com-3);
+return marca("burnout","Consequência grave: seu corpo cobrou. Jaque te pôs de cama por três dias e a rua segurou sem você — lição que dói e ensina.")}
+return null}
+function makeFinal(tipo){
+const d=DEFEATS[tipo];
+return{title:d.title,text:d.text,tipo,derrota:false,final:true,who:d.who,quote:d.quote,causa:d.causa,vozes:d.vozes}}
 function endingCheck(){
 ensureDerrotaFields();
-const candidatos=[];
-const cand=(tipo,sev)=>candidatos.push({tipo,sev});
-if(S.exaustao>=100)cand("burnout",S.exaustao-100);
-if(S.milOn&&S.mil>=90)cand("milicia",S.mil-90);
-if(S.pop<=205||S.exodo>=4)cand("exodo",Math.max(205-S.pop,(S.exodo-3)*10)+(S.pop<=260?Math.round((260-S.pop)/3):0));
-if(S.com<=6)cand("destituido",6-S.com);
-if(S.tra>=94)cand("movimento",S.tra-94);
-if(S.pol>=94)cand("operacao",S.pol-94);
-if(S.est>=94)cand("remocao",S.est-94);
-/* chefe do Capítulo 1: hesitar no julgamento depois de já ter hesitado
-   duas vezes é a assembleia perdendo a paciência — derrota rara, avisada */
-if(S.dec===CHAPTER_END[0]&&S.flags&&S.flags.justica==="omissao"&&S.hesitacoes>=3)cand("destituido",20);
-if(candidatos.length){
-candidatos.sort((a,b)=>b.sev-a.sev);
-return makeDefeat(candidatos[0].tipo)}
-if(S.dec>=30){
-if(S.milOn&&S.mil>=70)return{title:"Sob a sombra da milícia",derrota:false,parcial:true,text:"Você segurou o Morro da Paz até aqui, mas a milícia ficou. Ela cobra, vigia e espera. A próxima run começa com ela já dentro."};
-if(S.com>=68&&S.tra<58&&S.pol<58)return{title:"Comunidade forte",derrota:false,text:"Depois de tudo isso, o Morro da Paz decide por si: conselho, caixa aberto, baile com alvará e porta aberta. Nenhuma força manda sozinha aqui. Isso, na quebrada, é vitória rara."};
-if(S.com>=52)return{title:"Convivência tensa",derrota:false,text:"Você segurou a comunidade sem romper com ninguém — e sem resolver nada de vez. Cada força segue esperando a próxima brecha. Mas a rua continua de pé, e isso conta."};
-return{title:"Resistência cansada",derrota:false,text:"O Morro da Paz sobreviveu ao arco inteiro, mas exausta: confiança baixa, caixa vazio, medo alto. Sobreviver também é uma forma de vencer. Quase."}}
-return null}
+if(S.dec<30)return null; /* a temporada só fecha no fim do Episódio 5 */
+const g=S.flags.grave||{};
+if(S.milOn&&S.mil>=70)return makeFinal("milicia");
+if(S.com<=16||(g.destituido&&S.com<30))return makeFinal("destituido");
+if(S.pop<=235||(g.exodo&&S.pop<265))return makeFinal("exodo");
+if(S.tra>=80)return makeFinal("movimento");
+if(S.pol>=80)return makeFinal("operacao");
+if(S.est>=80)return makeFinal("remocao");
+if(S.exaustao>=88)return makeFinal("burnout");
+if(S.com>=68&&S.tra<58&&S.pol<58)return{title:"Comunidade forte",derrota:false,final:true,text:"Depois de tudo isso, o Morro da Paz decide por si: conselho, caixa aberto, baile com alvará e porta aberta. Nenhuma força manda sozinha aqui. Isso, na quebrada, é vitória rara."};
+if(S.com>=52)return{title:"Convivência tensa",derrota:false,final:true,text:"Você segurou a comunidade sem romper com ninguém — e sem resolver nada de vez. Cada força segue esperando a próxima brecha. Mas a rua continua de pé, e isso conta."};
+return{title:"Resistência cansada",derrota:false,final:true,text:"O Morro da Paz sobreviveu à temporada inteira, mas exausto: confiança baixa, caixa vazio, medo alto. Sobreviver também é uma forma de vencer. Quase."}}
 
 function resolveChoice(card,choice,hesitou,idx){
 ensureDerrotaFields();
@@ -2990,6 +3060,7 @@ if(card.who)S.chap[card.who]=(S.chap[card.who]||0)+1;
 S.party=(card.id==="celo1"||card.id==="festaJunina"||card.id==="bossTra3")&&choice!==card.choices[2];
 S.nat=card.nat||"";
 const fx=Object.assign({},choice.fx||{});
+if(choice.flag)S.flags[choice.flag[0]]=choice.flag[1];
 if(choice.ubs)S.flags.ubsPontos=(S.flags.ubsPontos||0)+choice.ubs;
 if(choice.ubsFim&&!S.flags.ubs){S.flags.ubs=1;if(!S.proj.includes("ubs"))S.proj.push("ubs");
 S.lugares=S.lugares||{};S.lugares.postinho=1;syncPlaceNames()}
@@ -3011,7 +3082,7 @@ if(choice.echo&&!S.seen[choice.echo[0]]&&!S.echoes.some(e=>e.id===choice.echo[0]
 if(S.dec<=CHAPTER_END[0])at=Math.max(at,CHAPTER_END[0]+2+S.echoes.length*2);
 at=Math.max(S.dec+2,at+diffCfg().echoDelay);
 /* campanha da UBS anda em ritmo de capítulo: etapa a cada 2 decisões */
-if(choice.echo[0].startsWith("ubs")||choice.echo[0]==="ecoUbs")at=S.dec+2;
+if(choice.echo[0].startsWith("ubs")||choice.echo[0]==="ecoUbs")at=Math.max(S.dec+2,19); /* etapas da UBS são roteiro do Ep.3; eco cobra no Ep.4 */
 S.echoes.push({id:choice.echo[0],at})}
 if(card.climax)S.flags.justica=["exemplar","restaurativa","policia","omissao"][idx<0?3:idx];
 /* Renan e Rangel não têm b nas escolhas: o vínculo anda pelo tipo de resposta */
@@ -3051,14 +3122,15 @@ if(prevPop<lim&&S.pop>=lim&&!S.flags[flag]){S.flags[flag]=1;S.queue.push(id)}});
 [[280,"despedidaFamilia","popDown280"],[220,"despedidaFamilia2","popDown220"]].forEach(([lim,id,flag])=>{
 if(prevPop>lim&&S.pop<=lim&&!S.flags[flag]){S.flags[flag]=1;S.queue.push(id)}});
 const cansacoDelta=atualizarFolegoCard(card,choice,hesitou);
-registrarTrilha({dec:S.dec,cap:actOf(S.dec),card:card.id,titulo:card.title,quem:card.who||cardForce(card),
+registrarTrilha({dec:S.dec,cap:actOf(S.dec),ep:actOf(S.dec),card:card.id,titulo:card.title,quem:card.who||cardForce(card),
 kind:card.kind,boss:card.boss||null,eco:card.kind==="eco",criouEco:!!choice.echo,
 escolha:hesitou?"Você hesitou — alguém decidiu por você":choice.l,hesitou:!!hesitou,
 fx:Object.assign({},applied),cansaco:cansacoDelta});
 registrarAvisos("dec"+S.dec);
 S.act=actOf(S.dec+1);
+const grave=consequenciaGrave();
 const end=endingCheck();
-return{applied,tick,milMsg,end,hesitou:!!hesitou,cansaco:cansacoDelta}}
+return{applied,tick,milMsg,end,grave,hesitou:!!hesitou,cansaco:cansacoDelta}}
 function hesitationChoice(card){
 if(card.hesita)return Object.assign({l:"Hesitar"},card.hesita);
 const base={l:"Hesitar",res:"Você hesitou — e no Morro da Paz, hesitar também decide. Alguém decidiu por você.",fx:{com:-3}};
@@ -3352,10 +3424,14 @@ return pool[S.dec%pool.length]}
 /* ===== INTERFACE ===== */
 const $=id=>document.getElementById(id);
 let phase="inicio",current=null,currentRumor=null,currentIntelBonus=0,timerId=null,timerEnd=0,timerTotal=0,pausedAt=0,resultTimer=null,actShown=1,advancing=false;
-const ACTS_TXT={1:["Capítulo 1 — O retorno","Você voltou, resolveu a água na frente de todo mundo e venceu a eleição contra Dona Lurdes por uma margem apertada. Agora aprende a rua andando por ela: rolê pelos becos entre um encontro e outro — mercadinho, quadra, escadão, viela — até a assembleia pedir justiça a você."],
-2:["Capítulo 2 — A Ameaça","O Morro da Paz aperta: chuva, taxa, blitz, ultimato. Cada favor antigo começa a cobrar. E no vácuo entre as forças, algo de fora observa."],
-3:["Capítulo 3 — A Conta","Tudo que você decidiu volta pra cobrar — eco, promessa, lista, favor. Segura a rua até o fim deste arco."]};
-const JUST_TXT={exemplar:"Você fechou o capítulo com punição exemplar. A rua aprovou em parte, o medo subiu — e o tráfico anotou o precedente.",restaurativa:"Você fechou o capítulo reparando em vez de expulsar. Custou a confiança de quem queria castigo, mas o Kaique aprendeu outro caminho.",policia:"Você fechou o capítulo entregando o caso à polícia. Marina e Rangel reagiram cada um do seu jeito — e a rua se dividiu.",omissao:"Você fechou o capítulo travando no julgamento, e a assembleia decidiu sem você. A conta dessa omissão ainda vem."};
+const ACTS_TXT={1:["Episódio 1 — O retorno","Você voltou, resolveu a água na frente de todo mundo e venceu a eleição contra Dona Lurdes por uma margem apertada. Agora aprende a rua andando por ela — rolê pelos becos entre um encontro e outro — até a assembleia pedir justiça a você, com o Kaique assistindo da primeira fila."],
+2:["Episódio 2 — Foguete","Um recado marca o encontro na esquina da pipa: o gerente do movimento tem rosto, nome e apelido pra você. E enquanto a amizade de infância cobra seu preço, o fio que segura a internet do morro vira a briga do episódio: gatonet barato ou empresa oficial?"],
+3:["Episódio 3 — A Jaque e a UBS","Jaque segura a saúde do morro numa mesa, uma balança e uma caderneta. Neste episódio, o sonho dela vira campanha: levantamento, abaixo-assinado, negociação e obra. Saúde é direito — mas direito, aqui, precisa de parede."],
+4:["Episódio 4 — Fogo cruzado","Operação fecha o comércio, o movimento ameaça responder e a comunidade fica no meio, pagando a conta dos dois lados. Biu conserta o que sobra, Lurdes sabe de tudo antes — e Marina e Renan vão te pedir coisas que não cabem na mesma noite."],
+5:["Episódio 5 — O Kaique e a chuva","Temporal no horizonte e o Kaique no centro de tudo: caderno ou esquina, medalha ou rádio. Cada escolha da temporada volta pra cobrar nesta última semana. O final não é sorteado — é o que você construiu."]};
+const EPISODIOS={1:{quem:"Dona Lurdes · oposição e janela do morro",climax:"O julgamento na quadra",qte:"capanga"},2:{quem:"Renan · o amigo de infância do outro lado da mesa",climax:"O dia do corte do gatonet",qte:"capanga"},3:{quem:"Jaque · a agente de saúde que sonha a UBS",climax:"A inauguração — ou o adiamento",qte:"temporal"},4:{quem:"Biu e Dona Lurdes · quem conserta e quem sabe",climax:"A noite em que o morro prendeu a respiração",qte:"operacao"},5:{quem:"Kaique · o fio que costura a temporada",climax:"O temporal e o destino do Kaique",qte:"temporal"}};
+const EP_QTE={6:"capanga",12:"capanga",18:"temporal",24:"operacao",30:"temporal"};
+const JUST_TXT={exemplar:"Você fechou o episódio com punição exemplar. A rua aprovou em parte, o medo subiu — e o tráfico anotou o precedente.",restaurativa:"Você fechou o episódio reparando em vez de expulsar. Custou a confiança de quem queria castigo, mas o Kaique aprendeu outro caminho.",policia:"Você fechou o episódio entregando o caso à polícia. Marina e Rangel reagiram cada um do seu jeito — e a rua se dividiu.",omissao:"Você fechou o episódio travando no julgamento, e a assembleia decidiu sem você. A conta dessa omissão ainda vem."};
 const OPT=(()=>{try{const o=Object.assign({som:true,semPressa:false,reduzir:false,dificuldade:"lideranca",pressao:0,memoria:"nenhuma",memoriaProj:"rede",tema:"padrao"},JSON.parse(localStorage.getItem("comunidade-opcoes")||"{}"));
 o.dificuldade={facil:"morador",normal:"lideranca",dificil:"encosta"}[o.dificuldade]||o.dificuldade;
 if(!DIFF[o.dificuldade])o.dificuldade="lideranca";return o}catch(e){return{som:true,semPressa:false,reduzir:false,dificuldade:"lideranca",pressao:0,memoria:"nenhuma",memoriaProj:"rede",tema:"padrao"}}})();
@@ -3409,38 +3485,42 @@ return[{id:"nenhuma",n:"Sem memória",d:"Começar do zero, como toda primeira ve
 {id:"caixa",n:"Caixa de guerra",d:"+12 Trocados no começo, mas 20 moradores a menos.",ok:leg.runs>=2,lock:"Feche 2 runs para desbloquear."}]}
 function saveLegacy(end){
 ensureDerrotaFields();
-if(S.legadoGravado)return S.legadoInfo||{novaLicao:false,origemNova:false,entrada:null};
+if(S.legadoGravado)return S.legadoInfo||{entrada:null};
 const l=legacy();
 const title=typeof end==="string"?end:end&&end.title;
 l.runs++;if(title&&!l.endings.includes(title))l.endings.push(title);
 l.best=Math.max(l.best,S.dec);
-l.pressaoMax=Math.max(l.pressaoMax||0,Math.min(PRESSAO.length-1,(S.pressao||0)+1));
-const info={novaLicao:false,origemNova:false,entrada:null};
-if(end&&end.derrota&&DEFEATS[end.tipo]){
-const tipo=end.tipo,d=DEFEATS[tipo];
-info.novaLicao=!l.licoes[tipo];
-l.licoes[tipo]=(l.licoes[tipo]||0)+1;
-if(tipo==="milicia"&&!l.origensDesbloqueadas.includes("retorno")){
-l.origensDesbloqueadas.push("retorno");info.origemNova=true}
-const desbloqueio=(info.novaLicao?"Carta de conhecimento desbloqueada: “Tu já viu esse filme” ("+d.licao+").":"Lição reforçada: a carta de conhecimento volta na próxima run.")
-+(info.origemNova?" Origem nova desbloqueada: Quem voltou pra lutar.":"");
-info.entrada={id:Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36),
-tipo,titulo:d.title,capitulo:actOf(Math.min(30,Math.max(1,S.dec))),decisao:S.dec,
-dificuldade:S.dificuldade,pressao:S.pressao||0,origem:S.origem||null,
-data:new Date().toISOString(),causa:end.causa||d.causa,
-explicacao:Array.isArray(end.explicacao)?end.explicacao.slice(0,5):[],
-licao:d.licao,aprendeu:d.aprendeu,desbloqueio,
-medidores:{com:S.com,est:S.est,tra:S.tra,pol:S.pol,mil:S.milOn?S.mil:null},
-pop:S.pop,cash:S.cash,folego:Math.max(0,Math.round(100-S.exaustao)),hesitacoes:S.hesitacoes||0};
-l.derrotas.unshift(info.entrada);
-if(l.derrotas.length>80)l.derrotas.length=80;
-l.ultimaDerrota=tipo;
-}else l.ultimaDerrota=null;
 try{localStorage.setItem("comunidade-legado",JSON.stringify(l))}catch(e){}
-S.legadoGravado=true;S.legadoInfo=info;
-return info}
+const t=temporada();
+if(title&&!t.finais.includes(title))t.finais.push(title);
+t.concluiu=true;
+for(let ep=1;ep<=5;ep++){if(!t.desbloqueados.includes(ep))t.desbloqueados.push(ep);gravarEscolhasEpisodio(ep)}
+saveTemporada(t);
+S.legadoGravado=true;S.legadoInfo={entrada:null};
+return S.legadoInfo}
+/* Temporada: episódios desbloqueados, checkpoint de cada episódio (rejogar),
+   escolhas por episódio e finais vistos. Migra do legado antigo: lugares e
+   personagens conhecidos e finais já vistos continuam valendo. */
+function temporada(){try{const t=Object.assign({desbloqueados:[1],checkpoints:{},escolhas:{},finais:[],concluiu:false},JSON.parse(localStorage.getItem("comunidade-temporada")||"null")||{});
+if(!Array.isArray(t.desbloqueados)||!t.desbloqueados.length)t.desbloqueados=[1];
+t.checkpoints=t.checkpoints&&typeof t.checkpoints==="object"?t.checkpoints:{};
+t.escolhas=t.escolhas&&typeof t.escolhas==="object"?t.escolhas:{};
+t.finais=Array.isArray(t.finais)?t.finais:[];
+const leg=legacy();
+leg.endings.forEach(f=>{if(!t.finais.includes(f))t.finais.push(f)});
+const old=loadSaveRaw();
+if(old&&old.dec>0){const ep=actOf(Math.min(30,old.dec+1));for(let i=1;i<=ep;i++)if(!t.desbloqueados.includes(i))t.desbloqueados.push(i)}
+return t}catch(e){return{desbloqueados:[1],checkpoints:{},escolhas:{},finais:[],concluiu:false}}}
+function saveTemporada(t){try{localStorage.setItem("comunidade-temporada",JSON.stringify(t))}catch(e){}}
+function desbloquearEpisodio(ep){const t=temporada();let mudou=false;
+for(let i=1;i<=ep;i++)if(!t.desbloqueados.includes(i)){t.desbloqueados.push(i);mudou=true}
+if(mudou)saveTemporada(t);return t}
+function gravarEscolhasEpisodio(ep){if(!S)return;const t=temporada();
+t.escolhas[ep]=(S.trilha||[]).filter(e=>(e.ep||e.cap)===ep).map(e=>({titulo:e.titulo,escolha:e.escolha,quem:e.quem,eco:!!e.criouEco,hesitou:!!e.hesitou}));
+saveTemporada(t)}
+function loadSaveRaw(){try{return JSON.parse(localStorage.getItem("comunidade-save")||"null")}catch(e){return null}}
 function save(){try{localStorage.setItem("comunidade-save",JSON.stringify(S))}catch(e){}}
-function loadSave(){try{const s=JSON.parse(localStorage.getItem("comunidade-save")||"null");return s&&(s.dec>0||s.emRole)&&s.dec<30&&!s.ended?s:null}catch(e){return null}}
+function loadSave(){const s=loadSaveRaw();return s&&(s.dec>0||s.emRole)&&s.dec<=30&&!s.ended?s:null}
 function clearSave(){try{localStorage.removeItem("comunidade-save")}catch(e){}}
 function toast(t){const el=$("toast");el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,3400)}
 function log(t){S.log.unshift(t);renderLog()}
@@ -3453,7 +3533,7 @@ const party=S&&S.party?'<div class="party">'+'<i></i>'.repeat(9)+'</div>':"";
 const sat=S?.75+S.com/200:1;
 const lit=S?Math.max(2,Math.min(24,Math.round((S.pop-120)/440*24))):14;
 const wins='<div class="winGrid" aria-hidden="true">'+Array.from({length:24},(_,i)=>'<i class="'+(i<lit?"":"off")+'"></i>').join("")+"</div>";
-const decTxt=!S?"roguelike de bolso":phase==="inicio"?"roguelike de bolso":phase==="fim"?"fim da run":phase==="role"&&S.role?"Rolê pelos becos · "+PERIODS[S.role.periodo%3].n.toLowerCase()+" · dia "+S.role.dia:ACTS_TXT[actOf(S.dec+1)][0]+" · decisão "+(S.dec+1);
+const decTxt=!S?"temporada narrativa":phase==="inicio"?"temporada narrativa":phase==="fim"?"final da temporada":phase==="role"&&S.role?"Rolê pelos becos · "+PERIODS[S.role.periodo%3].n.toLowerCase()+" · dia "+S.role.dia:ACTS_TXT[actOf(S.dec+1)][0]+" · decisão "+(S.dec+1);
 const vida='<span class="kite" style="left:16%;top:12%" aria-hidden="true"></span><span class="kite k2" style="left:74%;top:8%" aria-hidden="true"></span><span class="varal" aria-hidden="true">'+[8,26,47,68,86].map((x,i)=>'<i style="left:'+x+'%;background:'+["#e04a9a","#ffd45e","#12b5a5","#f3e5c3","#e84a2e"][i]+';animation-delay:'+(-i*.7)+'s"></i>').join("")+"</span>";
 return vida+'<img class="bg" src=ASSETS.ab035d9b7e8 alt="Morro da Paz ao entardecer: casas coloridas, grafite, baile, roda de samba e pipas" style="filter:saturate('+sat+') contrast(1.07)'+(S&&S.pop<=240?" brightness(.72)":"")+'">'+wins+rain+heli+party+'<div class="shade"></div><div class="hud"><div class="title"><h1>Comunidade</h1><div class="meta">'+decTxt+'</div></div><div class="hudBtns"><button id="pauseBtn" aria-label="Pausar o jogo" title="Pausa"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="6" y="5" width="4.4" height="14" rx="1.2" fill="currentColor"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.2" fill="currentColor"/></svg></button><button id="beat" aria-pressed="'+beatOn+'" aria-label="Ligar ou desligar a trilha sonora adaptativa">'+(beatOn?"❚❚ "+beatLabel():"▶ Som")+'</button></div></div>'}
 function deltaBadge(k){const d=S&&S.lastFx?S.lastFx[k]:0;if(!d)return"";return '<em class="delta'+(d<0?" neg":"")+'">'+(d>0?"+":"−")+Math.abs(d)+"</em>"}
@@ -3463,17 +3543,17 @@ const keys=S.milOn?["com","est","tra","pol","mil"]:["com","est","tra","pol"];
 return '<div class="meters'+(S.milOn?" hasMil":"")+'">'+keys.map(k=>{
 const perigo=k==="com"?S[k]<=25:S[k]>=(k==="mil"?62:72);
 const critico=k==="com"?S[k]<=14:S[k]>=(k==="mil"?78:84);
-return '<div class="m '+k+(critico?" critico":"")+'" title="'+(perigo?"Presságio: "+FORCES[k]+" perto do extremo que encerra a run":"")+'"><h2>'+FORCES[k]+'</h2><div class="val"><b>'+S[k]+'</b>'+deltaBadge(k)+'</div><div class="bar'+(perigo?" danger":"")+'"><i style="width:'+S[k]+'%"></i></div></div>'}).join("")+"</div>"}
+return '<div class="m '+k+(critico?" critico":"")+'" title="'+(perigo?"Presságio: "+FORCES[k]+" perto do extremo: consequência grave à vista":"")+'"><h2>'+FORCES[k]+'</h2><div class="val"><b>'+S[k]+'</b>'+deltaBadge(k)+'</div><div class="bar'+(perigo?" danger":"")+'"><i style="width:'+S[k]+'%"></i></div></div>'}).join("")+"</div>"}
 function walletHTML(){
 if(!S)return"";
 const chips=S.proj.map(id=>"<span>"+PROJ[id].n+"</span>").join("");
 const trend=S.popTrend>0?'<span class="trendWord">chegando </span>↗':S.popTrend<0?'<span class="trendWord">saindo </span>↘':'<span class="trendWord">estável</span>';
-const diffChip='<span class="w diffChip">'+diffCfg().n+(S.pressao?" · Pressão "+S.pressao:"")+"</span>";
+const diffChip='<span class="w diffChip">Episódio '+actOf(Math.min(30,S.dec+1))+' de 5</span>';
 const roleChips=S.role&&((Object.values(S.role.intel||{}).reduce((a,b)=>a+b,0))||(S.role.rumores||[]).length)?'<span class="w" title="O que você ouviu e viu no rolê alimenta o próximo encontro">👂 <span class="wLab">Rumores</span> <b>'+(S.role.rumores||[]).length+'</b> · <span class="wLab">Intel</span> <b>'+Object.values(S.role.intel||{}).reduce((a,b)=>a+b,0)+"</b></span>":"";
 const origemChip=S.origem&&ORIGENS[S.origem]?'<span class="w origemChip" title="De onde VOCÊ vem — o Morro da Paz lembra">VOCÊ · '+ORIGENS[S.origem].curta+"</span>":"";
 ensureDerrotaFields();
 const folego=Math.max(0,Math.round(100-S.exaustao));
-const folegoChip='<span class="w folego'+(folego<=35?" baixo":"")+'" title="Fôlego de VOCÊ: hesitar, ameaça e cerco gastam; cuidar, cultura e draft devolvem. Se zerar, burnout encerra a run."><i class="dot"></i><span class="wLab">Fôlego</span> <b>'+folego+"</b></span>";
+const folegoChip='<span class="w folego'+(folego<=35?" baixo":"")+'" title="Fôlego de VOCÊ: hesitar, ameaça e cerco gastam; cuidar, cultura e obra devolvem. Se zerar, o corpo cobra: consequência grave."><i class="dot"></i><span class="wLab">Fôlego</span> <b>'+folego+"</b></span>";
 return '<div class="wallet">'+origemChip+diffChip+roleChips+folegoChip+'<span class="w"><i class="dot"></i><span class="wLab">Trocados</span> <b>'+S.cash+"</b>"+deltaBadge("cash")+'</span><span class="w pop'+(S.popTrend<0?" down":"")+'" title="População da comunidade: cresce com vida e segurança, cai com medo e decepção"><i class="dot"></i><span class="wLab">População</span> <b>'+S.pop+"</b> "+trend+deltaBadge("pop")+"</span>"+(chips?'<span class="projChips">'+chips+"</span>":"")+dockBtnsHTML()+"</div>"}
 const ICO_ELENCO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><circle cx="17" cy="10" r="2.6"/><path d="M16.5 14.6c2.2.2 3.6 1.6 4.2 4"/></svg>';
 const ICO_DIARIO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18zM14.5 6.5l3 3"/></svg>';
@@ -3535,7 +3615,7 @@ return '<span class="hearts" aria-hidden="true">'+"♥".repeat(n)+'<span class="
 function subjectOf(card){
 if(card.who){const c=CHAR[card.who];const v=S.trust[card.who]!==undefined?S.trust[card.who]:55;
 return{isChar:true,n:c.n,role:c.role,quote:c.quote,pc:c.c,img:c.img,pos:c.pos,alt:c.alt,val:v,hearts:true,
-relName:"Relacionamento · "+relLabel(v),relNote:"Nível "+v+" de 100 com "+c.n.replace(/,.*$/,"")+" nesta run."}}
+relName:"Relacionamento · "+relLabel(v),relNote:"Nível "+v+" de 100 com "+c.n.replace(/,.*$/,"")+" nesta temporada."}}
 const f=FORCE_PRES[cardForce(card)];const v=S[f.meter];
 const isTrust=cardForce(card)==="com"||cardForce(card)==="nat";
 return{isChar:false,n:f.n,role:f.role,quote:card.nat?(NAT_QUOTE[card.nat]||f.quote):f.quote,pc:f.c,img:ASSETS.ab035d9b7e8,pos:"50% 42%",alt:"O Morro da Paz, casas coloridas e grafite",val:v,hearts:isTrust,
@@ -3548,7 +3628,7 @@ const entries=(S.hist&&S.hist[key])||[];
 const chap=card.who?" · Cap. "+((S.chap[card.who]||0)+1):"";
 if(entries.length){const e=entries[entries.length-1];
 return '<div class="metaLine"><b>Histórico'+chap+'</b> · última vez: '+e.t+" — você: "+e.l+"</div>"}
-return '<div class="metaLine"><b>Histórico'+chap+"</b> · "+(sub.isChar?"primeiro encontro.":cardForce(card)==="nat"?"o Morro da Paz ainda não tinha cobrado nesta run.":"primeira vez nesta run.")+"</div>"}
+return '<div class="metaLine"><b>Histórico'+chap+"</b> · "+(sub.isChar?"primeiro encontro.":cardForce(card)==="nat"?"o Morro da Paz ainda não tinha cobrado nesta temporada.":"primeira vez nesta temporada.")+"</div>"}
 
 /* ===== APRESENTAÇÃO DE QUEM VOCÊ NÃO CONHECE =====
    Neide, Antônio, Jaque, Celo, Kaique e Lurdes são reencontro do
@@ -3617,7 +3697,7 @@ const sub=subjectOf(card);
 const sat=sub.isChar?(.45+sub.val/90).toFixed(2):1.1;
 const agCard=aguaDaCarta(card);
 const art='<img class="fullArtImg" src="'+sub.img+'" alt="'+sub.alt+'" draggable="false" style="object-position:50% 0;filter:saturate('+sat+') contrast(1.06)">'+(agCard.chuva>.02||agCard.vaz>.02||agCard.parada>.02?aguaCanvas("carta"):"")+(!sub.isChar&&card.nat?'<svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">'+GLYPH[card.nat]+"</svg>":"");
-const teachTxt=(S.flags.ubs&&(card.id==="dengue"||card.id==="ecoDengue"))?"A UBS do Morro da Paz responde junto: vacina, visita e fumacê coordenado. Saúde com endereço muda a conta.":(card.climax&&S.hesitacoes>=2)?"A assembleia já viu você hesitar "+S.hesitacoes+" vezes. Travar no julgamento pode custar o cargo já no Capítulo 1.":card.licao?"Memória do Morro da Paz: tu já viu esse filme. A derrota anterior volta como conhecimento — usa bem.":S.teachOn===false?"":(card.teach||(card.kind==="eco"&&!(S.flags&&S.flags.ecoTaught)?"Eco: lembra daquela decisão antiga? A conta chegou — consequência tardia também é decisão sua.":""));
+const teachTxt=(S.flags.ubs&&(card.id==="dengue"||card.id==="ecoDengue"))?"A UBS do Morro da Paz responde junto: vacina, visita e fumacê coordenado. Saúde com endereço muda a conta.":(card.climax&&S.hesitacoes>=2)?"A assembleia já viu você hesitar "+S.hesitacoes+" vezes. Travar no julgamento pode custar o cargo já no Episódio 1.":card.licao?"Memória do Morro da Paz: tu já viu esse filme. Uma história anterior volta como conhecimento — usa bem.":S.teachOn===false?"":(card.teach||(card.kind==="eco"&&!(S.flags&&S.flags.ecoTaught)?"Eco: lembra daquela decisão antiga? A conta chegou — consequência tardia também é decisão sua.":""));
 const timerNote=S.semPressa?"sem relógio":card.kind==="cena"?"cena sem relógio":"o relógio só corre nas escolhas";
 return '<div class="introWrap"><article class="card introCard fullArt'+(card.kind==="ameaca"?" threat":"")+'" id="introCard" tabindex="0" role="button" aria-label="Card de '+sub.n+' com a problemática. Arraste, toque ou pressione Enter para ver as escolhas." style="--pc:'+sub.pc+';--art:url('+sub.img+')">'+art+
 '<div class="info"><div class="cardTop"><span class="kick">'+kindTxt(card)+'</span><span class="relChip" title="'+sub.relNote+'">'+(sub.hearts?heartsHTML(sub.val):"")+sub.relName+" · "+sub.val+'</span></div>'+
@@ -3668,7 +3748,7 @@ $("trust").innerHTML=trustHTML();
 const presTxt=S?currentPresage():"";
 $("presage").innerHTML=presTxt&&phase==="carta"?'<button class="presage presageStrip" id="presageStrip" aria-label="Presságio: '+presTxt+' Toque para ver o detalhe."><b>Presságio</b><span>'+presTxt+"</span></button>":"";
 const psBtn=$("presageStrip");
-if(psBtn)psBtn.onclick=()=>openInfo("Presságio","<p>"+presTxt+"</p><p>Medidor no extremo encerra a run: Comunidade no piso, força no teto, população desabando ou fôlego zerado. A rua avisa antes — escuta.</p>");
+if(psBtn)psBtn.onclick=()=>openInfo("Presságio","<p>"+presTxt+"</p><p>Medidor no extremo não encerra a história: vira consequência grave que a temporada carrega — custo, marca e memória. A rua avisa antes — escuta.</p>");
 document.querySelectorAll("#wallet [data-dock]").forEach(b=>b.onclick=()=>openDock(b.dataset.dock));
 renderLog();
 /* a água (re)encontra suas telas depois que quem chamou monta o main */
@@ -3813,25 +3893,24 @@ if(panel&&window.innerWidth>1023)panel.scrollIntoView({block:"start",behavior:re
 let ready=false;setTimeout(()=>{ready=true},700);
 let advanced=false;
 const seguir=()=>{
-if(DRAFT_AFTER.includes(S.dec)&&S.dec<30)return showDraft();
+if(S.dec>=30)return showEnd(r.end||endingCheck());
+if(DRAFT_AFTER.includes(S.dec))return showDraft();
+if(CHAPTER_END.includes(S.dec))return showEpisodeEnd(actOf(S.dec));
 const act=actOf(S.dec+1);
 if(act!==actShown){actShown=act;return showAct(act)}
 goNext()};
 const seguirComQTE=()=>{
-const qk=!r.end?qteKindForCard(card):null;
+const qk=EP_QTE[S.dec]||qteKindForCard(card);
 if(!qk)return seguir();
 S.qteCooldown[qk]=S.dec;
 openQTE(qteCena(qk),out=>{
 const fx=QTE_CARD_FX[qk][out.grade]||{};
 S.lastFx=applyFx(fx);
-log((qk==="temporal"?"Temporal":"Operação")+" — Time Event do Beco: "+(out.skipped?"você pulou e a rua segurou a cena.":out.grade==="top"?"você segurou a cena no capricho.":out.grade==="ok"?"você segurou a cena na raça.":"a cena escorregou e a conta ficou pra comunidade."));
+log((qk==="temporal"?"Temporal":qk==="capanga"?"Olhar na esquina":qk==="baile"?"Baile":"Operação")+" — Time Event do Beco: "+(out.skipped?"você pulou e a rua segurou a cena.":out.grade==="top"?"você segurou a cena no capricho.":out.grade==="ok"?"você segurou a cena na raça.":"a cena escorregou e a conta ficou pra comunidade."));
 save();
-const end=endingCheck();
-if(end)return showEnd(end);
 seguir()})};
 const advance=()=>{if(advanced||!ready||phase!=="resultado")return;
 advanced=true;resultAdvance=null;
-if(r.end)return showEnd(r.end);
 /* cena curta de apresentação antes de seguir: quem te leva pelo braço */
 if(unlocks.length)return showApresentacaoLugar(card.who,unlocks,seguirComQTE);
 seguirComQTE()};
@@ -3872,13 +3951,14 @@ return '<section class="resultPanel'+(hesitou?" hesitou":"")+'" id="resultPanel"
 '<div class="resultChoice"><small>'+choiceKick+"</small><b>"+choiceLabel+"</b></div>"+
 '<p class="resultTxt">'+choice.res+"</p>"+
 '<h3 class="scoreHead">O que mexeu no Morro da Paz</h3><div class="score">'+score+"</div>"+
-(r.tick?'<p class="resultNote">Projetos da comunidade renderam nesta rodada — já estão no placar.</p>':"")+
+(r.tick?'<p class="resultNote">As obras de pé renderam nesta cena — já estão no placar.</p>':"")+
 (r.milMsg?'<p class="resultNote mil">'+r.milMsg+"</p>":"")+
 (choice.echo?'<p class="resultNote echo">↩ Isso volta depois. O Morro da Paz guarda.</p>':"")+
 (unlocks&&unlocks.length?'<p class="resultNote echo">🗺 Novo lugar no mapa do rolê: <b>'+unlocks.map(id=>id==="quadraNoite"?"Quadra à noite":PLACES[id].n).join(" · ")+"</b> — "+CHAR[card.who].n+" vai te apresentar.</p>":"")+
 (perigoAgora?'<p class="resultNote mil">⚠ '+perigoAgora.txt+'</p>':"")+
-(r.end&&r.end.derrota?'<p class="resultNote mil"><b>'+r.end.title+'.</b> '+r.end.causa+' A história dessa run fecha aqui — mas a lição fica.</p>':"")+
-'<button class="continueBtn" id="continueBtn">'+(r.end&&r.end.derrota?"Ver o fim dessa história ▸":"Continuar a história ▸")+'<span class="deskKey" aria-hidden="true">Enter ↵</span></button>'+
+(r.grave?'<p class="resultNote mil"><b>Consequência grave.</b> '+r.grave+' A história não reseta: ela carrega.</p>':"")+
+(card.who&&CHAR[card.who]?'<p class="resultNote echo">'+CHAR[card.who].n.replace(/,.*$/,"")+' vai lembrar disso.</p>':"")+
+ '<button class="continueBtn" id="continueBtn">'+(S.dec>=30?"Ver o final da temporada ▸":CHAPTER_END.includes(S.dec)?"Fechar o episódio ▸":"Continuar a história ▸")+'<span class="deskKey" aria-hidden="true">Enter ↵</span></button>'+
 '<p class="resultWait">Sem relógio aqui — lê com calma</p></section>'}
 /* ===== CENA DE APRESENTAÇÃO: conhecer gente abre o mapa ===== */
 const PRESENT_TXT={
@@ -3902,7 +3982,7 @@ $("main").innerHTML='<section class="panel apresenta"><span class="sprayTag">Nov
 "<div><h2>"+titulo+"</h2><p><i>"+c.n+" · "+c.role+"</i></p></div></div>"+
 "<p>"+txt+"</p>"+
 '<div class="apPlaces">'+chips+"</div>"+
-"<p><i>O caminho abriu e não fecha mais: nas próximas runs, o mapa já nasce com ele.</i></p>"+
+"<p><i>O caminho abriu e não fecha mais: nas próximas temporadas, o mapa já nasce com ele.</i></p>"+
 '<button class="bigBtn" id="actBtn">Conhecer o lugar ▸</button></section>';
 let gone=false;
 $("actBtn").onclick=()=>{if(gone||phase!=="ato")return;gone=true;
@@ -4337,7 +4417,7 @@ veil.innerHTML='<section class="placeSheet unmetSheet" role="dialog" aria-modal=
 '<div class="psHead"><span class="psIcon"><svg viewBox="0 0 48 48" aria-hidden="true">'+p.icon+"</svg></span>"+
 '<div><h3>Ainda não te apresentaram</h3><span class="psSeal">silhueta no mapa</span></div></div>'+
 '<p class="psLive">Tem um canto do Morro da Paz ali, mas você ainda não conhece o caminho — e na quebrada, caminho se aprende com gente, não com mapa.</p>'+
-(host?'<p class="psLive">Quem conhece esse lugar é <b>'+host.n+"</b> ("+host.role.toLowerCase()+"). Conhece de verdade, num encontro, que a apresentação acontece — e o lugar fica aberto pra sempre, em todas as runs.</p>":"")+
+(host?'<p class="psLive">Quem conhece esse lugar é <b>'+host.n+"</b> ("+host.role.toLowerCase()+"). Conhece de verdade, num encontro, que a apresentação acontece — e o lugar fica aberto pra sempre, em todas as temporadas.</p>":"")+
 '<div class="psMeta"><span>Lugares conhecidos '+lugaresConhecidos()+"/"+Object.keys(PLACES).length+"</span></div>"+
 '<div class="psActs"><button class="psBack" id="psBack">Voltar</button>'+
 '<button class="psGo" id="psGo" disabled>Ainda não dá pra ir</button></div></section>';
@@ -4641,9 +4721,9 @@ S.kaique<=42?"Depois do julgamento, Kaique passa por você sem diminuir o passo,
 "Depois do julgamento, Kaique fica na primeira fila até a quadra esvaziar. “Tu acha que eu consigo sair daqui sem sair daqui?” Ele não espera resposta pronta. Espera presença."}
 else{
 titulo=S.kaique>=65?"Kaique, quase lá":S.kaique<=35?"Kaique, longe do caderno":"Kaique, entre dois mundos";
-texto=S.kaique>=65?"Na véspera do capítulo final, Kaique mostra a medalha guardada na mochila e o nome numa lista de bolsa. “Se eu passar, volto pra ensinar os menores. Igual tu voltou.” O fio que costura essa história aperta — do lado bom.":
-S.kaique<=35?"Na véspera do capítulo final, Kaique aparece sem caderno, de olho na esquina e no celular ao mesmo tempo. “Não desiste de mim ainda, tá?” É pouco. É tudo que ele consegue pedir.":
-"Na véspera do capítulo final, Kaique senta no meio-fio com o caderno fechado. “Um dia de cada vez, né?” Ele repete a frase como quem segura uma corda. Você é a outra ponta."}
+texto=S.kaique>=65?"Na véspera do episódio final, Kaique mostra a medalha guardada na mochila e o nome numa lista de bolsa. “Se eu passar, volto pra ensinar os menores. Igual tu voltou.” O fio que costura essa história aperta — do lado bom.":
+S.kaique<=35?"Na véspera do episódio final, Kaique aparece sem caderno, de olho na esquina e no celular ao mesmo tempo. “Não desiste de mim ainda, tá?” É pouco. É tudo que ele consegue pedir.":
+"Na véspera do episódio final, Kaique senta no meio-fio com o caderno fechado. “Um dia de cada vez, né?” Ele repete a frase como quem segura uma corda. Você é a outra ponta."}
 return '<section class="kaiqueThread" aria-label="Kaique, fio condutor da história"><img src=ASSETS.ae46cdf2963 alt="Retrato a óleo de Kaique, jovem de mochila e caderno" style="object-position:50% 10%"><div><span class="ktKick">Kaique · fio condutor</span><h3>'+titulo+'</h3><p>'+texto+'</p></div></section>'}
 
 function introCenas(curta,leg){
@@ -4844,7 +4924,7 @@ toast("Escolha o tom do discurso para a contagem começar.");return}
 if(!S.kaiqueIntro){
 const k=introSt.cenas.findIndex(c=>c.kaiqueEscolha);
 if(k>=0&&k!==introSt.i){introSt.i=k;introCena();toast("Só falta a primeira conversa com o Kaique.");return}
-toast("Escolha como falar com o Kaique para começar o Capítulo 1.");return}
+toast("Escolha como falar com o Kaique para começar o Episódio 1.");return}
 finishIntro()}
 function finishIntro(){
 if(!introSt)return;
@@ -4856,79 +4936,106 @@ document.body.classList.remove("onIntro");
 log("Eleição vencida contra Dona Lurdes"+(S.flags.eleicao?" por "+S.flags.eleicao.voce+" a "+S.flags.eleicao.lurdes:"")+": VOCÊ é representante da comunidade do Morro da Paz.");
 save();showAct(1)}
 
-function showAct(act){brushWipe();saveCheckpoint(act);save();
+function showAct(act){brushWipe();saveCheckpoint(act);desbloquearEpisodio(act);save();
 phase="ato";draw();
 const closeTxt=act===2&&S.flags.justica?JUST_TXT[S.flags.justica]:"";
 const origemTxt=act===2&&S.origem&&ORIGENS[S.origem]?'<p><i>Quem segura a rua agora é você — '+ORIGENS[S.origem].curta+', com mandato da primeira assembleia. A rua não esqueceu de onde você veio.</i></p>':"";
-$("main").innerHTML='<section class="panel">'+(act>1?'<span class="sprayTag">Fim do Capítulo '+(act-1)+'</span>':"")+"<h2>"+ACTS_TXT[act][0]+"</h2>"+(closeTxt?"<p><b>"+closeTxt+"</b></p>":"")+origemTxt+"<p>"+ACTS_TXT[act][1]+"</p>"+kaiqueThreadHTML(act)+'<button class="bigBtn" id="actBtn">'+(act===1?"Iniciar história":"Continuar a história")+"</button></section>";
+const ep=EPISODIOS[act]||{};
+$("main").innerHTML='<section class="panel epIntro"><span class="sprayTag">Temporada 1 · Episódio '+act+' de 5</span><h2>'+ACTS_TXT[act][0]+'</h2>'+
+(ep.quem?'<p class="epQuem">Apresentando: <b>'+ep.quem+'</b></p>':"")+
+(closeTxt?"<p><b>"+closeTxt+"</b></p>":"")+origemTxt+"<p>"+ACTS_TXT[act][1]+"</p>"+kaiqueThreadHTML(act)+
+(ep.climax?'<p class="epClimax">Este episódio fecha com: <b>'+ep.climax+'</b> — escolha impossível e Time Event. Nenhuma escolha é limpa.</p>':"")+
+'<button class="bigBtn" id="actBtn">'+(act===1?"Começar o episódio":"Continuar a história")+'</button></section>';
 $("actBtn").onclick=()=>goNext();window.scrollTo({top:0,behavior:"smooth"})}
+/* Fim de episódio estilo Telltale: o teu caminho, escolha a escolha */
+function escolhasDoEpisodio(ep){
+const daTrilha=(S&&S.trilha||[]).filter(e=>(e.ep||e.cap)===ep);
+if(daTrilha.length)return daTrilha.map(e=>({titulo:e.titulo,escolha:e.escolha,quem:e.quem,eco:!!e.criouEco,hesitou:!!e.hesitou}));
+return temporada().escolhas[ep]||[]}
+function quemLembraHTML(e){
+const nome=e.quem&&CHAR[e.quem]?CHAR[e.quem].n.replace(/,.*$/,""):null;
+if(e.hesitou)return'<small class="lembra">Você hesitou — e a rua decidiu. Isso também fica.</small>';
+if(nome)return'<small class="lembra">'+nome+' vai lembrar disso.</small>';
+if(e.eco)return'<small class="lembra">Isso volta depois. O Morro da Paz guarda.</small>';
+return""}
+function showEpisodeEnd(ep){
+brushWipe();phase="episodioFim";gravarEscolhasEpisodio(ep);desbloquearEpisodio(Math.min(5,ep+1));save();draw();
+const escolhas=escolhasDoEpisodio(ep);
+const obra=S.obras&&S.obras[ep]?PROJ[S.obras[ep]]:null;
+const termo=[["Comunidade",S.com],["Estado",S.est],["Tráfico",S.tra],["Polícia",S.pol]].map(([n,v])=>'<span>'+n+' <b>'+v+'</b></span>').join("");
+$("main").innerHTML='<section class="panel epFim"><span class="sprayTag">Fim do Episódio '+ep+'</span><h2>Teu caminho</h2>'+
+'<p>Não existe escolha limpa no Morro da Paz — existe a escolha que você fez, e quem vai lembrar dela.</p>'+
+'<div class="caminho">'+(escolhas.length?escolhas.map(e=>'<div class="caminhoItem"><b>'+e.titulo+'</b><span>'+e.escolha+'</span>'+quemLembraHTML(e)+'</div>').join(""):'<p>As escolhas deste episódio ficam registradas aqui.</p>')+'</div>'+
+(obra?'<p class="epObra">Obra do episódio: <b>'+obra.n+'</b> — '+obra.fl+'</p>':"")+
+'<p class="epTermoLabel">Termômetro do morro ao fim do episódio</p><div class="forcesLine">'+termo+'</div>'+
+'<button class="bigBtn alt epMenu" id="epMenuBtn">Voltar ao menu</button>'+
+'<button class="bigBtn" id="nextEpBtn">Episódio '+(ep+1)+' — '+ACTS_TXT[ep+1][0].split(" — ")[1]+' ▸</button></section>';
+$("nextEpBtn").onclick=()=>{actShown=ep+1;showAct(ep+1)};
+$("epMenuBtn").onclick=()=>showStart();
+window.scrollTo({top:0,behavior:"smooth"})}
 function unlockText(id){const out=[];PROJ[id].tags.forEach(t=>{const c=tagN(t)+1;if(c===2)out.push("Acende "+TAGS[t].s2);else if(c===3)out.push("Fecha "+TAGS[t].s3)});
 RECIPES.forEach(r=>{if((r.a===id&&hasP(r.b))||(r.b===id&&hasP(r.a)))out.push("Fecha a receita "+r.n)});return out}
 function showDraft(){transFX("pincelada");
 phase="draft";S.draft={offer:makeOffer(),rerolled:false};draw();draftHTML()}
 function draftHTML(){
-$("main").innerHTML='<section class="panel"><h2>Projeto da comunidade</h2><p>Respiro sem relógio no meio da história. Escolha <b>1 de 3</b> projetos: fica até o fim da run, ajuda numa força e cobra em outra. Pular rende +3 Trocados; trocar a oferta custa 4, uma vez.</p><div class="draftCards">'+
+const epObra=actOf(S.dec);
+$("main").innerHTML='<section class="panel"><span class="sprayTag">Episódio '+epObra+' · obra</span><h2>A obra deste episódio</h2><p>Sem relógio e sem farm: uma obra por episódio, escolhida na assembleia. Ela fica de pé na temporada inteira, ajuda numa força e cobra em outra. Não dá pra construir tudo — escolher também é renunciar.</p><div class="draftCards">'+
 S.draft.offer.map((id,i)=>{const p=PROJ[id],u=unlockText(id);
 return '<button class="dcard" data-pick="'+id+'"><span class="keyHint" aria-hidden="true">'+(i+1)+'</span><b>'+p.n+"</b><span>"+p.tags.map(t=>'<i class="stamp" style="--tc:'+TAGS[t].c+'">'+TAGS[t].n+"</i>").join("")+'</span><span class="ben">'+p.ben+'</span><span class="cost">'+p.cost+'</span><span class="flavor">'+p.fl+'</span><span class="unlock">'+(u.length?u.join(" · "):"Abre caminho em "+p.tags.map(t=>TAGS[t].n).join(" e "))+"</span></button>"}).join("")+
-'</div><div class="draftOpts"><button id="skipDraft">Pular · +3 Trocados</button><button id="rerollDraft" '+(S.draft.rerolled||S.cash<4?"disabled":"")+'>Trocar a oferta · −4 Trocados</button></div></section>';
+ '</div><div class="draftOpts"><button id="skipDraft">Guardar os Trocados pra emergência · +3</button></div></section>';
 document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{
-S.proj.push(b.dataset.pick);ensureDerrotaFields();S.exaustao=Math.max(0,S.exaustao-5);log("Projeto escolhido: "+PROJ[b.dataset.pick].n);toast("Projeto na comunidade: "+PROJ[b.dataset.pick].n);
+S.proj.push(b.dataset.pick);S.obras=S.obras||{};S.obras[actOf(S.dec)]=b.dataset.pick;ensureDerrotaFields();S.exaustao=Math.max(0,S.exaustao-5);log("Obra do episódio: "+PROJ[b.dataset.pick].n);toast("Obra de pé: "+PROJ[b.dataset.pick].n);
 S.draft=null;save();afterDraft()});
-$("skipDraft").onclick=()=>{S.cash+=3;ensureDerrotaFields();S.exaustao=Math.max(0,S.exaustao-9);log("Draft pulado: +3 Trocados.");S.draft=null;save();afterDraft()};
-const rr=$("rerollDraft");if(rr)rr.onclick=()=>{if(S.cash<4||S.draft.rerolled)return;S.cash-=4;S.draft.offer=makeOffer();S.draft.rerolled=true;draw();draftHTML()};
+$("skipDraft").onclick=()=>{S.cash+=3;S.obras=S.obras||{};ensureDerrotaFields();S.exaustao=Math.max(0,S.exaustao-9);log("Sem obra neste episódio: Trocados guardados pra emergência.");S.draft=null;save();afterDraft()};
 window.scrollTo({top:0,behavior:"smooth"})}
 function afterDraft(){const act=actOf(S.dec+1);if(act!==actShown){actShown=act;return showAct(act)}goNext()}
 function showEnd(end){transFX("pincelada");
+if(!end)end=endingCheck()||{title:"Resistência cansada",text:"A temporada fecha com a rua de pé, do jeito que deu."};
 phase="fim";S.ended=end;clearSave();
-const legadoInfo=saveLegacy(end);
+saveLegacy(end);
 draw();
-/* o motivo fecha a run: esperançoso se a comunidade ficou de pé */
 if(typeof playMotivoAgora==="function")
-setTimeout(()=>playMotivoAgora(!!end.derrota||S.com<=0||(S.milOn&&S.mil>=70)),650);
+setTimeout(()=>playMotivoAgora(S.com<=30||(S.milOn&&S.mil>=70)),650);
 const epiImg={"Dona Neide":"neide","Jaque":"jaque","Celo":"celo","Seu Antônio":"antonio","Severino, o Biu Gambiarra":"severino","Dona Lurdes":"lurdes","Kaique":"kaique","Tenente Marina":"marina","Renan":"renan"};
 const epiHTML=([n,t])=>{const k=epiImg[n];const img=k?'<img src="'+CHAR[k].img+'" alt="'+CHAR[k].alt+'" style="--pc:'+CHAR[k].c+';object-position:'+CHAR[k].pos+'">':'<img src=ASSETS.ab035d9b7e8 alt="O Morro da Paz" style="--pc:#9a7fd0">';
 return '<div class="epi">'+img+"<div><h3>"+n+"</h3><p>"+t+"</p></div></div>"};
 const eps=((end.vozes||[]).concat(epilogues())).map(epiHTML).join("");
-if(end.derrota){
-const face=CHAR[end.who]||CHAR.neide;
-const entrada=legadoInfo&&legadoInfo.entrada;
-const desbloqueio=entrada?entrada.desbloqueio:"A lição fica gravada na Memória do Morro da Paz.";
-const origemTxt=S.origem&&ORIGENS[S.origem]?ORIGENS[S.origem].n:"origem não registrada";
-$("main").innerHTML='<section class="end derrota"><div class="in">'+
-'<div class="defeatHead"><img class="defeatFace" src="'+face.img+'" alt="'+face.alt+'" style="--pc:'+face.c+';object-position:'+face.pos+'">'+
-'<div><span class="defeatKick">Fim da run · Capítulo '+actOf(Math.min(30,Math.max(1,S.dec)))+' · decisão '+S.dec+'</span>'+
-"<h2>"+end.title+"</h2>"+'<p class="defeatQuote">'+end.quote+"</p></div></div>"+
-'<p class="defeatText">'+end.text+"</p>"+
-'<div class="defeatGrid"><div class="defeatBox"><h3>O que te derrubou</h3><p><b>'+end.causa+'</b></p><ul>'+
-(end.explicacao||[]).slice(0,3).map(x=>"<li>"+x+"</li>").join("")+"</ul></div>"+
-'<div class="defeatBox"><h3>O que o Morro te ensinou</h3><p><b>'+end.licao+'.</b> '+end.aprendeu+'</p><p>'+desbloqueio+"</p></div></div>"+
-'<div class="defeatMural"><img src=ASSETS.ab035d9b7e8 alt="Mural do Morro da Paz ao entardecer"><div><b>Mural atualizado ★</b><span>'+end.title+' entrou no mural e no Histórico de derrotas.</span></div></div>'+
-'<div class="defeatMeta"><span>Histórico registrado</span><span>'+diffCfg().n+(S.pressao?" · Pressão "+S.pressao:"")+'</span><span>'+origemTxt+'</span>'+
-"<span>Comunidade "+S.com+" · Estado "+S.est+" · Tráfico "+S.tra+" · Polícia "+S.pol+(S.milOn?" · Milícia "+S.mil:"")+"</span>"+
-"<span>População "+S.pop+" · Fôlego "+Math.max(0,100-S.exaustao)+"</span></div>"+
-'<button class="epiBtn" id="epiBtn">Epílogo do Morro da Paz ▸</button>'+
-'<div class="defeatActions"><button class="bigBtn" id="againBtn">Voltar na van — nova run</button>'+
-'<button class="menuBtn" id="endMenuBtn">Menu</button></div></div></section>';
-const epiBtn=$("epiBtn");if(epiBtn)epiBtn.onclick=()=>openInfo("Epílogo do Morro da Paz",
-"<h3 style='font-family:Playfair Display,Georgia,serif;color:#7d1a10;margin:0'>"+end.title+" — o que te derrubou</h3><ul>"+
-(end.explicacao||[]).map(x=>"<li>"+x+"</li>").join("")+"</ul>"+eps);
-$("againBtn").onclick=()=>startRun(S.semPressa);
+const face=end.who&&CHAR[end.who]?CHAR[end.who]:null;
+const obrasTxt=S.obras&&Object.keys(S.obras).length?Object.keys(S.obras).sort().map(ep=>"Ep."+ep+": "+PROJ[S.obras[ep]].n).join(" · "):"nenhuma obra levantada";
+const gatonetTxt={oficial:"o gatonet virou assinatura oficial",cooperativa:"o gatonet virou cooperativa da rua",movimento:"o fio ficou sob proteção do movimento",cortado:"o fio foi cortado e a rua ficou sem sinal"}[S.flags.gatonet]||"o fio seguiu torto, como sempre";
+const ubsTxt=S.flags.ubs?"a UBS saiu do papel":"a UBS ficou no sonho da Jaque (ainda)";
+$("main").innerHTML='<section class="end"><div class="mural"><img src=ASSETS.ab035d9b7e8 alt="Mural do Morro da Paz ao entardecer"></div><div class="in">'+
+'<span class="sprayTag">Final da Temporada 1</span><h2>'+end.title+'</h2>'+
+(face&&end.quote?'<p class="defeatQuote">'+end.quote+'</p>':"")+
+'<p>'+end.text+'</p>'+
+'<p><b>Teu caminho:</b> '+(S.trilha||[]).length+' decisões · obras — '+obrasTxt+' · '+gatonetTxt+' · '+ubsTxt+'.</p>'+
+eps+
+'<button class="bigBtn" id="endMenuBtn">Menu · episódios e escolhas</button>'+
+'<button class="bigBtn alt" id="endReplayBtn">Rejogar o Episódio 5</button>'+
+'<button class="bigBtn alt" id="endNewBtn">Nova temporada</button>'+
+'</div></section>';
 $("endMenuBtn").onclick=()=>showStart();
-window.scrollTo({top:0,behavior:"smooth"});return}
-$("main").innerHTML='<section class="end"><div class="mural"><img src=ASSETS.ab035d9b7e8 alt="Mural do Morro da Paz ao entardecer"></div><div class="in"><h2>'+end.title+"</h2><p>"+end.text+"</p><p><b>Decisões tomadas:</b> "+S.dec+" · <b>Paradas no rolê:</b> "+((S.role&&S.role.stats.paradas)||0)+" · <b>Comunidade</b> "+S.com+" · <b>Estado</b> "+S.est+" · <b>Tráfico</b> "+S.tra+" · <b>Polícia</b> "+S.pol+(S.milOn?" · <b>Milícia</b> "+S.mil:"")+" · <b>Trocados</b> "+S.cash+" · <b>Fôlego</b> "+Math.max(0,100-S.exaustao)+"</p>"+(S.proj.length?"<p><b>Projetos:</b> "+S.proj.map(id=>PROJ[id].n).join(", ")+"</p>":"")+"<h3>Epílogo do Morro da Paz</h3>"+eps+'<button class="epiBtn" id="epiBtn">Epílogo do Morro da Paz ▸</button><button class="bigBtn" id="againBtn">Nova run — só mais uma</button></div></section>';
-const epiBtn=$("epiBtn");if(epiBtn)epiBtn.onclick=()=>openInfo("Epílogo do Morro da Paz",eps);
-$("againBtn").onclick=()=>startRun(S.semPressa);
+$("endReplayBtn").onclick=()=>rejogarEpisodio(5);
+$("endNewBtn").onclick=()=>{showStart();setTimeout(()=>showTitlePanel("inicio",null,legacy()),60)};
 window.scrollTo({top:0,behavior:"smooth"})}
-
+function rejogarEpisodio(ep){
+const t=temporada();const cp=t.checkpoints[ep];
+document.body.classList.remove("onTitle");brushWipe();
+if(cp){S=JSON.parse(JSON.stringify(cp));S.ended=null;S.legadoGravado=false;actShown=ep;ensureLugares();ensureRole();
+log("Rejogando o Episódio "+ep+": as escolhas daqui pra frente reescrevem o caminho.");
+showAct(ep);return}
+if(ep===1){startRun(OPT.semPressa);return}
+toast("Episódio "+ep+" ainda não foi alcançado nesta temporada.")}
 function startRun(semPressa){
 const leg=legacy();
 document.body.classList.remove("onTitle");
 brushWipe();
-memoriaProjPick=OPT.memoriaProj;
-newRun(semPressa,null,leg.runs<2,OPT.dificuldade,Math.min(OPT.pressao||0,leg.pressaoMax||0),OPT.memoria,leg.lugares,{licoes:leg.licoes,ultimaDerrota:leg.ultimaDerrota,origensDesbloqueadas:leg.origensDesbloqueadas,apresentados:leg.apresentados});actShown=1;S.presage="";clearSave();
-log("Capítulo 1: aprender a rua andando por ela.");
+newRun(semPressa,null,leg.runs<2,"lideranca",0,"nenhuma",leg.lugares,{licoes:{},ultimaDerrota:null,origensDesbloqueadas:leg.origensDesbloqueadas,apresentados:leg.apresentados});
+actShown=1;S.presage="";S.obras={};clearSave();
+const t=temporada();t.escolhas={};t.checkpoints={};saveTemporada(t);desbloquearEpisodio(1);
+log("Temporada 1 · Episódio 1 — O retorno.");
 showIntroRPG(leg.introVisto||leg.runs>=1,leg)}
-const ENDINGS_LIST=["Comunidade forte","Convivência tensa","Resistência cansada","Sob a sombra da milícia","Destituído","Êxodo","O movimento manda","Operação","Remoção","Milícia fecha o cerco","Burnout"];
+const ENDINGS_LIST=["Comunidade forte","Convivência tensa","Resistência cansada","Destituído","Êxodo","O movimento manda","Operação","Remoção","Milícia fecha o cerco","Burnout"];
 let titlePanel=null;
 function showStart(){
 /* só se chega aqui por clique explícito (Voltar/Menu principal) ou na abertura:
@@ -4949,24 +5056,22 @@ mural:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" 
 ajuste:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 12h2M12 12h8M4 17h10M20 17h0"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg></span>',
 hist:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/><circle cx="19" cy="19" r="2.4"/></svg></span>',
 ficha:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18zM14.5 6.5l3 3"/></svg></span>'};
-const contBtn=saved?'<button class="m-continuar" id="continueBtn" style="--i:1">'+MI.volta+'<span class="mt">Continuar<small>'+ACTS_TXT[actOf(saved.dec+1)][0]+(saved.emRole?' · no rolê pelos becos':'')+' · população '+(saved.pop||340)+'</small></span><span class="pixo" aria-hidden="true">volta</span></button>':"";
+const contBtn=saved?'<button class="primary m-continuar" id="continueBtn" style="--i:0">'+MI.volta+'<span class="mt">Continuar episódio<small>'+ACTS_TXT[actOf(Math.min(30,saved.dec+1))][0]+(saved.emRole?' · no rolê pelos becos':'')+'</small></span><span class="pixo" aria-hidden="true">volta</span></button>':"";
 $("main").innerHTML='<section class="titleScreen" id="titleScreen">'+titleFallbackHTML()+'<img class="artBlur" src=ASSETS.a6f997b5580 alt="" aria-hidden="true" onerror="imgRetry(this)"><img class="art" src=ASSETS.a6f997b5580 alt="Comunidade: logo em grafite sobre o Morro da Paz a óleo, murais, pipas e baile ao fundo" onerror="imgRetry(this)"><div class="titleGlow" aria-hidden="true"></div><div class="titleKites" aria-hidden="true"><i style="left:12%;top:9%;background:linear-gradient(160deg,#ffd45e,#e04a9a)"></i><i style="left:82%;top:6%;width:13px;height:18px;background:linear-gradient(160deg,#12b5a5,#2f9fd0);animation-delay:-4s"></i><i style="left:64%;top:15%;width:11px;height:15px;background:linear-gradient(160deg,#e84a2e,#f5b301);animation-delay:-7s"></i></div><div class="veil"></div><button id="titleBeat" aria-pressed="'+beatOn+'" aria-label="Ligar ou desligar a trilha sonora">'+(beatOn?"❚❚ "+beatLabel():"▶ Som")+'</button><div class="titleIn" id="titleIn">'+
-'<p class="titleSign">Morro da Paz · criado por Gordinho Gamer</p><p class="tagline">Um relógio. O Morro da Paz. Decisões que voltam.</p>'+
-'<nav class="menu" aria-label="Menu principal">'+
-'<button class="primary m-inicio" id="newBtn" style="--i:0">'+MI.play+'<span class="mt">Início<small>Nova run · Capítulo 1 ensina jogando</small></span><span class="pixo" aria-hidden="true">vai!</span></button>'+contBtn+
-'<button class="m-capitulos" data-panel="capitulos" style="--i:2">'+MI.livro+'<span class="mt">Capítulos</span><span class="pixo" aria-hidden="true">atos</span></button>'+
-'<button class="m-personagens" data-panel="personagens" style="--i:3">'+MI.elenco+'<span class="mt">Personagens</span><span class="pixo" aria-hidden="true">elenco</span></button>'+
-'<div class="menuDuo"><button class="m-mural" data-panel="mural" style="--i:4">'+MI.mural+'<span class="mt">Mural'+(leg.runs?'<small>'+leg.endings.length+' finais vistos</small>':"<small>finais</small>")+'</span></button>'+
-'<button class="m-historico" data-panel="historico" style="--i:4">'+MI.hist+'<span class="mt">Histórico<small>'+(leg.derrotas.length?leg.derrotas.length+(leg.derrotas.length===1?" derrota":" derrotas"):"derrotas")+'</small></span></button></div>'+
-'<button class="m-opcoes" data-panel="opcoes" style="--i:5">'+MI.ajuste+'<span class="mt">Opções</span><span class="pixo" aria-hidden="true">ajusta</span></button>'+
-'<button class="m-creditos" data-panel="creditos" style="--i:6">'+MI.ficha+'<span class="mt">Créditos</span><span class="pixo" aria-hidden="true">ficha</span></button></nav>'+
-'<p class="menuFoot">Entre decisões, rolê pelos becos. Conhecer moradores abre lugares — pra sempre.<span class="deskKeys">Teclas: 1 · 2 · 3 escolhem &nbsp; Enter / setas avançam &nbsp; Esc pausa &nbsp; M som</span></p>'+
+'<p class="titleSign">Morro da Paz · criado por Gordinho Gamer</p><p class="tagline">Temporada 1 · 5 episódios. Nenhuma escolha é limpa.</p>'+
+'<nav class="menu" aria-label="Menu principal">'+contBtn+
+'<button class="'+(saved?"":"primary ")+'m-inicio" id="newBtn" style="--i:1">'+MI.play+'<span class="mt">'+(saved?"Nova temporada":"Começar o Episódio 1")+'<small>'+(saved?"Recomeça a história do retorno":"O retorno · eleição contra Dona Lurdes")+'</small></span><span class="pixo" aria-hidden="true">vai!</span></button>'+
+'<button class="m-capitulos" data-panel="episodios" style="--i:2">'+MI.livro+'<span class="mt">Episódios<small>Temporada 1 · rejogar caminho</small></span><span class="pixo" aria-hidden="true">atos</span></button>'+
+'<button class="m-historico" data-panel="escolhas" style="--i:3">'+MI.hist+'<span class="mt">Escolhas<small>Teu caminho · mural de finais</small></span><span class="pixo" aria-hidden="true">lembra</span></button>'+
+'<button class="m-personagens" data-panel="personagens" style="--i:4">'+MI.elenco+'<span class="mt">Personagens</span><span class="pixo" aria-hidden="true">elenco</span></button>'+
+'<button class="m-opcoes" data-panel="opcoes" style="--i:5">'+MI.ajuste+'<span class="mt">Opções</span><span class="pixo" aria-hidden="true">ajusta</span></button></nav>'+
+'<p class="menuFoot">Entre cenas, rolê pelos becos. Quem você conhece, lembra do que você fez.<span class="deskKeys">Teclas: 1 · 2 · 3 escolhem &nbsp; Enter / setas avançam &nbsp; Esc pausa &nbsp; M som</span></p>'+
 '</div></section>';
 const enter=fn=>{const ts=$("titleScreen");if(ts&&!reducedMotion())ts.classList.add("leaving");setTimeout(()=>{if(phase==="inicio")fn()},reducedMotion()?0:280)};
 $("newBtn").onclick=()=>showTitlePanel("inicio",saved,leg);
 $("titleBeat").addEventListener("pointerdown",e=>e.stopPropagation());
 $("titleBeat").onclick=()=>toggleSound();
-const cb=$("continueBtn");if(cb)cb.onclick=()=>enter(()=>{document.body.classList.remove("onTitle");brushWipe();S=saved;actShown=actOf(S.dec+1);ensureLugares();ensureRole();log("Run retomada: "+ACTS_TXT[actOf(S.dec+1)][0]+(S.emRole?", no rolê pelos becos":", decisão "+(S.dec+1))+".");if(S.emRole&&S.role.restantes>0)showRole();else if(S.emRole)showCard();else showCard()});
+const cb=$("continueBtn");if(cb)cb.onclick=()=>enter(()=>{document.body.classList.remove("onTitle");brushWipe();S=saved;ensureLugares();ensureRole();actShown=actOf(Math.min(30,S.dec+1));log("Episódio retomado: "+ACTS_TXT[actShown][0]+(S.emRole?", no rolê pelos becos":"")+".");if(S.dec>=30)showEnd(endingCheck());else if(S.emRole&&S.role.restantes>0)showRole();else showCard()});
 document.querySelectorAll("[data-panel]").forEach(b=>b.onclick=()=>{if(titlePanel)return;showTitlePanel(b.dataset.panel,saved,leg)});
 window.scrollTo(0,0);}
 function fmtDataDerrota(iso){
@@ -5012,65 +5117,57 @@ titlePanel=panel;
 const box=$("titleIn");if(!box)return;
 let html="";
 if(panel==="inicio"){
-const mems=memoriaUnlocks(leg);
-html="<h2>Antes de subir o Morro da Paz</h2>"+
-'<p class="startIntro">Você chega de mala na mão. O Morro da Paz ainda não sabe seu nome — mas vai conhecer suas escolhas.</p>'+
-'<p class="startLabel">Como você quer subir?</p>'+
-'<div class="difList">'+Object.keys(DIFF).map(k=>'<button data-dif="'+k+'" class="difBtn '+(OPT.dificuldade===k?"on":"")+'" aria-pressed="'+(OPT.dificuldade===k)+'"><span class="difMark" aria-hidden="true">✓</span><span class="difTxt"><b>'+DIFF[k].n+"</b><small>"+DIFF[k].desc+"</small></span></button>").join("")+"</div>"+
-(leg.pressaoMax>0?'<p class="startLabel">Pressão</p><div class="optRow">'+Array.from({length:leg.pressaoMax+1},(_,i)=>'<button data-pressao="'+i+'" class="'+(OPT.pressao===i?"on":"")+'" aria-pressed="'+(OPT.pressao===i)+'">Pressão '+i+"</button>").join("")+"</div>"+
-(OPT.pressao>0?'<p class="startNote">'+PRESSAO.slice(1,OPT.pressao+1).map(m=>m.n).join(" · ")+"</p>":""):"")+
-/* Memória só aparece quando há o que escolher; antes disso, uma linha basta */
-(mems.some(m=>m.ok&&m.id!=="nenhuma")?'<p class="startLabel">Memória do Morro da Paz</p>'+
-'<div class="optRow">'+mems.map(m=>'<button data-memoria="'+m.id+'" '+(m.ok?"":"disabled")+' class="'+(OPT.memoria===m.id?"on":"")+'" aria-pressed="'+(OPT.memoria===m.id)+'">'+m.n+"</button>").join("")+"</div>"+
-'<p class="startNote">'+(mems.find(m=>m.id===OPT.memoria)||mems[0]).d+"</p>":"")+
-'<p class="startNote">'+(lugaresMetaConhecidos()>=Object.keys(PLACES).length?"O mapa do rolê já nasce aberto: você conhece a quebrada inteira.":"Lugares do rolê apresentados: "+lugaresMetaConhecidos()+"/"+Object.keys(PLACES).length+" — conhecer os moradores abre o resto, pra sempre.")+"</p>"+
-((leg.licoes&&Object.keys(leg.licoes).length)?'<p class="startNote">Lições das derrotas voltam com você: '+
-DEFEAT_ORDER.filter(t=>leg.licoes[t]).map(t=>DEFEATS[t].licao).join(" · ")+
-(leg.origensDesbloqueadas.includes("retorno")?". Origem nova aberta: Quem voltou pra lutar.":".")+"</p>":"")+
-(OPT.memoria==="projeto"?'<div class="optRow">'+["rede","cozinha","mutirao"].map(id=>'<button data-memproj="'+id+'" class="'+(OPT.memoriaProj===id?"on":"")+'">'+PROJ[id].n+"</button>").join("")+"</div>":"")+
-'<button class="backBtn" id="startBtn" style="position:static;background:linear-gradient(160deg,#e84a2e,#a81f10);color:#fff">Começar'+(OPT.pressao?" · Pressão "+OPT.pressao:"")+"</button>"}
-else if(panel==="capitulos"){
-html="<h2>Capítulos</h2>"+
-[1,2,3].map(n=>'<div class="chapLine"><b>'+ACTS_TXT[n][0]+"</b><p>"+ACTS_TXT[n][1]+"</p></div>").join("")+
-"<p>Novos capítulos estão em construção — o Morro da Paz tem mais história para contar. Medidor no extremo encerra a run — destituído, êxodo, movimento, operação, remoção, milícia ou burnout — sempre com presságio antes. Cada derrota grava uma lição que volta como carta de conhecimento na run seguinte: perder também fortalece.</p>"}
+html="<h2>Temporada 1 — Morro da Paz</h2>"+
+'<p class="startIntro">Cinco episódios, uma história só: retorno e eleição, o amigo de infância do outro lado da mesa, a UBS da Jaque, o fogo cruzado e o Kaique sob o temporal. Sem reset, sem farm — a dificuldade é o peso: não dá pra salvar todo mundo.</p>'+
+'<p class="startLabel">Relógio das decisões</p>'+
+'<div class="optRow"><button data-relogio="1" class="'+(!OPT.semPressa?"on":"")+'" aria-pressed="'+(!OPT.semPressa)+'">Relógio ligado</button><button data-relogio="0" class="'+(OPT.semPressa?"on":"")+'" aria-pressed="'+OPT.semPressa+'">Modo história · sem pressa</button></div>'+
+'<p class="startNote">'+(OPT.semPressa?"Nenhum relógio corre: você decide no seu tempo, e a consequência pesa do mesmo jeito.":"Escolhas importantes têm relógio. Hesitar também decide — alguém decide por você.")+"</p>"+
+'<p class="startNote">Medidores são termômetro de relações e do morro: moldam cenas e o final, não encerram a história. No extremo, viram consequência grave que a temporada carrega.</p>'+
+(saved?'<p class="startNote"><b>Atenção:</b> começar uma nova temporada apaga o progresso atual ('+ACTS_TXT[actOf(Math.min(30,saved.dec+1))][0]+'). Episódios desbloqueados, lugares conhecidos e finais vistos ficam.</p>':"")+
+'<button class="backBtn" id="startBtn" style="position:static;background:linear-gradient(160deg,#e84a2e,#a81f10);color:#fff">'+(saved?"Começar nova temporada":"Começar o Episódio 1")+"</button>"}
+else if(panel==="episodios"){
+const t=temporada();const atual=saved?actOf(Math.min(30,saved.dec+1)):null;
+html="<h2>Episódios · Temporada 1</h2>"+
+[1,2,3,4,5].map(n=>{const aberto=t.desbloqueados.includes(n);const feito=atual?n<atual:t.concluiu;const podeRejogar=aberto&&(n===1||t.checkpoints[n]);
+return '<div class="chapLine epLine"><b>'+ACTS_TXT[n][0]+'</b><p>'+ACTS_TXT[n][1]+'</p>'+
+'<small class="epMeta">'+EPISODIOS[n].quem+' · fecha com: '+EPISODIOS[n].climax+'</small>'+
+(aberto?'<span class="epStatus">'+(feito?"✓ concluído":n===atual?"▶ em andamento":"desbloqueado")+'</span>'+
+(podeRejogar&&n!==atual?'<button class="epReplay" data-replay="'+n+'">Rejogar episódio</button>':"")
+:'<span class="epStatus locked">🔒 termina o episódio anterior pra abrir</span>')+'</div>'}).join("")+
+"<p>Rejogar um episódio reescreve o caminho dali pra frente — as escolhas seguintes são substituídas, como numa série que você decide viver de novo. Finais já vistos ficam no mural, em Escolhas.</p>"}
 else if(panel==="personagens"){
 html='<h2>Personagens do Morro da Paz</h2><div class="codexGrid">'+Object.keys(CHAR).map(k=>{const f=codexFigureHTML(k,leg);if(typeof f==="string")return f;const c=f.c;
 const apresenta=PLACE_UNLOCK[k]?PLACE_UNLOCK[k].filter(id=>PLACES[id]&&knownMeta(id)).map(id=>PLACES[id].n):[];
 const linha=PLACE_UNLOCK[k]?(apresenta.length?"<small>Apresentou a você: "+apresenta.join(", ")+(k==="celo"&&(quadraNoiteKnown()||legacy().lugares.quadraNoite)?" e a quadra à noite":"")+"</small>":"<small>Ainda vai apresentar a você um canto do Morro da Paz</small>"):
 (k==="renan"?"<small>Não apresenta lugar — deixa o beco perigoso</small>":"<small>Não apresenta lugar — deixa o ponto perigoso</small>");
 return '<figure style="--pc:'+c.c+'"><img src="'+c.img+'" alt="'+c.alt+'" style="object-position:'+c.pos+'"><figcaption><b>'+c.n+"</b><small>"+f.role+"</small>"+linha+"<em>“"+f.quote+"”</em></figcaption></figure>"}).join("")+"</div>"}
-else if(panel==="mural"){
-html="<h2>Mural de finais</h2>"+(leg.runs?"<p>"+leg.runs+" runs jogadas. O Morro da Paz lembra de você.</p>":"<p>Nenhuma run terminada ainda. O mural espera a primeira história.</p>")+
-"<p><b>Pressão</b> desbloqueada até o nível "+(leg.pressaoMax||0)+" de "+(PRESSAO.length-1)+". <b>Memória do Morro da Paz:</b> "+memoriaUnlocks(leg).filter(m=>m.ok).map(m=>m.n).join(", ")+".</p>"+
-"<p><b>Lugares do Morro da Paz</b> — apresentados pelos moradores, abertos para sempre: "+lugaresMetaConhecidos()+"/"+Object.keys(PLACES).length+".</p>"+
-Object.keys(PLACES).map(id=>'<div class="muralLine"><span class="'+(knownMeta(id)?"":"locked")+'">'+(knownMeta(id)?PLACES[id].n+(PLACE_HOST[id]?" · apresentado por "+CHAR[PLACE_HOST[id]].n:" · lugar óbvio"):"Ainda não te apresentaram")+"</span><span>"+(knownMeta(id)?"★":"☆")+"</span></div>").join("")+
-"<p><b>Finais</b></p>"+
-ENDINGS_LIST.map(t=>'<div class="muralLine"><span class="'+(endingSeen(t,leg)?"":"locked")+'">'+(endingSeen(t,leg)?t:"Final ainda não visto")+"</span><span>"+(endingSeen(t,leg)?"★":"☆")+"</span></div>").join("")+
-"<p><b>Lições das derrotas</b> — cada queda volta como carta de conhecimento:</p>"+
-DEFEAT_ORDER.map(tipo=>'<div class="licaoLine"><span class="'+(leg.licoes[tipo]?"":"locked")+'">'+
-(leg.licoes[tipo]?DEFEATS[tipo].licao+" · "+DEFEATS[tipo].title+(leg.licoes[tipo]>1?" ×"+leg.licoes[tipo]:""):"Lição ainda não aprendida")+
-"</span><span>"+(leg.licoes[tipo]?"★":"☆")+"</span></div>").join("")+
-'<div class="licaoLine"><span class="'+(leg.origensDesbloqueadas.includes("retorno")?"":"locked")+'">'+
-(leg.origensDesbloqueadas.includes("retorno")?"Origem desbloqueada: Quem voltou pra lutar":"Origem ainda fechada — perca para a milícia e volte")+
-"</span><span>"+(leg.origensDesbloqueadas.includes("retorno")?"★":"☆")+"</span></div>"+
-"<p><b>Histórico:</b> "+(leg.derrotas.length?leg.derrotas.length+(leg.derrotas.length===1?" derrota registrada":" derrotas registradas")+" — detalhe no lambe Histórico do menu.":"nenhuma derrota registrada ainda.")+"</p>"}
-else if(panel==="historico"){
-html=historicoHTML(leg)}
+else if(panel==="escolhas"){
+const t=temporada();
+const porEp=[1,2,3,4,5].map(ep=>{
+const lista=(saved&&saved.trilha?saved.trilha.filter(e=>(e.ep||e.cap)===ep).map(e=>({titulo:e.titulo,escolha:e.escolha,quem:e.quem,hesitou:e.hesitou})):null);
+const itens=(lista&&lista.length?lista:t.escolhas[ep])||[];
+if(!itens.length)return"";
+return '<section class="histGroup"><h3>'+ACTS_TXT[ep][0]+'</h3><div class="caminho">'+
+itens.map(e=>'<div class="caminhoItem"><b>'+e.titulo+'</b><span>'+e.escolha+'</span>'+quemLembraHTML(e)+'</div>').join("")+'</div></section>'}).join("");
+html="<h2>Escolhas · teu caminho</h2>"+
+(porEp?"<p>O que você fez, episódio a episódio — e quem vai lembrar disso.</p>"+porEp
+:"<p>Nenhuma escolha registrada ainda. Começa o Episódio 1: a rua guarda tudo.</p>")+
+"<p><b>Mural de finais</b> — o final depende das escolhas acumuladas da temporada inteira:</p>"+
+ENDINGS_LIST.map(f=>'<div class="muralLine"><span class="'+(t.finais.includes(f)||endingSeen(f,leg)?"":"locked")+'">'+(t.finais.includes(f)||endingSeen(f,leg)?f:"Final ainda não visto")+'</span><span>'+(t.finais.includes(f)||endingSeen(f,leg)?"★":"☆")+"</span></div>").join("")+
+"<p><b>Lugares do Morro da Paz</b> — apresentados pelos moradores, abertos para sempre: "+lugaresMetaConhecidos()+"/"+Object.keys(PLACES).length+".</p>"}
 else if(panel==="opcoes"){
-const dif=Object.keys(DIFF).map(k=>[k,DIFF[k].n]);
 html="<h2>Opções</h2>"+
-'<p><b>Som</b> — trilha adaptativa original, composta no navegador: lo-fi brasileiro nos menus e no rolê tranquilo; no card de encontro, a roda de samba acorda — samba com beat de hip hop no corre, desmontando quando a barra pesar, e funk carioca original para curiar o beco do baile.'+(beatOn?" Tocando agora: "+moodLabel()+".":"")+"</p>"+
+'<p><b>Som</b> — trilha adaptativa original, composta no navegador: lo-fi brasileiro nos menus e no rolê tranquilo; nas cenas, a roda de samba acorda — samba com beat de hip hop, desmontando quando a tensão aperta, e funk carioca original no beco do baile.'+(beatOn?" Tocando agora: "+moodLabel()+".":"")+"</p>"+
 '<div class="optRow"><button id="optSom" class="'+(OPT.som?"on":"")+'" aria-pressed="'+OPT.som+'">Som: '+(OPT.som?"ligado":"desligado")+"</button></div>"+
-"<p><b>Modo sem pressa</b> — nenhum relógio corre nas decisões.</p>"+
-'<div class="optRow"><button id="optCalma" class="'+(OPT.semPressa?"on":"")+'" aria-pressed="'+OPT.semPressa+'">Sem pressa: '+(OPT.semPressa?"ligado":"desligado")+"</button></div>"+
-"<p><b>Reduzir movimento</b> — corta transições e animações.</p>"+
+'<p><b>Relógio das decisões</b> — ligado, escolhas importantes têm tempo e hesitar decide por você. Desligado é o modo história: sem pressa, mesmo peso.</p>'+
+'<div class="optRow"><button id="optCalma" class="'+(!OPT.semPressa?"on":"")+'" aria-pressed="'+(!OPT.semPressa)+'">Relógio: '+(!OPT.semPressa?"ligado":"desligado · modo história")+"</button></div>"+
+'<p><b>Reduzir movimento</b> — corta transições e animações.</p>'+
 '<div class="optRow"><button id="optMov" class="'+(OPT.reduzir?"on":"")+'" aria-pressed="'+OPT.reduzir+'">Reduzir movimento: '+(OPT.reduzir?"ligado":"desligado")+"</button></div>"+
-"<p><b>Dificuldade</b> — vale para a próxima run; trocar no meio, não. O Capítulo 1 é gentil em qualquer nível.</p>"+
-'<div class="optRow">'+dif.map(([v,l])=>'<button data-dif="'+v+'" class="'+(OPT.dificuldade===v?"on":"")+'" aria-pressed="'+(OPT.dificuldade===v)+'">'+l+"</button>").join("")+"</div>"}
+'<div class="optRow"><button id="optCreditos">Créditos</button></div>'}
 else{
 html="<h2>Créditos</h2>"+
-"<p><b>Comunidade</b> — roguelike de bolso narrativo, criado por <b>Gordinho Gamer</b>.</p>"+
-"<p>Entre os encontros, o rolê pelos becos: mapa da quebrada, manhã, tarde e noite, rumores e intel que alimentam a próxima decisão. Na primeira run, os lugares abrem conforme você conhece os moradores — depois, o mapa fica aberto para sempre.</p>"+
+"<p><b>Comunidade</b> — jogo narrativo episódico em 5 episódios, criado por <b>Gordinho Gamer</b>.</p>"+
+"<p>Entre as cenas, o rolê pelos becos: mapa da quebrada, manhã, tarde e noite, rumores e intel que alimentam a próxima decisão. Os lugares abrem conforme você conhece os moradores — depois, o mapa fica aberto para sempre.</p>"+
 "<p>Arte a óleo expressionista fundida a grafite, pixo e cultura urbana. Trilha original composta e gerada no navegador: lo-fi brasileiro de cavaquinho, piano elétrico e vinil nos menus; samba e pagode com surdo, tamborim, pandeiro, cavaquinho e violão de sete cordas nos encontros; hip hop da periferia com o samba por baixo; tensão com a roda desmontando; e funk carioca de tamborzão no beco do baile — trocando conforme o clima do Morro da Paz.</p>"+
 "<p>História de uma comunidade que decide por si — com a Tenente Marina, o Cabo Rangel, o tráfico, a milícia que só nasce do vácuo, o Biu Gambiarra consertando tudo rindo e o Kaique entre a medalha e a esquina.</p>"+
 "<p><i>Quando fizer sucesso, a gente pede as trilhas pro Emicida, pro Criolo e pros Racionais.</i></p>"}
@@ -5085,17 +5182,17 @@ if(panel==="opcoes"){
 $("optSom").onclick=()=>{if(titlePanel!=="opcoes")return;OPT.som=!OPT.som;saveOpt();if(OPT.som&&!beatOn)toggleBeat();else if(!OPT.som&&beatOn)toggleBeat();showTitlePanel("opcoes",saved,leg)};
 $("optCalma").onclick=()=>{if(titlePanel!=="opcoes")return;OPT.semPressa=!OPT.semPressa;saveOpt();showTitlePanel("opcoes",saved,leg)};
 $("optMov").onclick=()=>{if(titlePanel!=="opcoes")return;OPT.reduzir=!OPT.reduzir;saveOpt();document.body.classList.toggle("reduceMotion",OPT.reduzir);showTitlePanel("opcoes",saved,leg)};
-document.querySelectorAll("[data-dif]").forEach(b=>b.onclick=()=>{if(titlePanel!=="opcoes")return;OPT.dificuldade=b.dataset.dif;saveOpt();showTitlePanel("opcoes",saved,leg)});
-const temaRow=document.createElement("div");temaRow.innerHTML="<p><b>Tema visual</b> — desbloqueado pela Memória do Morro da Paz.</p>"+
+const oc=$("optCreditos");if(oc)oc.onclick=()=>showTitlePanel("creditos",saved,leg);
+const temaRow=document.createElement("div");temaRow.innerHTML="<p><b>Tema visual</b> — desbloqueado ao concluir temporadas e ver finais.</p>"+
 '<div class="optRow">'+[["padrao","Óleo + grafite",true],["mural","Mural Vivo",leg.runs>=1],["cordel","Cordel",leg.endings.length>=3]].map(([v,l,ok])=>'<button data-tema="'+v+'" '+(ok?"":"disabled")+' class="'+(OPT.tema===v?"on":"")+'">'+l+(ok?"":" · bloqueado")+"</button>").join("")+"</div>";
 box.querySelector(".sheetBody").appendChild(temaRow);
 document.querySelectorAll("[data-tema]").forEach(b=>b.onclick=()=>{if(titlePanel!=="opcoes")return;OPT.tema=b.dataset.tema;saveOpt();document.body.dataset.tema=OPT.tema;showTitlePanel("opcoes",saved,leg)})}
+document.querySelectorAll("[data-replay]").forEach(b=>b.onclick=()=>{
+if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Rejogar reescreve o caminho daqui pra frente — tocar de novo pra confirmar";return}
+rejogarEpisodio(+b.dataset.replay)});
 if(panel==="inicio"){
-document.querySelectorAll("[data-dif]").forEach(b=>b.onclick=()=>{if(titlePanel!=="inicio")return;OPT.dificuldade=b.dataset.dif;saveOpt();showTitlePanel("inicio",saved,leg)});
-document.querySelectorAll("[data-pressao]").forEach(b=>b.onclick=()=>{if(titlePanel!=="inicio")return;OPT.pressao=+b.dataset.pressao;saveOpt();showTitlePanel("inicio",saved,leg)});
-document.querySelectorAll("[data-memoria]").forEach(b=>b.onclick=()=>{if(titlePanel!=="inicio")return;OPT.memoria=b.dataset.memoria;saveOpt();showTitlePanel("inicio",saved,leg)});
-document.querySelectorAll("[data-memproj]").forEach(b=>b.onclick=()=>{if(titlePanel!=="inicio")return;OPT.memoriaProj=b.dataset.memproj;saveOpt();showTitlePanel("inicio",saved,leg)});
-$("startBtn").onclick=()=>{const ts=$("titleScreen");if(ts&&!reducedMotion())ts.classList.add("leaving");setTimeout(()=>{if(phase==="inicio"&&titlePanel==="inicio")startRun(OPT.semPressa)},reducedMotion()?0:280)}}} 
+document.querySelectorAll("[data-relogio]").forEach(b=>b.onclick=()=>{if(titlePanel!=="inicio")return;OPT.semPressa=b.dataset.relogio==="0";saveOpt();showTitlePanel("inicio",saved,leg)});
+$("startBtn").onclick=()=>{const ts=$("titleScreen");if(ts&&!reducedMotion())ts.classList.add("leaving");setTimeout(()=>{if(phase==="inicio"&&titlePanel==="inicio")startRun(OPT.semPressa)},reducedMotion()?0:280)}}}
 
 /* ===== ARTE QUE NÃO APAGA: retry + reserva pintada =====
    Se a imagem do menu falhar (rede, cache, arquivo fora do ar), tenta
@@ -5900,13 +5997,18 @@ if(cd.operacao!==undefined&&S.dec-cd.operacao<5)return null;return"operacao"}
 return null}
 const QTE_CARD_FX={
 temporal:{top:{com:3,cash:1},ok:{com:1},miss:{com:-3,cash:-4,pop:-6},skip:{com:-1,cash:-2}},
+capanga:{top:{com:3},ok:{com:1},miss:{com:-4,cash:-5},skip:{com:-1}},
+baile:{top:{com:3,cash:2},ok:{com:1},miss:{com:-2},skip:{com:0}},
 operacao:{top:{com:3,pol:-2},ok:{com:1},miss:{com:-4,pol:3},skip:{com:-1}}};
 
 /* ===== CHECKPOINT DE CAPÍTULO (reiniciar da pausa) ===== */
 function saveCheckpoint(act){
 if(!S||S.ended)return;
 try{const copia=JSON.parse(JSON.stringify(S));delete copia.checkpoint;
-S.checkpoint={act,state:copia}}catch(e){}}
+S.checkpoint={act,state:copia};
+const t=temporada();t.checkpoints[act]=copia;
+for(let i=1;i<=act;i++)if(!t.desbloqueados.includes(i))t.desbloqueados.push(i);
+saveTemporada(t)}catch(e){}}
 function chapterCheckpoint(){return S&&S.checkpoint&&S.checkpoint.state?S.checkpoint:null}
 
 /* ===== PAUSA COMPLETA (botão ❚❚ + Esc) + TECLADO =====
@@ -5926,11 +6028,11 @@ const where=$("pauseWhere");
 if(where&&S)where.innerHTML="<b>"+ACTS_TXT[actOf(Math.min(30,S.dec+1))][0]+"</b> · decisão "+Math.min(30,S.dec+1)+" de 30 · população "+S.pop+" · trocados "+S.cash;
 const cp=chapterCheckpoint(),rb=$("pauseRestart"),sub=$("pauseRestartSub");
 if(rb){rb.disabled=!cp;
-if(sub)sub.textContent=cp?"Volta ao começo do "+ACTS_TXT[cp.act][0].split(" — ")[0]+" · perde o progresso do capítulo":"Disponível a partir do próximo capítulo"}
+if(sub)sub.textContent=cp?"Volta ao começo do "+ACTS_TXT[cp.act][0].split(" — ")[0]+" · perde o progresso do episódio":"Disponível a partir do próximo episódio"}
 ["pauseRestart","pauseQuitRun"].forEach(id=>{const b=$(id);if(b)b.classList.toggle("armado",pauseArm===id)});
 const qb=$("pauseQuitRun");
-if(qb)qb.querySelector(".mt").firstChild.textContent=pauseArm==="pauseQuitRun"?"Tem certeza? Toca de novo":"Sair da partida";
-if(rb&&cp)rb.querySelector(".mt").firstChild.textContent=pauseArm==="pauseRestart"?"Tem certeza? Toca de novo":"Reiniciar capítulo"}
+if(qb)qb.querySelector(".mt").firstChild.textContent=pauseArm==="pauseQuitRun"?"Tem certeza? Toca de novo":"Sair da temporada";
+if(rb&&cp)rb.querySelector(".mt").firstChild.textContent=pauseArm==="pauseRestart"?"Tem certeza? Toca de novo":"Reiniciar episódio"}
 function openPause(){if(pauseOpen||miniOpen||phase==="inicio"||phase==="fim"||phase==="intro"||phase==="conhecer")return;pauseOpen=true;pauseArm=null;
 if(timerId){pausedAt=Math.max(0,timerEnd-performance.now());stopTimer()}else pausedAt=0;
 clearTimeout(resultTimer);
@@ -5950,13 +6052,13 @@ if(pauseArm!=="pauseRestart"){pauseArm="pauseRestart";syncPausePanel();return}
 pauseOpen=false;pauseArm=null;$("pauseOverlay").hidden=true;stopTimer();pausedAt=0;clearTimeout(resultTimer);resultAdvance=null;
 if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
 S=JSON.parse(JSON.stringify(cp.state));S.checkpoint=cp;actShown=cp.act;ensureLugares();ensureRole();
-log("Capítulo reiniciado: "+ACTS_TXT[cp.act][0]+". A rua dá outra chance — usa bem.");
-save();showAct(cp.act);toast("Capítulo reiniciado")};
+log("Episódio reiniciado: "+ACTS_TXT[cp.act][0]+". A rua dá outra chance — usa bem.");
+save();showAct(cp.act);toast("Episódio reiniciado")};
 $("pauseQuitRun").onclick=()=>{if(!pauseOpen)return;
 if(pauseArm!=="pauseQuitRun"){pauseArm="pauseQuitRun";syncPausePanel();return}
 pauseOpen=false;pauseArm=null;$("pauseOverlay").hidden=true;stopTimer();pausedAt=0;clearTimeout(resultTimer);resultAdvance=null;
 if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
-if(S)saveMetaLugares();clearSave();S=null;showStart();toast("Partida encerrada · o Morro da Paz lembra de você")};
+if(S)saveMetaLugares();clearSave();S=null;showStart();toast("Temporada encerrada · o Morro da Paz lembra de você")};
 $("pauseMenu").onclick=()=>{if(!pauseOpen)return;pauseOpen=false;pauseArm=null;$("pauseOverlay").hidden=true;stopTimer();pausedAt=0;clearTimeout(resultTimer);resultAdvance=null;
 if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
 if(S&&S.dec>0&&!S.ended)save();showStart()};
