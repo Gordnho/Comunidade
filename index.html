@@ -2008,6 +2008,60 @@ body.reduceMotion .balWins i.acesa,body.reduceMotion .balWins i.apagou,body.redu
 @media (prefers-reduced-motion:reduce){.btCam,.btVoce,.btOpp,.btWins i,.btBrasas i,.btFumaca,.btPassaros i,.btStage.act-dialogar .btVoce,.btStage.act-pagar .btVoce,.btStage.act-pagar .btOpp,.btStage.act-pagar .btMoeda,.btStage.act-forca .btVoce,.btStage.act-forca .btOpp,.btStage.act-forca,.btStage.act-forca .btImpacto,.btStage.act-recuar .btVoce,.btStage.act-opp .btOpp,.btStage.act-opp .btVoce,.btBalao.pop{animation:none!important}}
 body.reduceMotion .btCam,body.reduceMotion .btVoce,body.reduceMotion .btOpp,body.reduceMotion .btWins i,body.reduceMotion .btBrasas i,body.reduceMotion .btFumaca,body.reduceMotion .btPassaros i{animation:none!important}
 
+/* ===== EXPLICAÇÃO DE MINIGAME EM UMA TELA SÓ =====
+   Vale pro trabalho (mão na massa) e pro Time Event: retrato em faixa,
+   título e texto compactos, os três itens empilhados sem espremer a
+   leitura e Começar/Pular fixos na base, sempre visíveis sem rolar.
+   Se a tela for baixa demais, só a lista de itens rola por dentro —
+   os botões nunca saem da tela. */
+.miniSheet.miniExplain{padding:calc(10px + env(safe-area-inset-top,0px)) clamp(14px,4vw,42px) calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.miniExplain .miniTop{flex:none;align-items:center}
+.miniExplain .miniKick{font-size:.68rem;padding:5px 10px}
+.miniExplain .overlayBeat{min-height:40px;padding:7px 12px;font-size:.72rem}
+.miniExplain.hasFaceArt .miniArt{flex:0 1 auto;min-height:56px;height:clamp(72px,13dvh,120px);margin:8px 0 0}
+.miniExplain .qteArt{flex:0 1 auto;min-height:56px;height:clamp(72px,13dvh,130px);margin-top:8px}
+.miniExplain .qteBody{overflow:hidden}
+.miniExplain h3,.miniExplain .qteBody h3{flex:none;font-size:clamp(1.55rem,6.5vw,2.4rem);line-height:1.02;margin:8px 0 6px;max-width:none}
+.miniExplain .miniTxt,.miniExplain .qteBody .miniTxt{flex:none;font-size:.94rem;line-height:1.38;padding:9px 12px;margin:0 0 8px}
+.miniExplain .miniHow,.miniExplain .qteBody .miniHow{flex:1 1 auto;min-height:0;overflow-y:auto;align-content:start;gap:7px;margin:0;padding-right:2px;scrollbar-width:thin}
+.miniExplain .miniHowItem{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"num rotulo" "num texto";column-gap:10px;row-gap:3px;align-items:start;padding:8px 11px;font-size:.88rem;line-height:1.34;transform:none}
+.miniExplain .miniHowItem .miniNum{grid-area:num;font-size:1.05rem;padding-top:2px}
+.miniExplain .miniHowItem b{grid-area:rotulo;justify-self:start;font-size:.68rem;padding:2.5px 8px;margin:0}
+.miniExplain .miniHowItem>span:not(.miniNum){grid-area:texto}
+.miniExplain .miniActions,.miniExplain .qteBody .miniActions{flex:none;position:static;margin-top:10px;padding:0;background:none}
+.miniExplain .miniBig,.miniExplain .qteBody .miniBig{min-height:56px;margin-top:0;font-size:1.2rem}
+.miniExplain .miniSkipBtn,.miniExplain .qteBody .miniSkipBtn{min-height:56px;padding:10px 20px}
+.miniExplain .miniNoShow{flex:none;min-height:36px;margin-top:4px;font-size:.84rem}
+@media (min-width:701px){
+.miniExplain.hasFaceArt .miniArt{height:clamp(110px,18dvh,168px)}
+.miniExplain .qteArt{height:clamp(120px,22dvh,210px)}
+.miniExplain .miniHow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.miniExplain.hasFaceArt .miniArt img{object-position:50% 26%}
+@media (max-height:700px){
+.miniExplain.hasFaceArt .miniArt,.miniExplain .qteArt{height:clamp(54px,10dvh,84px);min-height:48px}
+.miniExplain h3,.miniExplain .qteBody h3{font-size:1.42rem;margin:6px 0 5px}
+.miniExplain .miniTxt,.miniExplain .qteBody .miniTxt{font-size:.88rem;line-height:1.34;padding:8px 11px;margin-bottom:7px}
+.miniExplain .miniHowItem{padding:7px 10px;font-size:.83rem;line-height:1.3}
+.miniExplain .miniActions,.miniExplain .qteBody .miniActions{margin-top:8px}
+.miniExplain .miniBig,.miniExplain .miniSkipBtn,.miniExplain .qteBody .miniBig,.miniExplain .qteBody .miniSkipBtn{min-height:52px}
+.miniExplain .miniNoShow{min-height:32px;margin-top:2px}}
+@media (max-height:520px){
+.miniExplain.hasFaceArt .miniArt,.miniExplain .qteArt{height:52px;min-height:44px}
+.miniExplain h3,.miniExplain .qteBody h3{font-size:1.3rem;margin:6px 0 4px}
+.miniExplain .miniTxt,.miniExplain .qteBody .miniTxt{font-size:.86rem;padding:7px 10px;margin-bottom:6px}
+.miniExplain .miniHowItem{padding:6px 9px;font-size:.82rem}
+.miniExplain .miniBig,.miniExplain .miniSkipBtn,.miniExplain .qteBody .miniBig,.miniExplain .qteBody .miniSkipBtn{min-height:50px}
+.miniExplain .miniNoShow{min-height:32px}}
+/* placar também não esconde o botão de seguir a história */
+.miniSheet>.miniBig,.miniSheet>.miniSkip{flex:none}
+.miniVerdict{min-height:0;overflow-y:auto;justify-content:safe center;scrollbar-width:thin}
+
+/* ===== OPÇÕES: RESETAR PROGRESSÃO ===== */
+.sheet .resetZone{margin-top:16px;padding-top:13px;border-top:2px dashed rgba(168,31,16,.45)}
+.sheet .optRow button.danger{background:#fff1ec;border-color:rgba(168,31,16,.65);color:#8e1a10}
+.sheet .optRow button.danger.armado{background:linear-gradient(160deg,#e03a2a,#8e1a10);border-color:#8e1a10;color:#fff}
+.sheet .optRow button:focus-visible{outline:3px solid #a81f10;outline-offset:2px}
+
 </style>
 </head>
 <body>
@@ -3831,6 +3885,18 @@ function loadSaveRaw(){try{return JSON.parse(localStorage.getItem("comunidade-sa
 function save(){try{localStorage.setItem("comunidade-save",JSON.stringify(S))}catch(e){}}
 function loadSave(){const s=loadSaveRaw();return s&&(s.dec>0||s.emRole)&&s.dec<=30&&!s.ended?s:null}
 function clearSave(){try{localStorage.removeItem("comunidade-save")}catch(e){}}
+/* resetar progressão (Opções, dois toques): apaga save, temporada
+   (episódios, checkpoints, escolhas, finais), legado (lugares, finais,
+   histórico, apresentações, intro vista) e a memória dos minigames.
+   Preferências ficam — só tema/memória desbloqueados voltam ao padrão.
+   Volta ao menu como jogo novo, sem Continuar. */
+function resetarProgressao(){
+try{["comunidade-save","comunidade-temporada","comunidade-legado","comunidade-mini-explicado","comunidade-mini-ultimos"].forEach(k=>localStorage.removeItem(k))}catch(e){}
+OPT.tema="padrao";OPT.memoria="nenhuma";OPT.pressao=0;saveOpt();
+document.body.dataset.tema="padrao";
+stopTimer();pausedAt=0;clearTimeout(resultTimer);resultAdvance=null;
+current=null;currentRumor=null;actShown=1;S=null;
+showStart();toast("Progressão resetada · jogo novo, do Episódio 1")}
 function toast(t){const el=$("toast");el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,3400)}
 function log(t){S.log.unshift(t);renderLog()}
 function renderLog(){$("log").innerHTML=(S?S.log:[]).map(x=>"<div>"+x+"</div>").join("")||"<div>A história ainda não começou.</div>"}
@@ -5523,7 +5589,17 @@ const oc=$("optCreditos");if(oc)oc.onclick=()=>showTitlePanel("creditos",saved,l
 const temaRow=document.createElement("div");temaRow.innerHTML="<p><b>Tema visual</b> — desbloqueado ao concluir temporadas e ver finais.</p>"+
 '<div class="optRow">'+[["padrao","Óleo + grafite",true],["mural","Mural Vivo",leg.temporadas>=1],["cordel","Cordel",leg.endings.length>=3]].map(([v,l,ok])=>'<button data-tema="'+v+'" '+(ok?"":"disabled")+' class="'+(OPT.tema===v?"on":"")+'">'+l+(ok?"":" · bloqueado")+"</button>").join("")+"</div>";
 box.querySelector(".sheetBody").appendChild(temaRow);
-document.querySelectorAll("[data-tema]").forEach(b=>b.onclick=()=>{if(titlePanel!=="opcoes")return;OPT.tema=b.dataset.tema;saveOpt();document.body.dataset.tema=OPT.tema;showTitlePanel("opcoes",saved,leg)})}
+/* button[data-tema]: o <body> também carrega data-tema (tema aplicado) —
+   sem o button, todo clique em Opções remontava o painel e desfazia
+   o arme do resetar progressão */
+document.querySelectorAll("button[data-tema]").forEach(b=>b.onclick=()=>{if(titlePanel!=="opcoes")return;OPT.tema=b.dataset.tema;saveOpt();document.body.dataset.tema=OPT.tema;showTitlePanel("opcoes",saved,leg)});
+const resetZone=document.createElement("div");resetZone.className="resetZone";
+resetZone.innerHTML="<p><b>Resetar progressão</b> — apaga o save, a temporada, episódios desbloqueados, escolhas, lugares conhecidos, finais e histórico. O jogo volta a ser novo, do Episódio 1. Som, relógio e movimento ficam como estão.</p>"+
+'<div class="optRow"><button id="optReset" class="danger" aria-live="polite">Resetar progressão</button></div>';
+box.querySelector(".sheetBody").appendChild(resetZone);
+$("optReset").onclick=e=>{if(titlePanel!=="opcoes")return;const b=e.currentTarget;
+if(b.dataset.arm!=="1"){b.dataset.arm="1";b.classList.add("armado");b.textContent="Tem certeza? Toca de novo pra apagar tudo";return}
+resetarProgressao()}}
 document.querySelectorAll("[data-replay]").forEach(b=>b.onclick=()=>{
 if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Rejogar reescreve o caminho daqui pra frente — tocar de novo pra confirmar";return}
 rejogarEpisodio(+b.dataset.replay)});
@@ -5983,7 +6059,7 @@ const rende="Capricho: "+fxTxt(def.bonus.top)+" · Feito: "+fxTxt(def.bonus.ok)+
 let explicados={};try{explicados=JSON.parse(localStorage.getItem("comunidade-mini-explicado")||"{}")}catch(e){}
 if(explicados[act+":"+(variant?variant.id:"")]){startGame();return}
 let naoMostrar=false;
-ov.innerHTML=sheetOpen+miniTop+
+ov.innerHTML=sheetOpen.replace("miniSheet ","miniSheet miniExplain ")+miniTop+
 '<h3>'+def.title+'</h3><p class="miniTxt">'+def.txt+'</p>'+
 '<div class="miniHow"><div class="miniHowItem"><span class="miniNum">01</span><b>Como tocar</b><span>'+como+'</span></div>'+
 '<div class="miniHowItem"><span class="miniNum">02</span><b>Placar e rendimento</b><span>'+rende+'</span></div>'+
@@ -6160,7 +6236,7 @@ const close=out=>{if(finished)return;finished=true;miniOpen=false;clearTimers();
 document.removeEventListener("visibilitychange",onHidden);
 ov.hidden=true;ov.innerHTML="";miniCleanup=null;done(out)};
 miniCleanup=()=>close({grade:"skip",skipped:true,score:0,lines:[]});
-const shell=inner=>'<section class="miniSheet qteSheet" style="--mini-c:'+cena.cor+'" aria-label="Time Event: '+cena.title+'">'+
+const shell=(inner,extra)=>'<section class="miniSheet qteSheet'+(extra?" "+extra:"")+'" style="--mini-c:'+cena.cor+'" aria-label="Time Event: '+cena.title+'">'+
 '<div class="miniTop"><span class="miniKick">'+cena.kick+'</span>'+overlayBeatHTML()+'</div>'+
 '<div class="qteArt"><img src="'+cena.art+'" alt="'+cena.alt+'" style="object-position:'+cena.pos+'"></div>'+
 '<div class="qteBody">'+inner+'</div></section>';
@@ -6343,7 +6419,7 @@ ov.innerHTML=shell('<h3>'+cena.title+'</h3><p class="miniTxt">'+cena.txt+'</p>'+
 '<div class="miniHowItem"><span class="miniNum">02</span><b>O que está em jogo</b><span>'+cena.jogo+'</span></div>'+
 '<div class="miniHowItem"><span class="miniNum">03</span><b>Pular</b><span>'+cena.skipLabel+': sem bônus e sem punição pesada. A história segue.</span></div></div>'+
 '<div class="miniActions"><button class="miniBig" id="qteStart">Começar ▸</button>'+
-'<button class="miniSkipBtn" id="qteSkipExplain">Pular</button></div>');
+'<button class="miniSkipBtn" id="qteSkipExplain">Pular</button></div>',"miniExplain");
 ov.hidden=false;bindOverlayBeat();
 $("qteStart").onclick=()=>runStep();
 $("qteSkipExplain").onclick=()=>verdict(true);
