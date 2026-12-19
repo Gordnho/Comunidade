@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comunidade — roguelike de bolso</title>
+<link rel="preload" as="image" href=ASSETS.a6f997b5580>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rubik+Spray+Paint&family=Archivo+Narrow:wght@600;700&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--wall:#17110d;--paper:#f3e5c3;--paper2:#dfc491;--ink:#241a12;--chalk:#f0e4cb;--muted:#c4b294;--com:#f5b301;--est:#2f9fd0;--tra:#e03a2a;--pol:#7d8aa0;--mil:#9a7fd0;--cash:#35a862;--cult:#e04a9a}
@@ -1280,6 +1281,7 @@ body[data-phase="draft"] .panel p{font-size:.87rem;line-height:1.34;margin:6px 0
 }
 @media (max-width:560px){
 .wallet .wLab,.wallet .trendWord{display:none}
+.hud .title{min-width:0}.hud .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .wallet{gap:5px}
 .wallet .w{font-size:.72rem;padding:3px 7px}
 }
@@ -1324,6 +1326,178 @@ body[data-phase="draft"] .panel p{font-size:.87rem;line-height:1.34;margin:6px 0
 .resultStage .choiceCard.fullArt{height:clamp(150px,22dvh,210px)}
 }
 
+
+/* ===== MENU VIVO + RESERVA PINTADA (a arte nunca apaga) ===== */
+.titleScreen>img.art{animation:kenBurns 26s ease-in-out infinite alternate}
+@keyframes kenBurns{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.09) translateY(-1.6%)}}
+.titleFallback{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 78% 16%,rgba(255,170,60,.85),transparent 34%),radial-gradient(circle at 12% 8%,rgba(18,181,165,.5),transparent 40%),linear-gradient(180deg,#2a1a4a 0%,#7a2a52 34%,#e86a2e 55%,#3a1c2e 78%,#140a18)}
+.titleFallback .tfLogo{position:absolute;top:5%;left:0;right:0;text-align:center;font-family:"Rubik Spray Paint","Archivo Black",sans-serif;font-size:clamp(2.6rem,11.5vw,5.2rem);line-height:1;color:#ffd23e;transform:rotate(-3deg);text-shadow:4px 4px 0 #0e7c86,-2px -2px 0 rgba(20,10,24,.85),0 14px 34px rgba(0,0,0,.65);letter-spacing:.01em}
+.titleFallback .tfHill{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%}
+.titleFallback .tfKite{position:absolute;width:20px;height:27px;clip-path:polygon(50% 0,100% 42%,50% 100%,0 42%);animation:kiteSway 3.8s ease-in-out infinite alternate;filter:drop-shadow(0 5px 6px rgba(0,0,0,.5))}
+.titleScreen.artMissing>img.art,.titleScreen.artMissing>img.artBlur{display:none}
+.titleKites{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.titleKites i{position:absolute;width:16px;height:22px;clip-path:polygon(50% 0,100% 42%,50% 100%,0 42%);opacity:.9;animation:kiteDrift 11s ease-in-out infinite alternate;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45))}
+@keyframes kiteDrift{from{transform:translate(0,0) rotate(-7deg)}50%{transform:translate(26px,-20px) rotate(6deg)}to{transform:translate(-14px,-34px) rotate(-3deg)}}
+.titleGlow{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 88%,rgba(255,150,50,.20),transparent 46%);animation:glowPulse 3.2s ease-in-out infinite alternate}
+@keyframes glowPulse{from{opacity:.45}to{opacity:1}}
+/* ===== MAPA A ÓLEO: pintura manda, luz respira ===== */
+.roleMap>img.mapBg{object-position:50% 46%}
+body[data-period="manha"] .roleMap>img.mapBg{filter:brightness(1.12) saturate(1.14)}
+body[data-period="tarde"] .roleMap>img.mapBg{filter:brightness(1.04) saturate(1.22) sepia(.14)}
+body[data-period="noite"] .roleMap>img.mapBg{filter:brightness(.72) saturate(1.02) hue-rotate(10deg)}
+.roleMap::after{background:radial-gradient(ellipse at 50% 42%,transparent 58%,rgba(10,5,8,.42) 100%)}
+body[data-period="noite"] .mapTint{background:linear-gradient(180deg,rgba(10,14,52,.34),rgba(16,10,44,.14) 48%,rgba(4,4,18,.4))}
+.roleMap svg.edges line{stroke:rgba(255,240,205,.55);stroke-width:1.15;stroke-dasharray:2.2 1.7;filter:drop-shadow(0 1px 2px rgba(0,0,0,.75))}
+.roleMap svg.edges line.open{stroke:#ffd45e;stroke-width:2;stroke-dasharray:3.4 2;animation:edgeFlow 1.1s linear infinite;filter:drop-shadow(0 0 5px rgba(255,200,60,.95))}
+.roleMap svg.edges line.walked{stroke:#12e0c8;stroke-width:2.1}
+.roleMap svg.edges line.unmet{stroke:rgba(230,220,255,.34)}
+@keyframes edgeFlow{to{stroke-dashoffset:-5.4}}
+.mapCloud{position:absolute;width:150px;height:44px;border-radius:50%;background:radial-gradient(ellipse at 40% 55%,rgba(255,226,200,.5),rgba(255,190,160,.18) 60%,transparent 72%);filter:blur(5px);animation:cloudDrift 34s linear infinite alternate;transition:opacity 1s ease}
+body[data-period="noite"] .mapCloud{opacity:.16}
+@keyframes cloudDrift{from{transform:translateX(-16%)}to{transform:translateX(46%)}}
+.mapBirds{position:absolute;width:74px;opacity:.85;animation:birdsCross 26s linear infinite;transition:opacity .9s ease}
+body[data-period="noite"] .mapBirds{opacity:0}
+@keyframes birdsCross{0%{transform:translate(-8cqw,0)}100%{transform:translate(104cqw,-26px)}}
+.mapBirds path{fill:none;stroke:#241a2e;stroke-width:2.4;stroke-linecap:round;animation:flap .55s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes flap{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}}
+.mapSmoke{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,rgba(245,238,230,.75),transparent 70%);filter:blur(2px);animation:smokeRise 4.6s ease-out infinite}
+@keyframes smokeRise{0%{transform:translate(0,0) scale(.6);opacity:0}22%{opacity:.8}100%{transform:translate(13px,-52px) scale(2.1);opacity:0}}
+.node .pin{width:60px;height:60px}
+.node .pin::after{content:"";position:absolute;inset:-7px;border-radius:inherit;border:2.5px dashed var(--nc);opacity:0;transform:rotate(0);pointer-events:none}
+.node.open .pin::after{opacity:.75;animation:splatSpin 9s linear infinite}
+@keyframes splatSpin{to{transform:rotate(360deg)}}
+.node .nl{font-size:.78rem;padding:3px 10px;transform:rotate(-1deg);white-space:nowrap;max-width:none}
+.node.unmet .pin{filter:grayscale(.55) brightness(.72)}
+/* ===== BOTÃO DE PAUSA SEMPRE À MÃO ===== */
+.hudBtns{display:flex;gap:8px;align-items:flex-start;flex:0 0 auto}
+#pauseBtn{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:48px;min-height:48px;border-radius:14px 5px 15px 6px;background:linear-gradient(155deg,#3a2a1c,#1d130c);border:2px solid rgba(243,229,195,.75);color:var(--paper);font-family:"Archivo Black",sans-serif;font-size:1rem;box-shadow:0 5px 0 rgba(0,0,0,.55),0 10px 22px rgba(0,0,0,.45);transform:rotate(-1.5deg)}
+#pauseBtn:active{transform:scale(.94) rotate(0)}
+body[data-phase="role"] #pauseBtn,body[data-phase="carta"] #pauseBtn,body[data-phase="apresentacao"] #pauseBtn,body[data-phase="resultado"] #pauseBtn,body[data-phase="draft"] #pauseBtn{min-height:40px;width:42px}
+.pausePanel .menu button{min-height:52px}
+.pauseWhere{color:var(--muted);font-size:.88rem;margin:12px 2px 0}.pauseWhere b{color:var(--paper)}
+.pausePanel .menu button.armado{--mc1:#e03a2a;--mc2:#8e1a10;color:#fff}
+.pausePanel .menu button:disabled{opacity:.42}
+/* ===== MINIGAMES DO TRABALHO: mão na massa ===== */
+#miniOverlay{position:fixed;inset:0;z-index:78;display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(10,6,10,.62);backdrop-filter:blur(3px)}
+#miniOverlay[hidden]{display:none}
+.miniSheet{width:min(460px,100%);max-height:94dvh;overflow:auto;background:repeating-linear-gradient(112deg,rgba(120,80,30,.09) 0 3px,transparent 3px 9px),linear-gradient(165deg,rgba(250,240,218,.99),rgba(230,201,150,.98));color:var(--ink);border:2.5px solid rgba(36,26,18,.75);border-radius:16px 5px 18px 6px;box-shadow:0 20px 48px rgba(0,0,0,.68);padding:16px 18px 15px;transform:rotate(-.4deg);animation:sheetUp .42s cubic-bezier(.2,1.35,.4,1) both}
+.miniKick{display:inline-block;font-family:"Archivo Narrow",sans-serif;font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:.72rem;background:#241a12;color:#ffd45e;border:1.5px dashed rgba(255,212,94,.8);padding:2.5px 10px;border-radius:999px;transform:rotate(-2deg)}
+.miniSheet h3{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:1.5rem;line-height:1.08;margin:8px 0 4px}
+.miniSheet .miniTxt{font-family:Georgia,serif;font-size:.99rem;line-height:1.45;margin:4px 0 12px}
+.miniStage{position:relative;background:linear-gradient(165deg,#2b1c11,#140d08);border:2px solid rgba(36,26,18,.7);border-radius:12px;padding:16px 14px;color:var(--paper);overflow:hidden}
+.miniStage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(112deg,rgba(255,226,170,.05) 0 3px,transparent 3px 10px);pointer-events:none}
+.miniBar{position:relative;height:34px;border-radius:999px;background:rgba(243,229,195,.16);border:2px solid rgba(243,229,195,.5);overflow:hidden}
+.miniZone{position:absolute;top:0;bottom:0;background:linear-gradient(180deg,#7dffb0,#17633a);opacity:.9}
+.miniZone.perfeito{background:linear-gradient(180deg,#ffe9a8,#f2a007)}
+.miniNeedle{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 10px rgba(255,255,255,.95),0 0 0 2px rgba(36,26,18,.8)}
+.miniPips{display:flex;gap:7px;justify-content:center;margin:12px 0 2px}
+.miniPips i{width:17px;height:17px;border-radius:46% 54% 52% 48%/54% 46% 54% 46%;background:rgba(243,229,195,.22);border:2px solid rgba(243,229,195,.55)}
+.miniPips i.ok{background:#35a862;border-color:#b8ffd2}
+.miniPips i.top{background:#f2a007;border-color:#ffe9a8}
+.miniPips i.miss{background:#a81f10;border-color:#ff9a86}
+.miniBig{display:block;width:100%;margin-top:13px;min-height:62px;font-family:"Rubik Spray Paint","Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:.03em;font-size:1.22rem;background:radial-gradient(circle at 12% 0,rgba(255,190,90,.55),transparent 55%),linear-gradient(160deg,#e84a2e,#a81f10);color:#fff;border-radius:7px;box-shadow:0 6px 0 #7d1a10,0 13px 26px rgba(0,0,0,.42);transform:rotate(-.4deg);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.miniBig:active{transform:scale(.97) rotate(0)}
+.miniMeter{height:22px;border-radius:999px;background:rgba(243,229,195,.16);border:2px solid rgba(243,229,195,.5);overflow:hidden}
+.miniMeter i{display:block;height:100%;width:0;background:repeating-linear-gradient(100deg,rgba(255,255,255,.25) 0 4px,transparent 4px 9px),linear-gradient(90deg,#e8890c,#ffc93e);transition:width .12s ease}
+.miniClock{font-family:"Archivo Black",sans-serif;text-align:center;font-size:1.05rem;margin-top:10px;color:#ffd45e}
+.miniPads{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.miniPad{min-height:74px;border-radius:14px 5px 15px 6px;font-family:"Archivo Black",sans-serif;font-size:1.02rem;text-transform:uppercase;color:#241a12;border:2.5px solid rgba(36,26,18,.75);box-shadow:0 5px 0 rgba(0,0,0,.5);transition:transform .1s ease,filter .1s ease}
+.miniPad:active{transform:scale(.95)}
+.miniPad.flash{filter:brightness(1.65) saturate(1.3);transform:scale(1.05)}
+.miniSeq{display:flex;gap:6px;justify-content:center;margin:12px 0 2px;min-height:16px}
+.miniSeq i{width:15px;height:15px;border-radius:50%;background:rgba(243,229,195,.25);border:2px solid rgba(243,229,195,.55)}
+.miniSeq i.ok{background:#35a862}
+.miniVerdict{text-align:center;padding:6px 0 2px}
+.miniStamp{display:inline-block;font-family:"Rubik Spray Paint","Archivo Black",sans-serif;font-size:1.55rem;transform:rotate(-3deg);padding:4px 16px;border:3px solid currentColor;border-radius:8px;animation:pop .4s cubic-bezier(.2,1.6,.4,1) both}
+.miniStamp.top{color:#b97a06}.miniStamp.ok{color:#17633a}.miniStamp.miss{color:#a81f10}
+.miniSkip{display:block;margin:11px auto 0;background:none;color:var(--ink);font-family:"Archivo Narrow",sans-serif;font-weight:700;text-decoration:underline;opacity:.75;min-height:40px;padding:6px 12px}
+@media (prefers-reduced-motion:reduce){.titleScreen>img.art,.mapCloud,.mapBirds,.node.open .pin::after{animation:none!important}}
+
+/* ===== LOOP DE DERROTAS: game over com rosto, lição e retorno ===== */
+.menuDuo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.menuDuo button{margin:0!important;min-width:0;padding-left:10px;padding-right:10px;gap:8px;font-size:.92rem}
+.menuDuo button .mi{width:34px;height:34px}
+.menuDuo button .pixo{display:none}
+.menu button.m-historico{--mc1:#8a5a12;--mc2:#54360a;--px:#12b5a5;--sm:#ffe9a8;color:#fff}
+.wallet .w.folego .dot{background:#e04a9a;box-shadow:0 0 8px #e04a9a}
+.wallet .w.folego.baixo{border-color:#ff5a44;color:#ffd9c9;animation:danger .8s ease-in-out infinite alternate}
+.m.critico{outline:3px solid #ff5a44;outline-offset:-3px}
+.m.critico .bar i{animation:danger .55s ease-in-out infinite alternate}
+.end.derrota{border-color:#ff8a70}
+.defeatHead{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start}
+.defeatFace{width:104px;height:132px;object-fit:cover;border:3px solid var(--pc,#f5b301);border-radius:10px 3px 12px 4px;box-shadow:5px 6px 0 rgba(0,0,0,.45);background:#17100a}
+.defeatKick{display:inline-block;font-family:"Archivo Narrow",sans-serif;font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:.72rem;background:#a81f10;color:#fff;padding:4px 10px;border-radius:999px;transform:rotate(-1deg)}
+.end.derrota h2{margin-top:7px}
+.defeatQuote{font-family:Georgia,serif;font-style:italic;color:#ffd9c9;margin-top:6px!important}
+.defeatGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.defeatBox{background:rgba(243,229,195,.09);border:1.5px dashed rgba(243,229,195,.45);padding:10px 12px;border-radius:8px}
+.defeatBox h3{margin:0 0 5px!important;font-size:.98rem!important}
+.defeatBox p,.defeatBox li{font-size:.92rem;line-height:1.42}
+.defeatBox ul{margin:4px 0 0;padding-left:18px}
+.defeatMural{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:center;margin-top:10px;background:rgba(243,229,195,.09);border:1.5px dashed rgba(243,229,195,.45);border-radius:8px;padding:7px 9px}
+.defeatMural img{width:118px;height:54px;object-fit:cover;object-position:50% 38%;border-radius:6px;border:2px solid rgba(243,229,195,.55)}
+.defeatMural b{display:block;font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:.82rem;color:#ffd45e}
+.defeatMural span{display:block;font-family:Georgia,serif;font-style:italic;font-size:.86rem;line-height:1.3;margin-top:2px}
+.defeatMeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.defeatMeta span{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:.78rem;border:1.5px solid rgba(243,229,195,.45);border-radius:999px;padding:3px 9px;background:rgba(0,0,0,.28)}
+.defeatActions{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:12px}
+.defeatActions .bigBtn{margin-top:0}
+.defeatActions .menuBtn{min-height:56px;padding:10px 16px;font-family:"Archivo Black",sans-serif;text-transform:uppercase;background:rgba(243,229,195,.12);color:var(--paper);border:2px solid rgba(243,229,195,.5);border-radius:6px}
+.histGroup{margin-top:14px}
+.histGroup>h3{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:1.12rem;margin:0 0 6px;color:#7d1a10}
+.histGroup>h3 span{font-family:"Archivo Narrow",sans-serif;font-size:.78rem;background:#241a12;color:#f3e5c3;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.histRow{display:block;width:100%;text-align:left;background:rgba(255,255,255,.5);border:1.5px solid rgba(36,26,18,.35);border-radius:8px;padding:9px 11px;margin-top:7px;box-shadow:3px 4px 0 rgba(0,0,0,.25);color:var(--ink)}
+.histRow b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1rem;line-height:1.15}
+.histRow small{display:block;margin-top:2px;font-family:"Archivo Narrow",sans-serif;font-weight:700;opacity:.75}
+.histRow span{display:block;margin-top:4px;font-family:Georgia,serif;font-size:.9rem;line-height:1.35}
+.histDetail h3{font-family:"Playfair Display",Georgia,serif;font-weight:900;color:#7d1a10;margin:13px 0 4px}
+.histDetail ul{margin:5px 0;padding-left:19px}
+.histDetail li{margin:3px 0}
+.licaoLine{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px dashed rgba(36,26,18,.35);font-family:Georgia,serif}
+.licaoLine .locked{opacity:.45;font-style:italic}
+.origemGrid.muitas{gap:7px}
+.origemGrid.muitas .origemBtn{padding:8px 11px;min-height:0}
+.origemGrid.muitas .origemBtn b{font-size:.98rem}
+.origemGrid.muitas .origemBtn small{font-size:.78rem;line-height:1.25}
+.origemGrid.muitas .origemBtn em{font-size:.66rem}
+@media (max-width:1023px){
+body[data-phase="fim"] #meters,body[data-phase="fim"] #wallet,body[data-phase="fim"] #presage,body[data-phase="fim"] #trust{display:none}
+body[data-phase="fim"] .scene{height:118px;min-height:118px}
+.defeatText{font-size:.88rem!important;line-height:1.38!important;margin-top:8px!important}
+.end.derrota .mural{display:none}
+.end.derrota .in{overflow:hidden;padding:10px 13px 12px}
+.defeatHead{grid-template-columns:76px minmax(0,1fr);gap:10px}
+.defeatFace{width:76px;height:96px}
+.end.derrota h2{font-size:1.55rem}
+.defeatQuote{font-size:.86rem!important;line-height:1.32!important}
+.defeatGrid{gap:7px;margin-top:8px}
+.defeatBox{padding:7px 9px}
+.defeatBox h3{font-size:.86rem!important}
+.defeatBox p,.defeatBox li{font-size:.76rem;line-height:1.3}
+.defeatMural{grid-template-columns:84px minmax(0,1fr);margin-top:7px;padding:5px 7px}
+.defeatMural img{width:84px;height:40px}
+.defeatMural b{font-size:.72rem}.defeatMural span{font-size:.76rem}
+.defeatMeta{margin-top:7px}
+.defeatMeta span{font-size:.68rem;padding:2px 7px}
+.defeatActions{margin-top:8px}
+.defeatActions .bigBtn{min-height:52px;font-size:1.02rem;padding:11px}
+.defeatActions .menuBtn{min-height:52px;padding:8px 11px;font-size:.78rem}
+.end.derrota .epiBtn{min-height:44px;margin-top:8px;font-size:.82rem}
+.menuDuo{gap:7px}
+.menuDuo button{font-size:.82rem}
+}
+@media (max-width:1023px) and (max-height:720px){
+.defeatHead{grid-template-columns:62px minmax(0,1fr)}
+.defeatFace{width:62px;height:78px}
+.end.derrota h2{font-size:1.32rem}
+.defeatBox li:nth-child(n+3){display:none}
+.defeatQuote{display:none}
+}
+@media (min-width:700px) and (max-width:1023px) and (max-height:560px){
+.defeatGrid{grid-template-columns:1fr 1fr}
+.defeatHead{grid-template-columns:58px minmax(0,1fr)}
+.defeatFace{width:58px;height:72px}
+}
 </style>
 <script src="assets.js"></script></head>
 <body>
@@ -1333,10 +1507,13 @@ body[data-phase="draft"] .panel p{font-size:.87rem;line-height:1.34;margin:6px 0
 <nav class="menu" aria-label="Menu de pausa">
 <button class="primary" id="pauseResume"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg></span><span class="mt">Continuar<small>Voltar pra decisão · Esc</small></span><span class="pixo" aria-hidden="true">volta</span></button>
 <button class="m-opcoes" id="pauseSound"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6l-5 4H4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg></span><span class="mt">Som: ligado<small>Trilha adaptativa · M</small></span><span class="pixo" aria-hidden="true">som</span></button>
+<button class="m-capitulos" id="pauseRestart"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></span><span class="mt">Reiniciar capítulo<small id="pauseRestartSub">Volta ao começo do capítulo</small></span><span class="pixo" aria-hidden="true">de novo</span></button>
+<button class="m-personagens" id="pauseQuitRun"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span><span class="mt">Sair da partida<small>Abandona esta run · o legado fica</small></span><span class="pixo" aria-hidden="true">sai</span></button>
 <button class="m-creditos" id="pauseMenu"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6.5 9.5V20h11V9.5"/></svg></span><span class="mt">Menu principal<small>A run fica salva pra continuar</small></span><span class="pixo" aria-hidden="true">casa</span></button>
 </nav>
-<p class="pauseKeys">Teclas: <b>1 · 2 · 3</b> escolhem e andam no rolê &nbsp; <b>Enter / setas</b> avançam o card &nbsp; <b>Esc</b> pausa &nbsp; <b>M</b> som</p>
+<p class="pauseWhere" id="pauseWhere"></p><p class="pauseKeys">Teclas: <b>1 · 2 · 3</b> escolhem e andam no rolê &nbsp; <b>Enter / setas</b> avançam o card &nbsp; <b>Esc</b> pausa &nbsp; <b>M</b> som</p>
 </div></div>
+<div id="miniOverlay" hidden role="dialog" aria-modal="true" aria-label="Mão na massa: minigame do trabalho"></div>
 <div id="infoOverlay" hidden role="dialog" aria-modal="true" aria-label="Detalhes"></div>
 <div class="app">
 <section class="scene" id="scene"></section>
@@ -1392,7 +1569,12 @@ comerciante:{n:"Comerciante que perdeu tudo",curta:"recomeçando do zero",desc:"
 chegada:"Você desce da van com o resto do caixa da loja no bolso, contando moeda sem perceber. No morro, um quartinho ainda cabe no que sobrou de você.",
 ajuda:"Você fez a conta em voz alta na fila: o caminhão-pipa, o que cada casa podia, o que a prefeitura devia. Número claro acalma a rua melhor que discurso.",
 assembleia:"Neide bate a palma na coxa: “Quem perdeu tudo e não deve nada pro movimento segura nosso caixa sem vender a rua.”",
-memoria:"Você chegou sem nada e a rua te deu o que o asfalto tirou: um lugar pra recomeçar — e uma comunidade pra representar."}};
+memoria:"Você chegou sem nada e a rua te deu o que o asfalto tirou: um lugar pra recomeçar — e uma comunidade pra representar."},
+retorno:{n:"Quem voltou pra lutar",curta:"voltou pra lutar",desc:"Você já saiu daqui uma vez, quando homens de fora fecharam o cerco. Voltou porque o Morro da Paz não é endereço: é gente chamando pelo nome.",efeito:"Neide e Seu Antônio te reconhecem · Comunidade +2 · intel da milícia · Trocados −2",
+chegada:"A van para no mesmo ponto, mas você desce olhando as esquinas antes das casas. Neide aparece na porta do mercadinho e não pergunta nada: só põe o café na sua mão. “Sabia que tu voltava.”",
+ajuda:"Você não espera cargo pra agir: marca quem cobra, quem vigia, quem some quando a rua aperta — e ajuda na fila da água como quem conhece o preço de ir embora.",
+assembleia:"Seu Antônio se levanta devagar: “Essa pessoa já perdeu esse morro uma vez e voltou. Quem volta pra lutar não entrega a rua por medo.” A quadra responde antes da contagem.",
+memoria:"Você voltou pra lutar pelo Morro da Paz depois de conhecer a saída. A rua sabe: quem retorna por escolha segura a voz com outra mão."}};
 function aplicarOrigem(id){
 if(!S||S.origem||!ORIGENS[id])return false;
 S.origem=id;
@@ -1400,6 +1582,7 @@ if(id==="volta"){S.trust.neide=cl(S.trust.neide+8);S.trust.antonio=cl(S.trust.an
 else if(id==="professor"){S.trust.kaique=cl(S.trust.kaique+8);S.kaique=cl(S.kaique+6);S.com=cl(S.com+2)}
 else if(id==="saude"){S.trust.jaque=cl(S.trust.jaque+10);S.com=cl(S.com+3);S.pop+=10;S.popPeak=Math.max(S.popPeak,S.pop)}
 else if(id==="comerciante"){S.trust.neide=cl(S.trust.neide+6);S.cash+=10;S.tra=cl(S.tra+3)}
+else if(id==="retorno"){S.trust.neide=cl(S.trust.neide+6);S.trust.antonio=cl(S.trust.antonio+6);S.com=cl(S.com+2);S.cash=Math.max(0,S.cash-2);S.flags.retorno=1;if(S.role&&S.role.intel)S.role.intel.mil=Math.min(3,(S.role.intel.mil||0)+1)}
 return true}
 
 /* cartas sem personagem ganham card de apresentação da força/cena */
@@ -1960,7 +2143,97 @@ const CARDS=[
 {l:"Arrumar curso e bico ao mesmo tempo",fx:{cash:-7,com:5},b:{kaique:7},k:8,res:"Agenda cheia, cabeça ocupada. A esquina perde horário."},
 {l:"Cobrar uma decisão definitiva dele",fx:{com:-3},b:{kaique:-6},k:-6,res:"Pressão demais empurra para o lado errado. Ele some por dias."}]}
 ];
+/* ===== LOOP DE DERROTAS (roguelite narrativo) =====
+   Medidor no extremo encerra a run — mas nunca de surpresa: presságio,
+   faixa de aviso e falas da rua chegam antes. Cada derrota tem rosto,
+   causa legível, epílogo, entrada no mural/histórico e uma lição que
+   volta como carta de conhecimento na run seguinte. Fortalecer aqui é
+   conhecer o Morro da Paz, não farmar poder. */
+const DEFEATS={
+destituido:{title:"Destituído",who:"neide",meter:"com",limite:"Comunidade no piso (6 ou menos)",
+causa:"A confiança da rua acabou e a assembleia tirou você do cargo.",
+text:"A quadra lotou sem aplauso. Neide chorou sem fazer cena; Seu Antônio só baixou a cabeça: “O morro já viu isso antes.” Mão levantada, contagem seca — e a voz que a rua te emprestou voltou para a rua.",
+quote:"Neide: “Eu defendi você até onde deu, meu bem. Depois disso, era defender a rua de você.”",
+licao:"Lição da assembleia",aprendeu:"Conta aberta e escuta de beco em beco seguram mandato. Na próxima run, uma carta de conhecimento ajuda a reconstruir confiança antes que ela acabe.",
+retorno:"A van para e Neide já está na calçada com café. “Outra vez, meu bem? Então escuta a rua antes de falar por ela.”",
+vozes:[["Dona Neide","Fecha o caderno do fiado mais cedo. Sem representante, cada um negocia sozinho — e sozinho, todo mundo paga mais caro."],["Seu Antônio","Olha a quadra vazia: “Cargo é empréstimo. Confiança, quando vence, cobra em público.”"],["Kaique","Guarda o caderno na mochila. Aprendeu cedo que liderança sem rua vira só nome na porta."],["Severino, o Biu Gambiarra","Conserta a cadeira quebrada da assembleia sem fazer graça. “Essa aqui eu arrumo. A outra, só o tempo.”"]]},
+exodo:{title:"Êxodo",who:"antonio",meter:"pop",limite:"População desabou (205 ou menos, ou êxodo sustentado abaixo de 260)",
+causa:"Família a família, o Morro da Paz foi embora até sobrar janela apagada.",
+text:"Ninguém precisou de trator. Colchão amarrado, chave devolvida, criança olhando para trás da janela da van. Você continua representante — de um morro cada vez mais vazio, com a luz apagando casa a casa.",
+quote:"Seu Antônio: “Não é só uma casa que fecha. É um pedaço da rua que apaga.”",
+licao:"Lição das janelas",aprendeu:"Segurar quem mora vale tanto quanto ganhar obra nova. Na próxima run, uma carta de conhecimento ajuda a segurar famílias antes da mudança.",
+retorno:"A van sobe devagar entre casas fechadas. Seu Antônio acena da porta: “Voltou? Então ajuda a acender janela, uma por uma.”",
+vozes:[["Seu Antônio","Conta as janelas apagadas do alto, em silêncio. Conhece o nome de cada família que foi."],["Dona Neide","Vende para meia rua e fia para a outra metade. O mercadinho resiste menor, teimoso."],["Jaque","Risca nome de ficha de visita e chora no caminho de volta. Saúde sem gente vira arquivo."],["Kaique","Passa pela casa azul e não diminui o passo. Tem medo de acostumar com o vazio."]]},
+movimento:{title:"O movimento manda",who:"renan",meter:"tra",limite:"Tráfico no teto (94 ou mais)",
+causa:"O tráfico passou a decidir quem vende, quem dança e quem mora.",
+text:"Renan te chama de canto, sem levantar a voz: “A partir de agora, quem decide sou eu. Você continua morando aqui — só não manda mais.” Há ordem, proteção e medo em doses iguais. E nenhuma decisão passa sem a esquina.",
+quote:"Renan: “A gente resolve. Só não esquece quem resolveu.”",
+licao:"Lição da esquina",aprendeu:"Favor do movimento sempre vem com recibo. Na próxima run, uma carta de conhecimento ajuda a recusar a conta antes que ela vire dono da rua.",
+retorno:"A van para e a esquina observa. Biu ri nervoso: “Oxente, tu tem cara de quem já viu esse filme. Dessa vez, não aceita o ingresso.”",
+vozes:[["Renan","Organiza taxa, baile e silêncio com a mesma calma. Não precisa gritar: todo mundo já entendeu."],["Celo","Toca no baile com horário e dono novos. A festa continua; a alegria, com pedágio."],["Kaique","Recebe convite melhor pago e olhar mais duro. A esquina agora tem estrutura para esperá-lo."],["Severino, o Biu Gambiarra","Troca a lâmpada da entrada sem olhar para a câmera. Amigo de todos, dono de nenhum favor."]]},
+operacao:{title:"Operação",who:"rangel",meter:"pol",limite:"Polícia no teto (94 ou mais), com Rangel solto",
+causa:"A pressão policial virou operação permanente e você foi levado para depor — e não voltou.",
+text:"A noite foi de porta batendo, nome gritado e rua acordada sem ninguém dormir. Marina tentou segurar o que deu; Rangel, não. De manhã, a associação amanheceu sem representante e o Morro da Paz, com um silêncio que não é paz.",
+quote:"Tenente Marina: “Operação sem conversa só produz luto. Eu avisei.”",
+licao:"Lição do protocolo",aprendeu:"Câmera, advogado e rua preparada mudam o comportamento da farda. Na próxima run, uma carta de conhecimento monta esse protocolo antes da viatura subir.",
+retorno:"A van para e Marina espera sem viatura, de longe. “Dessa vez, a gente prepara a rua antes. Protocolo primeiro, coragem depois.”",
+vozes:[["Tenente Marina","Presta contas sozinha, sem gala. Guarda cada nome e cada horário — memória também é prova."],["Kaique","Volta da escola pelo caminho mais longo. Caderno na mochila, medo no passo."],["Dona Neide","Baixa a grade mais cedo. Quem vende comida não devia precisar de toque de recolher."],["Seu Antônio","Diz que já viu noite assim. E que o morro lembra de quem mandou, e de quem tentou segurar."]]},
+remocao:{title:"Remoção",who:"antonio",meter:"est",limite:"Estado no teto (94 ou mais)",
+causa:"O Estado transformou o Morro da Paz em processo — e o processo, em caminhão.",
+text:"Veio com papel timbrado, prazo, reunião e a palavra “humanizada” repetida até perder o sentido. Moradia formal longe daqui, vizinho separado de vizinho, comércio sem rua. Território desfeito com carimbo oficial.",
+quote:"Seu Antônio: “Eu vi esse morro nascer. Não imaginei ver ele virar número de processo.”",
+licao:"Lição do arquivo vivo",aprendeu:"Documento, laudo popular e história contada pela rua são escudo. Na próxima run, uma carta de conhecimento organiza o arquivo antes da notificação.",
+retorno:"A van para diante de um muro com cartaz antigo. Seu Antônio bate a bengala no chão: “Dessa vez, papel na mão antes do papel deles.”",
+vozes:[["Seu Antônio","Guarda foto antiga na mala como quem guarda escritura. Para ele, memória também é título."],["Dona Neide","Fecha o mercadinho sem saber para onde vai a clientela. Fiado não se muda de endereço."],["Jaque","Leva as fichas de saúde debaixo do braço. Cada nome, uma casa que o papel chamou de risco."],["Kaique","Pergunta se a escola nova fica longe. Ninguém responde rápido o bastante."]]},
+milicia:{title:"Milícia fecha o cerco",who:"severino",meter:"mil",limite:"Milícia no teto (90 ou mais)",
+causa:"Homens de fora ocuparam o vácuo entre Polícia, Estado e tráfico — e fecharam o cerco.",
+text:"Gás, van, internet, silêncio: tudo passou a ter boleto e ameaça embutida. Biu apareceu com a caixa vermelha, sem graça nenhuma, e apontou a van: “Chefe, hoje a gambiarra é sair inteiro.” Você desceu do morro como chegou — só que ao contrário.",
+quote:"Severino, o Biu Gambiarra: “Deixa com Biu a despedida. O resto, a gente desenrola quando voltar.”",
+licao:"Lição do vácuo",aprendeu:"Milícia nasce quando as outras forças apertam juntas e ninguém segura o meio. Na próxima run, uma carta de conhecimento monta a rede de alerta — e uma origem nova se abre: quem voltou pra lutar.",
+retorno:"A van para no mesmo ponto, mas você desce olhando as esquinas. Neide entrega o café: “Sabia que tu voltava. Agora luta direito.”",
+vozes:[["Severino, o Biu Gambiarra","Fecha a oficina mais cedo e guarda a chave vermelha no bolso. Rir, ele ainda ri — mais baixo."],["Dona Neide","Paga duas taxas e anota as duas no caderno. Conta aberta também é forma de resistência."],["Kaique","Aprende quais ruas evitar sem ninguém ensinar. O cerco também educa — para o medo."],["Tenente Marina","Olha de longe, sem poder entrar. Sabe exatamente em qual vácuo aquilo nasceu."]]},
+burnout:{title:"Burnout",who:"jaque",meter:"folego",limite:"Fôlego zerou (exaustão no teto)",
+causa:"Hesitações, ameaça atrás de ameaça e pressão de todos os lados adoeceram você.",
+text:"Não foi uma força que te derrubou: foi o acúmulo. Jaque te encontra sentado na escada da associação, sem conseguir levantar para a próxima reunião. “Representante também é gente. Agora você descansa — a rua segura um pouco sem você.”",
+quote:"Jaque: “Saúde não espera a fila andar. Nem a sua.”",
+licao:"Lição do fôlego",aprendeu:"Descansar também é decisão de liderança. Na próxima run, uma carta de conhecimento monta escala de descanso antes do corpo cobrar.",
+retorno:"A van para e Jaque já está esperando com água e bronca carinhosa: “Voltou? Ótimo. Dessa vez, dorme também.”",
+vozes:[["Jaque","Organiza escala de cuidado para a rua — e coloca seu nome nela, sem pedir permissão."],["Dona Neide","Manda marmita todo dia, com bilhete: “Come. Depois decide.”"],["Severino, o Biu Gambiarra","Conserta sua cadeira, seu ventilador e o clima da sala. “Gambiarra boa também sabe parar, chefe.”"],["Kaique","Passa na associação depois da escola só para ver se você melhorou. Caderno na mão, preocupação disfarçada."]]}};
+const DEFEAT_ORDER=["destituido","exodo","movimento","operacao","remocao","milicia","burnout"];
+const OLD_ENDING_DEFEAT={"A comunidade se desfez":"destituido","Êxodo":"exodo","Domínio do tráfico":"movimento","Ocupação policial":"operacao","Remoção e reassentamento":"remocao","Domínio da milícia":"milicia"};
+/* cartas de conhecimento: a derrota anterior volta como opção nova de
+   diálogo — “tu já viu esse filme” — uma por lição, sem repetir na run */
+const KNOWLEDGE_CARDS=[
+{id:"memDestituido",licao:"destituido",who:"antonio",kind:"pressao",title:"Tu já viu esse filme: a assembleia",text:"Seu Antônio te olha por cima dos óculos: “Da outra vez, a rua cansou antes de você perceber. Conta aberta e ouvido aberto, lembra?” A assembleia de hoje pode ser o começo da queda — ou da confiança.",choices:[
+{l:"Abrir as contas no mural e ouvir beco a beco",fx:{com:7,cash:-4,est:2},b:{antonio:6,neide:5},cansaco:3,res:"Conta no mural, ouvido na calçada. A rua volta a se reconhecer na própria voz."},
+{l:"Pedir conselho de rua com voto e ata",fx:{com:6,cash:-3},b:{neide:5,jaque:4},cansaco:2,res:"Você perde um pouco de poder e ganha comunidade. Era esse o truque, afinal."},
+{l:"“Confia em mim, eu resolvo.”",fx:{com:-5},b:{antonio:-5},res:"Antônio balança a cabeça devagar. Ele já ouviu essa frase — e já viu o fim dela."}]},
+{id:"memExodo",licao:"exodo",who:"jaque",kind:"pressao",title:"Tu já viu esse filme: as janelas",text:"Jaque aponta três casas de luz fraca: “Da outra vez, apagou uma a uma e ninguém chamou de emergência. Família pensando em ir embora precisa de motivo pra ficar — hoje.”",choices:[
+{l:"Segurar as famílias: aluguel, trabalho e cesta na rua",fx:{com:6,pop:12,cash:-7},b:{jaque:7,neide:4},cansaco:3,res:"Colchão desamarrado, janela acesa. Ficar também é uma decisão — e hoje ela venceu."},
+{l:"Mapear casas vazias e chamar quem precisa de teto",fx:{com:4,pop:9,cash:-3},b:{antonio:5},cansaco:2,res:"Casa vazia vira endereço de novo. O morro se repovoa por dentro."},
+{l:"“Quem quer ir, que vá.”",fx:{com:-5,pop:-10},b:{jaque:-6},res:"Jaque fecha a prancheta. Ela também já viu esse filme — e sabe como termina."}]},
+{id:"memMovimento",licao:"movimento",who:"severino",kind:"pressao",title:"Tu já viu esse filme: o favor",text:"Biu entra rindo, mas é riso de aviso: “Oxente, tu tem cara de quem já consertou essa caixa comigo. Renan ofereceu ajuda de novo? Favor do movimento vem com recibo, chefe. Eu vi o recibo.”",choices:[
+{l:"Recusar o favor e pagar com o caixa da rua",fx:{tra:-7,com:5,cash:-6},b:{severino:7,neide:4},cansaco:2,res:"Conta paga pela rua, dono nenhum. Biu faz reverência com o boné: “Agora sim.”"},
+{l:"Desenrolo com testemunha: ajuda sim, dívida não",fx:{tra:-5,com:4},b:{severino:6},res:"Acordo na frente de todo mundo, sem letra miúda. Renan respeita plateia."},
+{l:"Aceitar: “depois a gente vê”",fx:{tra:8,com:-3,cash:6},b:{severino:-6},res:"Biu guarda a chave de fenda sem graça nenhuma. Depois, aqui, sempre chega."}]},
+{id:"memOperacao",licao:"operacao",who:"marina",kind:"pressao",title:"Tu já viu esse filme: o protocolo",text:"Marina chega sem viatura e fala baixo: “Da outra vez, faltou câmera, advogado e rua preparada. Rangel está rondando de novo. A gente monta o protocolo agora ou chora depois?”",choices:[
+{l:"Protocolo completo: câmera, advogado, criança protegida",fx:{pol:-7,com:6,cash:-6,est:3},b:{marina:8,jaque:4},cansaco:3,res:"Rua preparada sofre menos. Preparo também é cuidado — e também é prova."},
+{l:"Rede de alerta dos becos, com a Marina no circuito",fx:{pol:-5,com:5},b:{marina:6,kaique:4},cansaco:2,res:"Quando a viatura sobe, a rua já sabe. Surpresa, aqui, mudou de lado."},
+{l:"“Não vai acontecer de novo.”",fx:{pol:6,com:-3},b:{marina:-6},res:"Marina assente, cansada. Ela também já viu esse filme."}]},
+{id:"memRemocao",licao:"remocao",who:"antonio",kind:"pressao",title:"Tu já viu esse filme: o arquivo",text:"Seu Antônio abre uma caixa de fotos antigas: “Da outra vez, o papel deles chegou antes do nosso. Arquivo vivo, chefe: documento, foto, nome e história — antes da notificação.”",choices:[
+{l:"Arquivo vivo: documento e história de cada família",fx:{est:-7,com:6,cash:-5},b:{antonio:8,neide:4},cansaco:3,res:"Cada casa com nome, foto e prova. Remover gente com história é bem mais difícil."},
+{l:"Laudo popular e obra de contenção com a rua",fx:{est:-5,com:7,cash:-8},b:{antonio:6,jaque:4},cansaco:4,res:"Muro novo, laudo na mão, prazo vencido a favor do Morro da Paz."},
+{l:"Esperar a notificação pra reagir",fx:{est:7,com:-3},b:{antonio:-6},res:"Antônio fecha a caixa de fotos devagar. Esperar, aqui, também já foi decisão."}]},
+{id:"memMilicia",licao:"milicia",who:"severino",kind:"pressao",title:"Tu já viu esse filme: o vácuo",text:"Biu baixa a voz, coisa rara: “Homem de fora rondando de novo, chefe. Da outra vez, eles entraram pelo vácuo — polícia, Estado e movimento apertando juntos. A gente fecha o meio antes, né?”",choices:[
+{l:"Rede de alerta e rua unida: ninguém paga a primeira taxa",fx:{mil:-7,pol:-3,com:6},b:{severino:8,neide:5},cansaco:3,res:"Primeira taxa recusada em coro. Cerco sem brecha vira só visita indesejada."},
+{l:"Segurar o meio: diálogo com Marina e caixa aberto",fx:{mil:-5,est:-2,com:5,cash:-4},b:{marina:5,severino:5},cansaco:2,res:"Vácuo ocupado pela comunidade. Homem de fora não acha onde sentar."},
+{l:"“É só boato, relaxa.”",fx:{mil:7,com:-3},b:{severino:-6},res:"Biu não ri. Quando o Biu não ri, a rua inteira devia prestar atenção."}]},
+{id:"memBurnout",licao:"burnout",who:"jaque",kind:"cena",title:"Tu já viu esse filme: o fôlego",text:"Jaque te encontra cochilando sentado na associação e cruza os braços: “Da outra vez, o corpo cobrou tudo de uma vez. Escala de descanso, chefe. Liderança que desmaia não lidera.”",choices:[
+{l:"Escala de descanso e delegar de verdade",fx:{com:4},b:{jaque:8,neide:4},cansaco:-20,res:"Você dorme, a rua segura, e descobre que delegar também é mandar bem."},
+{l:"Pedir ajuda e dividir a semana com as lideranças",fx:{com:5},b:{jaque:6,antonio:4,severino:4},cansaco:-14,res:"Cada um segura uma ponta. O peso, dividido, vira só trabalho."},
+{l:"“Eu aguento. Sempre aguentei.”",fx:{com:-2},b:{jaque:-6},cansaco:8,res:"Jaque anota na prancheta sem dizer nada. Ela já sabe a data da cobrança."}]}];
 const CARD_BY_ID={};CARDS.forEach(c=>CARD_BY_ID[c.id]=c);
+KNOWLEDGE_CARDS.forEach(c=>CARD_BY_ID[c.id]=c);
 /* ===== BARALHO POR RUN (seed) =====
    Capítulo 1: espinha de aprendizado — cada sistema ensinado tem casos
    alternativos sorteados e a ordem do meio varia; o julgamento fecha o
@@ -2044,9 +2317,9 @@ const RECIPES=[
 const CHAPTER_END=[9,21,30];
 /* Dificuldade roguelite: Capítulo 1 sempre gentil; o nível aperta depois dele. */
 const DIFF={
-morador:{n:"Morador",desc:"Sem pressa — o relógio perdoa.",timer:1.5,fx:.8,cash:45,pop:380,echoDelay:2,ameacaW:.7},
-lideranca:{n:"Liderança",desc:"O Morro do jeito que ele é — para começar.",timer:1,fx:1,cash:30,pop:340,echoDelay:0,ameacaW:1},
-encosta:{n:"Morro da Paz",desc:"Relógio curto, barra pesando.",timer:.7,fx:1.2,cash:20,pop:310,echoDelay:-1,ameacaW:1.8}};
+morador:{n:"Morador",desc:"Sem pressa — o relógio perdoa e o cerco demora.",timer:1.5,fx:.8,cash:45,pop:380,echoDelay:2,ameacaW:.7,cerco:62,cercoHi:80,cansaco:1.5},
+lideranca:{n:"Liderança",desc:"O Morro do jeito que ele é — para começar.",timer:1,fx:1,cash:30,pop:340,echoDelay:0,ameacaW:1,cerco:58,cercoHi:76,cansaco:2.4},
+encosta:{n:"Morro da Paz",desc:"Relógio curto, barra pesando, cerco fechando.",timer:.7,fx:1.2,cash:20,pop:310,echoDelay:-1,ameacaW:1.8,cerco:58,cercoHi:76,cansaco:2.8}};
 /* Escada Pressão (ascensão): modificadores cumulativos, desbloqueia ao fechar run. */
 const PRESSAO=[null,
 {n:"Chuva mais forte",d:"Ameaças naturais cobram mais da comunidade e do caixa."},
@@ -2062,14 +2335,14 @@ function diffCfg(){return DIFF[S&&S.dificuldade]||DIFF.lideranca}
    Capítulo 1 vêm do plano da seed — nada de mesma sequência toda run */
 const DRAFT_AFTER=[6,16,22,26];
 let S=null,memoriaProjPick=null;
-function newRun(semPressa,variant,teachOn,dificuldade,pressao,memoria,lugaresMeta){
+function newRun(semPressa,variant,teachOn,dificuldade,pressao,memoria,lugaresMeta,metaLegado){
 const dc=DIFF[dificuldade]||DIFF.lideranca;
 /* seed nova a cada run (número = seed fixa, pra teste/simulação) */
 const seed=(typeof variant==="number"?variant:Date.now()^Math.floor(Math.random()*1e9))>>>0;
 S={dec:0,com:55,est:40,tra:35,pol:30,mil:0,milOn:false,vacuo:0,cash:dc.cash,seed,rng:(seed^0x9E3779B9)>>>0,
 trust:{neide:50,jaque:50,celo:50,antonio:50,severino:55,kaique:50,marina:40,renan:40,rangel:30},hist:{},
 kaique:50,pop:dc.pop,popTrend:0,popPeak:dc.pop,exodo:0,pressao:pressao||0,memoria:memoria||"nenhuma",proj:[],seen:{},echoes:[],queue:[],log:[],chap:{},flags:{},
-origem:null,semPressa:!!semPressa,teachOn:teachOn!==false,dificuldade:DIFF[dificuldade]?dificuldade:"lideranca",draft:null,ended:null,lastFx:{},presage:"",act:1,bossDone:{},party:false,nat:"",lastWho:"",lastKind:"",lastBossForce:""};
+origem:null,semPressa:!!semPressa,teachOn:teachOn!==false,dificuldade:DIFF[dificuldade]?dificuldade:"lideranca",draft:null,ended:null,lastFx:{},presage:"",act:1,bossDone:{},party:false,nat:"",lastWho:"",lastKind:"",lastBossForce:"",exaustao:0,hesitacoes:0,trilha:[],avisos:{},licoes:[],ultimaDerrota:null,origensDesbloqueadas:[],legadoGravado:false};
 for(let i=0;i<4;i++)rand();
 S.plan=makePlan();
 S.climaxVariant=S.plan.climax.replace("climax","");
@@ -2081,6 +2354,16 @@ S.role=makeRole();S.emRole=false;
    sempre (lugaresMeta vem do legado; run seguinte já nasce com o mapa) */
 S.lugares=Object.assign({associacao:1,quadra:1},lugaresMeta||{});
 S.lugaresNovos={};
+/* lições de derrotas anteriores: voltam como cartas de conhecimento
+   (uma abre o Capítulo 2, as outras chegam como eco espaçado) e a
+   última derrota colore o retorno na van / déjà vu da introdução */
+if(metaLegado){
+S.licoes=DEFEAT_ORDER.filter(t=>metaLegado.licoes&&metaLegado.licoes[t]);
+S.ultimaDerrota=metaLegado.ultimaDerrota||null;
+S.origensDesbloqueadas=Array.isArray(metaLegado.origensDesbloqueadas)?metaLegado.origensDesbloqueadas.slice():[];
+const cartas=S.licoes.map(t=>KNOWLEDGE_CARDS.find(c=>c.licao===t)).filter(Boolean);
+if(cartas.length){S.queue.push(cartas[0].id);
+cartas.slice(1,3).forEach((c,i)=>S.echoes.push({id:c.id,at:16+i*6}))}}
 /* Memória do Morro da Paz: sidegrades de escolha inicial, nunca força bruta */
 if(S.memoria==="projeto")S.proj=[memoriaProjPick||"rede"];
 if(S.memoria==="relacao"){S.trust.neide=cl(S.trust.neide+10);S.trust.jaque=cl(S.trust.jaque+10)}
@@ -2185,21 +2468,155 @@ if(S.vacuo===2)return"Os homens de fora voltaram, agora perguntando preços. Se 
 if(S.vacuo>=3){S.milOn=true;S.mil=45;S.queue.unshift("miliciaNasce");if(!S.seen.miliciaTaxa)S.echoes.push({id:"miliciaTaxa",at:S.dec+3});return"A milícia emergiu do vácuo de poder."}}
 else S.vacuo=Math.max(0,S.vacuo-1);
 return null}
+/* campos do loop de derrotas em save antigo: nascem zerados, sem quebrar */
+function ensureDerrotaFields(){
+if(!S)return;
+if(S.exaustao===undefined)S.exaustao=0;
+if(S.hesitacoes===undefined)S.hesitacoes=0;
+S.trilha=Array.isArray(S.trilha)?S.trilha:[];
+S.avisos=S.avisos&&typeof S.avisos==="object"?S.avisos:{};
+S.licoes=Array.isArray(S.licoes)?S.licoes:[];
+if(S.ultimaDerrota===undefined)S.ultimaDerrota=null;
+S.origensDesbloqueadas=Array.isArray(S.origensDesbloqueadas)?S.origensDesbloqueadas:[]}
+/* presságio legível: a rua avisa antes do extremo — derrota injusta, não */
+function dangerList(){
+if(!S)return[];ensureDerrotaFields();
+const out=[];
+const add=(tipo,sev,crit,txt)=>out.push({tipo,sev,crit,txt});
+if(S.com<=25)add("destituido",26-S.com,S.com<=14,"Presságio: a assembleia anda falando em tirar você. Comunidade em "+S.com+" — se cair ao piso, Neide não segura a quadra.");
+if(S.pop<=285)add("exodo",286-S.pop,S.pop<=245,"Presságio: casa fechando, janela apagando. População em "+S.pop+" — Seu Antônio conta as luzes toda noite.");
+if(S.tra>=72)add("movimento",S.tra-71,S.tra>=84,"Presságio: o movimento tá estranho e Renan, educado demais. Tráfico em "+S.tra+" — perto do teto, quem decide é ele.");
+if(S.pol>=72)add("operacao",S.pol-71,S.pol>=84,"Presságio: viatura rondando e Rangel solto. Polícia em "+S.pol+" — Marina avisa que operação sem conversa produz luto.");
+if(S.est>=72)add("remocao",S.est-71,S.est>=84,"Presságio: fiscal, topógrafo e papel timbrado. Estado em "+S.est+" — remoção “humanizada” também remove.");
+if(S.milOn&&S.mil>=62)add("milicia",S.mil-61,S.mil>=78,"Presságio: homem de fora cobrando e vigiando. Milícia em "+S.mil+" — o cerco fecha pelo vácuo.");
+if(S.dec===CHAPTER_END[0]-1&&S.hesitacoes>=2)add("destituido",18,true,"Presságio: você já hesitou "+S.hesitacoes+" vezes e o julgamento vem aí. Travar de novo diante da assembleia pode custar o cargo já no Capítulo 1.");
+if(S.exaustao>=65)add("burnout",S.exaustao-64,S.exaustao>=82,"Presságio: Jaque anda te olhando torto. Seu fôlego está em "+Math.max(0,100-S.exaustao)+" — descansar também é decisão.");
+return out.sort((a,b)=>(b.crit-a.crit)||(b.sev-a.sev))}
+function currentPresage(){
+const d=dangerList()[0];
+if(d)return d.txt;
+return S&&S.presage?S.presage:""}
+function registrarAvisos(marca){
+ensureDerrotaFields();
+dangerList().forEach(d=>{
+const a=S.avisos[d.tipo]||{vezes:0,ultimaDec:0,ultimoTexto:"",marca:""};
+if(a.marca!==marca){a.vezes++;a.marca=marca}
+a.ultimaDec=S.dec;a.ultimoTexto=d.txt;S.avisos[d.tipo]=a})}
+/* cerco do arco: depois do Capítulo 1, força pesada ganha momentum e
+   chefe cobra quem não contrapõe. Capítulo 1 continua gentil: sem
+   cerco, derrota só por insistir muito no erro (ou hesitar sempre). */
+function aplicarCerco(card,choice,hesitou){
+if(!S||S.dec<=CHAPTER_END[0])return;
+const dc=diffCfg();
+["est","tra","pol"].forEach(k=>{
+if(S[k]>=dc.cerco&&(S.dificuldade!=="morador"||S.dec%2===0))S[k]=cl(S[k]+1);
+if(S[k]>=dc.cercoHi)S[k]=cl(S[k]+1)});
+if(S.milOn){
+let ganho=1;
+if(S.pol>=54&&S.tra>=54&&S.est>=50)ganho=2;
+if(S.mil>=68)ganho++;
+S.mil=cl(S.mil+ganho)}
+if(card&&card.boss&&["est","tra","pol"].includes(card.boss)&&!(choice&&choice.fx&&choice.fx[card.boss]<0))
+S[card.boss]=cl(S[card.boss]+1);
+if(card&&card.boss==="nat"&&!(choice&&choice.fx&&choice.fx.com>0)){S.com=cl(S.com-2);S.pop=Math.max(60,S.pop-8)}
+if(S.com<=35)S.com=cl(S.com-1);
+const avgTrust=(S.trust.neide+S.trust.jaque+S.trust.celo+S.trust.antonio+(S.trust.severino===undefined?55:S.trust.severino))/5;
+if(avgTrust<35)S.com=cl(S.com-1);
+if(S.cash<=0)S.com=cl(S.com-1);
+if(S.dec>CHAPTER_END[1]&&S.dificuldade==="encosta")S.com=cl(S.com-1);
+if(S.trust.marina<30&&S.pol>=56)S.pol=cl(S.pol+1);
+if(S.tra>=65||S.pol>=65||(S.milOn&&S.mil>=55))S.pop=Math.max(60,S.pop-3);
+if(S.com<=32)S.pop=Math.max(60,S.pop-3);
+if(S.pop>205&&((S.tra>=65||S.pol>=65||(S.milOn&&S.mil>=55))&&S.com<=42))S.pop=Math.max(60,S.pop-(S.com<=28?7:6))}
+function atualizarFolegoCard(card,choice,hesitou){
+ensureDerrotaFields();
+let d=diffCfg().cansaco;
+if(card.kind==="ameaca")d+=2;
+if(card.boss)d+=3;
+if(hesitou)d+=(S.dificuldade==="encosta"?8:10);
+["est","tra","pol"].forEach(k=>{if(S[k]>=65)d+=2});
+if(S.milOn&&S.mil>=55)d+=2;
+if(S.com<35)d+=2;
+if(S.cash<5)d+=1;
+if(choice&&choice.cansaco)d+=choice.cansaco;
+S.exaustao=Math.max(0,Math.min(120,S.exaustao+d));
+return d}
+function atualizarFolegoRole(placeId,susto){
+ensureDerrotaFields();
+let d={cuidar:-6,cultura:-4,papelada:-1,mutirao:3,esperto:4}[PLACES[placeId].act]||0;
+if(susto)d+=5;
+S.exaustao=Math.max(0,Math.min(120,S.exaustao+d));
+return d}
+function registrarTrilha(entry){
+ensureDerrotaFields();
+S.trilha.push(entry);
+if(S.trilha.length>18)S.trilha.splice(0,S.trilha.length-18)}
+function contribuicaoDerrota(tipo,e){
+const fx=e.fx||{};
+if(tipo==="destituido")return Math.max(0,-(fx.com||0))*2+(e.hesitou?3:0);
+if(tipo==="exodo")return Math.max(0,-(fx.pop||0))*.7+Math.max(0,fx.tra||0)*.3+Math.max(0,fx.pol||0)*.3+Math.max(0,-(fx.com||0))*.4;
+if(tipo==="movimento")return Math.max(0,fx.tra||0)*2+(e.hesitou&&e.quem==="renan"?4:0);
+if(tipo==="operacao")return Math.max(0,fx.pol||0)*2+(e.hesitou&&e.quem==="rangel"?4:0);
+if(tipo==="remocao")return Math.max(0,fx.est||0)*2;
+if(tipo==="milicia")return Math.max(0,fx.mil||0)*2+(Math.max(0,fx.est||0)+Math.max(0,fx.tra||0)+Math.max(0,fx.pol||0))*.35;
+if(tipo==="burnout")return (e.hesitou?10:0)+(e.boss?3:0)+(e.kind==="ameaca"?2:0)+Math.max(0,e.cansaco||0)*.5;
+return 0}
+function explicacaoDerrota(tipo){
+ensureDerrotaFields();
+const d=DEFEATS[tipo],out=[];
+const valor=tipo==="destituido"?"Comunidade em "+S.com:
+tipo==="exodo"?"População em "+S.pop:
+tipo==="movimento"?"Tráfico em "+S.tra:
+tipo==="operacao"?"Polícia em "+S.pol:
+tipo==="remocao"?"Estado em "+S.est:
+tipo==="milicia"?"Milícia em "+S.mil:
+"Fôlego em "+Math.max(0,Math.round(100-S.exaustao));
+const julgamento=tipo==="destituido"&&S.dec===CHAPTER_END[0]&&S.flags&&S.flags.justica==="omissao"&&S.com>6;
+out.push(julgamento?"A assembleia perdeu a paciência no julgamento — "+S.hesitacoes+" hesitações até a decisão "+S.dec+", com a Comunidade em "+S.com+".":d.limite+" — "+valor+" no Capítulo "+actOf(Math.min(30,Math.max(1,S.dec)))+", decisão "+S.dec+".");
+const pesadas=S.trilha.map(e=>({e,p:contribuicaoDerrota(tipo,e)})).filter(x=>x.p>1.5)
+.sort((a,b)=>b.p-a.p).slice(0,3);
+pesadas.forEach(({e})=>{
+out.push("Pesou na decisão "+e.dec+" (“"+e.titulo+"”): "+(e.hesitou?"você hesitou e a rua decidiu por você.":"“"+e.escolha+"”."));
+});
+const ecos=S.trilha.filter(e=>e.eco||e.criouEco);
+if(ecos.length)out.push("Eco que cobrou: "+ecos.slice(-2).map(e=>"“"+e.titulo+"” (decisão "+e.dec+")").join(" · ")+".");
+const aviso=S.avisos[tipo];
+if(aviso&&aviso.vezes)out.push("Presságio apareceu "+aviso.vezes+(aviso.vezes===1?" vez":" vezes")+" antes da queda — a rua avisou, o cerco apertou mesmo assim.");
+if(tipo==="destituido"&&S.dec===CHAPTER_END[0]&&S.flags&&S.flags.justica==="omissao")out.push("No julgamento do Capítulo 1, você travou de novo — "+S.hesitacoes+" hesitações no total. A assembleia decidiu sem você, e depois decidiu sem o seu cargo.");
+if(tipo==="burnout"&&S.hesitacoes)out.push("Foram "+S.hesitacoes+(S.hesitacoes===1?" hesitação":" hesitações")+" nesta run, somadas a ameaça atrás de ameaça sem respiro bastante no rolê.");
+if(out.length<3)out.push("Não foi uma escolha só: foi o acúmulo — medidor pesado ganhando momentum depois do Capítulo 1, chefe cobrando e pouco contrapeso.");
+return out.slice(0,5)}
+function makeDefeat(tipo){
+const d=DEFEATS[tipo];
+return{title:d.title,text:d.text,tipo,derrota:true,who:d.who,quote:d.quote,causa:d.causa,
+licao:d.licao,aprendeu:d.aprendeu,retorno:d.retorno,vozes:d.vozes,explicacao:explicacaoDerrota(tipo)}}
 function endingCheck(){
-if(S.milOn&&S.mil>=100)return{title:"Domínio da milícia",text:"A milícia cobra de tudo: gás, van, internet, silêncio. O Morro da Paz virou território ocupado com boleto. O maior perigo do jogo venceu — porque Polícia, Estado e Tráfico foram geridos no grito, ao mesmo tempo, até abrir o vácuo onde ela nasceu."};
-if(S.pop<=170||S.exodo>=3)return{title:"Êxodo",text:"Ninguém removeu a comunidade: ela foi embora, família a família, até sobrar casa vazia e janela apagada. Medo e decepção fizeram o que nenhum trator precisou fazer. O Morro da Paz continua lá — esperando quem queira morar nele."};
-if(S.com<=0)return{title:"A comunidade se desfez",text:"Sem confiança, cada um por si. A associação fechou, o mercadinho baixou a porta, o baile não voltou. O Morro da Paz continua lá — a comunidade, não."};
-if(S.tra>=100)return{title:"Domínio do tráfico",text:"O tráfico decide tudo: quem vende, quem dança, quem mora. Há ordem, proteção e medo em doses iguais. Nada se decide sem a aprovação da esquina."};
-if(S.pol>=100)return{title:"Ocupação policial",text:"Base fixa, revista diária, toque de recolher permanente. O Morro da Paz virou quartel com casas em volta. Segurança sem liberdade, medo sem pausa."};
-if(S.est>=100)return{title:"Remoção e reassentamento",text:"Moradia formal, escritura, água e esgoto — longe daqui. Vizinhos separados, comércio morto, território desfeito com carimbo oficial."};
+ensureDerrotaFields();
+const candidatos=[];
+const cand=(tipo,sev)=>candidatos.push({tipo,sev});
+if(S.exaustao>=100)cand("burnout",S.exaustao-100);
+if(S.milOn&&S.mil>=90)cand("milicia",S.mil-90);
+if(S.pop<=205||S.exodo>=4)cand("exodo",Math.max(205-S.pop,(S.exodo-3)*10)+(S.pop<=260?Math.round((260-S.pop)/3):0));
+if(S.com<=6)cand("destituido",6-S.com);
+if(S.tra>=94)cand("movimento",S.tra-94);
+if(S.pol>=94)cand("operacao",S.pol-94);
+if(S.est>=94)cand("remocao",S.est-94);
+/* chefe do Capítulo 1: hesitar no julgamento depois de já ter hesitado
+   duas vezes é a assembleia perdendo a paciência — derrota rara, avisada */
+if(S.dec===CHAPTER_END[0]&&S.flags&&S.flags.justica==="omissao"&&S.hesitacoes>=3)cand("destituido",20);
+if(candidatos.length){
+candidatos.sort((a,b)=>b.sev-a.sev);
+return makeDefeat(candidatos[0].tipo)}
 if(S.dec>=30){
-if(S.milOn&&S.mil>=70)return{title:"Sob a sombra da milícia",text:"Você segurou o Morro da Paz até aqui, mas a milícia ficou. Ela cobra, vigia e espera. A próxima run começa com ela já dentro."};
-if(S.com>=68&&S.tra<58&&S.pol<58)return{title:"Comunidade forte",text:"Depois de tudo isso, o Morro da Paz decide por si: conselho, caixa aberto, baile com alvará e porta aberta. Nenhuma força manda sozinha aqui. Isso, na quebrada, é vitória rara."};
-if(S.com>=52)return{title:"Convivência tensa",text:"Você segurou a comunidade sem romper com ninguém — e sem resolver nada de vez. Cada força segue esperando a próxima brecha. Mas a rua continua de pé, e isso conta."};
-return{title:"Resistência cansada",text:"O Morro da Paz sobreviveu ao arco inteiro, mas exausta: confiança baixa, caixa vazio, medo alto. Sobreviver também é uma forma de vencer. Quase."}}
+if(S.milOn&&S.mil>=70)return{title:"Sob a sombra da milícia",derrota:false,parcial:true,text:"Você segurou o Morro da Paz até aqui, mas a milícia ficou. Ela cobra, vigia e espera. A próxima run começa com ela já dentro."};
+if(S.com>=68&&S.tra<58&&S.pol<58)return{title:"Comunidade forte",derrota:false,text:"Depois de tudo isso, o Morro da Paz decide por si: conselho, caixa aberto, baile com alvará e porta aberta. Nenhuma força manda sozinha aqui. Isso, na quebrada, é vitória rara."};
+if(S.com>=52)return{title:"Convivência tensa",derrota:false,text:"Você segurou a comunidade sem romper com ninguém — e sem resolver nada de vez. Cada força segue esperando a próxima brecha. Mas a rua continua de pé, e isso conta."};
+return{title:"Resistência cansada",derrota:false,text:"O Morro da Paz sobreviveu ao arco inteiro, mas exausta: confiança baixa, caixa vazio, medo alto. Sobreviver também é uma forma de vencer. Quase."}}
 return null}
+
 function resolveChoice(card,choice,hesitou,idx){
-S.dec++;S.seen[card.id]=(S.seen[card.id]||0)+1;
+ensureDerrotaFields();
+S.dec++;if(hesitou)S.hesitacoes++;S.seen[card.id]=(S.seen[card.id]||0)+1;
 if(card.who)S.chap[card.who]=(S.chap[card.who]||0)+1;
 S.party=(card.id==="celo1"||card.id==="festaJunina"||card.id==="bossTra3")&&choice!==card.choices[2];
 S.nat=card.nat||"";
@@ -2232,6 +2649,7 @@ if(S.hist[hk].length>4)S.hist[hk].splice(0,S.hist[hk].length-4);
 S.lastFx=applied;
 const tick=projectTick();
 const milMsg=checkMilitia();
+aplicarCerco(card,choice,hesitou);
 /* população viva: atrai quem vê futuro, perde quem só vê medo */
 const prevPop=S.pop;
 const avgTrust=(S.trust.neide+S.trust.jaque+S.trust.celo+S.trust.antonio+(S.trust.severino===undefined?55:S.trust.severino))/5;
@@ -2239,10 +2657,10 @@ const appeal=(S.com-50)*.8+(avgTrust-50)*.3+S.proj.length*3+tagN("cultura")*3+ta
 -Math.max(0,S.tra-45)*.7-Math.max(0,S.pol-45)*.7-(S.milOn?Math.max(0,S.mil-35)*.9:0)-Math.max(0,S.est-65)*.5;
 let popDelta=0;
 if(appeal>16)popDelta=Math.min(8,Math.round((appeal-10)/6));
-else if(appeal<-16)popDelta=-Math.min(11,Math.round((-appeal-10)/5));
+else if(appeal<-16)popDelta=-Math.min(16,Math.round((-appeal-10)/4));
 S.pop=Math.max(60,Math.min(680,S.pop+popDelta));
 S.popTrend=popDelta;S.popPeak=Math.max(S.popPeak,S.pop);
-if(S.pop<=230)S.exodo++;else S.exodo=Math.max(0,S.exodo-1);
+if(S.pop<=260)S.exodo++;else S.exodo=Math.max(0,S.exodo-1);
 /* economia e pressão da população, a cada 3 decisões */
 if(S.dec%3===0){
 if(S.pop>=450)S.cash+=3;else if(S.pop>=380)S.cash+=2;else if(S.pop>=320)S.cash+=1;else if(S.pop<=240)S.cash=Math.max(0,S.cash-2);
@@ -2257,9 +2675,15 @@ if(S.pop>=520&&tagN("obra")+tagN("cuidado")<3)S.com=cl(S.com-1);
 if(prevPop<lim&&S.pop>=lim&&!S.flags[flag]){S.flags[flag]=1;S.queue.push(id)}});
 [[280,"despedidaFamilia","popDown280"],[220,"despedidaFamilia2","popDown220"]].forEach(([lim,id,flag])=>{
 if(prevPop>lim&&S.pop<=lim&&!S.flags[flag]){S.flags[flag]=1;S.queue.push(id)}});
+const cansacoDelta=atualizarFolegoCard(card,choice,hesitou);
+registrarTrilha({dec:S.dec,cap:actOf(S.dec),card:card.id,titulo:card.title,quem:card.who||cardForce(card),
+kind:card.kind,boss:card.boss||null,eco:card.kind==="eco",criouEco:!!choice.echo,
+escolha:hesitou?"Você hesitou — alguém decidiu por você":choice.l,hesitou:!!hesitou,
+fx:Object.assign({},applied),cansaco:cansacoDelta});
+registrarAvisos("dec"+S.dec);
 S.act=actOf(S.dec+1);
 const end=endingCheck();
-return{applied,tick,milMsg,end,hesitou:!!hesitou}}
+return{applied,tick,milMsg,end,hesitou:!!hesitou,cansaco:cansacoDelta}}
 function hesitationChoice(card){
 if(card.hesita)return Object.assign({l:"Hesitar"},card.hesita);
 const base={l:"Hesitar",res:"Você hesitou — e no Morro da Paz, hesitar também decide. Alguém decidiu por você.",fx:{com:-3}};
@@ -2506,12 +2930,20 @@ r.periodo=(r.periodo+1)%3;
 if(r.periodo===0)r.dia++;
 S.lastFx=applied;
 const milMsg=checkMilitia();
+const cansacoDelta=atualizarFolegoRole(placeId,susto);
+if(susto||perigoAntes||PLACES[placeId].act==="esperto")
+registrarTrilha({dec:S.dec,cap:actOf(Math.max(1,S.dec)),card:"role:"+placeId,titulo:"Rolê · "+PLACES[placeId].n,
+quem:perigoAntes?perigoAntes.quem:PLACES[placeId].act,kind:"role",boss:null,eco:false,criouEco:false,
+escolha:susto?susto.t:ev.t,hesitou:false,fx:Object.assign({},applied),cansaco:cansacoDelta});
+registrarAvisos("role"+S.dec+"-"+r.paradas);
 const end=endingCheck();
 const res={place:placeId,from,ev,susto,applied,rumorNovo,intel:ev.intel||null,atalho,fechado,perigo:perigoAntes,
 periodoAntes,periodoDepois:PERIODS[r.periodo].id,restantes:r.restantes,milMsg,end,projAqui};
 r.ultimo=res;
 return res}
 function rolePresage(){
+const perigo=dangerList()[0];
+if(perigo)return perigo.txt;
 if(S.dec+1===CHAPTER_END[0])return"A assembleia espera você para julgar quem roubou a comunidade. O Kaique vai estar olhando.";
 if(S.dec+1>=30)return"O arco fecha: o destino do Kaique e do Morro da Paz se decide no próximo encontro.";
 if(S.queue&&S.queue.length)return"Tem conta antiga chegando: alguém do Morro da Paz já está procurando você.";
@@ -2535,12 +2967,23 @@ if(!DIFF[o.dificuldade])o.dificuldade="lideranca";return o}catch(e){return{som:t
 function saveOpt(){try{localStorage.setItem("comunidade-opcoes",JSON.stringify(OPT))}catch(e){}}
 function reducedMotion(){return OPT.reduzir||window.matchMedia("(prefers-reduced-motion: reduce)").matches}
 function timerScale(){const t=diffCfg().timer;return S&&S.dec<CHAPTER_END[0]?Math.max(1,t):t}
-function legacy(){try{const l=Object.assign({runs:0,endings:[],best:0,pressaoMax:0,lugares:{},introVisto:false,ultimaOrigem:null},JSON.parse(localStorage.getItem("comunidade-legado")||"null")||{});
+function legacy(){try{const l=Object.assign({runs:0,endings:[],best:0,pressaoMax:0,lugares:{},introVisto:false,ultimaOrigem:null,derrotas:[],licoes:{},ultimaDerrota:null,origensDesbloqueadas:[]},JSON.parse(localStorage.getItem("comunidade-legado")||"null")||{});
 l.lugares=l.lugares&&typeof l.lugares==="object"?l.lugares:{};
+l.endings=Array.isArray(l.endings)?l.endings:[];
+/* histórico de derrotas: save antigo nasce vazio e preenche daqui pra
+   frente — nada de inventar queda que o jogador não sofreu */
+l.derrotas=Array.isArray(l.derrotas)?l.derrotas.filter(d=>d&&DEFEATS[d.tipo]):[];
+l.licoes=l.licoes&&typeof l.licoes==="object"&&!Array.isArray(l.licoes)?l.licoes:{};
+l.origensDesbloqueadas=Array.isArray(l.origensDesbloqueadas)?l.origensDesbloqueadas:[];
+/* finais antigos equivalentes viram lição conhecida (sem histórico falso) */
+l.endings.forEach(t=>{const tipo=OLD_ENDING_DEFEAT[t];if(tipo&&!l.licoes[tipo])l.licoes[tipo]=1});
+l.derrotas.forEach(d=>{if(!l.licoes[d.tipo])l.licoes[d.tipo]=1});
+if(l.licoes.milicia&&!l.origensDesbloqueadas.includes("retorno"))l.origensDesbloqueadas.push("retorno");
+if(l.ultimaDerrota&&!DEFEATS[l.ultimaDerrota])l.ultimaDerrota=null;
 /* quem já fechou uma run conhece a quebrada: o mapa nasce aberto e
    nenhum lugar volta a fechar (vale pra save antigo, de antes da mecânica) */
 if(l.runs>=1){const oficinaConhecida=l.lugares.oficina;Object.keys(PLACES).forEach(id=>l.lugares[id]=1);l.lugares.quadraNoite=1;if(!oficinaConhecida)delete l.lugares.oficina}
-return l}catch(e){return{runs:0,endings:[],best:0,pressaoMax:0,lugares:{},introVisto:false,ultimaOrigem:null}}}
+return l}catch(e){return{runs:0,endings:[],best:0,pressaoMax:0,lugares:{},introVisto:false,ultimaOrigem:null,derrotas:[],licoes:{},ultimaDerrota:null,origensDesbloqueadas:[]}}}
 /* desbloqueio gravado na hora no legado: mesmo abandonando a run no
    meio, o lugar apresentado continua aberto nas próximas */
 function saveMetaLugares(){try{const l=legacy();Object.assign(l.lugares,S.lugares||{});
@@ -2548,7 +2991,11 @@ localStorage.setItem("comunidade-legado",JSON.stringify(l))}catch(e){}}
 /* completa S.lugares em save antigo: legado + quem já foi conhecido nesta
    run (S.chap) — ninguém perde caminho que já tinha aberto */
 function ensureLugares(){if(!S)return;
+ensureDerrotaFields();
 S.trust=S.trust||{};if(S.trust.severino===undefined)S.trust.severino=55;
+if(!S.licoes.length){const leg0=legacy();S.licoes=DEFEAT_ORDER.filter(t=>leg0.licoes[t]);
+if(!S.ultimaDerrota)S.ultimaDerrota=leg0.ultimaDerrota;
+if(!S.origensDesbloqueadas.length)S.origensDesbloqueadas=leg0.origensDesbloqueadas.slice()}
 S.lugares=Object.assign({associacao:1,quadra:1},legacy().lugares,S.lugares||{});
 S.lugaresNovos=S.lugaresNovos||{};
 Object.keys(PLACE_UNLOCK).forEach(who=>{if(S.chap&&S.chap[who]>0)PLACE_UNLOCK[who].forEach(id=>S.lugares[id]=1)})}
@@ -2560,7 +3007,38 @@ return[{id:"nenhuma",n:"Sem memória",d:"Começar do zero, como toda primeira ve
 {id:"projeto",n:"Projeto herdado",d:"Começar com um projeto da comunidade já de pé.",ok:leg.runs>=1,lock:"Feche uma run para desbloquear."},
 {id:"relacao",n:"Relações antigas",d:"Neide e Jaque começam lembrando de você (+10 de vínculo).",ok:leg.endings.length>=2,lock:"Veja 2 finais diferentes para desbloquear."},
 {id:"caixa",n:"Caixa de guerra",d:"+12 Trocados no começo, mas 20 moradores a menos.",ok:leg.runs>=2,lock:"Feche 2 runs para desbloquear."}]}
-function saveLegacy(endTitle){const l=legacy();l.runs++;if(endTitle&&!l.endings.includes(endTitle))l.endings.push(endTitle);l.best=Math.max(l.best,S.dec);l.pressaoMax=Math.max(l.pressaoMax||0,Math.min(PRESSAO.length-1,(S.pressao||0)+1));try{localStorage.setItem("comunidade-legado",JSON.stringify(l))}catch(e){}}
+function saveLegacy(end){
+ensureDerrotaFields();
+if(S.legadoGravado)return S.legadoInfo||{novaLicao:false,origemNova:false,entrada:null};
+const l=legacy();
+const title=typeof end==="string"?end:end&&end.title;
+l.runs++;if(title&&!l.endings.includes(title))l.endings.push(title);
+l.best=Math.max(l.best,S.dec);
+l.pressaoMax=Math.max(l.pressaoMax||0,Math.min(PRESSAO.length-1,(S.pressao||0)+1));
+const info={novaLicao:false,origemNova:false,entrada:null};
+if(end&&end.derrota&&DEFEATS[end.tipo]){
+const tipo=end.tipo,d=DEFEATS[tipo];
+info.novaLicao=!l.licoes[tipo];
+l.licoes[tipo]=(l.licoes[tipo]||0)+1;
+if(tipo==="milicia"&&!l.origensDesbloqueadas.includes("retorno")){
+l.origensDesbloqueadas.push("retorno");info.origemNova=true}
+const desbloqueio=(info.novaLicao?"Carta de conhecimento desbloqueada: “Tu já viu esse filme” ("+d.licao+").":"Lição reforçada: a carta de conhecimento volta na próxima run.")
++(info.origemNova?" Origem nova desbloqueada: Quem voltou pra lutar.":"");
+info.entrada={id:Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36),
+tipo,titulo:d.title,capitulo:actOf(Math.min(30,Math.max(1,S.dec))),decisao:S.dec,
+dificuldade:S.dificuldade,pressao:S.pressao||0,origem:S.origem||null,
+data:new Date().toISOString(),causa:end.causa||d.causa,
+explicacao:Array.isArray(end.explicacao)?end.explicacao.slice(0,5):[],
+licao:d.licao,aprendeu:d.aprendeu,desbloqueio,
+medidores:{com:S.com,est:S.est,tra:S.tra,pol:S.pol,mil:S.milOn?S.mil:null},
+pop:S.pop,cash:S.cash,folego:Math.max(0,Math.round(100-S.exaustao)),hesitacoes:S.hesitacoes||0};
+l.derrotas.unshift(info.entrada);
+if(l.derrotas.length>80)l.derrotas.length=80;
+l.ultimaDerrota=tipo;
+}else l.ultimaDerrota=null;
+try{localStorage.setItem("comunidade-legado",JSON.stringify(l))}catch(e){}
+S.legadoGravado=true;S.legadoInfo=info;
+return info}
 function save(){try{localStorage.setItem("comunidade-save",JSON.stringify(S))}catch(e){}}
 function loadSave(){try{const s=JSON.parse(localStorage.getItem("comunidade-save")||"null");return s&&(s.dec>0||s.emRole)&&s.dec<30&&!s.ended?s:null}catch(e){return null}}
 function clearSave(){try{localStorage.removeItem("comunidade-save")}catch(e){}}
@@ -2577,12 +3055,15 @@ const lit=S?Math.max(2,Math.min(24,Math.round((S.pop-120)/440*24))):14;
 const wins='<div class="winGrid" aria-hidden="true">'+Array.from({length:24},(_,i)=>'<i class="'+(i<lit?"":"off")+'"></i>').join("")+"</div>";
 const decTxt=!S?"roguelike de bolso":phase==="inicio"?"roguelike de bolso":phase==="fim"?"fim da run":phase==="role"&&S.role?"Rolê pelos becos · "+PERIODS[S.role.periodo%3].n.toLowerCase()+" · dia "+S.role.dia:ACTS_TXT[actOf(S.dec+1)][0]+" · decisão "+(S.dec+1);
 const vida='<span class="kite" style="left:16%;top:12%" aria-hidden="true"></span><span class="kite k2" style="left:74%;top:8%" aria-hidden="true"></span><span class="varal" aria-hidden="true">'+[8,26,47,68,86].map((x,i)=>'<i style="left:'+x+'%;background:'+["#e04a9a","#ffd45e","#12b5a5","#f3e5c3","#e84a2e"][i]+';animation-delay:'+(-i*.7)+'s"></i>').join("")+"</span>";
-return vida+'<img class="bg" src=ASSETS.ab035d9b7e8 alt="Morro da Paz ao entardecer: casas coloridas, grafite, baile, roda de samba e pipas" style="filter:saturate('+sat+') contrast(1.07)'+(S&&S.pop<=240?" brightness(.72)":"")+'">'+wins+rain+heli+party+'<div class="shade"></div><div class="hud"><div class="title"><h1>Comunidade</h1><div class="meta">'+decTxt+'</div></div><button id="beat" aria-pressed="'+beatOn+'" aria-label="Ligar ou desligar a trilha sonora adaptativa">'+(beatOn?"❚❚ "+beatLabel():"▶ Som")+'</button></div>'}
+return vida+'<img class="bg" src=ASSETS.ab035d9b7e8 alt="Morro da Paz ao entardecer: casas coloridas, grafite, baile, roda de samba e pipas" style="filter:saturate('+sat+') contrast(1.07)'+(S&&S.pop<=240?" brightness(.72)":"")+'">'+wins+rain+heli+party+'<div class="shade"></div><div class="hud"><div class="title"><h1>Comunidade</h1><div class="meta">'+decTxt+'</div></div><div class="hudBtns"><button id="pauseBtn" aria-label="Pausar o jogo" title="Pausa"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="6" y="5" width="4.4" height="14" rx="1.2" fill="currentColor"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.2" fill="currentColor"/></svg></button><button id="beat" aria-pressed="'+beatOn+'" aria-label="Ligar ou desligar a trilha sonora adaptativa">'+(beatOn?"❚❚ "+beatLabel():"▶ Som")+'</button></div></div>'}
 function deltaBadge(k){const d=S&&S.lastFx?S.lastFx[k]:0;if(!d)return"";return '<em class="delta'+(d<0?" neg":"")+'">'+(d>0?"+":"−")+Math.abs(d)+"</em>"}
 function metersHTML(){
 if(!S)return"";
 const keys=S.milOn?["com","est","tra","pol","mil"]:["com","est","tra","pol"];
-return '<div class="meters'+(S.milOn?" hasMil":"")+'">'+keys.map(k=>'<div class="m '+k+'"><h2>'+FORCES[k]+'</h2><div class="val"><b>'+S[k]+'</b>'+deltaBadge(k)+'</div><div class="bar'+(S[k]>=75&&k!=="com"?" danger":"")+'"><i style="width:'+S[k]+'%"></i></div></div>').join("")+"</div>"}
+return '<div class="meters'+(S.milOn?" hasMil":"")+'">'+keys.map(k=>{
+const perigo=k==="com"?S[k]<=25:S[k]>=(k==="mil"?62:72);
+const critico=k==="com"?S[k]<=14:S[k]>=(k==="mil"?78:84);
+return '<div class="m '+k+(critico?" critico":"")+'" title="'+(perigo?"Presságio: "+FORCES[k]+" perto do extremo que encerra a run":"")+'"><h2>'+FORCES[k]+'</h2><div class="val"><b>'+S[k]+'</b>'+deltaBadge(k)+'</div><div class="bar'+(perigo?" danger":"")+'"><i style="width:'+S[k]+'%"></i></div></div>'}).join("")+"</div>"}
 function walletHTML(){
 if(!S)return"";
 const chips=S.proj.map(id=>"<span>"+PROJ[id].n+"</span>").join("");
@@ -2590,7 +3071,10 @@ const trend=S.popTrend>0?'<span class="trendWord">chegando </span>↗':S.popTren
 const diffChip='<span class="w diffChip">'+diffCfg().n+(S.pressao?" · Pressão "+S.pressao:"")+"</span>";
 const roleChips=S.role&&((Object.values(S.role.intel||{}).reduce((a,b)=>a+b,0))||(S.role.rumores||[]).length)?'<span class="w" title="O que você ouviu e viu no rolê alimenta o próximo encontro">👂 <span class="wLab">Rumores</span> <b>'+(S.role.rumores||[]).length+'</b> · <span class="wLab">Intel</span> <b>'+Object.values(S.role.intel||{}).reduce((a,b)=>a+b,0)+"</b></span>":"";
 const origemChip=S.origem&&ORIGENS[S.origem]?'<span class="w origemChip" title="De onde VOCÊ vem — o Morro da Paz lembra">VOCÊ · '+ORIGENS[S.origem].curta+"</span>":"";
-return '<div class="wallet">'+origemChip+diffChip+roleChips+'<span class="w"><i class="dot"></i>Trocados <b>'+S.cash+"</b>"+deltaBadge("cash")+'</span><span class="w pop'+(S.popTrend<0?" down":"")+'" title="População da comunidade: cresce com vida e segurança, cai com medo e decepção"><i class="dot"></i>População <b>'+S.pop+"</b> "+trend+deltaBadge("pop")+"</span>"+(chips?'<span class="projChips">'+chips+"</span>":"")+dockBtnsHTML()+"</div>"}
+ensureDerrotaFields();
+const folego=Math.max(0,Math.round(100-S.exaustao));
+const folegoChip='<span class="w folego'+(folego<=35?" baixo":"")+'" title="Fôlego de VOCÊ: hesitar, ameaça e cerco gastam; cuidar, cultura e draft devolvem. Se zerar, burnout encerra a run."><i class="dot"></i><span class="wLab">Fôlego</span> <b>'+folego+"</b></span>";
+return '<div class="wallet">'+origemChip+diffChip+roleChips+folegoChip+'<span class="w"><i class="dot"></i><span class="wLab">Trocados</span> <b>'+S.cash+"</b>"+deltaBadge("cash")+'</span><span class="w pop'+(S.popTrend<0?" down":"")+'" title="População da comunidade: cresce com vida e segurança, cai com medo e decepção"><i class="dot"></i><span class="wLab">População</span> <b>'+S.pop+"</b> "+trend+deltaBadge("pop")+"</span>"+(chips?'<span class="projChips">'+chips+"</span>":"")+dockBtnsHTML()+"</div>"}
 const ICO_ELENCO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><circle cx="17" cy="10" r="2.6"/><path d="M16.5 14.6c2.2.2 3.6 1.6 4.2 4"/></svg>';
 const ICO_DIARIO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18zM14.5 6.5l3 3"/></svg>';
 function dockBtnsHTML(){
@@ -2663,7 +3147,7 @@ const sub=subjectOf(card);
 const sat=sub.isChar?(.45+sub.val/90).toFixed(2):1.1;
 const agCard=aguaDaCarta(card);
 const art='<img class="fullArtImg" src="'+sub.img+'" alt="'+sub.alt+'" draggable="false" style="object-position:50% 0;filter:saturate('+sat+') contrast(1.06)">'+(agCard.chuva>.02||agCard.vaz>.02||agCard.parada>.02?aguaCanvas("carta"):"")+(!sub.isChar&&card.nat?'<svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">'+GLYPH[card.nat]+"</svg>":"");
-const teachTxt=S.teachOn===false?"":(card.teach||(card.kind==="eco"&&!(S.flags&&S.flags.ecoTaught)?"Eco: lembra daquela decisão antiga? A conta chegou — consequência tardia também é decisão sua.":""));
+const teachTxt=(card.climax&&S.hesitacoes>=2)?"A assembleia já viu você hesitar "+S.hesitacoes+" vezes. Travar no julgamento pode custar o cargo já no Capítulo 1.":card.licao?"Memória do Morro da Paz: tu já viu esse filme. A derrota anterior volta como conhecimento — usa bem.":S.teachOn===false?"":(card.teach||(card.kind==="eco"&&!(S.flags&&S.flags.ecoTaught)?"Eco: lembra daquela decisão antiga? A conta chegou — consequência tardia também é decisão sua.":""));
 const timerNote=S.semPressa?"sem relógio":card.kind==="cena"?"cena sem relógio":"o relógio só corre nas escolhas";
 return '<div class="introWrap"><article class="card introCard fullArt'+(card.kind==="ameaca"?" threat":"")+'" id="introCard" tabindex="0" role="button" aria-label="Card de '+sub.n+' com a problemática. Arraste, toque ou pressione Enter para ver as escolhas." style="--pc:'+sub.pc+';--art:url('+sub.img+')">'+art+
 '<div class="info"><div class="cardTop"><span class="kick">'+kindTxt(card)+'</span><span class="relChip" title="'+sub.relNote+'">'+(sub.hearts?heartsHTML(sub.val):"")+sub.relName+" · "+sub.val+'</span></div>'+
@@ -2672,7 +3156,7 @@ return '<div class="introWrap"><article class="card introCard fullArt'+(card.kin
 '<section class="problem"><h3>'+card.title+'</h3><p>'+card.text+"</p></section>"+
 kaiqueBarHTML(card)+histHTML(card,sub)+
 (teachTxt?'<div class="teachLine"><b>Aprendendo na rua ·</b> '+teachTxt+"</div>":"")+
-(S.presage?'<div class="teachLine presageLine">'+S.presage+"</div>":"")+
+(currentPresage()?'<div class="teachLine presageLine">'+currentPresage()+"</div>":"")+
 (currentRumor?'<div class="teachLine">👂 <b>Rumor da rua ·</b> '+currentRumor.txt+"</div>":"")+
 (currentIntelBonus?'<div class="teachLine">👀 <b>Você já sabia do movimento:</b> +tempo pra decidir.</div>':"")+
 (teachTxt?"":'<div class="dragHint"><span class="arr" aria-hidden="true">⇪</span> Arraste ou toque<small>'+timerNote+"</small></div>")+
@@ -2705,12 +3189,14 @@ document.body.dataset.period=S&&S.role?PERIODS[S.role.periodo%3].id:"tarde";
 updateMood();
 $("scene").innerHTML=sceneHTML();
 const beatBtn=$("beat");if(beatBtn)beatBtn.onclick=toggleBeat;
+const pauseBtnEl=$("pauseBtn");if(pauseBtnEl)pauseBtnEl.onclick=()=>{if(typeof openPause==="function")openPause()};
 $("meters").innerHTML=metersHTML();
 $("wallet").innerHTML=walletHTML();
 $("trust").innerHTML=trustHTML();
-$("presage").innerHTML=S&&S.presage&&phase==="carta"?'<button class="presage presageStrip" id="presageStrip" aria-label="Presságio: '+S.presage+' Toque para ver o detalhe."><b>Presságio</b><span>'+S.presage+"</span></button>":"";
+const presTxt=S?currentPresage():"";
+$("presage").innerHTML=presTxt&&phase==="carta"?'<button class="presage presageStrip" id="presageStrip" aria-label="Presságio: '+presTxt+' Toque para ver o detalhe."><b>Presságio</b><span>'+presTxt+"</span></button>":"";
 const psBtn=$("presageStrip");
-if(psBtn)psBtn.onclick=()=>openInfo("Presságio","<p>"+S.presage+"</p>");
+if(psBtn)psBtn.onclick=()=>openInfo("Presságio","<p>"+presTxt+"</p><p>Medidor no extremo encerra a run: Comunidade no piso, força no teto, população desabando ou fôlego zerado. A rua avisa antes — escuta.</p>");
 document.querySelectorAll("#wallet [data-dock]").forEach(b=>b.onclick=()=>openDock(b.dataset.dock));
 renderLog();
 /* a água (re)encontra suas telas depois que quem chamou monta o main */
@@ -2887,6 +3373,7 @@ const score=rows.map((x,idx)=>'<div class="scoreRow'+(x.d===0?" zero":"")+'" sty
 const kick=hesitou?"O relógio acabou · "+card.title:"Decisão tomada · "+card.title;
 const choiceLabel=hesitou?"Você hesitou — e a rua decidiu por você.":choice.l;
 const choiceKick=hesitou?"Hesitação":"Sua escolha";
+const perigoAgora=dangerList()[0];
 return '<section class="resultPanel'+(hesitou?" hesitou":"")+'" id="resultPanel" style="--pc:'+sub.pc+'" aria-label="Resultado da decisão">'+
 '<span class="resultKick">'+kick+"</span>"+
 '<div class="resultChoice"><small>'+choiceKick+"</small><b>"+choiceLabel+"</b></div>"+
@@ -2896,7 +3383,9 @@ return '<section class="resultPanel'+(hesitou?" hesitou":"")+'" id="resultPanel"
 (r.milMsg?'<p class="resultNote mil">'+r.milMsg+"</p>":"")+
 (choice.echo?'<p class="resultNote echo">↩ Isso volta depois. O Morro da Paz guarda.</p>':"")+
 (unlocks&&unlocks.length?'<p class="resultNote echo">🗺 Novo lugar no mapa do rolê: <b>'+unlocks.map(id=>id==="quadraNoite"?"Quadra à noite":PLACES[id].n).join(" · ")+"</b> — "+CHAR[card.who].n+" vai te apresentar.</p>":"")+
-'<button class="continueBtn" id="continueBtn">Continuar a história ▸<span class="deskKey" aria-hidden="true">Enter ↵</span></button>'+
+(perigoAgora?'<p class="resultNote mil">⚠ '+perigoAgora.txt+'</p>':"")+
+(r.end&&r.end.derrota?'<p class="resultNote mil"><b>'+r.end.title+'.</b> '+r.end.causa+' A história dessa run fecha aqui — mas a lição fica.</p>':"")+
+'<button class="continueBtn" id="continueBtn">'+(r.end&&r.end.derrota?"Ver o fim dessa história ▸":"Continuar a história ▸")+'<span class="deskKey" aria-hidden="true">Enter ↵</span></button>'+
 '<p class="resultWait">Sem relógio aqui — lê com calma</p></section>'}
 /* ===== CENA DE APRESENTAÇÃO: conhecer gente abre o mapa ===== */
 const PRESENT_TXT={
@@ -3218,6 +3707,9 @@ const festoon=(x,y)=>'<span class="festoon" style="left:'+x+"%;top:"+y+'%"><i></
 const dancer=(x,y,c,skin,d)=>'<span class="dancer" style="left:'+x+"%;top:"+y+"%;animation-delay:"+d+'s">'+personSVG(c,skin)+"</span>";
 return '<div class="mapTint" aria-hidden="true"></div><div class="mapLife" aria-hidden="true">'+
 '<span class="skyOrb"></span><span class="stars">'+stars+"</span>"+
+'<span class="mapCloud" style="left:2%;top:3%"></span><span class="mapCloud" style="left:52%;top:9%;width:110px;animation-delay:-16s"></span>'+
+'<svg class="mapBirds" style="left:0;top:7%" viewBox="0 0 74 26" aria-hidden="true"><path d="M2 14q6-7 12 0q6-7 12 0"/><path d="M30 22q5-6 10 0q5-6 10 0" style="animation-delay:-.3s"/><path d="M52 10q5-6 10 0q5-6 10 0" style="animation-delay:-.18s"/></svg>'+
+'<span class="mapSmoke" style="left:31%;top:38%"></span><span class="mapSmoke" style="left:72%;top:55%;animation-delay:-2.2s"></span><span class="mapSmoke" style="left:18%;top:66%;animation-delay:-3.4s"></span>'+
 '<span class="mKite" style="left:17%;top:9%;background:linear-gradient(160deg,#ffd45e,#e04a9a)"></span>'+
 '<span class="mKite" style="left:63%;top:6%;width:13px;height:18px;background:linear-gradient(160deg,#12b5a5,#2f9fd0);animation-delay:-1.8s"></span>'+
 '<span class="mKite" style="left:38%;top:13%;width:11px;height:15px;background:linear-gradient(160deg,#e84a2e,#f5b301);animation-delay:-.9s"></span>'+
@@ -3274,7 +3766,7 @@ return '<button class="node '+(here?"here ":"")+(isOpen?"open ":"locked ")+(visi
 '<span class="na">'+(here?"ficar · ":"")+ACT_N[p.act]+"</span></button>"}).join("");
 const tp=roleNodePos(r.pos);
 const agMapa=aguaAlvo();
-return '<div class="roleMap'+(agMapa.chuva>.02?" molhado":"")+'" id="roleMap"><img class="mapBg" src=ASSETS.ab035d9b7e8 alt="Mapa da quebrada: Morro da Paz, becos, lajes e o baile ao fundo">'+
+return '<div class="roleMap'+(agMapa.chuva>.02?" molhado":"")+'" id="roleMap"><img class="mapBg" src=ASSETS.aa4f9246dff onerror="this.onerror=null;this.src=\'ab035d9b7e8\'" alt="Mapa pintado a óleo do Morro da Paz: casas coloridas subindo o morro, escadões, quadra, mercadinho e pipas no céu">'+
 '<div class="mapWins" aria-hidden="true">'+wins+"</div>"+mapLifeHTML()+
 (agMapa.chuva>.02||agMapa.parada>.02?aguaCanvas("mapa"):"")+
 '<svg class="edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+edges+"</svg>"+
@@ -3398,7 +3890,7 @@ sheetPlace="__resultado";
 veil.innerHTML='<section class="placeSheet" role="dialog" aria-modal="true" aria-label="O que aconteceu em '+p.n+'" style="--nc:'+p.c+'">'+
 '<div class="psHead"><span class="psIcon"><svg viewBox="0 0 48 48" aria-hidden="true">'+p.icon+"</svg></span>"+
 "<div><h3>"+(res.susto?"Susto no caminho":res.atalho?"Atalho que rendeu":"Parada feita")+'</h3><span class="psSeal">'+p.n+" · "+ACT_N[p.act]+" · "+PERIODS.find(x=>x.id===res.periodoAntes).n+"</span></div></div>"+
-'<p class="psLive">'+res.ev.t+"</p>"+
+'<p class="psLive">'+res.ev.t+"</p>"+(res.miniTxt?'<p class="psLive"><b>'+res.miniTxt+"</b></p>":"")+
 (res.susto?'<p class="psLive"><b>'+res.susto.t+"</b></p>":"")+
 (res.perigo?'<p class="psLive"><b>'+res.perigo.txt+"</b></p>":"")+
 (res.rumorNovo?'<p class="psLive"><i>Rumor da rua: “'+res.rumorNovo.txt+'”</i></p>':"")+
@@ -3481,8 +3973,16 @@ roleBusy=true;
 if(placeId==="becoBaile")setFunk(true,false);
 else if(S.role.pos==="becoBaile")setFunk(false);
 const from=S.role.pos;
-const finish=()=>{
+const finish=miniGrade=>{
 const res=resolveRoleNode(placeId);
+if(miniGrade){const def=MINI_DEF[PLACES[placeId].act];
+const bonus=def&&def.bonus?def.bonus[miniGrade]:null;
+if(bonus&&Object.keys(bonus).length){const extra=applyFx(bonus);
+for(const k in extra)res.applied[k]=(res.applied[k]||0)+extra[k];
+S.lastFx=res.applied}
+res.miniGrade=miniGrade;res.miniTxt=miniGradeTxt(miniGrade,placeId);
+log(res.miniTxt)}
+res.end=res.end||endingCheck();
 roleResultEnd=res.end||null;
 log("Rolê · "+PLACES[placeId].n+": "+res.ev.t);
 if(res.susto)log(res.susto.t);
@@ -3490,7 +3990,8 @@ if(res.milMsg)log(res.milMsg);
 if(res.susto)transFX("tinta");
 else if(PLACES[placeId].act==="cultura")transFX("spray",{cor:"#e04a9a"});
 showRole(res)};
-if(reducedMotion()||from===placeId){finish();return}
+const work=()=>{if(S.flags&&S.flags.semMini){finish(null);return}openMini(placeId,g=>finish(g))};
+if(reducedMotion()||from===placeId){work();return}
 /* caminho se desenhando + token andando até o nó */
 const map=$("roleMap"),token=$("roleToken");
 const a=roleNodePos(from),b=roleNodePos(placeId);
@@ -3502,7 +4003,7 @@ line.setAttribute("x2",b.x);line.setAttribute("y2",b.y);
 line.setAttribute("class","pathDraw");line.setAttribute("pathLength","100");
 line.setAttribute("vector-effect","non-scaling-stroke");svg.appendChild(line)}}
 if(token){token.style.left=b.x+"%";token.style.top=b.y+"%"}
-setTimeout(finish,520)}
+setTimeout(work,520)}
 
 /* ===== INTRODUÇÃO RPG: de onde VOCÊ vem até a posse =====
    Caixas de diálogo estilo RPG sobre arte pintada em tela cheia:
@@ -3516,6 +4017,19 @@ let introSt=null;
    problema/ajuda -> mutirão da caixa d'água · assembleia/eleição -> noite de mãos levantadas
    pos = enquadramento (no celular, desliza até quem fala); lift sobe a pintura no retrato */
 const INTRO_BG={chegada:ASSETS.a70d1b013c7,escadao:ASSETS.aa87e5f79e5,caixa:ASSETS.ae22d56c6ff,assembleia:ASSETS.a353684c6fe};
+function origensDisponiveis(){
+ensureDerrotaFields();
+const base=["volta","professor","saude","comerciante"];
+if(S.origensDesbloqueadas.includes("retorno")||S.licoes.includes("milicia"))base.push("retorno");
+return base}
+const DEJA_VU={
+destituido:[["neide","“Outra vez, meu bem? Então escuta a rua antes de falar por ela. Café primeiro, mandato depois.”"],["antonio","“Eu vi esse morro nascer — e já vi assembleia tirar representante. Conta aberta, ouvido aberto.”"]],
+exodo:[["antonio","“Voltou? Então ajuda a acender janela, uma por uma. Casa vazia não se enche com discurso.”"],["jaque","“Família pensando em ir embora precisa de motivo pra ficar. Dessa vez, a gente percebe antes.”"]],
+movimento:[["severino","“Oxente, tu tem cara de quem já consertou essa caixa comigo. Favor do movimento? Recibo, chefe. Lembra do recibo.”"],["kaique","“Da outra vez a esquina mandou em tudo. Eu prefiro você mandando com a rua, tá ligado?”"]],
+operacao:[["marina","“Dessa vez, protocolo antes da viatura: câmera, advogado e rua preparada. Eu seguro o meu lado.”"],["kaique","“Eu lembro daquela noite. Não quero lembrar de outra igual.”"]],
+remocao:[["antonio","“Papel na mão antes do papel deles. Foto, nome e história de cada casa — arquivo vivo.”"],["neide","“Meu mercadinho não cabe em caminhão, meu bem. Dessa vez, a gente prova que mora aqui.”"]],
+milicia:[["severino","“Arre égua, tu voltou mesmo. Homem de fora gosta de vácuo — a gente fecha o meio rindo, mas fecha.”"],["neide","“Sabia que tu voltava. Agora luta direito: ninguém paga a primeira taxa sozinho.”"]],
+burnout:[["jaque","“Voltou? Ótimo. Dessa vez dorme também. Escala de descanso não é enfeite.”"],["severino","“Gambiarra boa sabe parar, chefe. Até eu fecho a caixa vermelha de vez em quando.”"]]};
 function introCenas(curta,leg){
 const o=()=>ORIGENS[S.origem]||ORIGENS.volta;
 const escolha={quem:"voce",bg:INTRO_BG.chegada,pos:"34% 36%",lift:6,cls:"amanhecer",escolha:true,fx:"spray",
@@ -3523,11 +4037,15 @@ texto:curta?"Outra chegada, a mesma pergunta da rua: de onde VOCÊ vem desta vez
 :"Antes do primeiro degrau, a pergunta que a rua faz pra todo mundo que chega: de onde VOCÊ vem?"};
 if(curta){
 const memTxt={projeto:"Na quadra, um projeto da comunidade já está de pé, herdado das suas histórias.",relacao:"Neide já deixou o café passado. Jaque já sabe seu nome.",caixa:"O caixa começa reforçado. A rua, um pouco mais vazia."}[S.memoria]||"";
+const ultima=S.ultimaDerrota&&DEFEATS[S.ultimaDerrota]?DEFEATS[S.ultimaDerrota]:null;
+const deja=(S.ultimaDerrota&&DEJA_VU[S.ultimaDerrota]?DEJA_VU[S.ultimaDerrota]:[]).map(([quem,texto])=>(
+{quem,bg:INTRO_BG.escadao,pos:quem==="antonio"?"85% 36%":"70% 36%",lift:4,fx:"spray",texto}));
 return[
 {quem:"narrador",bg:INTRO_BG.chegada,pos:"26% 38%",lift:6,cls:"amanhecer",fx:"luz",
-texto:"A van para no mesmo ponto. A mala pesa igual. Mas o Morro da Paz lembra de você — e rua que lembra, cobra diferente."+(memTxt?" "+memTxt:"")},
+texto:ultima?ultima.retorno:"A van para no mesmo ponto. A mala pesa igual. Mas o Morro da Paz lembra de você — e rua que lembra, cobra diferente."+(memTxt?" "+memTxt:"")},
 escolha,
 {quem:"narrador",bg:INTRO_BG.chegada,pos:"30% 38%",lift:6,fx:"pincelada",texto:()=>o().chegada},
+...deja,
 {quem:"assembleia",bg:INTRO_BG.assembleia,pos:"68% 42%",lift:14,fx:"spray",texto:()=>o().assembleia},
 {quem:"narrador",bg:INTRO_BG.assembleia,pos:"50% 42%",lift:14,fx:"luz",motivo:true,
 texto:"Mão levantada, contagem em voz alta, aplauso subindo o morro. Representante de novo — pela primeira vez. A rua espera sua primeira decisão."}]}
@@ -3608,7 +4126,8 @@ introSt.full=texto;introSt.digitando=false;clearInterval(introSt.timer);
 if(c.fx==="spray")transFX("spray",{cor:sp.cor,tag:c.quem==="voce"?"você!":undefined});
 else if(c.fx)transFX(c.fx,{noite:c.cls==="noite"});
 const dots=introSt.cenas.map((_,k)=>'<i class="'+(k===introSt.i?"on":k<introSt.i?"done":"")+'"></i>').join("");
-const origens=c.escolha?'<div class="origemGrid" role="group" aria-label="De onde VOCÊ vem">'+Object.keys(ORIGENS).map((id,k)=>{
+const origensLista=origensDisponiveis();
+const origens=c.escolha?'<div class="origemGrid'+(origensLista.length>4?" muitas":"")+'" role="group" aria-label="De onde VOCÊ vem">'+origensLista.map((id,k)=>{
 const og=ORIGENS[id];return '<button class="origemBtn" data-origem="'+id+'"><span class="oKey" aria-hidden="true">'+(k+1)+'</span><span><b>'+og.n+'</b><small>'+og.desc+'</small><em>'+og.efeito+'</em></span></button>'}).join("")+"</div>":"";
 introBgCena(c);
 /* a cena narrada manda no clima: água na tela, arco musical acompanhando */
@@ -3661,7 +4180,7 @@ document.body.classList.remove("onIntro");
 log("Primeira assembleia: VOCÊ é representante da comunidade do Morro da Paz.");
 save();showAct(1)}
 
-function showAct(act){brushWipe();
+function showAct(act){brushWipe();saveCheckpoint(act);save();
 phase="ato";draw();
 const closeTxt=act===2&&S.flags.justica?JUST_TXT[S.flags.justica]:"";
 const origemTxt=act===2&&S.origem&&ORIGENS[S.origem]?'<p><i>Quem segura a rua agora é você — '+ORIGENS[S.origem].curta+', com mandato da primeira assembleia. A rua não esqueceu de onde você veio.</i></p>':"";
@@ -3677,33 +4196,63 @@ S.draft.offer.map((id,i)=>{const p=PROJ[id],u=unlockText(id);
 return '<button class="dcard" data-pick="'+id+'"><span class="keyHint" aria-hidden="true">'+(i+1)+'</span><b>'+p.n+"</b><span>"+p.tags.map(t=>'<i class="stamp" style="--tc:'+TAGS[t].c+'">'+TAGS[t].n+"</i>").join("")+'</span><span class="ben">'+p.ben+'</span><span class="cost">'+p.cost+'</span><span class="flavor">'+p.fl+'</span><span class="unlock">'+(u.length?u.join(" · "):"Abre caminho em "+p.tags.map(t=>TAGS[t].n).join(" e "))+"</span></button>"}).join("")+
 '</div><div class="draftOpts"><button id="skipDraft">Pular · +3 Trocados</button><button id="rerollDraft" '+(S.draft.rerolled||S.cash<4?"disabled":"")+'>Trocar a oferta · −4 Trocados</button></div></section>';
 document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{
-S.proj.push(b.dataset.pick);log("Projeto escolhido: "+PROJ[b.dataset.pick].n);toast("Projeto na comunidade: "+PROJ[b.dataset.pick].n);
+S.proj.push(b.dataset.pick);ensureDerrotaFields();S.exaustao=Math.max(0,S.exaustao-5);log("Projeto escolhido: "+PROJ[b.dataset.pick].n);toast("Projeto na comunidade: "+PROJ[b.dataset.pick].n);
 S.draft=null;save();afterDraft()});
-$("skipDraft").onclick=()=>{S.cash+=3;log("Draft pulado: +3 Trocados.");S.draft=null;save();afterDraft()};
+$("skipDraft").onclick=()=>{S.cash+=3;ensureDerrotaFields();S.exaustao=Math.max(0,S.exaustao-9);log("Draft pulado: +3 Trocados.");S.draft=null;save();afterDraft()};
 const rr=$("rerollDraft");if(rr)rr.onclick=()=>{if(S.cash<4||S.draft.rerolled)return;S.cash-=4;S.draft.offer=makeOffer();S.draft.rerolled=true;draw();draftHTML()};
 window.scrollTo({top:0,behavior:"smooth"})}
 function afterDraft(){const act=actOf(S.dec+1);if(act!==actShown){actShown=act;return showAct(act)}goNext()}
 function showEnd(end){transFX("pincelada");
-phase="fim";S.ended=end;clearSave();saveLegacy(end.title);draw();
+phase="fim";S.ended=end;clearSave();
+const legadoInfo=saveLegacy(end);
+draw();
 /* o motivo fecha a run: esperançoso se a comunidade ficou de pé */
 if(typeof playMotivoAgora==="function")
-setTimeout(()=>playMotivoAgora(S.com<=0||(S.milOn&&S.mil>=70)),650);
-const epiImg={"Dona Neide":"neide","Jaque":"jaque","Celo":"celo","Seu Antônio":"antonio","Severino, o Biu Gambiarra":"severino","Kaique":"kaique","Tenente Marina":"marina"};
-const eps=epilogues().map(([n,t])=>{const k=epiImg[n];const img=k?'<img src="'+CHAR[k].img+'" alt="'+CHAR[k].alt+'" style="--pc:'+CHAR[k].c+';object-position:'+CHAR[k].pos+'">':'<img src=ASSETS.ab035d9b7e8 alt="O Morro da Paz" style="--pc:#9a7fd0">';
-return '<div class="epi">'+img+"<div><h3>"+n+"</h3><p>"+t+"</p></div></div>"}).join("");
-$("main").innerHTML='<section class="end"><div class="mural"><img src=ASSETS.ab035d9b7e8 alt="Mural do Morro da Paz ao entardecer"></div><div class="in"><h2>'+end.title+"</h2><p>"+end.text+"</p><p><b>Decisões tomadas:</b> "+S.dec+" · <b>Paradas no rolê:</b> "+((S.role&&S.role.stats.paradas)||0)+" · <b>Comunidade</b> "+S.com+" · <b>Estado</b> "+S.est+" · <b>Tráfico</b> "+S.tra+" · <b>Polícia</b> "+S.pol+(S.milOn?" · <b>Milícia</b> "+S.mil:"")+" · <b>Trocados</b> "+S.cash+"</p>"+(S.proj.length?"<p><b>Projetos:</b> "+S.proj.map(id=>PROJ[id].n).join(", ")+"</p>":"")+"<h3>Epílogo do Morro da Paz</h3>"+eps+'<button class="epiBtn" id="epiBtn">Epílogo do Morro da Paz ▸</button><button class="bigBtn" id="againBtn">Nova run — só mais uma</button></div></section>';
+setTimeout(()=>playMotivoAgora(!!end.derrota||S.com<=0||(S.milOn&&S.mil>=70)),650);
+const epiImg={"Dona Neide":"neide","Jaque":"jaque","Celo":"celo","Seu Antônio":"antonio","Severino, o Biu Gambiarra":"severino","Kaique":"kaique","Tenente Marina":"marina","Renan":"renan"};
+const epiHTML=([n,t])=>{const k=epiImg[n];const img=k?'<img src="'+CHAR[k].img+'" alt="'+CHAR[k].alt+'" style="--pc:'+CHAR[k].c+';object-position:'+CHAR[k].pos+'">':'<img src=ASSETS.ab035d9b7e8 alt="O Morro da Paz" style="--pc:#9a7fd0">';
+return '<div class="epi">'+img+"<div><h3>"+n+"</h3><p>"+t+"</p></div></div>"};
+const eps=((end.vozes||[]).concat(epilogues())).map(epiHTML).join("");
+if(end.derrota){
+const face=CHAR[end.who]||CHAR.neide;
+const entrada=legadoInfo&&legadoInfo.entrada;
+const desbloqueio=entrada?entrada.desbloqueio:"A lição fica gravada na Memória do Morro da Paz.";
+const origemTxt=S.origem&&ORIGENS[S.origem]?ORIGENS[S.origem].n:"origem não registrada";
+$("main").innerHTML='<section class="end derrota"><div class="in">'+
+'<div class="defeatHead"><img class="defeatFace" src="'+face.img+'" alt="'+face.alt+'" style="--pc:'+face.c+';object-position:'+face.pos+'">'+
+'<div><span class="defeatKick">Fim da run · Capítulo '+actOf(Math.min(30,Math.max(1,S.dec)))+' · decisão '+S.dec+'</span>'+
+"<h2>"+end.title+"</h2>"+'<p class="defeatQuote">'+end.quote+"</p></div></div>"+
+'<p class="defeatText">'+end.text+"</p>"+
+'<div class="defeatGrid"><div class="defeatBox"><h3>O que te derrubou</h3><p><b>'+end.causa+'</b></p><ul>'+
+(end.explicacao||[]).slice(0,3).map(x=>"<li>"+x+"</li>").join("")+"</ul></div>"+
+'<div class="defeatBox"><h3>O que o Morro te ensinou</h3><p><b>'+end.licao+'.</b> '+end.aprendeu+'</p><p>'+desbloqueio+"</p></div></div>"+
+'<div class="defeatMural"><img src=ASSETS.ab035d9b7e8 alt="Mural do Morro da Paz ao entardecer"><div><b>Mural atualizado ★</b><span>'+end.title+' entrou no mural e no Histórico de derrotas.</span></div></div>'+
+'<div class="defeatMeta"><span>Histórico registrado</span><span>'+diffCfg().n+(S.pressao?" · Pressão "+S.pressao:"")+'</span><span>'+origemTxt+'</span>'+
+"<span>Comunidade "+S.com+" · Estado "+S.est+" · Tráfico "+S.tra+" · Polícia "+S.pol+(S.milOn?" · Milícia "+S.mil:"")+"</span>"+
+"<span>População "+S.pop+" · Fôlego "+Math.max(0,100-S.exaustao)+"</span></div>"+
+'<button class="epiBtn" id="epiBtn">Epílogo do Morro da Paz ▸</button>'+
+'<div class="defeatActions"><button class="bigBtn" id="againBtn">Voltar na van — nova run</button>'+
+'<button class="menuBtn" id="endMenuBtn">Menu</button></div></div></section>';
+const epiBtn=$("epiBtn");if(epiBtn)epiBtn.onclick=()=>openInfo("Epílogo do Morro da Paz",
+"<h3 style='font-family:Playfair Display,Georgia,serif;color:#7d1a10;margin:0'>"+end.title+" — o que te derrubou</h3><ul>"+
+(end.explicacao||[]).map(x=>"<li>"+x+"</li>").join("")+"</ul>"+eps);
+$("againBtn").onclick=()=>startRun(S.semPressa);
+$("endMenuBtn").onclick=()=>showStart();
+window.scrollTo({top:0,behavior:"smooth"});return}
+$("main").innerHTML='<section class="end"><div class="mural"><img src=ASSETS.ab035d9b7e8 alt="Mural do Morro da Paz ao entardecer"></div><div class="in"><h2>'+end.title+"</h2><p>"+end.text+"</p><p><b>Decisões tomadas:</b> "+S.dec+" · <b>Paradas no rolê:</b> "+((S.role&&S.role.stats.paradas)||0)+" · <b>Comunidade</b> "+S.com+" · <b>Estado</b> "+S.est+" · <b>Tráfico</b> "+S.tra+" · <b>Polícia</b> "+S.pol+(S.milOn?" · <b>Milícia</b> "+S.mil:"")+" · <b>Trocados</b> "+S.cash+" · <b>Fôlego</b> "+Math.max(0,100-S.exaustao)+"</p>"+(S.proj.length?"<p><b>Projetos:</b> "+S.proj.map(id=>PROJ[id].n).join(", ")+"</p>":"")+"<h3>Epílogo do Morro da Paz</h3>"+eps+'<button class="epiBtn" id="epiBtn">Epílogo do Morro da Paz ▸</button><button class="bigBtn" id="againBtn">Nova run — só mais uma</button></div></section>';
 const epiBtn=$("epiBtn");if(epiBtn)epiBtn.onclick=()=>openInfo("Epílogo do Morro da Paz",eps);
 $("againBtn").onclick=()=>startRun(S.semPressa);
 window.scrollTo({top:0,behavior:"smooth"})}
+
 function startRun(semPressa){
 const leg=legacy();
 document.body.classList.remove("onTitle");
 brushWipe();
 memoriaProjPick=OPT.memoriaProj;
-newRun(semPressa,null,leg.runs<2,OPT.dificuldade,Math.min(OPT.pressao||0,leg.pressaoMax||0),OPT.memoria,leg.lugares);actShown=1;S.presage="";clearSave();
+newRun(semPressa,null,leg.runs<2,OPT.dificuldade,Math.min(OPT.pressao||0,leg.pressaoMax||0),OPT.memoria,leg.lugares,{licoes:leg.licoes,ultimaDerrota:leg.ultimaDerrota,origensDesbloqueadas:leg.origensDesbloqueadas});actShown=1;S.presage="";clearSave();
 log("Capítulo 1: aprender a rua andando por ela.");
 showIntroRPG(leg.introVisto||leg.runs>=1,leg)}
-const ENDINGS_LIST=["Comunidade forte","Convivência tensa","Resistência cansada","Domínio do tráfico","Ocupação policial","Remoção e reassentamento","Domínio da milícia","Sob a sombra da milícia","A comunidade se desfez","Êxodo"];
+const ENDINGS_LIST=["Comunidade forte","Convivência tensa","Resistência cansada","Sob a sombra da milícia","Destituído","Êxodo","O movimento manda","Operação","Remoção","Milícia fecha o cerco","Burnout"];
 let titlePanel=null;
 function showStart(){
 /* só se chega aqui por clique explícito (Voltar/Menu principal) ou na abertura:
@@ -3722,15 +4271,17 @@ livro:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 
 elenco:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><circle cx="17" cy="10" r="2.6"/><path d="M16.5 14.6c2.2.2 3.6 1.6 4.2 4"/></svg></span>',
 mural:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/><path d="m12 8 1.2 2.6L16 11l-2 2 .5 2.9L12 14.5 9.5 15.9 10 13 8 11l2.8-.4z"/></svg></span>',
 ajuste:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 12h2M12 12h8M4 17h10M20 17h0"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg></span>',
+hist:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/><circle cx="19" cy="19" r="2.4"/></svg></span>',
 ficha:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18zM14.5 6.5l3 3"/></svg></span>'};
 const contBtn=saved?'<button class="m-continuar" id="continueBtn" style="--i:1">'+MI.volta+'<span class="mt">Continuar<small>'+ACTS_TXT[actOf(saved.dec+1)][0]+(saved.emRole?' · no rolê pelos becos':'')+' · população '+(saved.pop||340)+'</small></span><span class="pixo" aria-hidden="true">volta</span></button>':"";
-$("main").innerHTML='<section class="titleScreen" id="titleScreen"><img class="artBlur" src=ASSETS.a6f997b5580 alt="" aria-hidden="true"><img class="art" src=ASSETS.a6f997b5580 alt="Comunidade: logo em grafite sobre o Morro da Paz a óleo, murais, pipas e baile ao fundo"><div class="veil"></div><button id="titleBeat" aria-pressed="'+beatOn+'" aria-label="Ligar ou desligar a trilha sonora">'+(beatOn?"❚❚ "+beatLabel():"▶ Som")+'</button><div class="titleIn" id="titleIn">'+
+$("main").innerHTML='<section class="titleScreen" id="titleScreen">'+titleFallbackHTML()+'<img class="artBlur" src=ASSETS.a6f997b5580 alt="" aria-hidden="true" onerror="imgRetry(this)"><img class="art" src=ASSETS.a6f997b5580 alt="Comunidade: logo em grafite sobre o Morro da Paz a óleo, murais, pipas e baile ao fundo" onerror="imgRetry(this)"><div class="titleGlow" aria-hidden="true"></div><div class="titleKites" aria-hidden="true"><i style="left:12%;top:9%;background:linear-gradient(160deg,#ffd45e,#e04a9a)"></i><i style="left:82%;top:6%;width:13px;height:18px;background:linear-gradient(160deg,#12b5a5,#2f9fd0);animation-delay:-4s"></i><i style="left:64%;top:15%;width:11px;height:15px;background:linear-gradient(160deg,#e84a2e,#f5b301);animation-delay:-7s"></i></div><div class="veil"></div><button id="titleBeat" aria-pressed="'+beatOn+'" aria-label="Ligar ou desligar a trilha sonora">'+(beatOn?"❚❚ "+beatLabel():"▶ Som")+'</button><div class="titleIn" id="titleIn">'+
 '<p class="tagline">Um relógio. O Morro da Paz. Decisões que voltam.</p>'+
 '<nav class="menu" aria-label="Menu principal">'+
 '<button class="primary m-inicio" id="newBtn" style="--i:0">'+MI.play+'<span class="mt">Início<small>Nova run · Capítulo 1 ensina jogando</small></span><span class="pixo" aria-hidden="true">vai!</span></button>'+contBtn+
 '<button class="m-capitulos" data-panel="capitulos" style="--i:2">'+MI.livro+'<span class="mt">Capítulos</span><span class="pixo" aria-hidden="true">atos</span></button>'+
 '<button class="m-personagens" data-panel="personagens" style="--i:3">'+MI.elenco+'<span class="mt">Personagens</span><span class="pixo" aria-hidden="true">elenco</span></button>'+
-'<button class="m-mural" data-panel="mural" style="--i:4">'+MI.mural+'<span class="mt">Mural de finais'+(leg.runs?'<small>'+leg.runs+' runs · '+leg.endings.length+' finais vistos</small>':"")+'</span><span class="pixo" aria-hidden="true">finais</span></button>'+
+'<div class="menuDuo"><button class="m-mural" data-panel="mural" style="--i:4">'+MI.mural+'<span class="mt">Mural'+(leg.runs?'<small>'+leg.endings.length+' finais vistos</small>':"<small>finais</small>")+'</span></button>'+
+'<button class="m-historico" data-panel="historico" style="--i:4">'+MI.hist+'<span class="mt">Histórico<small>'+(leg.derrotas.length?leg.derrotas.length+(leg.derrotas.length===1?" derrota":" derrotas"):"derrotas")+'</small></span></button></div>'+
 '<button class="m-opcoes" data-panel="opcoes" style="--i:5">'+MI.ajuste+'<span class="mt">Opções</span><span class="pixo" aria-hidden="true">ajusta</span></button>'+
 '<button class="m-creditos" data-panel="creditos" style="--i:6">'+MI.ficha+'<span class="mt">Créditos</span><span class="pixo" aria-hidden="true">ficha</span></button></nav>'+
 '<p class="menuFoot">Entre um encontro e outro, rolê pelos becos: conhecer a quebrada, ajudar e ficar esperto no movimento. Conhecer os moradores abre lugares do mapa — uma vez abertos, ficam abertos. No encontro, primeiro o card de quem pede, sem relógio — arraste ou toque para ver as escolhas, só então o tempo corre.<span class="deskKeys">Teclas: 1 · 2 · 3 escolhem &nbsp; Enter / setas avançam &nbsp; Esc pausa &nbsp; M som</span></p>'+
@@ -3742,6 +4293,43 @@ $("titleBeat").onclick=()=>toggleSound();
 const cb=$("continueBtn");if(cb)cb.onclick=()=>enter(()=>{document.body.classList.remove("onTitle");brushWipe();S=saved;actShown=actOf(S.dec+1);ensureLugares();ensureRole();log("Run retomada: "+ACTS_TXT[actOf(S.dec+1)][0]+(S.emRole?", no rolê pelos becos":", decisão "+(S.dec+1))+".");if(S.emRole&&S.role.restantes>0)showRole();else if(S.emRole)showCard();else showCard()});
 document.querySelectorAll("[data-panel]").forEach(b=>b.onclick=()=>{if(titlePanel)return;showTitlePanel(b.dataset.panel,saved,leg)});
 window.scrollTo(0,0);}
+function fmtDataDerrota(iso){
+try{const d=new Date(iso);if(isNaN(d))return"data não registrada";
+return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"})+" · "+
+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}catch(e){return"data não registrada"}}
+function endingSeen(t,leg){
+if(leg.endings.includes(t))return true;
+const tipo=DEFEAT_ORDER.find(x=>DEFEATS[x].title===t);
+return !!(tipo&&(leg.licoes[tipo]||leg.endings.some(old=>OLD_ENDING_DEFEAT[old]===tipo)))}
+function historicoHTML(leg){
+if(!leg.derrotas.length)return"<h2>Histórico de derrotas</h2>"+
+"<p>Nenhuma derrota registrada ainda. Quando uma run cair — destituído, êxodo, movimento, operação, remoção, milícia ou burnout — ela fica aqui: onde caiu, por que caiu e o que o Morro te ensinou.</p>"+
+"<p><i>Derrota aqui não apaga história. Ela vira história — e volta como conhecimento na próxima run.</i></p>";
+const grupos={};
+leg.derrotas.forEach(d=>{(grupos[d.tipo]=grupos[d.tipo]||[]).push(d)});
+const ordem=Object.keys(grupos).sort((a,b)=>new Date(grupos[b][0].data)-new Date(grupos[a][0].data));
+return"<h2>Histórico de derrotas</h2><p>"+leg.derrotas.length+(leg.derrotas.length===1?" queda registrada":" quedas registradas")+
+" em "+leg.runs+" runs. Toque numa derrota para ver o que te derrubou e o que foi aprendido.</p>"+
+ordem.map(tipo=>{
+const lista=grupos[tipo];
+return'<section class="histGroup"><h3>'+DEFEATS[tipo].title+' <span>×'+lista.length+"</span></h3>"+
+lista.map(d=>'<button class="histRow" data-derrota="'+d.id+'"><b>Capítulo '+d.capitulo+" · decisão "+d.decisao+"</b>"+
+"<small>"+fmtDataDerrota(d.data)+" · "+(DIFF[d.dificuldade]?DIFF[d.dificuldade].n:d.dificuldade)+
+(d.pressao?" · Pressão "+d.pressao:"")+(d.origem&&ORIGENS[d.origem]?" · "+ORIGENS[d.origem].n:"")+"</small>"+
+"<span>"+d.causa+"</span></button>").join("")+"</section>"}).join("")}
+function detalheDerrotaHTML(d){
+const med=d.medidores||{};
+return'<div class="histDetail"><p><b>Capítulo '+d.capitulo+" · decisão "+d.decisao+"</b> · "+
+(DIFF[d.dificuldade]?DIFF[d.dificuldade].n:d.dificuldade)+(d.pressao?" · Pressão "+d.pressao:"")+
+(d.origem&&ORIGENS[d.origem]?" · Origem: "+ORIGENS[d.origem].n:"")+"<br>"+fmtDataDerrota(d.data)+"</p>"+
+"<h3>O que te derrubou</h3><p><b>"+d.causa+"</b></p><ul>"+
+(d.explicacao||[]).map(x=>"<li>"+x+"</li>").join("")+"</ul>"+
+"<h3>O que foi aprendido</h3><p><b>"+d.licao+".</b> "+d.aprendeu+"</p>"+
+(d.desbloqueio?"<p>"+d.desbloqueio+"</p>":"")+
+"<h3>Como estava o Morro</h3><p>Comunidade "+med.com+" · Estado "+med.est+" · Tráfico "+med.tra+
+" · Polícia "+med.pol+(med.mil!==null&&med.mil!==undefined?" · Milícia "+med.mil:"")+
+" · População "+d.pop+" · Trocados "+d.cash+" · Fôlego "+d.folego+
+(d.hesitacoes?" · "+d.hesitacoes+(d.hesitacoes===1?" hesitação":" hesitações"):"")+"</p></div>"}
 function showTitlePanel(panel,saved,leg){
 transFX("pincelada");
 titlePanel=panel;
@@ -3760,12 +4348,15 @@ html="<h2>Antes de subir o Morro da Paz</h2>"+
 '<div class="optRow">'+mems.map(m=>'<button data-memoria="'+m.id+'" '+(m.ok?"":"disabled")+' class="'+(OPT.memoria===m.id?"on":"")+'" aria-pressed="'+(OPT.memoria===m.id)+'">'+m.n+"</button>").join("")+"</div>"+
 '<p class="startNote">'+(mems.find(m=>m.id===OPT.memoria)||mems[0]).d+"</p>":"")+
 '<p class="startNote">'+(lugaresMetaConhecidos()>=Object.keys(PLACES).length?"O mapa do rolê já nasce aberto: você conhece a quebrada inteira.":"Lugares do rolê apresentados: "+lugaresMetaConhecidos()+"/"+Object.keys(PLACES).length+" — conhecer os moradores abre o resto, pra sempre.")+"</p>"+
+((leg.licoes&&Object.keys(leg.licoes).length)?'<p class="startNote">Lições das derrotas voltam com você: '+
+DEFEAT_ORDER.filter(t=>leg.licoes[t]).map(t=>DEFEATS[t].licao).join(" · ")+
+(leg.origensDesbloqueadas.includes("retorno")?". Origem nova aberta: Quem voltou pra lutar.":".")+"</p>":"")+
 (OPT.memoria==="projeto"?'<div class="optRow">'+["rede","cozinha","mutirao"].map(id=>'<button data-memproj="'+id+'" class="'+(OPT.memoriaProj===id?"on":"")+'">'+PROJ[id].n+"</button>").join("")+"</div>":"")+
 '<button class="backBtn" id="startBtn" style="position:static;background:linear-gradient(160deg,#e84a2e,#a81f10);color:#fff">Começar'+(OPT.pressao?" · Pressão "+OPT.pressao:"")+"</button>"}
 else if(panel==="capitulos"){
 html="<h2>Capítulos</h2>"+
 [1,2,3].map(n=>'<div class="chapLine"><b>'+ACTS_TXT[n][0]+"</b><p>"+ACTS_TXT[n][1]+"</p></div>").join("")+
-"<p>Novos capítulos estão em construção — o Morro da Paz tem mais história para contar. Finais diferentes esperam conforme o que você construir, romper ou deixar emergir: força da comunidade, destino do Kaique, emergência da milícia, êxodo.</p>"}
+"<p>Novos capítulos estão em construção — o Morro da Paz tem mais história para contar. Medidor no extremo encerra a run — destituído, êxodo, movimento, operação, remoção, milícia ou burnout — sempre com presságio antes. Cada derrota grava uma lição que volta como carta de conhecimento na run seguinte: perder também fortalece.</p>"}
 else if(panel==="personagens"){
 html='<h2>Personagens do Morro da Paz</h2><div class="codexGrid">'+Object.keys(CHAR).map(k=>{const c=CHAR[k];
 const apresenta=PLACE_UNLOCK[k]?PLACE_UNLOCK[k].filter(id=>PLACES[id]&&knownMeta(id)).map(id=>PLACES[id].n):[];
@@ -3778,7 +4369,17 @@ html="<h2>Mural de finais</h2>"+(leg.runs?"<p>"+leg.runs+" runs jogadas. O Morro
 "<p><b>Lugares do Morro da Paz</b> — apresentados pelos moradores, abertos para sempre: "+lugaresMetaConhecidos()+"/"+Object.keys(PLACES).length+".</p>"+
 Object.keys(PLACES).map(id=>'<div class="muralLine"><span class="'+(knownMeta(id)?"":"locked")+'">'+(knownMeta(id)?PLACES[id].n+(PLACE_HOST[id]?" · apresentado por "+CHAR[PLACE_HOST[id]].n:" · lugar óbvio"):"Ainda não te apresentaram")+"</span><span>"+(knownMeta(id)?"★":"☆")+"</span></div>").join("")+
 "<p><b>Finais</b></p>"+
-ENDINGS_LIST.map(t=>'<div class="muralLine"><span class="'+(leg.endings.includes(t)?"":"locked")+'">'+(leg.endings.includes(t)?t:"Final ainda não visto")+"</span><span>"+(leg.endings.includes(t)?"★":"☆")+"</span></div>").join("")}
+ENDINGS_LIST.map(t=>'<div class="muralLine"><span class="'+(endingSeen(t,leg)?"":"locked")+'">'+(endingSeen(t,leg)?t:"Final ainda não visto")+"</span><span>"+(endingSeen(t,leg)?"★":"☆")+"</span></div>").join("")+
+"<p><b>Lições das derrotas</b> — cada queda volta como carta de conhecimento:</p>"+
+DEFEAT_ORDER.map(tipo=>'<div class="licaoLine"><span class="'+(leg.licoes[tipo]?"":"locked")+'">'+
+(leg.licoes[tipo]?DEFEATS[tipo].licao+" · "+DEFEATS[tipo].title+(leg.licoes[tipo]>1?" ×"+leg.licoes[tipo]:""):"Lição ainda não aprendida")+
+"</span><span>"+(leg.licoes[tipo]?"★":"☆")+"</span></div>").join("")+
+'<div class="licaoLine"><span class="'+(leg.origensDesbloqueadas.includes("retorno")?"":"locked")+'">'+
+(leg.origensDesbloqueadas.includes("retorno")?"Origem desbloqueada: Quem voltou pra lutar":"Origem ainda fechada — perca para a milícia e volte")+
+"</span><span>"+(leg.origensDesbloqueadas.includes("retorno")?"★":"☆")+"</span></div>"+
+"<p><b>Histórico:</b> "+(leg.derrotas.length?leg.derrotas.length+(leg.derrotas.length===1?" derrota registrada":" derrotas registradas")+" — detalhe no lambe Histórico do menu.":"nenhuma derrota registrada ainda.")+"</p>"}
+else if(panel==="historico"){
+html=historicoHTML(leg)}
 else if(panel==="opcoes"){
 const dif=Object.keys(DIFF).map(k=>[k,DIFF[k].n]);
 html="<h2>Opções</h2>"+
@@ -3801,6 +4402,9 @@ box.innerHTML='<div class="sheet'+(panel==="inicio"?" startSheet":"")+'" role="d
 $("backBtn").onclick=()=>{if(phase!=="inicio")return;transFX("pincelada",{back:true});showStart()};
 if(panel==="inicio"){const sb=$("startBtn");if(sb)box.querySelector(".sheet").insertBefore(sb,$("backBtn"))}
 $("backBtn").focus({preventScroll:true});
+document.querySelectorAll("[data-derrota]").forEach(b=>b.onclick=()=>{
+const entrada=leg.derrotas.find(d=>d.id===b.dataset.derrota);
+if(entrada)openInfo(entrada.titulo,detalheDerrotaHTML(entrada))});
 if(panel==="opcoes"){
 $("optSom").onclick=()=>{if(titlePanel!=="opcoes")return;OPT.som=!OPT.som;saveOpt();if(OPT.som&&!beatOn)toggleBeat();else if(!OPT.som&&beatOn)toggleBeat();showTitlePanel("opcoes",saved,leg)};
 $("optCalma").onclick=()=>{if(titlePanel!=="opcoes")return;OPT.semPressa=!OPT.semPressa;saveOpt();showTitlePanel("opcoes",saved,leg)};
@@ -3816,7 +4420,143 @@ document.querySelectorAll("[data-pressao]").forEach(b=>b.onclick=()=>{if(titlePa
 document.querySelectorAll("[data-memoria]").forEach(b=>b.onclick=()=>{if(titlePanel!=="inicio")return;OPT.memoria=b.dataset.memoria;saveOpt();showTitlePanel("inicio",saved,leg)});
 document.querySelectorAll("[data-memproj]").forEach(b=>b.onclick=()=>{if(titlePanel!=="inicio")return;OPT.memoriaProj=b.dataset.memproj;saveOpt();showTitlePanel("inicio",saved,leg)});
 $("startBtn").onclick=()=>{const ts=$("titleScreen");if(ts&&!reducedMotion())ts.classList.add("leaving");setTimeout(()=>{if(phase==="inicio"&&titlePanel==="inicio")startRun(OPT.semPressa)},reducedMotion()?0:280)}}} 
-/* ===== DESKTOP: PAUSA (Esc) + TECLADO =====
+
+/* ===== ARTE QUE NÃO APAGA: retry + reserva pintada =====
+   Se a imagem do menu falhar (rede, cache, arquivo fora do ar), tenta
+   de novo furando o cache; se falhar outra vez, entra a reserva
+   pintada em CSS/SVG com o logo em grafite — menu nunca fica vazio. */
+function imgRetry(el){
+if(!el.dataset.retry){el.dataset.retry="1";el.src=el.src.split("?")[0]+"?v="+Date.now();return}
+const sec=el.closest(".titleScreen");if(sec)sec.classList.add("artMissing");el.remove()}
+function titleFallbackHTML(){
+const houses=[[0,58,15,42,"#123a4a"],[12,46,14,54,"#7a2a3a"],[24,62,13,38,"#0e5a5e"],[35,40,15,60,"#8a4a1e"],[48,55,13,45,"#2a3a6e"],[59,36,15,64,"#6e2a52"],[72,52,13,48,"#14524a"],[83,44,17,56,"#7a3a1e"]];
+let rects="",wins="";
+houses.forEach((h,hi)=>{rects+='<rect x="'+h[0]+'" y="'+h[1]+'" width="'+h[2]+'" height="'+h[3]+'" fill="'+h[4]+'"/>';
+for(let i=0;i<7;i++){const wx=h[0]+2+((i*37+hi*13)%Math.max(3,h[2]-5)),wy=h[1]+5+((i*23+hi*7)%Math.max(6,h[3]-12));
+wins+='<rect x="'+wx+'" y="'+wy+'" width="2.2" height="3" fill="'+((i+hi)%3?"#ffd45e":"#241a2e")+'" opacity=".92"/>'}});
+return '<div class="titleFallback" aria-hidden="true"><div class="tfLogo">COMUNIDADE</div>'+
+'<span class="tfKite" style="left:14%;top:24%;background:linear-gradient(160deg,#ffd45e,#e04a9a)"></span>'+
+'<span class="tfKite" style="left:80%;top:20%;width:15px;height:20px;background:linear-gradient(160deg,#12b5a5,#2f9fd0);animation-delay:-1.6s"></span>'+
+'<svg class="tfHill" viewBox="0 0 100 100" preserveAspectRatio="none">'+rects+wins+
+'<path d="M0 100 L38 62 L52 74 L100 44 L100 100 Z" fill="#0d0714" opacity=".55"/></svg></div>'}
+
+/* ===== MINIGAMES DO TRABALHO (mão na massa) =====
+   Cada parada do rolê vira trabalho de verdade no dedo, no espírito
+   QTE/Telltale/Mario Party: mutirão e cultura pedem tempo certo,
+   papelada pede carimbo rápido, cuidar pede memória da cesta e
+   ficar esperto pede olho na esquina. Desempenho rende bônus pequeno
+   (nunca pune a história): capricho paga, pressa só não rende. */
+let miniOpen=false,miniCleanup=null;
+const MINI_DEF={
+mutirao:{kind:"tempo",rounds:3,speed:1.15,zone:17,title:"Martelo no prego",txt:"Mutirão é ritmo: toque quando a agulha passar na faixa verde. No dourado, é capricho de mestre de obra.",btn:"Bate! 🔨",bonus:{top:{com:2,cash:1},ok:{com:1},miss:{cash:-1}}},
+cultura:{kind:"tempo",rounds:4,speed:1.5,zone:15,title:"No tempo do surdo",txt:"A roda tá tocando: marca o tempo 2 do samba tocando na faixa verde. Quem atravessa, a roda percebe.",btn:"Marca! 🥁",bonus:{top:{com:2,cash:1},ok:{com:1},miss:{pol:1}}},
+papelada:{kind:"carimbo",secs:5,title:"Carimbo, carimbo!",txt:"Fila de papel na associação: carimba o mais rápido que conseguir antes do relógio zerar. Burocracia se vence no braço.",btn:"Carimba! 🖋",bonus:{top:{cash:2,est:1},ok:{cash:1},miss:{}}},
+cuidar:{kind:"cesta",title:"A cesta da vizinha",txt:"Olha a ordem da cesta e repete tocando nos itens. Cuidado também é memória: quem recebe, percebe o capricho.",bonus:{top:{com:2},ok:{com:1},miss:{}}},
+esperto:{kind:"tempo",rounds:2,speed:1.35,zone:11,title:"Olho na esquina",txt:"Quem sobe, quem desce, quem vigia: trava o olhar na faixa verde sem ser notado. Errou, disfarça e segue.",btn:"Olha! 👀",bonus:{top:{com:1,cash:1},ok:{com:1},miss:{}}}};
+const MINI_PLACE={oficina:{title:"A chave do Biu",txt:"O Biu segura a peça e ri: “Aperta no tempo, chefia! Gambiarra boa tem ritmo.” Toque na faixa verde.",btn:"Aperta! 🔧"},
+escadao:{title:"Degrau por degrau",txt:"Corrimão novo subindo: bate o martelo no ritmo do mutirão, faixa verde, sem entortar o prego.",btn:"Bate! 🔨"},
+becoBaile:{title:"Paredão no tempo",txt:"O tamborzão chamou: marca a batida na faixa verde e o beco inteiro dança junto.",btn:"Marca! 🔊"},
+quadra:{title:"Linha da quadra",txt:"Pintando a linha com a molecada olhando: traço firme quando a agulha passar no verde.",btn:"Pinta! 🎨"},
+laje:{title:"Rádio da laje",txt:"Sintoniza a rádio da comunidade: gira o dial e para na faixa verde, sem chiado.",btn:"Sintoniza! 📻"},
+associacao:{title:"Carimbo, carimbo!"},mercadinho:{title:"A cesta da Neide"},horta:{title:"A cesta da horta"},
+viela:{title:"Olho na viela"},encostaAlta:{title:"Lendo o morro"},ponto:{title:"Olho no ponto"}};
+function miniGradeTxt(g,placeId){
+const nome=PLACES[placeId].n;
+if(g==="top")return"🏆 Capricho — "+nome+": trabalho de mestre, a rua viu e aprovou.";
+if(g==="ok")return"✔ Mão na massa — "+nome+": serviço feito, sem alarde.";
+if(g==="miss")return"😅 A mão escorregou um pouco — "+nome+" perdoa: quem aparece pra ajudar já ganha moral.";
+return""}
+function openMini(placeId,done){
+const act=PLACES[placeId].act,def=Object.assign({},MINI_DEF[act],MINI_PLACE[placeId]||{});
+const ov=$("miniOverlay");if(!ov){done(null);return}
+miniOpen=true;let finished=false,raf=0,timer=0;
+const slow=(typeof reducedMotion==="function"&&reducedMotion())||(S&&S.semPressa);
+const close=g=>{if(finished)return;finished=true;miniOpen=false;
+cancelAnimationFrame(raf);clearTimeout(timer);clearInterval(timer);
+ov.hidden=true;ov.innerHTML="";miniCleanup=null;done(g)};
+miniCleanup=()=>close(null);
+const gradeOf=score=>score>=.8?"top":score>=.45?"ok":"miss";
+const verdict=(score,frase)=>{if(finished)return;const g=gradeOf(score);
+ov.innerHTML='<section class="miniSheet"><span class="miniKick">Mão na massa · '+PLACES[placeId].n+'</span>'+
+'<div class="miniVerdict"><span class="miniStamp '+g+'">'+(g==="top"?"CAPRICHO!":g==="ok"?"FEITO!":"ESCORREGOU…")+'</span>'+
+'<p class="miniTxt" style="margin-top:12px">'+frase+'</p></div>'+
+'<button class="miniBig" id="miniDone">Seguir o rolê ▸</button></section>';
+$("miniDone").onclick=()=>close(g);$("miniDone").focus({preventScroll:true});
+if(typeof transFX==="function"&&g==="top")transFX("spray",{cor:"#ffd45e",tag:"capricho!"})};
+const head='<section class="miniSheet"><span class="miniKick">Mão na massa · '+PLACES[placeId].n+' · '+ACT_N[act]+'</span>'+
+'<h3>'+def.title+'</h3><p class="miniTxt">'+def.txt+'</p>';
+const skip='<button class="miniSkip" id="miniSkip">Deixar pra lá (sem bônus)</button></section>';
+if(def.kind==="tempo"){
+const rounds=def.rounds;let round=0,score=0,pos=0,dir=1,last=performance.now(),zoneC=50;
+const newZone=()=>{zoneC=18+Math.random()*64};
+newZone();
+ov.innerHTML=head+'<div class="miniStage"><div class="miniBar"><div class="miniZone" id="miniZone"></div><div class="miniZone perfeito" id="miniZoneTop"></div><div class="miniNeedle" id="miniNeedle"></div></div>'+
+'<div class="miniPips" id="miniPips">'+'<i></i>'.repeat(rounds)+'</div></div>'+
+'<button class="miniBig" id="miniHit">'+def.btn+'</button>'+skip;
+const paintZone=()=>{const z=$("miniZone"),zt=$("miniZoneTop");if(!z)return;
+z.style.left=(zoneC-def.zone/2)+"%";z.style.width=def.zone+"%";
+zt.style.left=(zoneC-3.5)+"%";zt.style.width="7%"};
+paintZone();
+const tick=now=>{if(finished)return;const dt=Math.min(50,now-last);last=now;
+pos+=dir*dt*.055*def.speed*(slow?.55:1)*(1+round*.14);
+if(pos>=100){pos=100;dir=-1}if(pos<=0){pos=0;dir=1}
+const n=$("miniNeedle");if(n)n.style.left=pos+"%";
+raf=requestAnimationFrame(tick)};
+raf=requestAnimationFrame(tick);
+$("miniHit").onclick=()=>{if(finished||round>=rounds)return;
+const d=Math.abs(pos-zoneC);
+const pts=d<=3.5?1:d<=def.zone/2?.72:d<=def.zone?.34:0;
+score+=pts;
+const pip=$("miniPips").children[round];
+if(pip)pip.className=pts>=1?"top":pts>=.7?"ok":"miss";
+round++;
+if(round>=rounds){cancelAnimationFrame(raf);
+timer=setTimeout(()=>verdict(score/rounds,miniGradeTxt(gradeOf(score/rounds),placeId)),420)}
+else{newZone();paintZone()}};
+$("miniHit").focus({preventScroll:true});
+}else if(def.kind==="carimbo"){
+const secs=slow?def.secs+3:def.secs;let taps=0,left=secs*10;
+ov.innerHTML=head+'<div class="miniStage"><div class="miniMeter"><i id="miniFill"></i></div>'+
+'<div class="miniClock" id="miniClock">'+secs.toFixed(1)+'s · 0 carimbos</div></div>'+
+'<button class="miniBig" id="miniHit">'+def.btn+'</button>'+skip;
+const meta=slow?16:22;
+timer=setInterval(()=>{left--;const c=$("miniClock");if(c)c.textContent=Math.max(0,left/10).toFixed(1)+"s · "+taps+" carimbos";
+if(left<=0){clearInterval(timer);verdict(Math.min(1,taps/meta),miniGradeTxt(gradeOf(Math.min(1,taps/meta)),placeId)+" Foram "+taps+" carimbos.")}},100);
+$("miniHit").onclick=()=>{if(finished||left<=0)return;taps++;
+const f=$("miniFill");if(f)f.style.width=Math.min(100,taps/meta*100)+"%";
+const c=$("miniClock");if(c)c.textContent=Math.max(0,left/10).toFixed(1)+"s · "+taps+" carimbos"};
+$("miniHit").focus({preventScroll:true});
+}else{ /* cesta: memória */
+const itens=[["🍞 Pão","#ffd45e"],["🥛 Leite","#bfe8ff"],["🍌 Banana","#ffe97a"],["🧀 Queijo","#ffb35e"]];
+const seqLen=slow?3:4,seq=Array.from({length:seqLen},()=>Math.floor(Math.random()*4));
+let step=0,erros=0,mostrando=true;
+ov.innerHTML=head+'<div class="miniStage"><div class="miniPads">'+itens.map((it,i)=>'<button class="miniPad" data-pad="'+i+'" style="background:'+it[1]+'">'+it[0]+'</button>').join("")+'</div>'+
+'<div class="miniSeq" id="miniSeq">'+'<i></i>'.repeat(seqLen)+'</div>'+
+'<div class="miniClock" id="miniClock">Olha a ordem…</div></div>'+skip;
+const pads=[...ov.querySelectorAll("[data-pad]")];
+const flash=(i,ms)=>{pads[i].classList.add("flash");setTimeout(()=>pads[i].classList.remove("flash"),ms)};
+seq.forEach((v,i)=>{timer=setTimeout(()=>flash(v,430),650+i*620)});
+setTimeout(()=>{if(finished)return;mostrando=false;
+const c=$("miniClock");if(c)c.textContent="Agora repete a cesta!"},650+seqLen*620);
+pads.forEach(b=>b.onclick=()=>{if(finished||mostrando)return;
+const i=+b.dataset.pad;flash(i,220);
+if(i===seq[step]){const dot=$("miniSeq").children[step];if(dot)dot.className="ok";step++;
+if(step>=seqLen){const score=Math.max(0,1-erros*.34);
+timer=setTimeout(()=>verdict(score,miniGradeTxt(gradeOf(score),placeId)),380)}}
+else{erros++;const c=$("miniClock");if(c)c.textContent="Opa, esse não era o próximo… tenta de novo"}});
+}
+ov.hidden=false;
+const sk=$("miniSkip");if(sk)sk.onclick=()=>close(null);
+}
+
+/* ===== CHECKPOINT DE CAPÍTULO (reiniciar da pausa) ===== */
+function saveCheckpoint(act){
+if(!S||S.ended)return;
+try{const copia=JSON.parse(JSON.stringify(S));delete copia.checkpoint;
+S.checkpoint={act,state:copia}}catch(e){}}
+function chapterCheckpoint(){return S&&S.checkpoint&&S.checkpoint.state?S.checkpoint:null}
+
+/* ===== PAUSA COMPLETA (botão ❚❚ + Esc) + TECLADO =====
    Setas/Enter avançam o card, 1/2/3 escolhem (e pegam projeto no draft),
    Esc pausa/menu, M liga/desliga o som. A pausa congela o relógio da
    decisão; o resultado não tem relógio — espera o jogador continuar. */
@@ -3826,12 +4566,23 @@ function toggleSound(){OPT.som=!beatOn;saveOpt();toggleBeat();
 const b=$("beat");if(b){b.setAttribute("aria-pressed",beatOn);b.textContent=beatOn?"❚❚ "+beatLabel():"▶ Som"}
 const tb=$("titleBeat");if(tb){tb.setAttribute("aria-pressed",beatOn);tb.textContent=beatOn?"❚❚ "+beatLabel():"▶ Som"}
 syncPauseSound()}
-function openPause(){if(pauseOpen||phase==="inicio"||phase==="fim"||phase==="intro")return;pauseOpen=true;
+let pauseArm=null;
+function syncPausePanel(){
+const where=$("pauseWhere");
+if(where&&S)where.innerHTML="<b>"+ACTS_TXT[actOf(Math.min(30,S.dec+1))][0]+"</b> · decisão "+Math.min(30,S.dec+1)+" de 30 · população "+S.pop+" · trocados "+S.cash;
+const cp=chapterCheckpoint(),rb=$("pauseRestart"),sub=$("pauseRestartSub");
+if(rb){rb.disabled=!cp;
+if(sub)sub.textContent=cp?"Volta ao começo do "+ACTS_TXT[cp.act][0].split(" — ")[0]+" · perde o progresso do capítulo":"Disponível a partir do próximo capítulo"}
+["pauseRestart","pauseQuitRun"].forEach(id=>{const b=$(id);if(b)b.classList.toggle("armado",pauseArm===id)});
+const qb=$("pauseQuitRun");
+if(qb)qb.querySelector(".mt").firstChild.textContent=pauseArm==="pauseQuitRun"?"Tem certeza? Toca de novo":"Sair da partida";
+if(rb&&cp)rb.querySelector(".mt").firstChild.textContent=pauseArm==="pauseRestart"?"Tem certeza? Toca de novo":"Reiniciar capítulo"}
+function openPause(){if(pauseOpen||miniOpen||phase==="inicio"||phase==="fim"||phase==="intro")return;pauseOpen=true;pauseArm=null;
 if(timerId){pausedAt=Math.max(0,timerEnd-performance.now());stopTimer()}else pausedAt=0;
 clearTimeout(resultTimer);
-$("pauseOverlay").hidden=false;syncPauseSound();transFX("spray",{cor:"#f3e5c3",tag:"pausa"});
+$("pauseOverlay").hidden=false;syncPauseSound();syncPausePanel();transFX("spray",{cor:"#f3e5c3",tag:"pausa"});
 $("pauseResume").focus({preventScroll:true})}
-function closePause(){if(!pauseOpen)return;pauseOpen=false;$("pauseOverlay").hidden=true;transFX("pincelada",{back:true});
+function closePause(){if(!pauseOpen)return;pauseOpen=false;pauseArm=null;$("pauseOverlay").hidden=true;transFX("pincelada",{back:true});
 if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
 if(phase==="carta"&&pausedAt>0&&$("timerFill")){timerEnd=performance.now()+pausedAt;pausedAt=0;startTimerResume()}
 /* resultado não tem relógio: pausa não rearma avanço nenhum */
@@ -3840,7 +4591,19 @@ const el=$("introCard");if(el&&phase==="apresentacao")el.focus({preventScroll:tr
    oculto (Enter/Espaço no meio da run) nunca volta pro menu sozinho */
 $("pauseResume").onclick=()=>{if(pauseOpen)closePause()};
 $("pauseSound").onclick=()=>{if(pauseOpen)toggleSound()};
-$("pauseMenu").onclick=()=>{if(!pauseOpen)return;pauseOpen=false;$("pauseOverlay").hidden=true;stopTimer();pausedAt=0;clearTimeout(resultTimer);resultAdvance=null;
+$("pauseRestart").onclick=()=>{if(!pauseOpen)return;const cp=chapterCheckpoint();if(!cp)return;
+if(pauseArm!=="pauseRestart"){pauseArm="pauseRestart";syncPausePanel();return}
+pauseOpen=false;pauseArm=null;$("pauseOverlay").hidden=true;stopTimer();pausedAt=0;clearTimeout(resultTimer);resultAdvance=null;
+if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+S=JSON.parse(JSON.stringify(cp.state));S.checkpoint=cp;actShown=cp.act;ensureLugares();ensureRole();
+log("Capítulo reiniciado: "+ACTS_TXT[cp.act][0]+". A rua dá outra chance — usa bem.");
+save();showAct(cp.act);toast("Capítulo reiniciado")};
+$("pauseQuitRun").onclick=()=>{if(!pauseOpen)return;
+if(pauseArm!=="pauseQuitRun"){pauseArm="pauseQuitRun";syncPausePanel();return}
+pauseOpen=false;pauseArm=null;$("pauseOverlay").hidden=true;stopTimer();pausedAt=0;clearTimeout(resultTimer);resultAdvance=null;
+if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+if(S)saveMetaLugares();clearSave();S=null;showStart();toast("Partida encerrada · o Morro da Paz lembra de você")};
+$("pauseMenu").onclick=()=>{if(!pauseOpen)return;pauseOpen=false;pauseArm=null;$("pauseOverlay").hidden=true;stopTimer();pausedAt=0;clearTimeout(resultTimer);resultAdvance=null;
 if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
 if(S&&S.dec>0&&!S.ended)save();showStart()};
 $("pauseOverlay").addEventListener("pointerdown",e=>{if(e.target===$("pauseOverlay"))closePause()});
@@ -3859,13 +4622,13 @@ const onButton=document.activeElement&&document.activeElement.tagName==="BUTTON"
 const advanceKey=k==="Enter"||k===" "||k==="ArrowUp"||k==="ArrowRight";
 if(pauseOpen){
 if(k==="ArrowDown"||k==="ArrowUp"){e.preventDefault();
-const btns=[$("pauseResume"),$("pauseSound"),$("pauseMenu")];
+const btns=[$("pauseResume"),$("pauseSound"),$("pauseRestart"),$("pauseQuitRun"),$("pauseMenu")].filter(b=>b&&!b.disabled);
 let i=btns.indexOf(document.activeElement);
 i=(i+(k==="ArrowDown"?1:-1)+btns.length)%btns.length;btns[i].focus()}
 return}
 if(phase==="intro"){
 const c=introSt&&introSt.cenas[introSt.i];
-if(c&&c.escolha&&["1","2","3","4"].includes(k)){introEscolherOrigem(Object.keys(ORIGENS)[+k-1]);return}
+if(c&&c.escolha&&["1","2","3","4","5"].includes(k)){const lista=origensDisponiveis();if(lista[+k-1])introEscolherOrigem(lista[+k-1]);return}
 if(advanceKey&&!onButton){e.preventDefault();introAdvance()}
 return}
 if(phase==="inicio"){
