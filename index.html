@@ -210,8 +210,20 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .rel{margin-top:13px;background:rgba(0,0,0,.34);border:1.5px solid rgba(243,229,195,.28);border-radius:10px;padding:10px 12px}
 .relTop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .relTop b{font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.84rem}
-.hearts{color:#ff5f7a;letter-spacing:2px}
-.hearts .off{color:rgba(240,228,203,.28)}
+.hearts{display:inline-flex;gap:1.5px;vertical-align:-2px;line-height:1}
+.hearts .h{font-style:normal;color:#ff5f7a;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.hearts .h.off{color:rgba(240,228,203,.26);text-shadow:none}
+.hearts .h.half{color:transparent;background:linear-gradient(90deg,#ff5f7a 50%,rgba(240,228,203,.26) 50%);-webkit-background-clip:text;background-clip:text}
+.tp .hearts{margin-left:auto;font-size:.82rem}
+.relChip .hearts{font-size:.86rem}
+.codexGrid .hearts{font-size:.9rem}
+.meetRel{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 11px;padding:8px 12px;background:rgba(10,6,16,.55);border:1.5px dashed color-mix(in srgb,var(--mc,#f5b301) 65%,transparent);border-radius:11px 4px 12px 5px;font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:.92rem}
+.meetRel .hearts{font-size:1.12rem}
+.meetRel small{display:block;width:100%;font-weight:600;color:var(--muted);font-size:.8rem}
+@keyframes heartPulse{0%{transform:scale(1)}35%{transform:scale(1.14) rotate(-1.2deg)}100%{transform:scale(1)}}
+.tp.pulse{animation:heartPulse .65s cubic-bezier(.2,1.6,.4,1)}
+.tp.pulse .hearts{filter:brightness(1.5) drop-shadow(0 0 6px rgba(255,95,122,.85))}
+@media (prefers-reduced-motion:reduce){.tp.pulse{animation:none}}
 .relBar{height:10px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden;margin-top:7px}
 .relBar i{display:block;height:100%;background:var(--pc,#f5b301);border-radius:999px;transition:width .7s cubic-bezier(.2,1.2,.3,1)}
 .rel small{display:block;margin-top:5px;color:var(--muted);font-weight:600}
@@ -1962,67 +1974,112 @@ body.reduceMotion .balWins i.acesa,body.reduceMotion .balWins i.apagou,body.redu
 .node.unmet .pin{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.34),transparent 46%),repeating-linear-gradient(115deg,rgba(255,255,255,.10) 0 3px,transparent 3px 8px),linear-gradient(160deg,#57436e,#33253f)}
 .node.unmet .pin svg{opacity:.5}
 @media (min-width:1024px){.roleMap{width:min(100%,580px);margin-inline:auto}}
-/* ===== BATALHA DE CONFRONTO (RPG por turnos no beco) ===== */
+/* ===== MAPA TELA CHEIA (celular): pintura de ponta a ponta =====
+   No rolê, a pintura ocupa a tela inteira: o palco nítido cobre toda
+   a largura entre o HUD compacto e o lambe da base, e atrás dele a
+   mesma pintura desfocada sangra até as bordas — sem faixa escura
+   dos lados. HUD (logo, medidores, carteira, presságio, lambe) fica
+   compacto e sobreposto, sem espremer a arte. O palco é calculado
+   em ajustarMapaPintado pra nenhum lugar nem rótulo ficar cortado. */
+@media (max-width:1023px){
+body[data-phase="role"] .app{max-width:none;padding-left:10px;padding-right:10px}
+body[data-phase="role"] .scene{height:54px;margin:0 -10px;background:transparent;position:relative;z-index:3}
+body[data-phase="role"] .scene img.bg{opacity:.0}
+body[data-phase="role"] .scene .shade{background:linear-gradient(180deg,rgba(10,6,12,.62),rgba(10,6,12,.18) 72%,transparent)}
+body[data-phase="role"] .title h1{font-size:1.34rem}
+body[data-phase="role"] .meta{margin-top:2px;padding:1.5px 8px;font-size:.7rem}
+body[data-phase="role"] #meters,body[data-phase="role"] #wallet{position:relative;z-index:3}
+body[data-phase="role"] .meters{margin-top:4px}
+body[data-phase="role"] .m{padding:4px 7px 5px}
+body[data-phase="role"] .m .val b{font-size:.98rem}
+body[data-phase="role"] .bar{height:5px;margin-top:2px}
+body[data-phase="role"] .wallet{margin-top:5px}
+body[data-phase="role"] .wallet .w{padding:2.5px 9px;font-size:.76rem}
+body[data-phase="role"] .roleWrap{margin-top:6px;animation:none}
+body[data-phase="role"] .meta{font-size:.62rem;letter-spacing:0;max-width:52vw;overflow:hidden;text-overflow:ellipsis}
+body[data-phase="role"] .rolePresageStrip{position:relative;z-index:3;min-height:34px;padding:5px 11px;margin-bottom:0;font-size:.84rem}
+body[data-phase="role"] .roleBase{position:relative;z-index:3;margin-top:0}
+body[data-phase="role"] .roleMap{position:fixed;inset:0;z-index:0;border:0;border-radius:0;box-shadow:none;height:auto;background:#17100a}
+body[data-phase="role"] .roleMap>img.mapBlur{filter:blur(13px) brightness(.66) saturate(1.16)}
+body[data-phase="role"] .mapStage{margin:0;box-shadow:0 0 0 1.5px rgba(243,229,195,.28),0 14px 40px rgba(0,0,0,.5)}
+body[data-phase="role"] .placeVeil{position:fixed;inset:0;z-index:40;padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media (max-width:1023px) and (max-height:720px){
+body[data-phase="role"] .scene{height:48px}
+body[data-phase="role"] .rolePresageStrip{min-height:31px;font-size:.8rem}
+}
+
+/* ===== BATALHA DE CONFRONTO (RPG por turnos no beco) =====
+   A pintura já traz VOCÊ e o oponente na mesma escala, olho no
+   olho: nada de recorte colado por cima. A cena vive numa caixa de
+   proporção fixa (840×970, a da arte), então balão e Paciência em
+   HTML caem exatamente sobre os pintados — sem duplicar texto — e
+   nenhum painel cobre rosto. A câmera é uma camada só (cena +
+   balão + barra), deslizando devagar: fundo vivo sem tremida.
+   Cada ação é movimento de câmera legível + efeito no ponto certo. */
 .btSheet{position:absolute;inset:0;display:flex;flex-direction:column;background:#120c14;overflow:hidden}
-.btStage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
-.btCam{position:absolute;inset:-3%;animation:btCam 16s ease-in-out infinite alternate}
-@keyframes btCam{from{transform:scale(1.02) translateX(-.6%)}to{transform:scale(1.07) translateX(.8%) translateY(-.8%)}}
-.btFundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
-.btShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,18,.42),transparent 26%,transparent 62%,rgba(8,4,10,.55))}
+.btStage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;display:flex;align-items:flex-start;justify-content:center;container-type:size;background:#0d0714}
+.btStage::before{content:"";position:absolute;inset:0;background:url(__ASSET_39c622279916__) center 38%/cover;filter:blur(22px) brightness(.45) saturate(1.2);transform:scale(1.15)}
+.btScene{position:relative;flex:none;width:min(100%,calc((100dvh - 310px)*.866));width:min(100cqw,86.6cqh);aspect-ratio:840/970;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.65)}
+.btCam{position:absolute;inset:0;will-change:transform;transform-origin:50% 46%;animation:btVivo 9s ease-in-out infinite alternate}
+@keyframes btVivo{from{transform:scale(1.012) translate3d(-.35%,.2%,0)}to{transform:scale(1.032) translate3d(.45%,-.55%,0)}}
+.btFundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.btStage.assaltante .btFundo{filter:hue-rotate(22deg) saturate(.82) brightness(1.05)}
+.btShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,18,.30),transparent 24%,transparent 66%,rgba(8,4,10,.42));pointer-events:none}
+.btVinheta{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(120,10,4,.55) 100%)}
 .btWins i{position:absolute;width:5px;height:7px;background:#ffd98a;border-radius:1px;box-shadow:0 0 7px 2px rgba(255,190,90,.75);animation:btWin 3.4s ease-in-out infinite}
 @keyframes btWin{0%,100%{opacity:.25}50%{opacity:1}}
-.btBrasas i{position:absolute;bottom:12%;width:3px;height:3px;border-radius:50%;background:#ffb35c;box-shadow:0 0 6px 1px rgba(255,150,60,.8);animation:btBrasa 4.6s linear infinite}
-@keyframes btBrasa{from{transform:translateY(0) translateX(0);opacity:0}18%{opacity:.95}to{transform:translateY(-46vh) translateX(3vw);opacity:0}}
-.btFumaca{position:absolute;right:6%;top:16%;width:90px;height:150px;border-radius:50%;background:radial-gradient(ellipse,rgba(210,200,220,.20),transparent 68%);filter:blur(7px);animation:btFum 7s ease-in-out infinite alternate}
-@keyframes btFum{from{transform:translateY(8px) scaleX(1)}to{transform:translateY(-16px) scaleX(1.35)}}
+.btBrasas i{position:absolute;bottom:10%;width:3px;height:3px;border-radius:50%;background:#ffb35c;box-shadow:0 0 6px 1px rgba(255,150,60,.8);animation:btBrasa 4.6s linear infinite}
+@keyframes btBrasa{from{transform:translateY(0) translateX(0);opacity:0}18%{opacity:.95}to{transform:translateY(-42cqh) translateX(2.5cqw);opacity:0}}
+.btFumaca{position:absolute;right:8%;top:14%;width:22%;height:26%;border-radius:50%;background:radial-gradient(ellipse,rgba(210,200,220,.18),transparent 68%);filter:blur(7px);animation:btFum 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes btFum{from{transform:translateY(2%) scaleX(1)}to{transform:translateY(-5%) scaleX(1.3)}}
 .btPassaros i{position:absolute;width:15px;height:7px;border-top:2.4px solid rgba(18,12,24,.85);border-radius:50%;animation:btPass 11s linear infinite}
-@keyframes btPass{from{transform:translateX(-8vw) translateY(0)}50%{transform:translateX(46vw) translateY(-2.4vh)}to{transform:translateX(104vw) translateY(.6vh)}}
-.btVoce,.btOpp{position:absolute;bottom:1.5%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.65));transform-origin:50% 100%}
-.btVoce{left:20.5%;height:70%;animation:btIdle 2.6s ease-in-out infinite}
-.btOpp{right:4.5%;bottom:8.5%;height:59%;animation:btIdle 3.1s ease-in-out infinite reverse}
-.btOpp.retrato{right:3%;height:62%;width:37%;object-fit:cover;object-position:50% 12%;border-radius:46% 46% 8px 8px/30% 30% 8px 8px;border:3px solid rgba(20,12,8,.85);box-shadow:0 14px 26px rgba(0,0,0,.6)}
-.btOpp.assaltante{filter:drop-shadow(0 10px 14px rgba(0,0,0,.65)) hue-rotate(38deg) saturate(.75) brightness(1.06)}
-@keyframes btIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.btStage.act-dialogar .btVoce{animation:btGesticula .95s ease-in-out}
-@keyframes btGesticula{0%,100%{transform:rotate(0)}22%{transform:rotate(-3.4deg) translateY(-7px)}45%{transform:rotate(2.6deg) translateX(7px)}68%{transform:rotate(-2deg) translateY(-5px)}}
-.btStage.act-pagar .btVoce{animation:btEntrega .95s ease-in-out}
-@keyframes btEntrega{0%,100%{transform:translateX(0)}42%,68%{transform:translateX(9%) rotate(2.2deg)}}
-.btStage.act-pagar .btOpp{animation:btAceita .95s ease-in-out}
-@keyframes btAceita{0%,100%{transform:translateY(0)}55%{transform:translateY(5px) rotate(-1.6deg)}}
-.btMoeda{position:absolute;left:37%;bottom:44%;font-size:1.5rem;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}
-.btStage.act-pagar .btMoeda{animation:btMoeda .95s ease-in-out}
-@keyframes btMoeda{0%{opacity:0;transform:translate(0,0) rotate(0)}22%{opacity:1}72%{opacity:1;transform:translate(34vw,7vh) rotate(320deg)}100%{opacity:0;transform:translate(37vw,10vh) rotate(380deg)}}
-.btStage.act-forca .btVoce{animation:btSoco .8s cubic-bezier(.2,.8,.3,1)}
-@keyframes btSoco{0%,100%{transform:translateX(0)}38%{transform:translateX(30%) rotate(4.5deg)}55%{transform:translateX(26%)}}
-.btStage.act-forca .btOpp{animation:btRecua .8s ease-out}
-@keyframes btRecua{0%,34%{transform:translateX(0)}52%{transform:translateX(9%) rotate(3.4deg)}100%{transform:translateX(2%)}}
-.btStage.act-forca{animation:btShake .5s ease-in-out}
-@keyframes btShake{0%,100%{transform:translate(0)}30%{transform:translate(-5px,3px)}55%{transform:translate(5px,-2px)}78%{transform:translate(-2px,1px)}}
-.btImpacto{position:absolute;right:24%;bottom:52%;font-size:2.6rem;opacity:0;pointer-events:none;color:#ffd23e;text-shadow:0 0 16px rgba(255,170,30,.95)}
-.btStage.act-forca .btImpacto{animation:btImpacto .8s ease-out}
-@keyframes btImpacto{0%,34%{opacity:0;transform:scale(.4) rotate(-14deg)}48%{opacity:1;transform:scale(1.35) rotate(8deg)}100%{opacity:0;transform:scale(1.7) rotate(16deg)}}
-.btStage.act-recuar .btVoce{animation:btCorre 1.05s ease-in forwards}
-@keyframes btCorre{0%{transform:translateX(0)}30%{transform:translateX(-7%) rotate(-3deg)}100%{transform:translateX(-52vw) translateY(4vh) scale(.82);filter:blur(1.6px)}}
-.btStage.act-opp .btOpp{animation:btAvanca .8s ease-in-out}
-@keyframes btAvanca{0%,100%{transform:translateX(0)}42%{transform:translateX(-9%) rotate(-2.6deg)}}
-.btStage.act-opp .btVoce{animation:btRecuaV .8s ease-out}
-@keyframes btRecuaV{0%,36%{transform:translateX(0)}55%{transform:translateX(-6%) rotate(-2.4deg)}100%{transform:translateX(-2%)}}
-.btHud{position:absolute;left:10px;top:10px;z-index:5;background:linear-gradient(160deg,rgba(24,16,12,.92),rgba(12,8,10,.88));border:2px solid rgba(243,234,216,.28);box-shadow:5px 6px 0 rgba(0,0,0,.45);padding:8px 12px 9px;color:#f3ead8;max-width:62%}
-.btHud .btQuem{font-family:"Permanent Marker",cursive;font-size:1.06rem;line-height:1.05}
-.btHud .btQuem small{display:block;font-family:"Public Sans",sans-serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
-.btBar{display:flex;align-items:center;gap:7px;margin-top:5px;font-size:.66rem;font-weight:700;letter-spacing:.1em}
-.btBar .tr{flex:1;height:10px;min-width:104px;background:rgba(0,0,0,.65);border:1.6px solid rgba(243,234,216,.5);overflow:hidden}
+@keyframes btPass{from{transform:translateX(-10cqw) translateY(0)}50%{transform:translateX(46cqw) translateY(-2cqh)}to{transform:translateX(104cqw) translateY(.6cqh)}}
+/* ações: câmera conta a história, sem boneco colado */
+.btStage.act-dialogar .btCam{animation:btDialoga .95s ease-in-out both}
+@keyframes btDialoga{0%,100%{transform:scale(1.02)}45%,70%{transform:scale(1.065) translate3d(-1.2%,-1%,0)}}
+.btStage.act-pagar .btCam{animation:btPaga .95s ease-in-out both}
+@keyframes btPaga{0%,100%{transform:scale(1.02)}45%,72%{transform:scale(1.05) translate3d(-2%,.4%,0)}}
+.btMoeda{position:absolute;left:33%;bottom:44%;font-size:1.45rem;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6));z-index:4}
+.btStage.act-pagar .btMoeda{animation:btMoeda .95s ease-in-out both}
+@keyframes btMoeda{0%{opacity:0;transform:translate(0,0) rotate(0)}20%{opacity:1}70%{opacity:1;transform:translate(40cqw,-3cqh) rotate(320deg)}100%{opacity:0;transform:translate(44cqw,-1cqh) rotate(380deg)}}
+.btStage.act-forca .btCam{animation:btForca .8s cubic-bezier(.2,.8,.3,1) both}
+@keyframes btForca{0%,100%{transform:scale(1.02)}34%{transform:scale(1.09) translate3d(-2.6%,.6%,0)}46%{transform:scale(1.085) translate3d(-1.8%,-.5%,0)}58%{transform:scale(1.09) translate3d(-2.4%,.3%,0)}74%{transform:scale(1.05) translate3d(-1%,0,0)}}
+.btImpacto{position:absolute;right:19%;bottom:56%;font-size:2.6rem;opacity:0;pointer-events:none;color:#ffd23e;text-shadow:0 0 16px rgba(255,170,30,.95);z-index:4}
+.btStage.act-forca .btImpacto{animation:btImpacto .8s ease-out both}
+@keyframes btImpacto{0%,32%{opacity:0;transform:scale(.4) rotate(-14deg)}46%{opacity:1;transform:scale(1.35) rotate(8deg)}100%{opacity:0;transform:scale(1.7) rotate(16deg)}}
+.btStage.act-forca .btVinheta,.btStage.act-opp .btVinheta{animation:btVinheta .8s ease-out both}
+@keyframes btVinheta{0%,100%{opacity:0}42%{opacity:1}}
+.btStage.act-recuar .btCam{animation:btRecua 1.05s ease-in both}
+@keyframes btRecua{0%{transform:scale(1.02);filter:none}100%{transform:scale(.965) translate3d(2.6%,1.6%,0);filter:grayscale(.35) brightness(.82)}}
+.btStage.act-opp .btCam{animation:btAvanca .8s ease-in-out both}
+@keyframes btAvanca{0%,100%{transform:scale(1.02)}42%,64%{transform:scale(1.06) translate3d(1.8%,-.6%,0)}}
+/* HUD de VOCÊ: canto superior esquerdo, sobre a parede — rosto livre */
+.btHud{position:absolute;left:10px;top:10px;z-index:5;background:linear-gradient(160deg,rgba(24,16,12,.92),rgba(12,8,10,.88));border:2px solid rgba(243,234,216,.28);box-shadow:5px 6px 0 rgba(0,0,0,.45);padding:7px 11px 8px;color:#f3ead8;width:min(47%,240px)}
+.btHud .btQuem{font-family:"Permanent Marker",cursive;font-size:1.02rem;line-height:1.05}
+.btHud .btQuem small{display:block;font-family:"Public Sans",sans-serif;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.btBar{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:.63rem;font-weight:700;letter-spacing:.09em}
+.btBar b{white-space:nowrap;font-size:.66rem}
+.btBar .tr{flex:1;height:10px;min-width:46px;background:rgba(0,0,0,.65);border:1.6px solid rgba(243,234,216,.5);overflow:hidden}
 .btBar .tr i{display:block;height:100%;transition:width .65s cubic-bezier(.2,.8,.3,1)}
 .btBar.folego .tr i{background:repeating-linear-gradient(90deg,#ff7a3c 0 9px,#d63a2a 9px 11px)}
 .btBar.respeito .tr i{background:repeating-linear-gradient(90deg,#19c2b8 0 9px,#0d7d84 9px 11px)}
 .btBar.paciencia .tr i{background:repeating-linear-gradient(90deg,#ffd23e 0 9px,#e04a2e 9px 11px)}
-.btOppHud{position:absolute;right:8px;top:23.5%;z-index:5;width:44%;background:linear-gradient(160deg,rgba(24,16,12,.9),rgba(12,8,10,.86));border:2px solid rgba(243,234,216,.28);box-shadow:5px 6px 0 rgba(0,0,0,.45);padding:7px 10px 8px;color:#f3ead8}
-.btOppHud b{font-size:.78rem;letter-spacing:.06em}
-.btBalao{position:absolute;right:1.5%;top:3.5%;z-index:6;width:53%;background:#f3ead8;color:#241a12;border-radius:16px 18px 15px 19px;padding:11px 14px;font-family:"Permanent Marker",cursive;font-size:clamp(.92rem,4.4vw,1.22rem);line-height:1.28;box-shadow:5px 7px 0 rgba(0,0,0,.4);transform:rotate(1.2deg)}
-.btBalao:after{content:"";position:absolute;left:34%;bottom:-13px;border:8px solid transparent;border-top:14px solid #f3ead8;border-left:4px solid transparent;transform:rotate(9deg)}
+/* balão e Paciência sobre os pintados (coords da arte 840×970) */
+.btBalao{position:absolute;right:1.2%;top:1.2%;z-index:6;width:45%;min-height:17.5%;display:flex;align-items:center;background:#f3ead8;color:#241a12;border-radius:16px 18px 15px 19px;padding:10px 14px;font-family:"Permanent Marker",cursive;font-size:clamp(.9rem,4.2cqw,1.18rem);line-height:1.28;box-shadow:5px 7px 0 rgba(0,0,0,.4);transform:rotate(1.2deg)}
+.btBalao:after{content:"";position:absolute;left:36%;bottom:-12px;border:8px solid transparent;border-top:13px solid #f3ead8;border-left:4px solid transparent;transform:rotate(9deg)}
 .btBalao.pop{animation:btPop .38s cubic-bezier(.2,1.6,.4,1)}
-@keyframes btPop{from{transform:rotate(1.2deg) scale(.82)}to{transform:rotate(1.2deg) scale(1)}}
-.btSom{position:absolute;left:10px;bottom:10px;z-index:6}
+@keyframes btPop{from{transform:rotate(1.2deg) scale(.86)}to{transform:rotate(1.2deg) scale(1)}}
+.btOppHud{position:absolute;right:1.2%;top:22.4%;z-index:6;width:47%;display:flex;align-items:center;gap:7px;background:linear-gradient(160deg,rgba(24,16,12,.93),rgba(12,8,10,.9));border:2px solid rgba(243,234,216,.3);box-shadow:4px 5px 0 rgba(0,0,0,.45);padding:5px 9px;color:#f3ead8}
+.btOppHud>b{flex:none;font-size:.64rem;letter-spacing:.04em;white-space:nowrap}
+.btOppHud .btBar{flex:1;margin-top:0;min-width:0}
+.btOppHud .btBar .tr{min-width:30px}
+.btOppHud .btBar>span:first-child{display:none}
+/* retrato de quem encara (Rangel/miliciano): inset emoldurado, sem colar boneco */
+.btRetrato{position:absolute;right:2.5%;bottom:2.5%;z-index:6;width:27%;margin:0;transform:rotate(1.6deg);background:#17100a;border:3px solid rgba(243,234,216,.75);box-shadow:6px 8px 0 rgba(0,0,0,.55)}
+.btRetrato img{display:block;width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 10%}
+.btRetrato figcaption{padding:4px 8px;font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:#f3ead8;text-align:center}
+.btSom{position:absolute;left:10px;bottom:10px;z-index:7}
 .btMenu{flex:0 0 auto;background:linear-gradient(180deg,#241812,#140d0b);border-top:3px solid rgba(243,234,216,.24);padding:9px 12px calc(11px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:#f3ead8}
 .btMenuTop{display:flex;justify-content:space-between;gap:10px;font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;opacity:.95;margin-bottom:8px}
 .btMenuTop .btTurno{color:#ffd98a}
@@ -2042,8 +2099,8 @@ body.reduceMotion .balWins i.acesa,body.reduceMotion .balWins i.apagou,body.redu
 .btPlacar ul{margin:8px 0 12px;padding-left:19px;line-height:1.55;font-size:.95rem}
 .btPlacar .btSeguir{width:100%;min-height:56px;border:2.4px solid rgba(243,234,216,.35);background:linear-gradient(160deg,#a8740a,#7a5206);color:#fff8ea;font-family:"Archivo Black",sans-serif;font-size:1.05rem;text-transform:uppercase;cursor:pointer;box-shadow:4px 5px 0 rgba(0,0,0,.5)}
 @media (min-width:1024px){.btSheet{left:50%;right:auto;width:min(560px,100vw);transform:translateX(-50%);box-shadow:0 0 60px rgba(0,0,0,.7)}}
-@media (prefers-reduced-motion:reduce){.btCam,.btVoce,.btOpp,.btWins i,.btBrasas i,.btFumaca,.btPassaros i,.btStage.act-dialogar .btVoce,.btStage.act-pagar .btVoce,.btStage.act-pagar .btOpp,.btStage.act-pagar .btMoeda,.btStage.act-forca .btVoce,.btStage.act-forca .btOpp,.btStage.act-forca,.btStage.act-forca .btImpacto,.btStage.act-recuar .btVoce,.btStage.act-opp .btOpp,.btStage.act-opp .btVoce,.btBalao.pop{animation:none!important}}
-body.reduceMotion .btCam,body.reduceMotion .btVoce,body.reduceMotion .btOpp,body.reduceMotion .btWins i,body.reduceMotion .btBrasas i,body.reduceMotion .btFumaca,body.reduceMotion .btPassaros i{animation:none!important}
+@media (prefers-reduced-motion:reduce){.btCam,.btWins i,.btBrasas i,.btFumaca,.btPassaros i,.btBalao.pop,.btStage.act-dialogar .btCam,.btStage.act-pagar .btCam,.btStage.act-pagar .btMoeda,.btStage.act-forca .btCam,.btStage.act-forca .btImpacto,.btStage.act-forca .btVinheta,.btStage.act-recuar .btCam,.btStage.act-opp .btCam,.btStage.act-opp .btVinheta{animation:none!important}}
+body.reduceMotion .btCam,body.reduceMotion .btWins i,body.reduceMotion .btBrasas i,body.reduceMotion .btFumaca,body.reduceMotion .btPassaros i{animation:none!important}
 
 /* ===== EXPLICAÇÃO DE MINIGAME EM UMA TELA SÓ =====
    Vale pro trabalho (mão na massa) e pro Time Event: retrato em faixa,
@@ -3037,7 +3094,7 @@ const dc=DIFF[dificuldade]||DIFF.lideranca;
 /* seed nova a cada temporada (número = seed fixa, pra teste/simulação) */
 const seed=(typeof variant==="number"?variant:Date.now()^Math.floor(Math.random()*1e9))>>>0;
 S={dec:0,com:55,est:40,tra:35,pol:30,mil:0,milOn:false,vacuo:0,cash:dc.cash,seed,rng:(seed^0x9E3779B9)>>>0,
-trust:{mae:70,neide:50,jaque:50,celo:50,antonio:50,severino:55,lurdes:42,kaique:50,marina:40,renan:40,rangel:30},hist:{},
+trust:{mae:80,neide:66,jaque:57,celo:54,antonio:62,severino:50,lurdes:44,kaique:52,marina:46,renan:52,rangel:28},hist:{},
 kaique:50,pop:dc.pop,popTrend:0,popPeak:dc.pop,exodo:0,pressao:pressao||0,memoria:memoria||"nenhuma",proj:[],seen:{},echoes:[],queue:[],log:[],chap:{},flags:{},
 origem:null,apresentados:{},conhecidosTemporada:{},renanRevelado:false,kaiqueIntro:null,semPressa:!!semPressa,teachOn:teachOn!==false,dificuldade:DIFF[dificuldade]?dificuldade:"lideranca",obra:null,ended:null,lastFx:{},presage:"",act:1,bossDone:{},party:false,nat:"",lastWho:"",lastKind:"",lastBossForce:"",exaustao:0,hesitacoes:0,trilha:[],avisos:{},licoes:[],ultimaDerrota:null,origensDesbloqueadas:[],legadoGravado:false,areasDominadas:{},qteStats:{capanga:0,capangaOk:0,dominou:0,recuperou:0,qte:0},qteCooldown:{}};
 for(let i=0;i<4;i++)rand();
@@ -3287,9 +3344,9 @@ S.licoes=Array.isArray(S.licoes)?S.licoes:[];
 if(S.ultimaDerrota===undefined)S.ultimaDerrota=null;
 S.origensDesbloqueadas=Array.isArray(S.origensDesbloqueadas)?S.origensDesbloqueadas:[];
 S.flags=S.flags&&typeof S.flags==="object"?S.flags:{};S.trust=S.trust||{};
-if(S.trust.lurdes===undefined)S.trust.lurdes=42;
-if(S.trust.severino===undefined)S.trust.severino=55;
-if(S.trust.mae===undefined)S.trust.mae=70;
+if(S.trust.lurdes===undefined)S.trust.lurdes=44;
+if(S.trust.severino===undefined)S.trust.severino=50;
+if(S.trust.mae===undefined)S.trust.mae=80;
 S.apresentados=S.apresentados&&typeof S.apresentados==="object"?S.apresentados:{};
 S.conhecidosTemporada=S.conhecidosTemporada&&typeof S.conhecidosTemporada==="object"?S.conhecidosTemporada:{};
 Object.keys(S.chap||{}).forEach(k=>{if(S.chap[k]>0)S.conhecidosTemporada[k]=1});
@@ -3339,7 +3396,7 @@ if(card&&card.boss&&["est","tra","pol"].includes(card.boss)&&!(choice&&choice.fx
 S[card.boss]=cl(S[card.boss]+1);
 if(card&&card.boss==="nat"&&!(choice&&choice.fx&&choice.fx.com>0)){S.com=cl(S.com-2);S.pop=Math.max(60,S.pop-8)}
 if(S.com<=35)S.com=cl(S.com-1);
-const avgTrust=(S.trust.neide+S.trust.jaque+S.trust.celo+S.trust.antonio+(S.trust.severino===undefined?55:S.trust.severino))/5;
+const avgTrust=(S.trust.neide+S.trust.jaque+S.trust.celo+S.trust.antonio+(S.trust.severino===undefined?50:S.trust.severino))/5;
 if(avgTrust<35)S.com=cl(S.com-1);
 if(S.cash<=0)S.com=cl(S.com-1);
 if(S.dec>CHAPTER_END[1]&&S.dificuldade==="encosta")S.com=cl(S.com-1);
@@ -3495,7 +3552,7 @@ const popAntesCerco=S.pop;aplicarCerco(card,choice,hesitou);
 registrarPop(S.pop-popAntesCerco,S.pol>=65?"operacao":S.tra>=65||S.milOn?"movimento":"clima");
 /* população viva: atrai quem vê futuro, perde quem só vê medo */
 const prevPop=S.pop;
-const avgTrust=(S.trust.neide+S.trust.jaque+S.trust.celo+S.trust.antonio+(S.trust.severino===undefined?55:S.trust.severino))/5;
+const avgTrust=(S.trust.neide+S.trust.jaque+S.trust.celo+S.trust.antonio+(S.trust.severino===undefined?50:S.trust.severino))/5;
 const appeal=(S.com-50)*.8+(avgTrust-50)*.3+S.proj.length*3+tagN("cultura")*3+tagN("cuidado")*2+tagN("obra")*2
 -Math.max(0,S.tra-45)*.7-Math.max(0,S.pol-45)*.7-(S.milOn?Math.max(0,S.mil-35)*.9:0)-Math.max(0,S.est-65)*.5;
 let popDelta=0;
@@ -3908,7 +3965,7 @@ localStorage.setItem("comunidade-legado",JSON.stringify(l))}catch(e){}}
    temporada (S.chap) — ninguém perde caminho que já tinha aberto */
 function ensureLugares(){if(!S)return;
 ensureDerrotaFields();
-S.trust=S.trust||{};if(S.trust.severino===undefined)S.trust.severino=55;
+S.trust=S.trust||{};if(S.trust.severino===undefined)S.trust.severino=50;
 if(!S.licoes.length){const leg0=legacy();S.licoes=DEFEAT_ORDER.filter(t=>leg0.licoes[t]);
 if(!S.ultimaDerrota)S.ultimaDerrota=leg0.ultimaDerrota;
 if(!S.origensDesbloqueadas.length)S.origensDesbloqueadas=leg0.origensDesbloqueadas.slice()}
@@ -4039,15 +4096,20 @@ if(kind==="personagens"){
 const cab=S?'<p>'+(S.origem&&ORIGENS[S.origem]?"<b>VOCÊ</b> · "+ORIGENS[S.origem].curta+" · ":"")+"<b>"+diffCfg().n+"</b>"+
 (S.proj&&S.proj.length?"<br><b>Projetos:</b> "+S.proj.map(id=>PROJ[id].n).join(", "):"")+"</p>":"";
 openInfo("Personagens do Morro da Paz",cab+'<div class="codexGrid">'+Object.keys(CHAR).map(k=>{const f=codexFigureHTML(k,null);if(typeof f==="string")return f;const c=f.c;
-const vinculo=S&&S.trust&&S.trust[k]!==undefined?"<small>"+(k==="kaique"?"Estudo "+S.kaique+" · Rua "+(100-S.kaique)+" · ":"")+"confiança "+S.trust[k]+" · "+relLabel(S.trust[k])+"</small>":"";
+const vinculo=S&&S.trust&&S.trust[k]!==undefined?"<small>"+heartsHTML(S.trust[k])+" confiança "+S.trust[k]+" · "+relLabel(S.trust[k])+(k==="kaique"?" · Estudo "+S.kaique+" · Rua "+(100-S.kaique):"")+"</small>":"";
 return '<figure style="--pc:'+c.c+'"><img src="'+c.img+'" alt="'+c.alt+'" style="object-position:'+c.pos+'"><figcaption><b>'+c.n+"</b><small>"+f.role+"</small>"+vinculo+"<em>“"+f.quote+"”</em></figcaption></figure>"}).join("")+"</div>");
 return}
 const linhas=(S?S.log:[]).map(x=>"<div>"+x+"</div>").join("")||"<div>A história ainda não começou.</div>";
 openInfo("Diário da comunidade",'<div class="log" aria-label="Diário da comunidade">'+linhas+"</div>")}
+let lastTrustShown={};
 function trustHTML(){
 if(!S||phase==="inicio")return"";
-return '<div class="trust" aria-label="Confiança das lideranças">'+TRUST.map(k=>{const c=CHAR[k];const extra=k==="kaique"?"Estudo "+S.kaique+" · Rua "+(100-S.kaique):"confiança "+S.trust[k];
-return '<span class="tp'+(S.trust[k]<30?" low":"")+'" style="--pc:'+c.c+'"><img src="'+c.img+'" alt=""><span>'+c.n+"<small>"+extra+'</small></span><span class="heart" aria-hidden="true">♥</span></span>'}).join("")+"</div>"}
+const html='<div class="trust" aria-label="Confiança das lideranças">'+TRUST.map(k=>{const c=CHAR[k];
+const extra=(k==="kaique"?"Estudo "+S.kaique+" · Rua "+(100-S.kaique)+" · ":"")+"confiança "+S.trust[k]+" · "+relLabel(S.trust[k]);
+const mudou=lastTrustShown[k]!==undefined&&lastTrustShown[k]!==S.trust[k];
+return '<span class="tp'+(S.trust[k]<30?" low":"")+(mudou?" pulse":"")+'" style="--pc:'+c.c+'"><img src="'+c.img+'" alt=""><span>'+c.n+"<small>"+extra+"</small></span>"+heartsHTML(S.trust[k])+"</span>"}).join("")+"</div>";
+TRUST.forEach(k=>{lastTrustShown[k]=S.trust[k]});
+return html}
 const GLYPH={chuva:'<path d="M14 26a12 12 0 1 1 4-23 14 14 0 0 1 26 4 10 10 0 0 1-2 19z" fill="#7db8e8"/><path d="M18 36l-4 10M32 36l-4 10M46 36l-4 10" stroke="#7db8e8" stroke-width="4" stroke-linecap="round"/>',
 terra:'<path d="M6 14h52M6 32h52M6 50h52M22 14v18M42 14v18M32 32v18" stroke="#f3ead8" stroke-width="4"/><path d="M36 6l-6 14 8 8-7 14 6 10" stroke="#d63a2a" stroke-width="4" fill="none"/>',
 agua:'<path d="M32 4c8 14 18 24 18 36a18 18 0 1 1-36 0c0-12 10-22 18-36z" fill="#3aa7d6"/>',
@@ -4062,8 +4124,13 @@ const base=card.kind==="cena"?(short?"Cena · sem relógio":"Cena · sem relógi
 return base}
 function relLabel(v){return v<15?"rompido":v<35?"distante":v<55?"respeito":v<75?"confiança":"aliança"}
 function pressureLabel(v){return v<35?"pressão baixa":v<55?"pressão crescendo":v<75?"pressão alta":"pressão crítica"}
-function heartsHTML(v){const n=Math.max(0,Math.min(5,Math.round(v/20)));
-return '<span class="hearts" aria-hidden="true">'+"♥".repeat(n)+'<span class="off">'+"♥".repeat(5-n)+"</span></span>"}
+/* 5 corações, meio a meio: cada coração vale 20, meio vale 10 —
+   conhecido antigo já chega com a história no peito, desconhecido
+   começa neutro, e ganhar/perder aparece no desenho, não só no número */
+function heartsHTML(v){const halves=Math.max(0,Math.min(10,Math.round(v/10)));
+let h="";for(let i=0;i<5;i++){const f=halves-i*2;
+h+='<i class="h'+(f>=2?"":f===1?" half":" off")+'">♥</i>'}
+return '<span class="hearts" role="img" aria-label="'+(halves/2).toFixed(1).replace(".",",")+' de 5 corações">'+h+"</span>"}
 function subjectOf(card){
 if(card.who){const c=CHAR[card.who];const v=S.trust[card.who]!==undefined?S.trust[card.who]:55;
 return{isChar:true,n:c.n,role:c.role,quote:c.quote,pc:c.c,img:c.img,pos:c.pos,alt:c.alt,val:v,hearts:true,
@@ -4115,6 +4182,12 @@ ensureDerrotaFields();
 if(!card.who||!DESCONHECIDOS.includes(card.who)||S.conhecidosTemporada[card.who]||!S.apresentados[card.who])return"";
 if(card.who==="renan")return"";
 return"Déjà vu: você já viu esse rosto em outra volta ao Morro da Paz. A rua apresenta de novo, sem cerimônia."}
+const MEET_REL={marina:"Vocês ainda não se conhecem: relacionamento neutro. O que você fizer daqui pra frente é que constrói — ou quebra — essa ponte.",
+rangel:"Vocês ainda não se conhecem, mas ele já chega medindo força: relacionamento baixo. Cada encontro com ele cobra.",
+severino:"Vocês ainda não se conhecem: relacionamento neutro. Mas o Biu é amigo de todo mundo — ganhar a confiança dele abre a rua inteira.",
+renan:"Melhor amigo de infância, gerente do movimento hoje: o coração lembra da pipa, a confiança é que tá em disputa."};
+function meetRelHTML(who){const v=S.trust[who]!==undefined?S.trust[who]:50;
+return '<p class="meetRel">'+heartsHTML(v)+"<span>Relacionamento · "+relLabel(v)+" · "+v+'</span><small>'+(MEET_REL[who]||"")+"</small></p>"}
 function showMeet(who,next){
 phase="conhecer";draw();
 const c=CHAR[who],m=MEET[who];
@@ -4124,7 +4197,7 @@ transFX("spray",{cor:c.c,tag:who==="renan"?"Foguete?":c.n.split(" ").slice(-1)[0
 $("main").innerHTML='<section class="meetScene'+(who==="renan"?" renan":"")+'" style="--mc:'+c.c+'" role="dialog" aria-label="Apresentação de '+c.n+'">'+
 '<img src="'+c.img+'" alt="'+c.alt+'" style="object-position:'+c.pos+'"><div class="meetVeil"></div>'+
 '<div class="meetTop"><span class="meetKick">'+m.kick+'</span>'+overlayBeatHTML()+'</div>'+
-'<div class="meetPanel"><h2>'+c.n+'</h2><p class="meetRole">'+m.role+'</p><div class="meetBeats">'+
+'<div class="meetPanel"><h2>'+c.n+'</h2><p class="meetRole">'+m.role+'</p>'+meetRelHTML(who)+'<div class="meetBeats">'+
 beats.map(t=>"<p>"+t+"</p>").join("")+'<p class="meetQuote">'+m.quote+'</p></div>'+
 '<button class="meetBtn" id="meetBtn">'+m.btn+'</button></div></section>';
 bindOverlayBeat();
@@ -4247,8 +4320,8 @@ else if(current.kind==="ameaca"||current.boss||cardForce(current)==="mil")transF
 else transFX("spray",{cor:current.who?CHAR[current.who].c:"#ffd45e",tag:current.who?CHAR[current.who].n.replace(/,.*$/,"").split(" ").slice(-1)[0].toLowerCase()+"!":"movimento"});
 /* saves antigos: completa campos novos sem quebrar a temporada */
 S.hist=S.hist||{};S.chap=S.chap||{};ensureLugares();
-if(S.trust.renan===undefined)S.trust.renan=40;
-if(S.trust.rangel===undefined)S.trust.rangel=30;
+if(S.trust.renan===undefined)S.trust.renan=52;
+if(S.trust.rangel===undefined)S.trust.rangel=28;
 S.flags=S.flags||{};
 if(!S.plan){S.seed=S.seed||((Date.now()^Math.floor(Math.random()*1e9))>>>0);if(S.rng===undefined)S.rng=S.seed;S.plan=makePlan();S.bossAt=S.bossAt||[13,19,27];S.climaxVariant=S.plan.climax.replace("climax","")}
 if(S.pop===undefined){S.pop=340;S.popTrend=0;S.popPeak=340;S.exodo=0}
@@ -4730,8 +4803,21 @@ function roleNodePos(id){const p=PLACES[id];return{x:p.x,y:p.y}}
 function ajustarMapaPintado(){const map=$("roleMap");if(!map)return;
 const r=map.getBoundingClientRect();if(r.width<40||r.height<40)return;
 const stage=map.querySelector(".mapStage");
-if(stage){const w=Math.min(r.width,r.height*840/1493);
-stage.style.width=w+"px";stage.style.height=(w*1493/840)+"px"}
+if(stage&&window.innerWidth<=1023&&document.body.dataset.phase==="role"){
+const strip=$("rolePresageStrip"),base=document.querySelector(".roleBase");
+const topo=strip?strip.getBoundingClientRect().bottom+6:150;
+const baseTopo=base?base.getBoundingClientRect().top-6:window.innerHeight-64;
+const W=window.innerWidth,H=Math.max(220,baseTopo-topo);
+/* largura cheia; se a tela é baixa, encolhe só o bastante pra
+   caber o vão dos lugares (13,5%–92,5% da pintura) com respiro */
+const w=Math.min(W,(H/.84)*840/1493),h=w*1493/840;
+let topStage=topo+(H-h)/2;
+if(h>H){const vis=H/h,y0=Math.max(0,Math.min(1-vis,.53-vis/2));topStage=topo-y0*h}
+stage.style.width=w+"px";stage.style.height=h+"px";
+stage.style.left=((W-w)/2)+"px";stage.style.top=topStage+"px";stage.style.margin="0"}
+else if(stage){const w=Math.min(r.width,r.height*840/1493);
+stage.style.width=w+"px";stage.style.height=(w*1493/840)+"px";
+stage.style.left="";stage.style.top="";stage.style.margin=""}
 const pos={};Object.keys(PLACES).forEach(id=>{pos[id]={x:PLACES[id].x,y:PLACES[id].y}});
 map.querySelectorAll("[data-node]").forEach(b=>{const p=pos[b.dataset.node];if(!p)return;
 b.style.left=p.x+"%";b.style.top=p.y+"%"});
@@ -4824,7 +4910,7 @@ const nome={com:"Comunidade",est:"Estado",tra:"Tráfico",pol:"Polícia",mil:"Mil
 ["com","est","tra","pol","mil","cash","pop"].forEach(k=>{
 if(a[k]){const good=k==="com"||k==="cash"||k==="pop"?a[k]>0:a[k]<0;
 chips.push({txt:nome[k]+" "+(a[k]>0?"+"+a[k]:"−"+Math.abs(a[k])),cls:good?"good":"bad"})}});
-if(res.ev.b)for(const k in res.ev.b)if(res.ev.b[k])chips.push({txt:CHAR[k].n.replace(/,.*$/,"").split(" ").slice(-1)[0]+" ♥ "+(res.ev.b[k]>0?"+"+res.ev.b[k]:"−"+Math.abs(res.ev.b[k])),cls:res.ev.b[k]>0?"good":"bad"});
+if(res.ev.b)for(const k in res.ev.b)if(res.ev.b[k])chips.push({txt:CHAR[k].n.replace(/,.*$/,"").split(" ").slice(-1)[0]+" "+(res.ev.b[k]>0?"♥ +":"♡ −")+Math.abs(res.ev.b[k])+" · agora "+S.trust[k],cls:res.ev.b[k]>0?"good":"bad"});
 if(res.ev.k)chips.push({txt:"Kaique estudo "+(res.ev.k>0?"+"+res.ev.k:"−"+Math.abs(res.ev.k)),cls:res.ev.k>0?"good":"bad"});
 if(res.intel)chips.push({txt:"Intel: "+(res.intel==="nat"?"Morro da Paz":FORCES[res.intel]),cls:"info"});
 if(res.rumorNovo)chips.push({txt:"Rumor guardado",cls:"info"});
@@ -4999,7 +5085,7 @@ if(rhBtn)rhBtn.onclick=()=>openInfo("Rolê pelos becos",roleHelpHTML());
 if(!result&&S.dec===0&&S.role.stats.paradas===0&&!roleHelpShown&&!(S.flags&&S.flags.roleHelpSeen)&&window.innerWidth<=1023){
 roleHelpShown=true;S.flags.roleHelpSeen=1;openInfo("Rolê pelos becos",roleHelpHTML())}
 const mapEl=$("roleMap");
-ligarResizeMapa();requestAnimationFrame(ajustarMapaPintado);
+ligarResizeMapa();requestAnimationFrame(ajustarMapaPintado);setTimeout(ajustarMapaPintado,520);
 if(mapEl&&!reducedMotion()){
 mapEl.addEventListener("pointermove",e=>{
 const r=mapEl.getBoundingClientRect();
@@ -5222,7 +5308,7 @@ function aplicarMaeIntro(id){
 ensureDerrotaFields();
 if(!S||S.origem!=="volta"||S.flags.maeIntro||!MAE_INTRO[id])return false;
 S.flags.maeIntro=id;
-if(S.trust.mae===undefined)S.trust.mae=70;
+if(S.trust.mae===undefined)S.trust.mae=80;
 if(id==="cuidar"){S.trust.mae=cl(S.trust.mae+8);S.com=cl(S.com+1)}
 else if(id==="anotar"){S.trust.mae=cl(S.trust.mae+4);S.com=cl(S.com+3);S.flags.maeLista=1}
 else if(id==="recusar"){S.trust.mae=cl(S.trust.mae-3);S.exaustao=Math.max(0,(S.exaustao||0)-1)}
@@ -5757,7 +5843,7 @@ document.addEventListener("error",e=>{const t=e.target;
 if(t&&t.tagName==="IMG")imgRetry(t)},true);
 /* retratos pré-carregados: Kaique e companhia chegam antes da cena */
 function preloadRetratos(){try{Object.values(CHAR).forEach(c=>{if(c.img){const i=new Image();i.src=c.img}});
-["__ASSET_17aa845da4ec__","__ASSET_4e615848ab9d__","__ASSET_5f0716eb653d__","__ASSET_39c622279916__","__ASSET_deb138138ff5__","__ASSET_aa97e2b28273__"].forEach(u=>{const i=new Image();i.src=u})}catch(e){}}
+["__ASSET_17aa845da4ec__","__ASSET_4e615848ab9d__","__ASSET_5f0716eb653d__","__ASSET_39c622279916__","__ASSET_1227b9725278__"].forEach(u=>{const i=new Image();i.src=u})}catch(e){}}
 if(window.requestIdleCallback)requestIdleCallback(preloadRetratos,{timeout:2500});
 else setTimeout(preloadRetratos,1200);
 function titleFallbackHTML(){
@@ -5780,11 +5866,11 @@ return '<div class="titleFallback" aria-hidden="true"><div class="tfLogo">COMUNI
    (nunca pune a história): capricho paga, pressa só não rende. */
 let miniOpen=false,miniCleanup=null;
 const MINI_DEF={
-mutirao:{kind:"tempo",rounds:3,speed:1.15,zone:17,title:"Martelo no prego",txt:"Mutirão é ritmo: toque quando a agulha passar na faixa verde. No dourado, é capricho de mestre de obra.",btn:"Bate!",bonus:{top:{com:2,cash:1},ok:{com:1},miss:{cash:-1}}},
-cultura:{kind:"tempo",rounds:4,speed:1.5,zone:15,title:"No tempo do surdo",txt:"A roda tá tocando: marca o tempo 2 do samba tocando na faixa verde. Quem atravessa, a roda percebe.",btn:"Marca!",bonus:{top:{com:2,cash:1},ok:{com:1},miss:{pol:1}}},
+mutirao:{kind:"tempo",rounds:4,speed:1.38,zone:13,title:"Martelo no prego",txt:"Mutirão é ritmo: toque quando a agulha passar na faixa verde. No dourado, é capricho de mestre de obra.",btn:"Bate!",bonus:{top:{com:2,cash:1},ok:{com:1},miss:{cash:-1}}},
+cultura:{kind:"tempo",rounds:5,speed:1.68,zone:12,title:"No tempo do surdo",txt:"A roda tá tocando: marca o tempo 2 do samba tocando na faixa verde. Quem atravessa, a roda percebe.",btn:"Marca!",bonus:{top:{com:2,cash:1},ok:{com:1},miss:{pol:1}}},
 papelada:{kind:"carimbo",secs:5,title:"Carimbo, carimbo!",txt:"Fila de papel na associação: carimba o mais rápido que conseguir antes do relógio zerar. Burocracia se vence no braço.",btn:"Carimba!",bonus:{top:{cash:2,est:1},ok:{cash:1},miss:{}}},
 cuidar:{kind:"memoria",title:"A cesta da vizinha",txt:"Olha a ordem da cesta e repete tocando nos itens. Cuidado também é memória: quem recebe, percebe o capricho.",bonus:{top:{com:2},ok:{com:1},miss:{}}},
-esperto:{kind:"tempo",rounds:2,speed:1.35,zone:11,title:"Olho na esquina",txt:"Quem sobe, quem desce, quem vigia: trava o olhar na faixa verde sem ser notado. Errou, disfarça e segue.",btn:"Olha!",bonus:{top:{com:1,cash:1},ok:{com:1},miss:{}}}};
+esperto:{kind:"tempo",rounds:3,speed:1.5,zone:9.5,title:"Olho na esquina",txt:"Quem sobe, quem desce, quem vigia: trava o olhar na faixa verde sem ser notado. Errou, disfarça e segue.",btn:"Olha!",bonus:{top:{com:1,cash:1},ok:{com:1},miss:{}}}};
 const MINI_PLACE={oficina:{title:"A chave do Biu",txt:"O Biu segura a peça e ri: “Aperta no tempo, chefia! Gambiarra boa tem ritmo.” Toque na faixa verde.",btn:"Aperta!"},
 escadao:{title:"Degrau por degrau",txt:"Corrimão novo subindo: bate o martelo no ritmo do mutirão, faixa verde, sem entortar o prego.",btn:"Bate!"},
 becoBaile:{title:"Paredão no tempo",txt:"O tamborzão chamou: marca a batida na faixa verde e o beco inteiro dança junto.",btn:"Marca!"},
@@ -5801,17 +5887,17 @@ const MINI_POS_PLACE={postinho:"72% 8%",mercadinho:"72% 8%"};
    atividade, nem a da parada anterior) pra mão na massa não enjoar */
 const MINI_VARIANTS={
 mutirao:[
-{id:"martelo",classic:1,kind:"tempo",rounds:3,speed:1.15,zone:17,title:"Martelo no prego",txt:"Mutirão é ritmo: toque quando a agulha passar na faixa verde. No dourado, é capricho de mestre de obra.",btn:"Bate!"},
-{id:"balde",kind:"equilibrio",secs:8,zone:26,drift:.55,title:"Balde sem derramar",txt:"Balde cheio subindo o escadão: segura a água no verde com os botões dos lados. Derramou, a fila inteira vê.",btn:"Segura!"},
-{id:"escada",kind:"equilibrio",secs:8,zone:18,drift:.95,title:"Segura a escada",txt:"O Biu tá lá em cima, rindo. A escada quer sambar: corrige pros lados e mantém o ponteiro no verde.",btn:"Segura!"}],
+{id:"martelo",classic:1,kind:"tempo",rounds:4,speed:1.38,zone:13,title:"Martelo no prego",txt:"Mutirão é ritmo: toque quando a agulha passar na faixa verde. No dourado, é capricho de mestre de obra.",btn:"Bate!"},
+{id:"balde",kind:"equilibrio",secs:8,zone:17,drift:.85,title:"Balde sem derramar",txt:"Balde cheio subindo o escadão: segura a água no verde com os botões dos lados. Derramou, a fila inteira vê.",btn:"Segura!"},
+{id:"escada",kind:"equilibrio",secs:8,zone:13,drift:1.3,title:"Segura a escada",txt:"O Biu tá lá em cima, rindo. A escada quer sambar: corrige pros lados e mantém o ponteiro no verde.",btn:"Segura!"}],
 cultura:[
-{id:"paredao",classic:1,kind:"tempo",rounds:4,speed:1.5,zone:15,title:"No tempo do surdo",txt:"A roda tá tocando: marca o tempo 2 do samba tocando na faixa verde. Quem atravessa, a roda percebe.",btn:"Marca!"},
-{id:"afinar",kind:"tempo",rounds:3,speed:.8,zone:10,title:"Afinar o surdo",txt:"Chave na mão, ouvido colado na pele: para a agulha bem no dourado, sem pressa. Surdo afinado segura a roda.",btn:"Afina!"},
-{id:"coro",kind:"memoria",seqLen:4,sub:"voz do coro",title:"Chamada e resposta",txt:"O puxador chama, o coro responde: escuta a ordem das vozes e repete tocando nelas. Quem erra, a roda abraça igual.",
+{id:"paredao",classic:1,kind:"tempo",rounds:5,speed:1.68,zone:12,title:"No tempo do surdo",txt:"A roda tá tocando: marca o tempo 2 do samba tocando na faixa verde. Quem atravessa, a roda percebe.",btn:"Marca!"},
+{id:"afinar",kind:"tempo",rounds:4,speed:.98,zone:8.5,title:"Afinar o surdo",txt:"Chave na mão, ouvido colado na pele: para a agulha bem no dourado, sem pressa. Surdo afinado segura a roda.",btn:"Afina!"},
+{id:"coro",kind:"memoria",seqLen:6,sub:"voz do coro",title:"Chamada e resposta",txt:"O puxador chama, o coro responde: escuta a ordem das vozes e repete tocando nelas. Quem erra, a roda abraça igual.",
 itens:[["Ô, ô!","#ffd45e"],["Lá vem!","#ff9ecb"],["Segura!","#9fe8ff"],["É nóis!","#b8f0c8"]]}],
 papelada:[
 {id:"carimbo",classic:1,kind:"carimbo",secs:5,title:"Carimbo, carimbo!",txt:"Fila de papel na associação: carimba o mais rápido que conseguir antes do relógio zerar. Burocracia se vence no braço.",btn:"Carimba!"},
-{id:"fila",kind:"escolha",rounds:4,secs:6,title:"Organizar a fila",txt:"Cada morador com um papel na mão: manda cada um pro guichê certo antes da fila virar assembleia.",
+{id:"fila",kind:"escolha",rounds:5,secs:4.5,title:"Organizar a fila",txt:"Cada morador com um papel na mão: manda cada um pro guichê certo antes da fila virar assembleia.",
 perguntas:[
 {p:"Dona Neide quer renovar o alvará do mercadinho.",opts:["Guichê do alvará","Guichê da água","Guichê do baile"],certa:0},
 {p:"Seu Antônio trouxe a conta de luz com cobrança dobrada.",opts:["Guichê do alvará","Guichê das contas","Guichê da horta"],certa:1},
@@ -5819,25 +5905,25 @@ perguntas:[
 {p:"Celo veio pedir autorização pro baile de sábado.",opts:["Guichê da cultura","Guichê das contas","Guichê da saúde"],certa:0},
 {p:"A horta precisa registrar a doação de sementes.",opts:["Guichê da saúde","Guichê da horta","Guichê do alvará"],certa:1},
 {p:"Faltou água de novo na parte alta do morro.",opts:["Guichê da cultura","Guichê do alvará","Guichê da água"],certa:2}]},
-{id:"formulario",kind:"reflexo",rounds:3,title:"Achar o formulário",txt:"A pasta tá uma bagunça e a fila olhando: quando o formulário certo aparecer, toca na hora. Papel errado, espera.",
+{id:"formulario",kind:"reflexo",rounds:4,title:"Achar o formulário",txt:"A pasta tá uma bagunça e a fila olhando: quando o formulário certo aparecer, toca na hora. Papel errado, espera.",
 sinal:"FORMULÁRIO 7-B",distracoes:["FORMULÁRIO 3-A","RECIBO VELHO","ATA DE 2019","CÓPIA BORRADA"],btn:"Achou!"}],
 cuidar:[
-{id:"cesta",classic:1,kind:"memoria",seqLen:4,sub:"item da cesta",title:"A cesta da vizinha",txt:"Olha a ordem da cesta e repete tocando nos itens. Cuidado também é memória: quem recebe, percebe o capricho.",
+{id:"cesta",classic:1,kind:"memoria",seqLen:6,sub:"item da cesta",title:"A cesta da vizinha",txt:"Olha a ordem da cesta e repete tocando nos itens. Cuidado também é memória: quem recebe, percebe o capricho.",
 itens:[["Pão","#ffd45e"],["Leite","#bfe8ff"],["Banana","#ffe97a"],["Queijo","#ffb35e"]]},
-{id:"remedio",kind:"escolha",rounds:4,secs:7,title:"Remédio na hora certa",txt:"Caixinha da semana na mesa: separa cada remédio no horário certo. Cuidado também é relógio.",
+{id:"remedio",kind:"escolha",rounds:5,secs:5,title:"Remédio na hora certa",txt:"Caixinha da semana na mesa: separa cada remédio no horário certo. Cuidado também é relógio.",
 perguntas:[
 {p:"Comprimido da pressão: toma ao acordar, em jejum.",opts:["Manhã","Almoço","Noite"],certa:0},
 {p:"Vitamina D: junto com a comida do meio-dia.",opts:["Manhã","Almoço","Noite"],certa:1},
 {p:"Remédio do sono: só quando já estiver deitada.",opts:["Manhã","Almoço","Noite"],certa:2},
 {p:"Antibiótico: de 8 em 8 horas, começa às 6h.",opts:["6h · 14h · 22h","Só no almoço","Quando lembrar"],certa:0},
 {p:"Xarope da tosse: depois do jantar, antes de dormir.",opts:["Manhã","Noite","Em jejum"],certa:1}]},
-{id:"marmita",kind:"memoria",seqLen:4,sub:"na marmita",title:"Montar a marmita",txt:"Marmita do Seu Zé, do jeito que ele gosta: olha a ordem e monta igual, sem trocar nada.",
+{id:"marmita",kind:"memoria",seqLen:6,sub:"na marmita",title:"Montar a marmita",txt:"Marmita do Seu Zé, do jeito que ele gosta: olha a ordem e monta igual, sem trocar nada.",
 itens:[["Arroz","#fff3d6"],["Feijão","#e8b08a"],["Couve","#a8e6a1"],["Laranja","#ffc46b"]]}],
 esperto:[
-{id:"olho",classic:1,kind:"tempo",rounds:2,speed:1.35,zone:11,title:"Olho na esquina",txt:"Quem sobe, quem desce, quem vigia: trava o olhar na faixa verde sem ser notado. Errou, disfarça e segue.",btn:"Olha!"},
-{id:"placas",kind:"memoria",seqLen:4,sub:"placa que passou",title:"Decorar as placas",txt:"Moto que sobe sem placa conhecida é recado: decora a ordem das placas que passaram e repete de cabeça.",
+{id:"olho",classic:1,kind:"tempo",rounds:3,speed:1.5,zone:9.5,title:"Olho na esquina",txt:"Quem sobe, quem desce, quem vigia: trava o olhar na faixa verde sem ser notado. Errou, disfarça e segue.",btn:"Olha!"},
+{id:"placas",kind:"memoria",seqLen:6,sub:"placa que passou",title:"Decorar as placas",txt:"Moto que sobe sem placa conhecida é recado: decora a ordem das placas que passaram e repete de cabeça.",
 itens:[["KXR-42","#dfe8ff"],["BQT-17","#ffe97a"],["MNP-88","#ffc4d6"],["ZAL-05","#b8f0c8"]]},
-{id:"rumor",kind:"escolha",rounds:4,secs:6,title:"Seguir o rumor certo",txt:"A rua fala três coisas ao mesmo tempo: separa o rumor que tem dono e endereço do boato que só quer confusão.",
+{id:"rumor",kind:"escolha",rounds:5,secs:4.5,title:"Seguir o rumor certo",txt:"A rua fala três coisas ao mesmo tempo: separa o rumor que tem dono e endereço do boato que só quer confusão.",
 perguntas:[
 {p:"Qual rumor dá pra conferir hoje?",opts:["“Dizem que vão fechar tudo”","“A Lurdes viu a van às 6h na esquina”","“Alguém falou que acabou”"],certa:1},
 {p:"Quem viu com os próprios olhos?",opts:["O primo de um conhecido","“Todo mundo sabe”","A Jaque, na visita da manhã"],certa:2},
@@ -6015,25 +6101,25 @@ ov.innerHTML=head+'<div class="miniStage" style="--mini-art:url('+art+')">'+fxHT
 '<button class="miniBig" id="miniHit">'+def.btn+'</button>'+skip;
 const paintZone=()=>{const z=$("miniZone"),zt=$("miniZoneTop");if(!z)return;
 z.style.left=(zoneC-def.zone/2)+"%";z.style.width=def.zone+"%";
-zt.style.left=(zoneC-3.5)+"%";zt.style.width="7%"};
+zt.style.left=(zoneC-2.8)+"%";zt.style.width="5.6%"};
 paintZone();
 const tick=now=>{if(finished)return;const dt=Math.min(50,now-last);last=now;
-pos+=dir*dt*.055*def.speed*(slow?.55:1)*(1+round*.14);
+pos+=dir*dt*.055*def.speed*(slow?.55:1)*(1+round*.16);
 if(pos>=100){pos=100;dir=-1}if(pos<=0){pos=0;dir=1}
 const n=$("miniNeedle");if(n)n.style.left=pos+"%";
 raf=requestAnimationFrame(tick)};
 raf=requestAnimationFrame(tick);
 $("miniHit").onclick=()=>{if(finished||round>=rounds)return;burst();
 const d=Math.abs(pos-zoneC);
-const pts=d<=3.5?1:d<=def.zone/2?.72:d<=def.zone?.34:0;
+const pts=d<=2.8?1:d<=def.zone/2?.68:d<=def.zone*.8?.28:0;
 score+=pts;
 const pip=$("miniPips").children[round];
-if(pip)pip.className=pts>=1?"top":pts>=.7?"ok":"miss";
+if(pip)pip.className=pts>=1?"top":pts>=.65?"ok":"miss";
 if(pts>=1){perfeitos++;combo++;melhorCombo=Math.max(melhorCombo,combo);
 lines.push({t:"Rodada "+(round+1)+" — capricho, no dourado!",pts:100,perfeito:true})}
 else{combo=0;
-lines.push({t:"Rodada "+(round+1)+" — "+(pts>=.7?"no verde, firme":pts>0?"raspou na beirada":"fora do tempo"),
-pts:pts>=.7?70:pts>0?35:0})}
+lines.push({t:"Rodada "+(round+1)+" — "+(pts>=.65?"no verde, firme":pts>0?"raspou na beirada":"fora do tempo"),
+pts:pts>=.65?68:pts>0?28:0})}
 round++;
 if(round>=rounds){cancelAnimationFrame(raf);
 if(melhorCombo>=2)lines.push({t:"Sequência de capricho ×"+melhorCombo+" — bônus",pts:50,perfeito:true});
@@ -6045,7 +6131,7 @@ const secs=slow?def.secs+3:def.secs;let taps=0,left=secs*10;
 ov.innerHTML=head+'<div class="miniStage" style="--mini-art:url('+art+')">'+fxHTML+'<div class="miniMeter"><i id="miniFill"></i></div>'+
 '<div class="miniClock" id="miniClock">'+secs.toFixed(1)+'s · 0 carimbos</div></div>'+
 '<button class="miniBig" id="miniHit">'+def.btn+'</button>'+skip;
-const meta=slow?16:22;
+const meta=slow?20:30;
 timer=setInterval(()=>{left--;const c=$("miniClock");if(c)c.textContent=Math.max(0,left/10).toFixed(1)+"s · "+taps+" carimbos";
 if(left<=0){clearInterval(timer);
 const lines=[{t:taps+" carimbos na papelada",pts:taps*10}];
@@ -6058,25 +6144,26 @@ const c=$("miniClock");if(c)c.textContent=Math.max(0,left/10).toFixed(1)+"s · "
 $("miniHit").focus({preventScroll:true});
 }else if(def.kind==="memoria"){ /* memória: cesta, marmita, coro, placas */
 const itens=def.itens||[["Pão","#ffd45e"],["Leite","#bfe8ff"],["Banana","#ffe97a"],["Queijo","#ffb35e"]];
-const seqLen=slow?3:(def.seqLen||4),seq=Array.from({length:seqLen},()=>Math.floor(Math.random()*itens.length));
+const seqLen=slow?4:(def.seqLen||6),seq=Array.from({length:seqLen},()=>Math.floor(Math.random()*itens.length));
 let step=0,erros=0,mostrando=true;
 ov.innerHTML=head+'<div class="miniStage" style="--mini-art:url('+art+')">'+fxHTML+'<div class="miniPads">'+itens.map((it,i)=>'<button class="miniPad" data-pad="'+i+'" style="background:'+it[1]+'">'+it[0]+'<small>'+(def.sub||"item")+'</small></button>').join("")+'</div>'+
 '<div class="miniSeq" id="miniSeq">'+'<i></i>'.repeat(seqLen)+'</div>'+
 '<div class="miniClock" id="miniClock">Olha a ordem…</div></div>'+skip;
 const pads=[...ov.querySelectorAll("[data-pad]")];
 const flash=(i,ms)=>{pads[i].classList.add("flash");setTimeout(()=>pads[i].classList.remove("flash"),ms)};
-seq.forEach((v,i)=>{timer=setTimeout(()=>flash(v,430),650+i*620)});
+const flashMs=slow?430:340,passoMs=slow?620:500;
+seq.forEach((v,i)=>{timer=setTimeout(()=>flash(v,flashMs),550+i*passoMs)});
 setTimeout(()=>{if(finished)return;mostrando=false;
-const c=$("miniClock");if(c)c.textContent="Agora repete na ordem!"},650+seqLen*620);
+const c=$("miniClock");if(c)c.textContent="Agora repete na ordem!"},550+seqLen*passoMs);
 pads.forEach(b=>b.onclick=()=>{if(finished||mostrando)return;
 const i=+b.dataset.pad;flash(i,220);
 if(i===seq[step]){burst();const dot=$("miniSeq").children[step];if(dot)dot.className="ok";step++;
-if(step>=seqLen){const score=Math.max(0,1-erros*.34);
-const lines=[{t:seqLen+" acertos na ordem certa",pts:seqLen*60}];
+if(step>=seqLen){const score=Math.max(0,1-erros*.3);
+const lines=[{t:seqLen+" acertos na ordem certa",pts:seqLen*50}];
 if(erros===0)lines.push({t:"Sem errar uma — memória de vizinha, bônus",pts:80,perfeito:true});
 else lines.push({t:erros+(erros===1?" tropeço no caminho":" tropeços no caminho"),pts:0});
 timer=setTimeout(()=>verdict(score,miniGradeTxt(gradeOf(score),placeId),lines),380)}}
-else{erros++;const c=$("miniClock");if(c)c.textContent="Opa, esse não era o próximo… tenta de novo"}});
+else{erros++;const c=$("miniClock");if(c)c.textContent="Opa, esse não era o próximo… tropeço "+erros+" — cobra no placar"}});
 }else if(def.kind==="equilibrio"){
 const secs=slow?def.secs+3:def.secs;let pos=50,vel=0,left=secs*10,noVerde=0,totalTicks=0,last=performance.now();
 ov.innerHTML=head+'<div class="miniStage" style="--mini-art:url('+art+')">'+fxHTML+
@@ -6092,8 +6179,8 @@ el.addEventListener("pointerdown",on);el.addEventListener("pointerup",off);
 el.addEventListener("pointerleave",off);el.addEventListener("pointercancel",off)};
 segura(-1,$("miniLeft"));segura(1,$("miniRight"));
 const tickEq=now=>{if(finished)return;const dt=Math.min(50,now-last)/1000;last=now;
-vel+=(Math.random()-.5)*def.drift*dt*60*(slow?.6:1)+empurra*dt*260;
-vel*=.94;pos+=vel*dt*3.2;
+vel+=(Math.random()-.5)*def.drift*dt*60*(slow?.6:1)+empurra*dt*210;
+vel*=.952;pos+=vel*dt*3.2;
 if(pos<2){pos=2;vel=Math.abs(vel)*.5}if(pos>98){pos=98;vel=-Math.abs(vel)*.5}
 const n=$("miniNeedle");if(n)n.style.left=pos+"%";
 totalTicks++;if(Math.abs(pos-50)<=def.zone/2)noVerde++;
@@ -6104,7 +6191,7 @@ if(c)c.textContent=Math.max(0,left/10).toFixed(1)+"s · "+(totalTicks?Math.round
 if(left<=0){clearInterval(timer);cancelAnimationFrame(raf);
 const frac=totalTicks?noVerde/totalTicks:0;
 const lines=[{t:Math.round(frac*100)+"% do caminho no verde",pts:Math.round(frac*300)}];
-if(frac>=.8)lines.push({t:"Mão firme do começo ao fim — bônus",pts:60,perfeito:true});
+if(frac>=.85)lines.push({t:"Mão firme do começo ao fim — bônus",pts:60,perfeito:true});
 verdict(frac,miniGradeTxt(gradeOf(frac),placeId),lines)}},100);
 }else if(def.kind==="escolha"){
 const rounds=def.rounds||4,perguntas=shuffled(def.perguntas||[]).slice(0,rounds);
@@ -6119,8 +6206,9 @@ if(rapidez>0)lines.push({t:"Decidiu rápido, sem travar a fila — bônus",pts:r
 const score=perguntas.length?acertos/perguntas.length:0;
 verdict(score,miniGradeTxt(gradeOf(score),placeId),lines);return}
 const q=perguntas[round];respondendo=true;left=(slow?def.secs+3:def.secs)*10;
+q.ordem=shuffled(q.opts.map((o,i)=>i));
 $("miniPrompt").textContent=q.p;
-$("miniOpts").innerHTML=q.opts.map((o,i)=>'<button class="miniOpt" data-opt="'+i+'">'+o+'</button>').join("");
+$("miniOpts").innerHTML=q.ordem.map(i=>'<button class="miniOpt" data-opt="'+i+'">'+q.opts[i]+'</button>').join("");
 ov.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>responde(+b.dataset.opt,b));
 clearInterval(timer);
 timer=setInterval(()=>{left--;const c=$("miniClock");
@@ -6128,9 +6216,9 @@ if(c)c.textContent=(round+1)+" de "+perguntas.length+" · "+Math.max(0,left/10).
 if(left<=0)responde(-1,null)},100)};
 const responde=(i,btn)=>{if(finished||!respondendo)return;respondendo=false;clearInterval(timer);
 const q=perguntas[round],certa=i===q.certa;
-ov.querySelectorAll("[data-opt]").forEach((b,j)=>{
-if(j===q.certa)b.classList.add("certa");
-else if(j===i)b.classList.add("errada")});
+ov.querySelectorAll("[data-opt]").forEach(b=>{
+if(+b.dataset.opt===q.certa)b.classList.add("certa");
+else if(+b.dataset.opt===i)b.classList.add("errada")});
 if(certa){acertos++;burst();
 if(left>=(slow?def.secs+3:def.secs)*5)rapidez+=15;
 lines.push({t:"Rodada "+(round+1)+" — certo, de primeira",pts:80,perfeito:left>=(slow?def.secs+3:def.secs)*7})}
@@ -6151,21 +6239,21 @@ esperando=false;const sig=$("miniSignal"),clk=$("miniClock");
 const distracoes=shuffled(def.distracoes||[]);
 let di=0;
 const mostraDistracao=()=>{if(finished||esperando)return;
-if(di<distracoes.length&&Math.random()<.75){
+if(di<distracoes.length&&Math.random()<.85){
 if(sig){sig.textContent=distracoes[di++];sig.classList.remove("vai")}
-timer=setTimeout(mostraDistracao,slow?900:620+Math.random()*500)}
+timer=setTimeout(mostraDistracao,slow?900:480+Math.random()*380)}
 else{if(sig){sig.textContent=def.sinal;sig.classList.add("vai")}
 if(clk)clk.textContent="É esse! Toca!";
 esperando=true;sinalEm=performance.now()}};
 if(sig){sig.textContent="…";sig.classList.remove("vai")}
-timer=setTimeout(mostraDistracao,slow?800:500+Math.random()*700)};
+timer=setTimeout(mostraDistracao,slow?800:420+Math.random()*600)};
 $("miniHit").onclick=()=>{if(finished||round>=rounds)return;
 if(!esperando){lines.push({t:"Rodada "+(round+1)+" — tocou no papel errado",pts:0});
 round++;const clk=$("miniClock");if(clk)clk.textContent="Esse não era… respira e espera o próximo";
 clearTimeout(timer);timer=setTimeout(rodada,900);return}
 esperando=false;burst();
 const ms=performance.now()-sinalEm;
-const pts=ms<380?1:ms<600?.72:ms<900?.4:.18;
+const pts=ms<300?1:ms<470?.72:ms<700?.4:.15;
 score+=pts;
 lines.push({t:"Rodada "+(round+1)+" — achou em "+(ms/1000).toFixed(2).replace(".",",")+"s",
 pts:Math.round(pts*100),perfeito:pts>=1});
@@ -6186,7 +6274,7 @@ const como=def.kind==="tempo"?"Toque no botão grande quando a agulha passar pel
 :def.kind==="equilibrio"?"O ponteiro quer fugir pro lado: segura os botões ◀ ▶ pra corrigir e manter tudo dentro da faixa verde até o relógio acabar."
 :def.kind==="escolha"?"Leia a situação e toque na resposta certa antes do relógio zerar. São "+(def.rounds||4)+" rodadas — decidir rápido rende bônus."
 :def.kind==="reflexo"?"Espera o sinal certo aparecer no meio das distrações e toca na hora. Tocar no errado perde a rodada."
-:"Memorize a ordem em que os itens acendem e repita tocando neles na mesma ordem. Errar não apaga o que você já acertou.";
+:"Memorize a ordem em que os itens acendem — são "+(slow?4:(def.seqLen||6))+" — e repita tocando neles na mesma ordem. Errar não apaga o que você já acertou, mas cada tropeço cobra no placar.";
 const rende="Capricho: "+fxTxt(def.bonus.top)+" · Feito: "+fxTxt(def.bonus.ok)+(def.bonus.miss&&Object.keys(def.bonus.miss).length?" · Escorregou: "+fxTxt(def.bonus.miss):" · Escorregou: sem bônus, sem punição pesada")+". No fim, placar ponto a ponto, com tamborim.";
 let explicados={};try{explicados=JSON.parse(localStorage.getItem("comunidade-mini-explicado")||"{}")}catch(e){}
 if(explicados[act+":"+(variant?variant.id:"")]){startGame();return}
@@ -6269,11 +6357,11 @@ jogo:"Desenrolar: passagem e intel. Errar feio domina a área por um tempo — r
 skipLabel:"Recuar por outra rota",doneLabel:"Seguir o rolê ▸",
 stamp:{top:"DESENROLOU!",ok:"PASSOU!",miss:"ÁREA DOMINADA",skip:"RECUOU"},
 steps:[
-{type:"tap",prompt:"Para. Mão visível, sem correr, sem encarar de volta.",btn:"Parar",window:1750,
+{type:"tap",prompt:"Para. Mão visível, sem correr, sem encarar de volta.",btn:"Parar",window:1350,
 ok:"Você para no tempo dele. O rádio chia, ele escuta.",miss:"Você trava tarde — ou cedo demais. Ele percebe o nervoso."},
-{type:"still",prompt:"Ele te mede. Segura o olhar: dedo imóvel no lambe, sem tremer.",btn:"Segurar o olhar",hold:1500,
+{type:"still",prompt:"Ele te mede. Segura o olhar: dedo imóvel no lambe, sem tremer.",btn:"Segurar o olhar",hold:1900,
 ok:"Olhar firme, sem desafio. Ele baixa um pouco a guarda.",miss:"Seu dedo escorrega. O olhar dele endurece na hora."},
-{type:"choice",prompt:"“Tá indo pra onde, chefia?”",window:5600,opts:[
+{type:"choice",prompt:"“Tá indo pra onde, chefia?”",window:4200,opts:[
 {l:"“Resolver um corre da comunidade. Sem barulho.”",ok:true},
 {l:"“Não te devo satisfação.”",ok:false},
 {l:"Virar e correr pela viela",ok:false}],
@@ -6293,13 +6381,13 @@ jogo:"Segurar rende moral e salva o caixa. Escorregar custa Trocados e confianç
 skipLabel:"Pular — a rua segura sem você",doneLabel:"Continuar a história ▸",
 stamp:{top:"SEGUROU A ÁGUA!",ok:"NA RAÇA!",miss:"A ÁGUA LEVOU",skip:"A RUA SEGUROU"},
 steps:[
-{type:"hold",prompt:"Segura a lona! Dedo firme no lambe enquanto o vento puxa.",btn:"Segurar a lona",hold:1800,
+{type:"hold",prompt:"Segura a lona! Dedo firme no lambe enquanto o vento puxa.",btn:"Segurar a lona",hold:2100,
 ok:"A lona aguenta. Embaixo, a família respira.",miss:"A lona escapa e bate na parede. Água pra dentro."},
-{type:"drag",prompt:"Puxa a corda até o fim, amarrando no poste.",btn:"Puxar a corda",window:4200,
+{type:"drag",prompt:"Puxa a corda até o fim, amarrando no poste.",btn:"Puxar a corda",window:3400,
 ok:"Nó feito, corda tensa. O telhado fica.",miss:"A corda escorrega na mão molhada."},
-{type:"tap",prompt:"Puxão junto, no tempo do surdo: toca quando o anel fechar.",btn:"Puxar junto!",window:1650,
+{type:"tap",prompt:"Puxão junto, no tempo do surdo: toca quando o anel fechar.",btn:"Puxar junto!",window:1300,
 ok:"Todo mundo puxa junto. A estrutura volta pro lugar.",miss:"Cada um puxa num tempo. A madeira geme."},
-{type:"choice",prompt:"A água bate na canela. Quem sai primeiro?",window:5600,opts:[
+{type:"choice",prompt:"A água bate na canela. Quem sai primeiro?",window:4200,opts:[
 {l:"A criança e a avó, no colo e na cadeira",ok:true},
 {l:"A caixa de som do baile",ok:false},
 {l:"A papelada da associação",ok:false}],
@@ -6318,14 +6406,14 @@ jogo:"Frieza esfria a operação. Reagir esquenta a Polícia e custa confiança 
 skipLabel:"Pular — Marina segura a cena",doneLabel:"Continuar a história ▸",
 stamp:{top:"FRIEZA DE RUA!",ok:"SEGUROU!",miss:"ESQUENTOU",skip:"MARINA SEGUROU"},
 steps:[
-{type:"still",prompt:"“Não se mexa.” Dedo imóvel. Nem pra coçar, nem pra apontar.",btn:"Não se mexer",hold:2000,
+{type:"still",prompt:"“Não se mexa.” Dedo imóvel. Nem pra coçar, nem pra apontar.",btn:"Não se mexer",hold:2400,
 ok:"Você vira estátua. Sem reação, ele fica sem cena.",miss:"Um gesto besta — e ele ganha o pretexto que queria."},
-{type:"choice",prompt:"O Kaique treme encostado na parede. Você faz o quê?",window:5600,opts:[
+{type:"choice",prompt:"O Kaique treme encostado na parede. Você faz o quê?",window:4200,opts:[
 {l:"Fica entre ele e a viatura, câmera ligada",ok:true},
 {l:"Grita com o Rangel na frente de todo mundo",ok:false},
 {l:"Manda o Kaique correr pelo beco",ok:false}],
 ok:"Corpo na frente, câmera no alto. A operação perde o roteiro.",miss:"A escolha errada vira manchete do medo na rua."},
-{type:"tap",prompt:"Baixa a cabeça no tempo, sem gesto brusco: toca quando o anel fechar.",btn:"Abaixar devagar",window:1700,
+{type:"tap",prompt:"Baixa a cabeça no tempo, sem gesto brusco: toca quando o anel fechar.",btn:"Abaixar devagar",window:1350,
 ok:"Movimento lento, mão visível. A revista acaba sem dono.",miss:"Gesto rápido demais. Grito, empurrão, rua em pânico."}],
 outcome:{
 top:"Frieza que desarma: Kaique inteiro, câmera cheia de prova e uma rua que aprendeu a respirar junta.",
@@ -6341,11 +6429,11 @@ jogo:"Responder no tempo rende moral e caixa do baile. Atravessar o ritmo só re
 skipLabel:"Pular — só curiar",doneLabel:"Seguir o rolê ▸",
 stamp:{top:"O BECO RESPONDEU!",ok:"NO TEMPO!",miss:"ATRAVESSOU",skip:"SÓ CURIANDO"},
 steps:[
-{type:"tap",prompt:"O paredão chama: responde no anel!",btn:"Responder!",window:1750,
+{type:"tap",prompt:"O paredão chama: responde no anel!",btn:"Responder!",window:1400,
 ok:"A roda grita junto. Você entrou no tempo.",miss:"Atravessou. A roda ri — com você, não de você."},
-{type:"tap",prompt:"Chamada de novo, mais rápida!",btn:"Responder!",window:1550,
+{type:"tap",prompt:"Chamada de novo, mais rápida!",btn:"Responder!",window:1250,
 ok:"Surdo, tamborzão e você: um tempo só.",miss:"O pé foi, a mão atrasou. Celo disfarça rindo."},
-{type:"tap",prompt:"Última chamada: fecha com o beco inteiro!",btn:"Fechar junto!",window:1400,
+{type:"tap",prompt:"Última chamada: fecha com o beco inteiro!",btn:"Fechar junto!",window:1150,
 ok:"O beco inteiro fecha junto. Isso também é governo.",miss:"Quase. O beco fecha sem você — dessa vez."}],
 outcome:{
 top:"Chamada e resposta perfeitas: o baile vira assembleia dançando, e a moral da rua sobe com o som.",
@@ -6447,7 +6535,7 @@ acts.innerHTML='<button class="miniBig" id="qteHit">'+st.btn+'</button>';
 const timeout=later(()=>feedback(0,st.miss),win);
 $("qteHit").onclick=()=>{if(!stepActive)return;clearTimeout(timeout);
 const r=(performance.now()-t0)/win;
-const pts=r>=.6&&r<=.94?1:r>=.42?0.7:0;
+const pts=r>=.70&&r<=.93?1:r>=.56&&r<=.98?0.7:0;
 feedback(pts,pts>0?st.ok:st.miss)};
 $("qteHit").focus({preventScroll:true});
 }else if(st.type==="hold"||st.type==="still"){
@@ -6470,7 +6558,7 @@ raf=requestAnimationFrame(fillTick)};
 const release=()=>{if(!stepActive||!holding||slow)return;holding=false;
 cancelAnimationFrame(raf);
 const k=(performance.now()-startAt)/holdMs;
-feedback(k>=.55?.7:0,k>=.55?st.ok:st.miss)};
+feedback(k>=.7?.6:0,k>=.7?st.ok:st.miss)};
 btn.addEventListener("pointerdown",e=>{e.preventDefault();
 try{btn.setPointerCapture(e.pointerId)}catch(err){}begin(e)});
 btn.addEventListener("pointermove",e=>{if(!holding||st.type!=="still"||slow)return;
@@ -6495,7 +6583,7 @@ if(h){h.style.left=(6+prog*.88)+"%";h.setAttribute("aria-valuenow",Math.round(pr
 if(f)f.style.width=(prog*100)+"%"};
 paint();
 const timeout=later(()=>{if(!stepActive)return;
-feedback(prog>=.6?.7:0,prog>=.6?st.ok:st.miss)},win);
+feedback(prog>=.75?.6:0,prog>=.75?st.ok:st.miss)},win);
 const setFromEvent=e=>{const r=track.getBoundingClientRect();
 prog=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));paint();
 if(prog>=(slow?.8:.92)&&stepActive){clearTimeout(timeout);feedback(1,st.ok)}};
@@ -6606,25 +6694,25 @@ if(first)first.focus({preventScroll:true})}
    mostra o custo pra comunidade. */
 let confrontoAtivo=false;
 const CONFRONTOS={
-capanga:{nome:"Capanga do movimento",img:"__ASSET_aa97e2b28273__",retrato:false,cor:"#e03a2a",
+capanga:{nome:"Capanga do movimento",curto:"Capanga",img:"__ASSET_aa97e2b28273__",retrato:false,cor:"#e03a2a",
  pac:()=>8+Math.round(Math.max(0,S.tra-35)/14),preco:5,
  fala:["Tá fazendo o que aqui?","O rádio já cantou teu nome, chefia.","Sem barulho. Só me diz pra onde vai."],
  dialogo:["“Resolver um corre da comunidade. Sem barulho, sem plateia.”","“Tu me conhece. Meu corre é o morro, não contra ele.”","“Se eu quisesse problema, não vinha de mão visível.”"],
  rende:"Ele assente devagar. “Sem barulho, então.” E abre passagem.",
  forcaTxt:"Você empurra e passa — mas o rádio canta na hora. Força aqui vira conta pra rua inteira."},
-rangel:{nome:"Cabo Rangel",img:"__ASSET_1227b9725278__",retrato:true,cor:"#7d8aa0",
+rangel:{nome:"Cabo Rangel",curto:"Cabo Rangel",img:"__ASSET_1227b9725278__",retrato:true,cor:"#7d8aa0",
  pac:()=>11,preco:8,
  fala:["Documento. E sem gracinha.","Aqui quem manda no relógio sou eu.","Tá nervoso por quê, representante?"],
  dialogo:["“Cabo, a rua tá olhando. Câmera de todo lado — inclusive a minha.”","“A Tenente Marina sabe que eu passo por aqui. Pergunta pra ela.”","“Sem cena, cabo. Ninguém ganha com a rua filmando.”"],
  rende:"Ele cospe no chão e libera a passagem, guardando teu rosto pra depois.",
  forcaTxt:"Encostar em farda na frente da rua: você sai, mas a operação volta maior amanhã."},
-assaltante:{nome:"Assaltante de fora",img:"__ASSET_aa97e2b28273__",retrato:false,assaltante:true,cor:"#c47a06",
+assaltante:{nome:"Assaltante de fora",curto:"Assaltante",img:"__ASSET_aa97e2b28273__",retrato:false,assaltante:true,cor:"#c47a06",
  pac:()=>7,preco:6,
  fala:["Passa o celular. Rápido.","Não olha pra mim. Olha pro chão.","Isso aqui não é teu morro não, é?"],
  dialogo:["“Calma. Aqui todo mundo se conhece — se tu fizer besteira, a rua cobra.”","“Leva o que der e some. Não transforma roubo em guerra.”","“Eu sou da associação. Me machucar fecha o morro pra ti pra sempre.”"],
  rende:"Ele recua pra viela escura, xingando baixo. A rua respira.",
  forcaTxt:"Você se livra no empurrão e corre — joelho ralado, coração na boca, e ele sabe teu caminho agora."},
-miliciano:{nome:"Miliciano",img:"__ASSET_1227b9725278__",retrato:true,cor:"#9a7fd0",
+miliciano:{nome:"Miliciano",curto:"Miliciano",img:"__ASSET_1227b9725278__",retrato:true,cor:"#9a7fd0",
  pac:()=>12,preco:9,
  fala:["A gente veio trazer segurança pra cá.","Taxa pequena, proteção grande. Todo mundo paga.","Quem não paga, fica sem proteção. Entendeu?"],
  dialogo:["“Segurança que cobra medo não é segurança. A rua já tem quem cuide.”","“Aqui tem associação, tem nome, tem história. Não é terra de ninguém.”","“Se apertar, a comunidade inteira aparece. E aparece junta.”"],
@@ -6653,20 +6741,20 @@ const wins=Array.from({length:14},(_,i)=>'<i style="left:'+(6+((i*37)%86))+'%;to
 const brasas=Array.from({length:10},(_,i)=>'<i style="left:'+(12+((i*29)%76))+'%;animation-delay:'+(i*.53%4.4)+'s"></i>').join("");
 const pass=Array.from({length:3},(_,i)=>'<i style="top:'+(6+i*5)+'%;animation-delay:'+(i*3.7)+'s"></i>').join("");
 ov.innerHTML='<section class="btSheet" aria-label="Confronto em '+nomeLugar+'">'+
-'<div class="btStage" id="btStage"><div class="btCam">'+
-'<img class="btFundo" src="__ASSET_39c622279916__" alt="Beco do Morro da Paz à noite, a óleo: parede de grafite, lampião, janelinhas acesas no morro" onerror="imgRetry(this)">'+
+'<div class="btStage'+(C.assaltante?" assaltante":"")+'" id="btStage"><div class="btScene"><div class="btCam">'+
+'<img class="btFundo" src="__ASSET_39c622279916__" alt="Beco do Morro da Paz à noite, a óleo: VOCÊ de costas à esquerda e '+C.nome+' bloqueando o beco à direita, parede de grafite e lampião" onerror="imgRetry(this)">'+
 '<div class="btShade"></div><div class="btWins" aria-hidden="true">'+wins+'</div>'+
 '<div class="btFumaca" aria-hidden="true"></div><div class="btPassaros" aria-hidden="true">'+pass+'</div>'+
-'<div class="btBrasas" aria-hidden="true">'+brasas+'</div></div>'+
-'<img class="btVoce" src="__ASSET_deb138138ff5__" alt="VOCÊ, de costas, jaqueta escura, encarando o confronto" onerror="imgRetry(this)">'+
-'<img class="btOpp'+(C.retrato?" retrato":"")+(C.assaltante?" assaltante":"")+'" src="'+C.img+'" alt="'+C.nome+', pintado a óleo, bloqueando o beco" onerror="imgRetry(this)">'+
+'<div class="btBrasas" aria-hidden="true">'+brasas+'</div><div class="btVinheta" aria-hidden="true"></div>'+
 '<span class="btMoeda" aria-hidden="true">🪙</span><span class="btImpacto" aria-hidden="true">✦</span>'+
+'<div class="btBalao" id="btBalao">'+C.fala[0]+'</div>'+
+'<div class="btOppHud" aria-label="Paciência de '+C.nome+'"><b>'+(C.curto||C.nome)+'</b><div class="btBar paciencia"><span>PACIÊNCIA</span><span class="tr"><i id="btPac"></i></span><b id="btPacN"></b></div></div>'+
+'</div></div>'+
 '<div class="btHud"><span class="btQuem"><small>Você</small>'+(S.renanRevelado?"Foguete":"Representante")+'</span>'+
 '<div class="btBar folego"><span>FÔLEGO</span><span class="tr"><i id="btFolego"></i></span><b id="btFolegoN"></b></div>'+
 '<div class="btBar respeito"><span>RESPEITO</span><span class="tr"><i id="btRespeito"></i></span><b id="btRespeitoN"></b></div></div>'+
+(C.retrato?'<figure class="btRetrato"><img src="'+C.img+'" alt="Retrato a óleo de '+C.nome+'" onerror="imgRetry(this)"><figcaption>'+C.nome+'</figcaption></figure>':"")+
 '<span class="btSom">'+overlayBeatHTML()+'</span>'+
-'<div class="btBalao" id="btBalao">'+C.fala[0]+'</div>'+
-'<div class="btOppHud"><b>'+C.nome+'</b><div class="btBar paciencia"><span>PACIÊNCIA</span><span class="tr"><i id="btPac"></i></span><b id="btPacN"></b></div></div>'+
 '</div><div class="btMenu" id="btMenu"></div></section>';
 ov.hidden=false;bindOverlayBeat();
 const stage=$("btStage"),menu=$("btMenu"),balao=$("btBalao");
@@ -6686,7 +6774,7 @@ menu.querySelectorAll("[data-bt]").forEach(b=>b.onclick=()=>acao(b.dataset.bt));
 const f=menu.querySelector("[data-bt=dialogar]");if(f)f.focus({preventScroll:true})}
 function anim(classe,ms){stage.classList.remove("act-dialogar","act-pagar","act-forca","act-recuar","act-opp");
 void stage.offsetWidth;stage.classList.add(classe);
-return new Promise(r=>setTimeout(r,reducedMotion()?60:ms))}
+return new Promise(r=>setTimeout(()=>{if(classe!=="act-recuar")stage.classList.remove(classe);r()},reducedMotion()?60:ms))}
 function placar(titulo,txt,grade){
 const itens=custo.length?custo:["Nenhum custo além do susto."];
 menu.innerHTML='<div class="btPlacar"><div class="btMenuTop"><span>Placar do confronto</span><span class="btTurno">'+turno+(turno===1?" turno":" turnos")+'</span></div>'+
