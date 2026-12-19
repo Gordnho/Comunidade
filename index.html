@@ -1841,6 +1841,43 @@ body[data-period="noite"] .mapTint{background:linear-gradient(180deg,rgba(8,12,5
 .node[data-node="becoBaile"] .nl{transform:translateX(-12px) rotate(-1deg)}
 .node[data-node="viela"] .nl{transform:translateX(8px) rotate(-1deg)}
 .node[data-node="ponto"] .nl{transform:translateY(-2px) rotate(-1deg)}
+
+/* ===== MAPA REALINHADO: palco na proporção exata da pintura =====
+   A pintura inteira cabe no quadro (840x1493), sem corte de topo nem
+   de base: marcador em % da arte cai sobre o lugar pintado em
+   qualquer tela. O que sobra do quadro é a mesma pintura desfocada. */
+.roleMap{container-type:inline-size}
+.roleMap>img.mapBlur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:blur(16px) brightness(.52) saturate(1.12);transform:scale(1.14);z-index:0}
+.mapStage{position:absolute;inset:0;margin:auto;width:min(100%,420px);height:auto;aspect-ratio:840/1493;max-width:100%;max-height:100%;z-index:1;box-shadow:0 0 0 2px rgba(243,229,195,.35),0 18px 44px rgba(0,0,0,.55)}
+.mapStage>img.mapBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:none;z-index:0;transition:filter .9s ease}
+body[data-period="manha"] .mapStage>img.mapBg{filter:brightness(1.1) saturate(1.14) hue-rotate(-4deg)}
+body[data-period="tarde"] .mapStage>img.mapBg{filter:brightness(1.0) saturate(1.24) sepia(.3) hue-rotate(-9deg)}
+body[data-period="noite"] .mapStage>img.mapBg{filter:brightness(.5) saturate(.86) hue-rotate(17deg) contrast(1.05)}
+.roleMap.molhado .mapStage>img.mapBg{filter:brightness(.88) saturate(1.12) contrast(1.08)}
+body[data-period="noite"] .roleMap.molhado .mapStage>img.mapBg{filter:brightness(.5) saturate(.95) hue-rotate(17deg) contrast(1.1)}
+body[data-period="manha"] .roleMap.molhado .mapStage>img.mapBg{filter:brightness(1.02) saturate(1.16) contrast(1.06)}
+.roleMap svg.edges path{fill:none;stroke:rgba(255,224,150,.5);stroke-width:2.1;stroke-dasharray:3.2 2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(20,10,4,.85))}
+.roleMap svg.edges path.open{stroke:#ffd45e;stroke-width:3;stroke-dasharray:4.2 2.6;animation:edgeFlow 1s linear infinite;filter:drop-shadow(0 0 6px rgba(255,200,60,.95))}
+.roleMap svg.edges path.walked{stroke:#12e0c8;stroke-width:3;stroke-dasharray:none}
+.roleMap svg.edges path.unmet{stroke:rgba(230,220,255,.3);stroke-width:1.6}
+.roleMap svg.edges path.pathDraw{stroke:#fff;stroke-width:3.2;stroke-dasharray:100;stroke-dashoffset:100;animation:pathDraw .55s ease forwards;filter:drop-shadow(0 0 6px rgba(255,255,255,.95))}
+/* pino centrado no lugar pintado; rótulo absoluto, sem empurrar o pino */
+.node{width:52px;height:52px;min-width:52px;min-height:52px;align-items:center;justify-content:center}
+.node .nl{position:absolute;top:calc(50% + 18px);left:50%;transform:translateX(-50%) rotate(-1deg);white-space:nowrap;max-width:none;pointer-events:none;z-index:2}
+.node .na{position:absolute;top:calc(50% + 37px);left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;z-index:2}
+.node[data-node="horta"] .nl{transform:translateX(calc(-50% + 10px)) rotate(-1deg)}
+.node[data-node="escadao"] .nl{transform:translateX(calc(-50% - 14px)) rotate(-1deg)}
+.node[data-node="postinho"] .nl{transform:translateX(calc(-50% + 6px)) rotate(-1deg)}
+.node[data-node="laje"] .nl{transform:translateX(calc(-50% - 16px)) rotate(-1deg)}
+.node[data-node="becoBaile"] .nl{transform:translateX(calc(-50% + 14px)) rotate(-1deg)}
+.node[data-node="viela"] .nl{transform:translateX(calc(-50% + 12px)) rotate(-1deg)}
+.node[data-node="oficina"] .nl{transform:translateX(calc(-50% + 14px)) rotate(-1deg)}
+.node[data-node="quadra"] .nl{transform:translateX(calc(-50% - 8px)) rotate(-1deg)}
+.node[data-node="encostaAlta"] .nl{transform:translateX(calc(-50% + 16px)) rotate(-1deg)}
+/* van na base da pintura: rótulo acima do pino, nunca cortado */
+.node[data-node="ponto"] .nl{top:auto;bottom:calc(50% + 18px);transform:translateX(-50%) rotate(-1deg)}
+.node[data-node="ponto"] .na{top:auto;bottom:calc(50% + 37px)}
+.node.visited::after{top:1px;right:1px}
 @media (min-width:1024px){.node .pin{width:40px;height:40px}.node .pin svg{width:29px;height:29px}
 .node.here .pin{width:46px;height:46px}.node .nl{font-size:.74rem}}
 @media (max-width:430px){.node{min-width:48px}.node .pin{width:31px;height:31px}
@@ -2099,6 +2136,7 @@ body.reduceMotion .btCam,body.reduceMotion .btVoce,body.reduceMotion .btOpp,body
 const cl=v=>Math.max(0,Math.min(100,Math.round(v)));
 const FORCES={com:"Comunidade",est:"Estado",tra:"Tráfico",pol:"Polícia",mil:"Milícia"};
 const CHAR={
+mae:{n:"Sua mãe",role:"Acamada · consciência do Morro da Paz",img:"__ASSET_129978707420__",c:"#e07b39",pos:"52% 20%",quote:"Doente eu tô. Calada, nunca.",alt:"Retrato a óleo da sua mãe, doente e acamada, de lenço florido, gesticulando da cama com remédios na mesinha e o morro na janela"},
 neide:{n:"Dona Neide",role:"Mercadinho · coração do comércio",img:"__ASSET_5f391c04bbe2__",c:"#f5b301",pos:"36% 10%",quote:"A taxa vence toda semana. Eu não.",alt:"Retrato a óleo de Dona Neide, de turbante colorido"},
 jaque:{n:"Jaque",role:"Agente de saúde · porta em porta",img:"__ASSET_bebbdd76608b__",c:"#12b5a5",pos:"56% 14%",quote:"Saúde não espera a fila andar.",alt:"Retrato a óleo de Jaque, agente de saúde"},
 celo:{n:"Celo",role:"Baile · som da quebrada",img:"__ASSET_b660f2660372__",c:"#e04a9a",pos:"40% 18%",quote:"Se o baile para, a rua apaga.",alt:"Retrato a óleo de Celo, de boné, sorrindo"},
@@ -2115,7 +2153,7 @@ const TRUST=["neide","jaque","celo","antonio","severino","lurdes","kaique"];
    Cada origem muda um pouco o começo e é lembrada depois
    (chip no HUD, capítulo 2, preságio do rolê e epílogo). */
 const ORIGENS={
-volta:{n:"Voltou pra cuidar da mãe",curta:"voltou pra cuidar da mãe",desc:"Você cresceu nesses becos, saiu pra tentar a vida lá fora e voltou porque a mãe não sobe mais o escadão sozinha. A casa é a mesma. Você, não.",efeito:"Neide e Seu Antônio lembram de você · Comunidade +3 · Trocados −4",
+volta:{n:"Voltou pra cuidar da mãe",curta:"voltou pra cuidar da mãe",desc:"Você cresceu nesses becos, saiu pra tentar a vida lá fora e voltou porque a mãe, doente e acamada, não sobe mais o escadão sozinha. A casa é a mesma. Você, não.",efeito:"Neide e Seu Antônio lembram de você · Comunidade +3 · Trocados −4",
 chegada:"O beco reconhece seu passo antes do seu rosto. Da janela do mercadinho, Neide grita seu apelido de criança — e o morro inteiro fica sabendo que você voltou.",
 ajuda:"Você chamou pelo nome quem conhecia de criança, pegou o balde mais pesado e, em vinte minutos, a fila da água tinha virado mutirão.",
 assembleia:"Neide aponta pra você no meio da quadra: “Voltou pra cuidar da mãe e cuidou da rua inteira na fila da água. Quem cuida assim pode falar por nós.”",
@@ -2999,7 +3037,7 @@ const dc=DIFF[dificuldade]||DIFF.lideranca;
 /* seed nova a cada temporada (número = seed fixa, pra teste/simulação) */
 const seed=(typeof variant==="number"?variant:Date.now()^Math.floor(Math.random()*1e9))>>>0;
 S={dec:0,com:55,est:40,tra:35,pol:30,mil:0,milOn:false,vacuo:0,cash:dc.cash,seed,rng:(seed^0x9E3779B9)>>>0,
-trust:{neide:50,jaque:50,celo:50,antonio:50,severino:55,lurdes:42,kaique:50,marina:40,renan:40,rangel:30},hist:{},
+trust:{mae:70,neide:50,jaque:50,celo:50,antonio:50,severino:55,lurdes:42,kaique:50,marina:40,renan:40,rangel:30},hist:{},
 kaique:50,pop:dc.pop,popTrend:0,popPeak:dc.pop,exodo:0,pressao:pressao||0,memoria:memoria||"nenhuma",proj:[],seen:{},echoes:[],queue:[],log:[],chap:{},flags:{},
 origem:null,apresentados:{},conhecidosTemporada:{},renanRevelado:false,kaiqueIntro:null,semPressa:!!semPressa,teachOn:teachOn!==false,dificuldade:DIFF[dificuldade]?dificuldade:"lideranca",obra:null,ended:null,lastFx:{},presage:"",act:1,bossDone:{},party:false,nat:"",lastWho:"",lastKind:"",lastBossForce:"",exaustao:0,hesitacoes:0,trilha:[],avisos:{},licoes:[],ultimaDerrota:null,origensDesbloqueadas:[],legadoGravado:false,areasDominadas:{},qteStats:{capanga:0,capangaOk:0,dominou:0,recuperou:0,qte:0},qteCooldown:{}};
 for(let i=0;i<4;i++)rand();
@@ -3251,6 +3289,7 @@ S.origensDesbloqueadas=Array.isArray(S.origensDesbloqueadas)?S.origensDesbloquea
 S.flags=S.flags&&typeof S.flags==="object"?S.flags:{};S.trust=S.trust||{};
 if(S.trust.lurdes===undefined)S.trust.lurdes=42;
 if(S.trust.severino===undefined)S.trust.severino=55;
+if(S.trust.mae===undefined)S.trust.mae=70;
 S.apresentados=S.apresentados&&typeof S.apresentados==="object"?S.apresentados:{};
 S.conhecidosTemporada=S.conhecidosTemporada&&typeof S.conhecidosTemporada==="object"?S.conhecidosTemporada:{};
 Object.keys(S.chap||{}).forEach(k=>{if(S.chap[k]>0)S.conhecidosTemporada[k]=1});
@@ -3523,6 +3562,7 @@ out.push(["Renan",!S.renanRevelado?"O gerente seguiu sendo nome, recado e rádio
 out.push(["Tenente Marina",t.marina>=65?"Marina ficou, Rangel saiu. Patrulha com nome virou rotina — frágil, real, defendida pela rua.":t.marina<=25?"Marina foi transferida. Sem ela, a polícia do Morro da Paz tem um nome só: Rangel.":"Marina continua tentando provar que diálogo também é farda."]);
 const JUST_EPI={exemplar:"Sua justiça foi exemplar — e a rua aprendeu que errar aqui custa o território. O tráfico aprendeu junto.",restaurativa:"Sua justiça reparou em vez de expulsar. Nem todo mundo aprovou, mas o Kaique viu outro caminho — e a rua, também.",policia:"Você entregou o caso ao Estado. A comunidade se dividiu sobre o precedente, e a polícia nunca esqueceu o convite.",omissao:"No julgamento, você travou e a multidão decidiu. O Morro da Paz lembra quem não segurou a quadra."};
 if(S.flags.justica&&JUST_EPI[S.flags.justica])out.push(["Sua justiça",JUST_EPI[S.flags.justica]]);
+if(S.origem==="volta")out.push(["Sua mãe",(t.mae===undefined?70:t.mae)>=72?"Da cama, ela acompanhou cada assembleia pelo relato da vizinha — e cobrou cada promessa pelo nome. Quando a rua finalmente andou, ela só disse: “Eu sabia. Eu te criei pra isso.”":(t.mae===undefined?70:t.mae)<=55?"Ela continua acamada, denunciando da janela o que a rua ainda não resolveu. A cobrança dela segue sendo a mais difícil de ouvir — porque é a mais justa.":"Ela segue acamada, remédio contado e opinião afiada, empurrando VOCÊ pra rua toda vez que o mandato pesa. Consciência não tira folga."]);
 if(S.origem&&ORIGENS[S.origem])out.push(["VOCÊ",ORIGENS[S.origem].memoria]);
 out.push(["A população",S.pop>=450?"O Morro da Paz encheu: "+S.pop+" moradores, janela acesa em todo beco. Crescer trouxe vida — e a conta de moradia, água e chão seguro continua chegando.":S.pop<=240?"Sobraram "+S.pop+" moradores e muita casa vazia. Quem ficou, ficou por teimosia e amor — os dois combustíveis mais raros do Morro da Paz.":"São "+S.pop+" moradores segurando o Morro da Paz: gente que chega, gente que fica, janela acesa o bastante pra rua continuar rua."]);
 if(S.role&&S.role.stats.paradas)out.push(["O rolê","Foram "+S.role.stats.paradas+" paradas pelos becos, "+S.role.stats.ajuda+" ajudando de mão na massa"+(S.role.stats.sustos?", "+S.role.stats.sustos+" sustos no caminho":"")+"."+(S.qteStats&&S.qteStats.capanga?" Capanga na esquina: "+S.qteStats.capanga+(S.qteStats.capanga===1?" encontro":" encontros")+", "+S.qteStats.capangaOk+" desenrolado"+(S.qteStats.capangaOk===1?"":"s")+(S.qteStats.dominou?", "+S.qteStats.dominou+(S.qteStats.dominou===1?" área dominada":" áreas dominadas"):"")+(S.qteStats.recuperou?", "+S.qteStats.recuperou+(S.qteStats.recuperou===1?" retomada":" retomadas"):"")+".":"")+" A comunidade se conhece andando — e você andou."]);
@@ -3537,18 +3577,18 @@ return out}
 const PERIODS=[{id:"manha",n:"Manhã",desc:"o Morro da Paz acordando"},{id:"tarde",n:"Tarde",desc:"calor, quadra e luz acendendo"},{id:"noite",n:"Noite",desc:"janela acesa, olho aberto"}];
 const ACT_N={mutirao:"Mutirão",cuidar:"Cuidar",cultura:"Cultura",papelada:"Papelada",esperto:"Ficar esperto"};
 const PLACES={
-associacao:{n:"Associação",act:"papelada",x:62,y:22,c:"#2f9fd0",icon:'<path d="M6 22 24 7l18 15-3 3L24 13 9 25z" fill="#a81f10"/><rect x="11" y="22" width="26" height="19" rx="2" fill="#f3e5c3"/><rect x="11" y="22" width="26" height="6" fill="#2f9fd0"/><rect x="20" y="31" width="8" height="10" rx="1" fill="#7a4a21"/><circle cx="26.5" cy="36" r="1.1" fill="#ffd45e" stroke="none"/><rect x="14" y="31" width="5" height="5" fill="#ffd45e"/><rect x="30" y="31" width="5" height="5" fill="#ffd45e"/><g class="anim-flag"><path d="M24 7V2" fill="none"/><path d="M24 2l9 2.6L24 7.4z" fill="#12b5a5"/></g><path d="M8 43h32" fill="none" stroke="#5b3a1e" stroke-width="2.4" stroke-linecap="round"/>'},
-mercadinho:{n:"Mercadinho",act:"cuidar",x:24,y:56,c:"#f5b301",icon:'<rect x="9" y="20" width="30" height="21" rx="2" fill="#f7ead0"/><path d="M6 20l3-9h30l3 9z" fill="#e84a2e"/><path d="M13.5 11 12 20h6l1-9zM24 11l-.5 9h6L30 11z" fill="#f3e5c3" stroke="none"/><path d="M6 20a4.5 4.5 0 0 0 9 0 4.5 4.5 0 0 0 9 0 4.5 4.5 0 0 0 9 0 4.5 4.5 0 0 0 9 0" fill="#e84a2e"/><rect x="15" y="27" width="18" height="9" fill="#2a1a10"/><path d="M15 31.5h18M19.5 27v9M24 27v9M28.5 27v9" stroke="#f5b301" stroke-width="1.6" fill="none"/><circle cx="18" cy="29.4" r="1.7" fill="#e04a9a" stroke="none"/><circle cx="24" cy="29.4" r="1.7" fill="#35a862" stroke="none"/><circle cx="30" cy="29.4" r="1.7" fill="#ffd45e" stroke="none"/><rect x="7" y="38" width="9" height="6" fill="#b5762e"/><rect x="32" y="38" width="9" height="6" fill="#8a5a24"/><circle cx="10" cy="37" r="2.2" fill="#e84a2e"/><circle cx="14" cy="37" r="2.2" fill="#f5b301"/><circle cx="35" cy="37" r="2.2" fill="#35a862"/><circle cx="39" cy="37" r="2.2" fill="#7db8e8"/>'},
-quadra:{n:"Quadra",act:"cultura",x:80,y:66,c:"#e04a9a",icon:'<path d="M5 40 14 27h20l9 13z" fill="#2e7d5b"/><path d="M14 27h20M10.5 34h27M24 27v13" stroke="#f3e5c3" stroke-width="1.7" fill="none"/><ellipse cx="24" cy="36.5" rx="6" ry="2.4" fill="none" stroke="#f3e5c3" stroke-width="1.7"/><path d="M38 27V10" fill="none" stroke="#5b3a1e" stroke-width="2.6"/><rect x="27" y="7" width="13" height="10" rx="1.5" fill="#f7ead0"/><rect x="30.5" y="10" width="6" height="5" fill="none" stroke="#e84a2e" stroke-width="1.8"/><ellipse cx="33.5" cy="18.5" rx="4.4" ry="1.5" fill="none" stroke="#e84a2e" stroke-width="2"/><path d="M30 19l1.4 5M33.5 20v5M37 19l-1.4 5M30.8 22.4h5.4" stroke="#f3e5c3" stroke-width="1.3" fill="none"/><g class="anim-ball"><circle cx="15" cy="16" r="6" fill="#ff7a2e"/><path d="M9.5 13.5c3 1.6 8 1.6 11 0M15 10v12M11 11.2c2.4 3 2.4 6.6 0 9.6M19 11.2c-2.4 3-2.4 6.6 0 9.6" fill="none" stroke="#7a2e10" stroke-width="1.4"/></g>'},
-ponto:{n:"Ponto da van",act:"esperto",x:34,y:91,c:"#7d8aa0",icon:'<g class="anim-van"><path d="M4 34V19a4 4 0 0 1 4-4h22l9 8a5 5 0 0 1 1.6 3.6V34z" fill="#f5b301"/><path d="M4 28h36.6v6H4z" fill="#12b5a5" stroke="none"/><rect x="8" y="18" width="7" height="6" rx="1" fill="#bfe8ff"/><rect x="17" y="18" width="7" height="6" rx="1" fill="#bfe8ff"/><path d="M31 18h2.6l5 5H31z" fill="#bfe8ff"/><circle cx="13" cy="35" r="4.4" fill="#241a12"/><circle cx="13" cy="35" r="1.9" fill="#d8dee8" stroke="none"/><circle cx="33" cy="35" r="4.4" fill="#241a12"/><circle cx="33" cy="35" r="1.9" fill="#d8dee8" stroke="none"/><circle cx="39.6" cy="30" r="1.6" fill="#fff3b0" stroke="none"/></g><path d="M6 43h36" stroke="#5b3a1e" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M10 43l4-3M22 43l4-3M34 43l4-3" stroke="#f3e5c3" stroke-width="1.8" fill="none"/>'},
-escadao:{n:"Escadão",act:"mutirao",x:51,y:43,c:"#ff6b35",icon:'<rect x="33" y="5" width="11" height="13" rx="1.5" fill="#2f9fd0"/><rect x="36" y="8.5" width="4.5" height="4.5" fill="#ffd45e"/><rect x="4" y="24" width="10" height="12" rx="1.5" fill="#e04a9a"/><rect x="7" y="27.5" width="4" height="4" fill="#ffd45e"/><path d="M8 43h9v-6h8v-6h8v-6h9" fill="none" stroke="#c9b896" stroke-width="4.4" stroke-linejoin="round"/><path d="M8 43h9v-6h8v-6h8v-6h9" fill="none" stroke="#8a7a5c" stroke-width="1.4"/><path d="M9 36 41 18" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"/><path d="M17 31.5V37M25 27v4M33 22.5V25" stroke="#f5b301" stroke-width="1.8" fill="none"/><g class="anim-lamp"><circle cx="13" cy="13" r="3.4" fill="#fff3b0"/><path d="M13 16.5V24" stroke="#5b3a1e" stroke-width="2.2" fill="none"/><path d="M13 6V4M6.5 9.5 5 8M19.5 9.5 21 8" stroke="#ffd45e" stroke-width="1.8" stroke-linecap="round" fill="none"/></g>'},
-laje:{n:"Laje do som",act:"cultura",x:59,y:54,c:"#e04a9a",icon:'<rect x="6" y="30" width="36" height="12" rx="2" fill="#c96f4a"/><path d="M6 36h36M14 30v6M24 30v6M34 30v6M19 36v6M29 36v6" stroke="#8a4a2e" stroke-width="1.5" fill="none"/><path d="M4 30h40" stroke="#5b3a1e" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 30V17h13v13z" fill="#2f9fd0"/><ellipse cx="16.5" cy="17" rx="6.5" ry="2.6" fill="#7db8e8"/><path d="M10 22h13M10 26.5h13" stroke="#123f63" stroke-width="1.6" fill="none"/><path d="M33 30V9M33 12 26 6M33 12l7-6M33 17l-6-4M33 17l6-4" stroke="#d8dee8" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="33" cy="8" r="1.8" fill="#e84a2e" stroke="none"/><path d="M23 24c4 2.4 9 2.4 13 0" fill="none" stroke="#f3e5c3" stroke-width="1.5"/><g class="anim-cloth"><rect x="25.5" y="24.6" width="5" height="6.5" fill="#e04a9a"/><rect x="31.5" y="24.9" width="5" height="6" fill="#ffd45e"/></g>'},
-becoBaile:{n:"Beco do baile",act:"cultura",x:47,y:66,c:"#c2185b",icon:'<rect x="7" y="12" width="34" height="31" rx="2" fill="#3a2438"/><path d="M7 20h34M7 28h34M7 36h34" stroke="#241a2e" stroke-width="1.6" fill="none"/><g class="anim-speaker"><rect x="11" y="15" width="11" height="24" rx="1.6" fill="#17141f"/><circle cx="16.5" cy="22" r="3.6" fill="#e04a9a"/><circle cx="16.5" cy="22" r="1.5" fill="#f3e5c3" stroke="none"/><circle cx="16.5" cy="33" r="4.4" fill="#2f9fd0"/><circle cx="16.5" cy="33" r="1.8" fill="#f3e5c3" stroke="none"/></g><g class="anim-speaker d2"><rect x="26" y="15" width="11" height="24" rx="1.6" fill="#17141f"/><circle cx="31.5" cy="22" r="3.6" fill="#f5b301"/><circle cx="31.5" cy="22" r="1.5" fill="#f3e5c3" stroke="none"/><circle cx="31.5" cy="33" r="4.4" fill="#c2185b"/><circle cx="31.5" cy="33" r="1.8" fill="#f3e5c3" stroke="none"/></g><path d="M4 8c6 4 12 5.4 20 5.4S38 12 44 8" fill="none" stroke="#f3e5c3" stroke-width="1.5"/><circle cx="11" cy="11" r="2" fill="#ffd45e" stroke="none"/><circle cx="19" cy="12.6" r="2" fill="#e04a9a" stroke="none"/><circle cx="27" cy="12.8" r="2" fill="#12b5a5" stroke="none"/><circle cx="35" cy="11.8" r="2" fill="#ff7a2e" stroke="none"/><path d="M5 43h38" stroke="#c2185b" stroke-width="2.6" stroke-linecap="round" fill="none"/>'},
-encostaAlta:{n:"Alto do Morro da Paz",act:"esperto",x:36,y:18,c:"#7db8e8",icon:'<circle cx="38" cy="10" r="5" fill="#ffd45e"/><path d="M38 2v3M45 5l-2 2M31 5l2 2" stroke="#f5b301" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M3 43 16 18l9 10 7-8 13 23z" fill="#3f7d4e"/><path d="M16 18l9 10 7-8-4 12-9-3z" fill="#2e5d3a" stroke="none"/><rect x="13" y="27" width="8" height="7" rx="1" fill="#f5b301"/><rect x="15.6" y="29.4" width="2.8" height="2.8" fill="#fff3b0" stroke="none"/><rect x="24" y="33" width="8" height="7" rx="1" fill="#e04a9a"/><rect x="26.6" y="35.4" width="2.8" height="2.8" fill="#fff3b0" stroke="none"/><rect x="33" y="37" width="7" height="6" rx="1" fill="#2f9fd0"/><g class="anim-kite"><path d="M11 6l4.5 6L11 19 6.5 12z" fill="#e84a2e"/><path d="M11 6v13M6.5 12h9" stroke="#f3e5c3" stroke-width="1.2" fill="none"/><path d="M11 19c-1 3 1.4 4 .4 7" fill="none" stroke="#f3e5c3" stroke-width="1.3"/></g>'},
-viela:{n:"Viela escura",act:"esperto",x:14,y:38,c:"#9a7fd0",icon:'<path d="M5 43V8l13 4v31z" fill="#5a4668"/><path d="M43 43V8L30 12v31z" fill="#463654"/><path d="M5 16l13 3M5 25l13 2.6M5 34l13 2M43 16l-13 3M43 25l-13 2.6M43 34l-13 2" stroke="#33263f" stroke-width="1.6" fill="none"/><rect x="8.5" y="19" width="4.6" height="5.4" fill="#ffd45e" transform="skewY(7)"/><path d="M18 43l4-22h4l4 22z" fill="#241a2e"/><g class="anim-lamp"><circle cx="24" cy="12" r="3.2" fill="#fff3b0"/><path d="M18 6h12" stroke="#d8dee8" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M24 15.5 17 34h14z" fill="#ffd45e" opacity=".28" stroke="none"/></g><ellipse cx="24" cy="40" rx="4.6" ry="1.6" fill="#120c18" stroke="none"/><circle cx="24" cy="31" r="2.6" fill="#120c18"/><path d="M21.4 40c0-4 1-6.4 2.6-6.4S26.6 36 26.6 40z" fill="#120c18"/>'},
-oficina:{n:"Oficina do Biu",act:"mutirao",x:16,y:72,c:"#ff8c42",icon:'<rect x="5" y="20" width="38" height="20" rx="3" fill="#c0392b"/><rect x="5" y="27" width="38" height="4" fill="#7d1a10" stroke="none"/><path d="M17 20v-4a7 5 0 0 1 14 0v4" fill="none" stroke="#f3e5c3" stroke-width="3"/><rect x="20" y="29" width="8" height="6" rx="1" fill="#f5b301"/><path d="M36 8l3 3-8 8-3-3z" fill="#d9dee6"/>'},
-horta:{n:"Horta comunitária",act:"cuidar",x:69,y:35,c:"#35a862",icon:'<path d="M4 43h40l-4-13H8z" fill="#6b4423"/><path d="M8 34.5h32M10 39h28" stroke="#4a2e16" stroke-width="2" fill="none"/><path d="M7 30V19M15 30V19M33 30V19M41 30V19M5 22.5h38M5 27h38" stroke="#b5762e" stroke-width="2.2" fill="none" stroke-linecap="round"/><g class="anim-leaf"><path d="M15 30c0-6-1-9-4-12 4.4-.4 7 2 7.6 6.4C19.4 20 22 17.6 26 18c-1 4-3.4 6.4-7 7 2.8.6 4.6 2.4 5 5z" fill="#35a862"/><path d="M18.6 30V21" stroke="#1e6b3c" stroke-width="1.8" fill="none"/></g><g class="anim-leaf d2"><path d="M33 30c-.4-5-2-7.6-5-10 3.8-.6 6.4 1.4 7.4 5 .6-3.4 2.8-5.6 6.4-5.8-.6 3.8-2.6 6-5.8 6.8 2.4.8 3.8 2.2 4.2 4z" fill="#57c47e"/><path d="M36 30v-7" stroke="#1e6b3c" stroke-width="1.8" fill="none"/></g><circle cx="12" cy="35.5" r="2" fill="#e84a2e" stroke="none"/><circle cx="24" cy="36.5" r="2" fill="#f5b301" stroke="none"/><circle cx="36" cy="35.5" r="2" fill="#e04a9a" stroke="none"/>'}};
-PLACES.postinho={n:"Postinho da Jaque",act:"cuidar",x:76,y:46,c:"#12b5a5",icon:'<rect x="9" y="18" width="30" height="23" rx="2" fill="#f7ead0"/><path d="M6 18 24 6l18 12-3 3L24 12 9 21z" fill="#12b5a5"/><path d="M21 24h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="#e84a2e"/><rect x="13" y="33" width="6" height="8" fill="#2f9fd0"/><rect x="30" y="33" width="6" height="5" fill="#ffd45e"/>'};
+associacao:{n:"Associação",act:"papelada",x:59,y:20.5,c:"#2f9fd0",icon:'<path d="M6 22 24 7l18 15-3 3L24 13 9 25z" fill="#a81f10"/><rect x="11" y="22" width="26" height="19" rx="2" fill="#f3e5c3"/><rect x="11" y="22" width="26" height="6" fill="#2f9fd0"/><rect x="20" y="31" width="8" height="10" rx="1" fill="#7a4a21"/><circle cx="26.5" cy="36" r="1.1" fill="#ffd45e" stroke="none"/><rect x="14" y="31" width="5" height="5" fill="#ffd45e"/><rect x="30" y="31" width="5" height="5" fill="#ffd45e"/><g class="anim-flag"><path d="M24 7V2" fill="none"/><path d="M24 2l9 2.6L24 7.4z" fill="#12b5a5"/></g><path d="M8 43h32" fill="none" stroke="#5b3a1e" stroke-width="2.4" stroke-linecap="round"/>'},
+mercadinho:{n:"Mercadinho",act:"cuidar",x:25,y:56.5,c:"#f5b301",icon:'<rect x="9" y="20" width="30" height="21" rx="2" fill="#f7ead0"/><path d="M6 20l3-9h30l3 9z" fill="#e84a2e"/><path d="M13.5 11 12 20h6l1-9zM24 11l-.5 9h6L30 11z" fill="#f3e5c3" stroke="none"/><path d="M6 20a4.5 4.5 0 0 0 9 0 4.5 4.5 0 0 0 9 0 4.5 4.5 0 0 0 9 0 4.5 4.5 0 0 0 9 0" fill="#e84a2e"/><rect x="15" y="27" width="18" height="9" fill="#2a1a10"/><path d="M15 31.5h18M19.5 27v9M24 27v9M28.5 27v9" stroke="#f5b301" stroke-width="1.6" fill="none"/><circle cx="18" cy="29.4" r="1.7" fill="#e04a9a" stroke="none"/><circle cx="24" cy="29.4" r="1.7" fill="#35a862" stroke="none"/><circle cx="30" cy="29.4" r="1.7" fill="#ffd45e" stroke="none"/><rect x="7" y="38" width="9" height="6" fill="#b5762e"/><rect x="32" y="38" width="9" height="6" fill="#8a5a24"/><circle cx="10" cy="37" r="2.2" fill="#e84a2e"/><circle cx="14" cy="37" r="2.2" fill="#f5b301"/><circle cx="35" cy="37" r="2.2" fill="#35a862"/><circle cx="39" cy="37" r="2.2" fill="#7db8e8"/>'},
+quadra:{n:"Quadra",act:"cultura",x:76,y:65,c:"#e04a9a",icon:'<path d="M5 40 14 27h20l9 13z" fill="#2e7d5b"/><path d="M14 27h20M10.5 34h27M24 27v13" stroke="#f3e5c3" stroke-width="1.7" fill="none"/><ellipse cx="24" cy="36.5" rx="6" ry="2.4" fill="none" stroke="#f3e5c3" stroke-width="1.7"/><path d="M38 27V10" fill="none" stroke="#5b3a1e" stroke-width="2.6"/><rect x="27" y="7" width="13" height="10" rx="1.5" fill="#f7ead0"/><rect x="30.5" y="10" width="6" height="5" fill="none" stroke="#e84a2e" stroke-width="1.8"/><ellipse cx="33.5" cy="18.5" rx="4.4" ry="1.5" fill="none" stroke="#e84a2e" stroke-width="2"/><path d="M30 19l1.4 5M33.5 20v5M37 19l-1.4 5M30.8 22.4h5.4" stroke="#f3e5c3" stroke-width="1.3" fill="none"/><g class="anim-ball"><circle cx="15" cy="16" r="6" fill="#ff7a2e"/><path d="M9.5 13.5c3 1.6 8 1.6 11 0M15 10v12M11 11.2c2.4 3 2.4 6.6 0 9.6M19 11.2c-2.4 3-2.4 6.6 0 9.6" fill="none" stroke="#7a2e10" stroke-width="1.4"/></g>'},
+ponto:{n:"Ponto da van",act:"esperto",x:35,y:92.5,c:"#7d8aa0",icon:'<g class="anim-van"><path d="M4 34V19a4 4 0 0 1 4-4h22l9 8a5 5 0 0 1 1.6 3.6V34z" fill="#f5b301"/><path d="M4 28h36.6v6H4z" fill="#12b5a5" stroke="none"/><rect x="8" y="18" width="7" height="6" rx="1" fill="#bfe8ff"/><rect x="17" y="18" width="7" height="6" rx="1" fill="#bfe8ff"/><path d="M31 18h2.6l5 5H31z" fill="#bfe8ff"/><circle cx="13" cy="35" r="4.4" fill="#241a12"/><circle cx="13" cy="35" r="1.9" fill="#d8dee8" stroke="none"/><circle cx="33" cy="35" r="4.4" fill="#241a12"/><circle cx="33" cy="35" r="1.9" fill="#d8dee8" stroke="none"/><circle cx="39.6" cy="30" r="1.6" fill="#fff3b0" stroke="none"/></g><path d="M6 43h36" stroke="#5b3a1e" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M10 43l4-3M22 43l4-3M34 43l4-3" stroke="#f3e5c3" stroke-width="1.8" fill="none"/>'},
+escadao:{n:"Escadão",act:"mutirao",x:47,y:40,c:"#ff6b35",icon:'<rect x="33" y="5" width="11" height="13" rx="1.5" fill="#2f9fd0"/><rect x="36" y="8.5" width="4.5" height="4.5" fill="#ffd45e"/><rect x="4" y="24" width="10" height="12" rx="1.5" fill="#e04a9a"/><rect x="7" y="27.5" width="4" height="4" fill="#ffd45e"/><path d="M8 43h9v-6h8v-6h8v-6h9" fill="none" stroke="#c9b896" stroke-width="4.4" stroke-linejoin="round"/><path d="M8 43h9v-6h8v-6h8v-6h9" fill="none" stroke="#8a7a5c" stroke-width="1.4"/><path d="M9 36 41 18" fill="none" stroke="#f5b301" stroke-width="2.4" stroke-linecap="round"/><path d="M17 31.5V37M25 27v4M33 22.5V25" stroke="#f5b301" stroke-width="1.8" fill="none"/><g class="anim-lamp"><circle cx="13" cy="13" r="3.4" fill="#fff3b0"/><path d="M13 16.5V24" stroke="#5b3a1e" stroke-width="2.2" fill="none"/><path d="M13 6V4M6.5 9.5 5 8M19.5 9.5 21 8" stroke="#ffd45e" stroke-width="1.8" stroke-linecap="round" fill="none"/></g>'},
+laje:{n:"Laje do som",act:"cultura",x:42,y:58,c:"#e04a9a",icon:'<rect x="6" y="30" width="36" height="12" rx="2" fill="#c96f4a"/><path d="M6 36h36M14 30v6M24 30v6M34 30v6M19 36v6M29 36v6" stroke="#8a4a2e" stroke-width="1.5" fill="none"/><path d="M4 30h40" stroke="#5b3a1e" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 30V17h13v13z" fill="#2f9fd0"/><ellipse cx="16.5" cy="17" rx="6.5" ry="2.6" fill="#7db8e8"/><path d="M10 22h13M10 26.5h13" stroke="#123f63" stroke-width="1.6" fill="none"/><path d="M33 30V9M33 12 26 6M33 12l7-6M33 17l-6-4M33 17l6-4" stroke="#d8dee8" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="33" cy="8" r="1.8" fill="#e84a2e" stroke="none"/><path d="M23 24c4 2.4 9 2.4 13 0" fill="none" stroke="#f3e5c3" stroke-width="1.5"/><g class="anim-cloth"><rect x="25.5" y="24.6" width="5" height="6.5" fill="#e04a9a"/><rect x="31.5" y="24.9" width="5" height="6" fill="#ffd45e"/></g>'},
+becoBaile:{n:"Beco do baile",act:"cultura",x:51,y:64.5,c:"#c2185b",icon:'<rect x="7" y="12" width="34" height="31" rx="2" fill="#3a2438"/><path d="M7 20h34M7 28h34M7 36h34" stroke="#241a2e" stroke-width="1.6" fill="none"/><g class="anim-speaker"><rect x="11" y="15" width="11" height="24" rx="1.6" fill="#17141f"/><circle cx="16.5" cy="22" r="3.6" fill="#e04a9a"/><circle cx="16.5" cy="22" r="1.5" fill="#f3e5c3" stroke="none"/><circle cx="16.5" cy="33" r="4.4" fill="#2f9fd0"/><circle cx="16.5" cy="33" r="1.8" fill="#f3e5c3" stroke="none"/></g><g class="anim-speaker d2"><rect x="26" y="15" width="11" height="24" rx="1.6" fill="#17141f"/><circle cx="31.5" cy="22" r="3.6" fill="#f5b301"/><circle cx="31.5" cy="22" r="1.5" fill="#f3e5c3" stroke="none"/><circle cx="31.5" cy="33" r="4.4" fill="#c2185b"/><circle cx="31.5" cy="33" r="1.8" fill="#f3e5c3" stroke="none"/></g><path d="M4 8c6 4 12 5.4 20 5.4S38 12 44 8" fill="none" stroke="#f3e5c3" stroke-width="1.5"/><circle cx="11" cy="11" r="2" fill="#ffd45e" stroke="none"/><circle cx="19" cy="12.6" r="2" fill="#e04a9a" stroke="none"/><circle cx="27" cy="12.8" r="2" fill="#12b5a5" stroke="none"/><circle cx="35" cy="11.8" r="2" fill="#ff7a2e" stroke="none"/><path d="M5 43h38" stroke="#c2185b" stroke-width="2.6" stroke-linecap="round" fill="none"/>'},
+encostaAlta:{n:"Alto do Morro da Paz",act:"esperto",x:29,y:13.5,c:"#7db8e8",icon:'<circle cx="38" cy="10" r="5" fill="#ffd45e"/><path d="M38 2v3M45 5l-2 2M31 5l2 2" stroke="#f5b301" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M3 43 16 18l9 10 7-8 13 23z" fill="#3f7d4e"/><path d="M16 18l9 10 7-8-4 12-9-3z" fill="#2e5d3a" stroke="none"/><rect x="13" y="27" width="8" height="7" rx="1" fill="#f5b301"/><rect x="15.6" y="29.4" width="2.8" height="2.8" fill="#fff3b0" stroke="none"/><rect x="24" y="33" width="8" height="7" rx="1" fill="#e04a9a"/><rect x="26.6" y="35.4" width="2.8" height="2.8" fill="#fff3b0" stroke="none"/><rect x="33" y="37" width="7" height="6" rx="1" fill="#2f9fd0"/><g class="anim-kite"><path d="M11 6l4.5 6L11 19 6.5 12z" fill="#e84a2e"/><path d="M11 6v13M6.5 12h9" stroke="#f3e5c3" stroke-width="1.2" fill="none"/><path d="M11 19c-1 3 1.4 4 .4 7" fill="none" stroke="#f3e5c3" stroke-width="1.3"/></g>'},
+viela:{n:"Viela escura",act:"esperto",x:20,y:34,c:"#9a7fd0",icon:'<path d="M5 43V8l13 4v31z" fill="#5a4668"/><path d="M43 43V8L30 12v31z" fill="#463654"/><path d="M5 16l13 3M5 25l13 2.6M5 34l13 2M43 16l-13 3M43 25l-13 2.6M43 34l-13 2" stroke="#33263f" stroke-width="1.6" fill="none"/><rect x="8.5" y="19" width="4.6" height="5.4" fill="#ffd45e" transform="skewY(7)"/><path d="M18 43l4-22h4l4 22z" fill="#241a2e"/><g class="anim-lamp"><circle cx="24" cy="12" r="3.2" fill="#fff3b0"/><path d="M18 6h12" stroke="#d8dee8" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M24 15.5 17 34h14z" fill="#ffd45e" opacity=".28" stroke="none"/></g><ellipse cx="24" cy="40" rx="4.6" ry="1.6" fill="#120c18" stroke="none"/><circle cx="24" cy="31" r="2.6" fill="#120c18"/><path d="M21.4 40c0-4 1-6.4 2.6-6.4S26.6 36 26.6 40z" fill="#120c18"/>'},
+oficina:{n:"Oficina do Biu",act:"mutirao",x:15,y:70,c:"#ff8c42",icon:'<rect x="5" y="20" width="38" height="20" rx="3" fill="#c0392b"/><rect x="5" y="27" width="38" height="4" fill="#7d1a10" stroke="none"/><path d="M17 20v-4a7 5 0 0 1 14 0v4" fill="none" stroke="#f3e5c3" stroke-width="3"/><rect x="20" y="29" width="8" height="6" rx="1" fill="#f5b301"/><path d="M36 8l3 3-8 8-3-3z" fill="#d9dee6"/>'},
+horta:{n:"Horta comunitária",act:"cuidar",x:71,y:34,c:"#35a862",icon:'<path d="M4 43h40l-4-13H8z" fill="#6b4423"/><path d="M8 34.5h32M10 39h28" stroke="#4a2e16" stroke-width="2" fill="none"/><path d="M7 30V19M15 30V19M33 30V19M41 30V19M5 22.5h38M5 27h38" stroke="#b5762e" stroke-width="2.2" fill="none" stroke-linecap="round"/><g class="anim-leaf"><path d="M15 30c0-6-1-9-4-12 4.4-.4 7 2 7.6 6.4C19.4 20 22 17.6 26 18c-1 4-3.4 6.4-7 7 2.8.6 4.6 2.4 5 5z" fill="#35a862"/><path d="M18.6 30V21" stroke="#1e6b3c" stroke-width="1.8" fill="none"/></g><g class="anim-leaf d2"><path d="M33 30c-.4-5-2-7.6-5-10 3.8-.6 6.4 1.4 7.4 5 .6-3.4 2.8-5.6 6.4-5.8-.6 3.8-2.6 6-5.8 6.8 2.4.8 3.8 2.2 4.2 4z" fill="#57c47e"/><path d="M36 30v-7" stroke="#1e6b3c" stroke-width="1.8" fill="none"/></g><circle cx="12" cy="35.5" r="2" fill="#e84a2e" stroke="none"/><circle cx="24" cy="36.5" r="2" fill="#f5b301" stroke="none"/><circle cx="36" cy="35.5" r="2" fill="#e04a9a" stroke="none"/>'}};
+PLACES.postinho={n:"Postinho da Jaque",act:"cuidar",x:75,y:45.5,c:"#12b5a5",icon:'<rect x="9" y="18" width="30" height="23" rx="2" fill="#f7ead0"/><path d="M6 18 24 6l18 12-3 3L24 12 9 21z" fill="#12b5a5"/><path d="M21 24h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="#e84a2e"/><rect x="13" y="33" width="6" height="8" fill="#2f9fd0"/><rect x="30" y="33" width="6" height="5" fill="#ffd45e"/>'};
 function syncPlaceNames(){if(PLACES.postinho)PLACES.postinho.n=(S&&S.flags&&S.flags.ubs)?"UBS do Morro da Paz":"Postinho da Jaque"}
 const EDGES=[["associacao","mercadinho"],["associacao","quadra"],["associacao","ponto"],["mercadinho","escadao"],["mercadinho","viela"],["mercadinho","ponto"],["quadra","laje"],["quadra","ponto"],["escadao","laje"],["escadao","encostaAlta"],["escadao","horta"],["escadao","viela"],["laje","becoBaile"],["laje","encostaAlta"],["becoBaile","encostaAlta"],["viela","horta"],["horta","encostaAlta"],
 /* caminhos de quem apresenta: o atalho do Kaique liga a viela à associação,
@@ -3557,6 +3597,42 @@ const EDGES=[["associacao","mercadinho"],["associacao","quadra"],["associacao","
 ["associacao","viela"],["quadra","becoBaile"],["mercadinho","horta"],
 ["associacao","oficina"],["mercadinho","oficina"],["escadao","oficina"],["associacao","postinho"],["quadra","postinho"],["postinho","ponto"]];
 const PROJ_PLACE={ubs:"postinho",rede:"mercadinho",cozinha:"associacao",agentes:"quadra",baileEstrutura:"becoBaile",radio:"laje",cinema:"laje",mutirao:"escadao",banco:"mercadinho",caixa:"associacao",conselho:"associacao",silencio:"viela",olho:"viela"};
+
+/* caminhos seguindo os becos e escadões da pintura, não retas sobre
+   telhado: cada rota passa pelos degraus e vielas desenhados */
+const ROTAS={
+"associacao|mercadinho":[[44,29],[40,36],[47,40],[40,47],[32,52]],
+"associacao|quadra":[[66,26],[71,34],[73,40],[75,45.5],[78,55],[77,60]],
+"associacao|ponto":[[44,29],[40,36],[47,40],[48,50],[46,58],[51,64.5],[44,74],[42,84],[38,89]],
+"mercadinho|escadao":[[32,52],[40,47]],
+"mercadinho|viela":[[23,51],[20,45],[20,40]],
+"mercadinho|ponto":[[22,63],[15,70],[24,80],[30,88]],
+"quadra|laje":[[66,62],[54,60]],
+"quadra|ponto":[[66,68],[58,67],[51,64.5],[44,74],[42,84],[38,89]],
+"escadao|laje":[[46,50],[44,55]],
+"escadao|encostaAlta":[[40,34],[44,27],[48,22],[59,20.5],[44,18],[36,15]],
+"escadao|horta":[[58,38],[66,36]],
+"escadao|viela":[[38,39],[28,38]],
+"laje|becoBaile":[[47,62]],
+"laje|encostaAlta":[[44,50],[47,40],[40,34],[44,27],[48,22],[44,18],[36,15]],
+"becoBaile|encostaAlta":[[46,58],[48,50],[47,40],[40,34],[44,27],[48,22],[44,18],[36,15]],
+"viela|horta":[[28,38],[38,39],[47,40],[58,38],[66,36]],
+"horta|encostaAlta":[[66,30],[66,26],[59,20.5],[44,18],[36,15]],
+"associacao|viela":[[48,22],[36,24],[27,29],[22,31]],
+"quadra|becoBaile":[[66,68],[58,67]],
+"mercadinho|horta":[[32,52],[40,47],[47,40],[58,38],[66,36]],
+"associacao|oficina":[[44,29],[40,36],[47,40],[40,47],[32,52],[25,56.5],[22,63]],
+"mercadinho|oficina":[[22,63],[18,67]],
+"escadao|oficina":[[40,47],[32,52],[25,56.5],[22,63]],
+"associacao|postinho":[[66,26],[71,34],[73,40]],
+"quadra|postinho":[[77,60],[78,55]],
+"postinho|ponto":[[78,55],[77,60],[76,65],[66,68],[58,67],[51,64.5],[44,74],[42,84],[38,89]]};
+function rotaPontos(a,b){
+const pa=PLACES[a],pb=PLACES[b];
+let via=ROTAS[a+"|"+b];
+if(!via){const rev=ROTAS[b+"|"+a];via=rev?rev.slice().reverse():[]}
+return[[pa.x,pa.y]].concat(via,[[pb.x,pb.y]])}
+function rotaD(a,b){return rotaPontos(a,b).map((pt,i)=>(i?"L":"M")+pt[0]+" "+pt[1]).join(" ")}
 function neighborsOf(id){const out=[];EDGES.forEach(([a,b])=>{if(a===id)out.push(b);if(b===id)out.push(a)});return out}
 /* ===== LUGARES APRESENTADOS (memória da temporada) =====
    Você não conhece a quebrada pelo GPS, conhece pelas pessoas: o rolê
@@ -3779,6 +3855,7 @@ const pool=["Alguém do Morro da Paz quer falar com você — e não é papo de 
 "O movimento tá estranho. O próximo encontro promete.",
 "Recado na associação: tem gente esperando você pra decidir.",
 "A rua anda falando de você. Vem encontro por aí."];
+if(S.origem==="volta")pool.push("Recado da vizinha: sua mãe quer saber, da cama, o que VOCÊ já resolveu hoje. Ela denuncia, ela cobra — ela acredita.");
 if(S.origem&&ORIGENS[S.origem])pool.push("Na esquina comentam: “"+ORIGENS[S.origem].curta+" e já segura a rua.” O próximo encontro vem aí.");
 return pool[S.dec%pool.length]}
 
@@ -4013,7 +4090,7 @@ return '<div class="metaLine"><b>Histórico'+chap+"</b> · "+(sub.isChar?"primei
    não repete: vira déjà vu curto no card. O Renan é exceção parcial:
    o cara a cara acontece em toda temporada (é história), mas curto quando
    o jogador já viu a revelação. */
-const DESCONHECIDOS=["marina","rangel","severino","renan"];
+const DESCONHECIDOS=["mae","marina","rangel","severino","renan"];
 const MEET={
 marina:{kick:"Você ainda não conhece",role:"Tenente Marina · polícia que dialoga",
 beats:["Ela sobe sem viatura, de caderno na mão, e cumprimenta a Neide pelo nome antes de olhar pra você. Farda impecável, voz baixa, nenhum teatro.","“Tenente Marina. Eu tento fazer a patrulha ser reconhecida pelo nome — e tento conter os meus antes que eles contenham a rua.”","Primeira impressão: ela não veio pedir favor. Veio medir se você é ponte ou parede."],
@@ -4647,21 +4724,18 @@ setTimeout(()=>{if($("inkDrip"))$("fxLayer").innerHTML=""},1750)}
 /* ===== ROLÊ: tela do mapa ===== */
 let roleBusy=false,roleResult=null;
 function roleNodePos(id){const p=PLACES[id];return{x:p.x,y:p.y}}
-/* pintura aprovada (840x1493) em object-fit:cover: converte a coordenada
-   da imagem pra coordenada do quadro, pra marcador e caminho caírem
-   exatamente sobre o lugar pintado em qualquer largura de tela */
-const MAPA_IMG={w:840,h:1493,posX:.5,posY:.7};
-function mapaParaQuadro(x,y,cw,ch){const esc=Math.max(cw/MAPA_IMG.w,ch/MAPA_IMG.h);
-const dw=MAPA_IMG.w*esc,dh=MAPA_IMG.h*esc;
-return{x:((cw-dw)*MAPA_IMG.posX+dw*x/100)/cw*100,y:((ch-dh)*MAPA_IMG.posY+dh*y/100)/ch*100}}
+/* pintura aprovada (840x1493) num palco letterbox de mesma proporção:
+   a coordenada do marcador é a coordenada da pintura, sem conversão —
+   pino, rótulo e caminho caem sobre o lugar pintado em qualquer tela */
 function ajustarMapaPintado(){const map=$("roleMap");if(!map)return;
 const r=map.getBoundingClientRect();if(r.width<40||r.height<40)return;
-const pos={};Object.keys(PLACES).forEach(id=>{pos[id]=mapaParaQuadro(PLACES[id].x,PLACES[id].y,r.width,r.height)});
+const stage=map.querySelector(".mapStage");
+if(stage){const w=Math.min(r.width,r.height*840/1493);
+stage.style.width=w+"px";stage.style.height=(w*1493/840)+"px"}
+const pos={};Object.keys(PLACES).forEach(id=>{pos[id]={x:PLACES[id].x,y:PLACES[id].y}});
 map.querySelectorAll("[data-node]").forEach(b=>{const p=pos[b.dataset.node];if(!p)return;
 b.style.left=p.x+"%";b.style.top=p.y+"%"});
-map.querySelectorAll("svg.edges line[data-a]").forEach(l=>{const a=pos[l.dataset.a],b=pos[l.dataset.b];
-if(!a||!b)return;l.setAttribute("x1",a.x);l.setAttribute("y1",a.y);
-l.setAttribute("x2",b.x);l.setAttribute("y2",b.y)});
+map.querySelectorAll("svg.edges path[data-a]").forEach(l=>{l.setAttribute("d",rotaD(l.dataset.a,l.dataset.b))});
 const tk=$("roleToken");if(tk&&S&&S.role&&pos[S.role.pos]){tk.style.left=pos[S.role.pos].x+"%";tk.style.top=pos[S.role.pos].y+"%"}}
 let mapaResizeLigado=false;
 function ligarResizeMapa(){if(mapaResizeLigado)return;mapaResizeLigado=true;
@@ -4700,11 +4774,10 @@ dancer(44,69,"#e04a9a","#8a5a3b",0)+dancer(49.5,71,"#ffd45e","#5d3a22",-.22)+dan
 function roleMapHTML(){
 const r=S.role,open=roleResult?[]:roleOpenNodes();
 const edges=EDGES.map(([a,b])=>{
-const pa=roleNodePos(a),pb=roleNodePos(b);
 const isOpen=(a===r.pos&&open.includes(b))||(b===r.pos&&open.includes(a));
 const walked=r.caminho.some((id,i)=>i>0&&((r.caminho[i-1]===a&&id===b)||(r.caminho[i-1]===b&&id===a)));
 const unmet=!placeKnown(a)||!placeKnown(b);
-return '<line data-a="'+a+'" data-b="'+b+'" x1="'+pa.x+'" y1="'+pa.y+'" x2="'+pb.x+'" y2="'+pb.y+'" class="'+(walked?"walked":isOpen?"open":unmet?"unmet":"")+'" vector-effect="non-scaling-stroke"/>'}).join("");
+return '<path data-a="'+a+'" data-b="'+b+'" d="'+rotaD(a,b)+'" class="'+(walked?"walked":isOpen?"open":unmet?"unmet":"")+'" vector-effect="non-scaling-stroke"/>'}).join("");
 const lit=Math.max(2,Math.min(26,Math.round((S.pop-120)/440*26)));
 const casas=[[8,24],[15,31],[22,27],[12,45],[20,49],[30,42],[86,30],[92,42],[70,18],[84,52],[10,60],[28,66],[58,26],[90,74],[66,84],[18,86],[44,80],[78,44],[36,58],[52,72],[24,36],[88,20],[14,74],[62,62],[40,30],[96,60]];
 let wins="";casas.forEach((c,i)=>{wins+='<i class="'+(i<lit?"":"off")+'" style="left:'+c[0]+"%;top:"+c[1]+'%"></i>'});
@@ -4738,13 +4811,13 @@ return '<button class="node '+(here?"here ":"")+(isOpen?"open ":"locked ")+(visi
 '<span class="na">'+(here?"ficar · ":"")+ACT_N[p.act]+"</span></button>"}).join("");
 const tp=roleNodePos(r.pos);
 const agMapa=aguaAlvo();
-return '<div class="roleMap'+(agMapa.chuva>.02?" molhado":"")+'" id="roleMap"><img class="mapBg" src="__ASSET_17aa845da4ec__" onerror="imgRetry(this)" alt="Mapa pintado a óleo do Morro da Paz: associação, horta, postinho, mercadinho, oficina, paredão, quadra e a van entre escadões, grafite, varais e pipas">'+
+return '<div class="roleMap'+(agMapa.chuva>.02?" molhado":"")+'" id="roleMap"><img class="mapBlur" src="__ASSET_17aa845da4ec__" alt="" aria-hidden="true"><div class="mapStage"><img class="mapBg" src="__ASSET_17aa845da4ec__" onerror="imgRetry(this)" alt="Mapa pintado a óleo do Morro da Paz: associação, horta, postinho, mercadinho, oficina, paredão, quadra e a van entre escadões, grafite, varais e pipas">'+
 '<div class="mapWins" aria-hidden="true">'+wins+"</div>"+mapLifeHTML()+
 (agMapa.chuva>.02||agMapa.parada>.02?aguaCanvas("mapa"):"")+
 '<svg class="edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+edges+"</svg>"+
 nodes+
 '<span class="roleToken" id="roleToken" style="left:'+tp.x+"%;top:"+tp.y+'%" aria-hidden="true"></span>'+
-'<div class="placeVeil" id="placeVeil" hidden></div></div>'}
+'<div class="placeVeil" id="placeVeil" hidden></div></div></div>'}
 function roleChipsHTML(res){
 const chips=[];const a=res.applied||{};
 const nome={com:"Comunidade",est:"Estado",tra:"Tráfico",pol:"Polícia",mil:"Milícia",cash:"Trocados",pop:"População"};
@@ -5025,16 +5098,17 @@ if(reducedMotion()||from===placeId){arrive();return}
 const map=$("roleMap"),token=$("roleToken");
 const noDe=id=>{const el=document.querySelector('[data-node="'+id+'"]');
 return el?{x:parseFloat(el.style.left)||PLACES[id].x,y:parseFloat(el.style.top)||PLACES[id].y}:roleNodePos(id)};
-const a=noDe(from),b=noDe(placeId);
+const pts=rotaPontos(from,placeId);
 if(map){
 const svg=map.querySelector("svg.edges");
-if(svg){const line=document.createElementNS("http://www.w3.org/2000/svg","line");
-line.setAttribute("x1",a.x);line.setAttribute("y1",a.y);
-line.setAttribute("x2",b.x);line.setAttribute("y2",b.y);
+if(svg){const line=document.createElementNS("http://www.w3.org/2000/svg","path");
+line.setAttribute("d",rotaD(from,placeId));
 line.setAttribute("class","pathDraw");line.setAttribute("pathLength","100");
 line.setAttribute("vector-effect","non-scaling-stroke");svg.appendChild(line)}}
-if(token){token.style.left=b.x+"%";token.style.top=b.y+"%"}
-setTimeout(arrive,520)}
+if(token){const seg=Math.max(70,Math.round(500/Math.max(1,pts.length-1)));
+pts.slice(1).forEach((pt,i)=>{setTimeout(()=>{token.style.transitionDuration=seg+"ms";
+token.style.left=pt[0]+"%";token.style.top=pt[1]+"%"},i*seg)})}
+setTimeout(arrive,560)}
 
 /* ===== INTRODUÇÃO RPG: de onde VOCÊ vem até a posse =====
    Caixas de diálogo estilo RPG sobre arte pintada em tela cheia:
@@ -5128,6 +5202,49 @@ S.kaique<=35?"Na véspera do episódio final, Kaique aparece sem caderno, de olh
 "Na véspera do episódio final, Kaique senta no meio-fio com o caderno fechado. “Um dia de cada vez, né?” Ele repete a frase como quem segura uma corda. Você é a outra ponta."}
 return '<section class="kaiqueThread" aria-label="Kaique, fio condutor da história"><span class="ktFoto" aria-hidden="true"><img src="__ASSET_2d71730dc1ef__" alt="" onerror="imgRetry(this)" fetchpriority="high"></span><div><span class="ktKick">Kaique · fio condutor</span><h3>'+titulo+'</h3><p>'+texto+'</p></div></section>'}
 
+/* ===== A MÃE: só na origem "voltou pra cuidar da mãe" =====
+   Doente e acamada, ela denuncia da cama as injustiças do Morro
+   da Paz e empurra VOCÊ pra eleição: consciência moral da história.
+   A cena entra na sequência inicial logo depois da chegada, antes
+   do reencontro com a rua — e só nessa origem. A resposta mexe no
+   vínculo com ela e num medidor, sem chip de pontos na escolha. */
+const MAE_INTRO={
+cuidar:{n:"“Vim cuidar da senhora. O resto a gente vê.”",
+desc:"Você senta na beira da cama, ajeita o travesseiro e escuta a lista inteira sem interromper.",
+resposta:"Ela aperta sua mão e, pela primeira vez, a voz falha: “Cuidar de mim tu cuida. Mas quem cuida da rua enquanto eu tô nessa cama?” Ela não pede. Ela entrega a pergunta — e pergunta de mãe não se devolve."},
+anotar:{n:"“Me conta tudo que tá errado. Nome por nome.”",
+desc:"Você pega o caderno da mesinha, entre o remédio e os óculos, e anota cada denúncia dela.",
+resposta:"Ela dita como quem preside assembleia: taxa, remédio, blitz, caixa trincada. No fim, aponta pro caderno: “Isso aí não é lista, é pauta. Sábado tem assembleia. Leva.” Da cama, ela já fez a primeira ata do teu mandato."},
+recusar:{n:"“Mãe, eu não vim pra virar líder de nada.”",
+desc:"Honestidade sem rodeio: você voltou pra casa, não pra quadra.",
+resposta:"Ela ri — ri e tosse, e ri de novo. “Líder de nada”, ela repete, saboreando. “Então tá. Só resolve a água, só fala com a Neide, só aparece sábado.” Cada “só” é um degrau. Ela sabe. Você sabe que ela sabe."}};
+function aplicarMaeIntro(id){
+ensureDerrotaFields();
+if(!S||S.origem!=="volta"||S.flags.maeIntro||!MAE_INTRO[id])return false;
+S.flags.maeIntro=id;
+if(S.trust.mae===undefined)S.trust.mae=70;
+if(id==="cuidar"){S.trust.mae=cl(S.trust.mae+8);S.com=cl(S.com+1)}
+else if(id==="anotar"){S.trust.mae=cl(S.trust.mae+4);S.com=cl(S.com+3);S.flags.maeLista=1}
+else if(id==="recusar"){S.trust.mae=cl(S.trust.mae-3);S.exaustao=Math.max(0,(S.exaustao||0)-1)}
+S.conhecidosTemporada.mae=1;S.apresentados.mae=1;
+if(typeof saveMetaApresentado==="function")saveMetaApresentado("mae");
+return true}
+function maeCenas(){
+const bg="__ASSET_129978707420__",pos="52% 16%",lift=8;
+return[
+{quem:"narrador",bg,pos,lift,cls:"amanhecer",fx:"luz",
+texto:"Antes do café, antes do reencontro com a rua, você sobe direto pra casa dela. A porta range igual. Na mesinha: remédio, copo d'água, óculos e a cartela contada comprimido por comprimido."},
+{quem:"mae",bg,pos,lift,fx:"spray",
+texto:"“Voltou mesmo.” Ela tenta sentar, não consegue sozinha, e disfarça a dor com bronca: “Não faz essa cara. Doente eu tô, morta eu não tô. Senta aqui, que eu tenho coisa pra te contar.”"},
+{quem:"mae",bg,pos,lift,cls:"tensao",fx:"spray",
+texto:"Da cama, ela aponta pra janela como quem aponta pra assembleia: “A taxa do mercadinho subiu de novo. O remédio da pressão faltou no postinho. A viatura revistou trabalhador na entrada. E a caixa d'água, trincada de alto a baixo. Ninguém faz nada — quem devia falar tá com medo ou tá vendido.”"},
+{quem:"mae",bg,pos,lift,maeEscolha:true,fx:"spray",
+texto:"Ela segura sua mão com uma força que o corpo não devia ter: “Eu não te criei pra assistir injustiça da janela. A associação tá sem direção e a Lurdes já tá de olho na vaga. E aí, VOCÊ?”"},
+{quem:"mae",bg,pos,lift,fx:"luz",
+texto:()=>MAE_INTRO[(S.flags&&S.flags.maeIntro)||"cuidar"].resposta},
+{quem:"narrador",bg,pos,lift,fx:"pincelada",
+texto:"Você confere o remédio da noite, enche o copo d'água e promete voltar antes do escurecer. Na porta, ela ainda manda: “E não deixa a rua te engolir, ouviu?” A casa é a mesma. A cobrança, também."}]}
+
 function introCenas(curta,leg){
 const o=()=>ORIGENS[S.origem]||ORIGENS.volta;
 const d=()=>DISCURSOS[(S.flags&&S.flags.discurso)||"humor"];
@@ -5212,7 +5329,7 @@ function showIntroRPG(curta,leg){
 phase="intro";document.body.classList.remove("onTitle");document.body.classList.add("onIntro");
 introSt={cenas:introCenas(curta,leg),i:0,curta:!!curta,digitando:false,timer:null,full:""};
 draw();
-Object.values(INTRO_BG).forEach(src=>{const im=new Image();im.src=src});
+Object.values(INTRO_BG).concat(["__ASSET_129978707420__","__ASSET_2d71730dc1ef__"]).forEach(src=>{const im=new Image();im.src=src});
 /* palco fixo: o fundo vive em camadas próprias e sobrevive à troca de diálogo,
    pra cena anterior dissolver na próxima em vez de piscar */
 $("main").innerHTML='<section class="introRpg" id="introRpg" role="dialog" aria-label="Prólogo: o retorno de VOCÊ ao Morro da Paz e a eleição contra Dona Lurdes">'+
@@ -5257,7 +5374,9 @@ if(c.fx==="spray")transFX("spray",{cor:sp.cor,tag:c.quem==="voce"?"você!":undef
 else if(c.fx)transFX(c.fx,{noite:c.cls==="noite"});
 const dots=introSt.cenas.map((_,k)=>'<i class="'+(k===introSt.i?"on":k<introSt.i?"done":"")+'"></i>').join("");
 const origensLista=origensDisponiveis();
-const origens=c.kaiqueEscolha?'<div class="origemGrid" role="group" aria-label="Primeira conversa com o Kaique">'+Object.keys(KAIQUE_INTRO).map((id,k)=>{
+const origens=c.maeEscolha?'<div class="origemGrid" role="group" aria-label="Como responder à sua mãe">'+Object.keys(MAE_INTRO).map((id,k)=>{
+const mi=MAE_INTRO[id];return '<button class="origemBtn" data-mae-intro="'+id+'"><span class="oKey" aria-hidden="true">'+(k+1)+'</span><span><b>'+mi.n+'</b><small>'+mi.desc+'</small><em>Sua mãe vai lembrar disso</em></span></button>'}).join("")+"</div>"
+:c.kaiqueEscolha?'<div class="origemGrid" role="group" aria-label="Primeira conversa com o Kaique">'+Object.keys(KAIQUE_INTRO).map((id,k)=>{
 const ki=KAIQUE_INTRO[id];return '<button class="origemBtn" data-kaique-intro="'+id+'"><span class="oKey" aria-hidden="true">'+(k+1)+'</span><span><b>'+ki.n+'</b><small>'+ki.desc+'</small><em>Kaique lembra disso</em></span></button>'}).join("")+"</div>"
 :c.escolha?'<div class="origemGrid'+(origensLista.length>4?" muitas":"")+'" role="group" aria-label="Por que VOCÊ voltou">'+origensLista.map((id,k)=>{
 const og=ORIGENS[id];return '<button class="origemBtn" data-origem="'+id+'"><span class="oKey" aria-hidden="true">'+(k+1)+'</span><span><b>'+og.n+'</b><small>'+og.desc+'</small><em>'+og.efeito+'</em></span></button>'}).join("")+"</div>"
@@ -5268,14 +5387,15 @@ introBgCena(c);
 updateMood();aguaScan();
 if(c.motivo&&typeof playMotivoAgora==="function")playMotivoAgora();
 $("introStage").innerHTML='<div class="introDots" aria-hidden="true">'+dots+'</div>'+
-'<div class="dlgBox'+(c.escolha||c.discurso||c.kaiqueEscolha?" escolhaBox":"")+'" style="--dc:'+sp.cor+'" aria-label="'+sp.nome+': '+texto.replace(/"/g,"&quot;")+'">'+
+'<div class="dlgBox'+(c.escolha||c.discurso||c.kaiqueEscolha||c.maeEscolha?" escolhaBox":"")+'" style="--dc:'+sp.cor+'" aria-label="'+sp.nome+': '+texto.replace(/"/g,"&quot;")+'">'+
 '<span class="dlgName'+(sp.voce?" voce":"")+'">'+(sp.img?'<img src="'+sp.img+'" alt="" style="object-position:'+sp.pos+'">':"")+sp.nome+'</span>'+
 '<p class="dlgTxt" id="dlgTxt" aria-hidden="true"></p>'+origens+
-'<div class="dlgNext"><span>'+(c.escolha?"Escolha por que VOCÊ voltou":c.discurso?"Escolha o tom do seu discurso":c.kaiqueEscolha?"Escolha como falar com o Kaique":"Toque, clique ou Enter para continuar")+'</span><span class="arr" aria-hidden="true">▼</span></div>'+
+'<div class="dlgNext"><span>'+(c.escolha?"Escolha por que VOCÊ voltou":c.discurso?"Escolha o tom do seu discurso":c.maeEscolha?"Escolha como responder à sua mãe":c.kaiqueEscolha?"Escolha como falar com o Kaique":"Toque, clique ou Enter para continuar")+'</span><span class="arr" aria-hidden="true">▼</span></div>'+
 "</div>";
 document.querySelectorAll("[data-origem]").forEach(b=>b.onclick=e=>{e.stopPropagation();introEscolherOrigem(b.dataset.origem)});
 document.querySelectorAll("[data-discurso]").forEach(b=>b.onclick=e=>{e.stopPropagation();introEscolherDiscurso(b.dataset.discurso)});
 document.querySelectorAll("[data-kaique-intro]").forEach(b=>b.onclick=e=>{e.stopPropagation();introEscolherKaique(b.dataset.kaiqueIntro)});
+document.querySelectorAll("[data-mae-intro]").forEach(b=>b.onclick=e=>{e.stopPropagation();introEscolherMae(b.dataset.maeIntro)});
 const el=$("dlgTxt");
 if(reducedMotion()){introCompletarTexto();return}
 if(typeof duckSom==="function")duckSom(true);
@@ -5294,6 +5414,7 @@ const c=introSt.cenas[introSt.i];
 if(c.escolha&&!S.origem)return;
 if(c.discurso&&!(S.flags&&S.flags.discurso))return;
 if(c.kaiqueEscolha&&!S.kaiqueIntro)return;
+if(c.maeEscolha&&!(S.flags&&S.flags.maeIntro))return;
 if(introSt.i>=introSt.cenas.length-1){finishIntro();return}
 introSt.i++;introCena()}
 function introEscolherOrigem(id){
@@ -5301,6 +5422,7 @@ if(!introSt||phase!=="intro"||!aplicarOrigem(id))return;
 transFX("spray",{cor:"#ffd23e",tag:"você!"});
 log("VOCÊ vem de: "+ORIGENS[id].n+".");
 toast("VOCÊ · "+ORIGENS[id].n+" — "+ORIGENS[id].efeito);
+if(id==="volta"&&!introSt.cenas.some(c=>c.maeEscolha))introSt.cenas.splice(introSt.i+2,0,...maeCenas());
 introSt.i++;introCena()}
 function introEscolherDiscurso(tom){
 if(!introSt||phase!=="intro"||!aplicarDiscurso(tom))return;
@@ -5313,12 +5435,21 @@ if(!introSt||phase!=="intro"||!aplicarKaiqueIntro(id))return;
 transFX("spray",{cor:"#12b5a5",tag:"kaique!"});
 log("Primeira conversa com o Kaique depois da eleição: "+KAIQUE_INTRO[id].n);
 introSt.i++;introCena()}
+function introEscolherMae(id){
+if(!introSt||phase!=="intro"||!aplicarMaeIntro(id))return;
+transFX("spray",{cor:"#e07b39",tag:"mãe!"});
+log("Na casa da sua mãe, acamada e denunciando as injustiças do Morro da Paz: "+MAE_INTRO[id].n);
+introSt.i++;introCena()}
 function introPular(){
 if(!introSt||phase!=="intro")return;
 if(!S.origem){
 const k=introSt.cenas.findIndex(c=>c.escolha);
 if(k>=0&&k!==introSt.i){introSt.i=k;introCena();toast("Só falta dizer de onde VOCÊ vem.");return}
 toast("Escolha por que VOCÊ voltou para subir o Morro da Paz.");return}
+if(S.origem==="volta"&&!(S.flags&&S.flags.maeIntro)){
+const k=introSt.cenas.findIndex(c=>c.maeEscolha);
+if(k>=0&&k!==introSt.i){introSt.i=k;introCena();toast("Só falta passar na casa da sua mãe.");return}
+toast("Sua mãe tá esperando a resposta, da cama.");return}
 if(!(S.flags&&S.flags.discurso)){
 const k=introSt.cenas.findIndex(c=>c.discurso);
 if(k>=0&&k!==introSt.i){introSt.i=k;introCena();toast("Só falta o discurso contra a Dona Lurdes.");return}
@@ -5342,10 +5473,11 @@ function showAct(act){brushWipe();ensurePopLivro();S.popInicioEp[act]=S.pop;save
 phase="ato";draw();
 const closeTxt=act===2&&S.flags.justica?JUST_TXT[S.flags.justica]:"";
 const origemTxt=act===2&&S.origem&&ORIGENS[S.origem]?'<p><i>Quem segura a rua agora é você — '+ORIGENS[S.origem].curta+', com mandato da primeira assembleia. A rua não esqueceu de onde você veio.</i></p>':"";
+const maeEco=(act===2||act===4)&&S.origem==="volta"&&S.flags.maeIntro?'<p><b>Da cama, sua mãe segue denunciando:</b> '+(S.flags.maeLista?"o caderno com a pauta dela continua na tua mochila — taxa, remédio, blitz, caixa. Cada item riscado é uma promessa cumprida pra ela.":S.flags.maeIntro==="recusar"?"“Líder de nada”, ela repete pra vizinha, rindo da cama. “Só resolve tudo, só aparece em tudo.” A ironia dela é o teu relatório mais honesto.":"a vizinha traz o recado dela toda manhã — o que a rua resolveu, o que ainda falta, e a pergunta que não cala: “E aí, VOCÊ?”")+'</p>':"";
 const ep=EPISODIOS[act]||{};
 $("main").innerHTML='<section class="panel epIntro"><span class="sprayTag">Temporada 1 · Episódio '+act+' de 5</span><h2>'+ACTS_TXT[act][0]+'</h2>'+
 (ep.quem?'<p class="epQuem">Apresentando: <b>'+ep.quem+'</b></p>':"")+
-(closeTxt?"<p><b>"+closeTxt+"</b></p>":"")+origemTxt+"<p>"+ACTS_TXT[act][1]+"</p>"+kaiqueThreadHTML(act)+
+(closeTxt?"<p><b>"+closeTxt+"</b></p>":"")+origemTxt+maeEco+"<p>"+ACTS_TXT[act][1]+"</p>"+kaiqueThreadHTML(act)+
 (ep.climax?'<p class="epClimax">Este episódio fecha com: <b>'+ep.climax+'</b> — escolha impossível e Time Event. Nenhuma escolha é limpa.</p>':"")+
 '<button class="bigBtn" id="actBtn">'+(act===1?"Começar o episódio":"Continuar a história")+'</button></section>';
 $("actBtn").onclick=()=>goNext();window.scrollTo({top:0,behavior:"smooth"})}
@@ -6721,6 +6853,7 @@ const c=introSt&&introSt.cenas[introSt.i];
 if(c&&c.escolha&&["1","2","3","4","5"].includes(k)){const lista=origensDisponiveis();if(lista[+k-1])introEscolherOrigem(lista[+k-1]);return}
 if(c&&c.discurso&&["1","2","3"].includes(k)){introEscolherDiscurso(Object.keys(DISCURSOS)[+k-1]);return}
 if(c&&c.kaiqueEscolha&&["1","2","3"].includes(k)){introEscolherKaique(Object.keys(KAIQUE_INTRO)[+k-1]);return}
+if(c&&c.maeEscolha&&["1","2","3"].includes(k)){introEscolherMae(Object.keys(MAE_INTRO)[+k-1]);return}
 if(advanceKey&&!onButton){e.preventDefault();introAdvance()}
 return}
 if(phase==="inicio"){
