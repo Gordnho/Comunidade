@@ -1106,6 +1106,224 @@ body[data-period="manha"] .roleMap.molhado>img.mapBg{filter:brightness(1.02) sat
 @media (prefers-reduced-motion:reduce){.gotaFx{display:none}}
 body.reduceMotion .gotaFx{display:none}
 
+/* ===== HÍBRIDO UMA TELA SÓ: tudo apresentável de um relance no celular,
+   detalhe em janela sobreposta ao tocar. Desktop mantém a composição ampla. ===== */
+.titleScreen,.introRpg,.introStage{min-height:100dvh}
+.titleIn{height:100dvh}
+body.onTitle,body.onIntro{height:100dvh}
+.dlgBox{max-height:calc(100dvh - 118px)}
+/* ícones de detalhe: personagens e diário sempre a um toque */
+.dockBtn{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(23,15,9,.9);border:2px solid rgba(243,229,195,.6);color:var(--paper);display:flex;align-items:center;justify-content:center;padding:0}
+.dockBtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wallet .dockBtn{display:none}
+.wallet .dockBtn:first-of-type{margin-left:auto}
+/* faixa fina de presságio: uma linha, toca e abre o detalhe */
+.presageStrip{width:100%;text-align:left;display:flex;align-items:center;gap:9px}
+.presageStrip b{flex:none;font-family:"Archivo Narrow",sans-serif;font-style:normal;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;color:#ff9a86}
+.presageStrip span,.rolePresageStrip span:first-of-type{flex:1;min-width:0}
+.rolePresageStrip span:last-of-type{flex:none}
+/* recipientes de arte nunca rolam por dentro: foco e toque não deslocam a cena */
+.roleMap,.scene,.card,.end,.titleScreen,.introRpg,.introBg{overflow:clip}
+.rolePresageStrip,.roleBase{display:none}
+.epiBtn{display:none}
+/* janela de detalhe sobreposta (personagens, diário, presságio, ajuda, epílogo) */
+#infoOverlay{position:fixed;inset:0;z-index:86;display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(10,6,10,.66);backdrop-filter:blur(4px)}
+#infoOverlay[hidden]{display:none}
+.infoSheet{position:relative;width:min(560px,100%);max-height:calc(100dvh - 24px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column;background:repeating-linear-gradient(112deg,rgba(120,80,30,.09) 0 3px,transparent 3px 9px),linear-gradient(165deg,rgba(250,240,218,.98),rgba(230,201,150,.97));color:var(--ink);border:2.5px solid rgba(36,26,18,.7);border-radius:14px 4px 16px 5px;box-shadow:0 18px 44px rgba(0,0,0,.65);padding:16px 18px 15px;animation:sheetUp .42s cubic-bezier(.2,1.35,.4,1) both}
+.infoSheet h2{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-style:italic;font-size:1.5rem;line-height:1.1;margin:0;padding-right:46px}
+.infoClose{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:50%;background:#241a12;color:#f3e5c3;font-size:1.05rem;font-weight:900;box-shadow:0 4px 10px rgba(0,0,0,.4);z-index:2}
+.infoBody{overflow-y:auto;min-height:0;margin-top:9px;font-family:Georgia,serif;font-size:1rem;line-height:1.5;overscroll-behavior:contain}
+.infoBody p{margin:7px 0}
+.infoBody .codexGrid{grid-template-columns:1fr 1fr;margin-top:4px}
+.infoBody .codexGrid img{height:118px}
+.infoBody .log{max-height:none;overflow:visible;color:#4a3826}
+.infoBody .log div{border-bottom-color:rgba(36,26,18,.25)}
+.infoBody .log div:first-child{color:var(--ink);font-weight:700}
+.infoBody .epi{margin-top:12px}
+.infoBody .epi h3{color:#a81f10;margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:1.12rem}
+.infoBody .epi p{margin:3px 0}
+.infoBody .roleMeta{margin:10px 0}
+@media (min-width:760px){#infoOverlay{align-items:center}}
+@media (prefers-reduced-motion:reduce){.infoSheet{animation:none}}
+body.reduceMotion .infoSheet{animation:none}
+
+/* ===== CELULAR E TABLET (até 1023px): a página nunca rola ===== */
+@media (max-width:1023px){
+html,body{height:100dvh;overflow:hidden;overflow:clip}
+#toast{font-size:.88rem;line-height:1.35;padding:10px 13px;width:min(92vw,440px)}
+.app{height:100dvh;max-width:640px;display:flex;flex-direction:column;padding:0 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.onTitle .app,body.onIntro .app{display:block;height:auto;max-width:none;padding:0}
+.scene{flex:none;height:78px;margin:0 -12px}
+.hud{top:calc(8px + env(safe-area-inset-top,0px));left:14px;right:14px}
+.title h1{font-size:1.42rem}
+.meta{margin-top:3px;padding:2px 8px;font-size:.72rem}
+#beat{min-height:40px;padding:7px 10px;font-size:.66rem;max-width:142px;overflow:hidden;text-overflow:ellipsis}
+#meters{flex:none}
+.meters{margin-top:-15px;gap:6px}
+.m{padding:5px 7px 6px}
+.m h2{font-size:.6rem}
+.meters.hasMil .m h2{font-size:.52rem}
+.m .val b{font-size:1.05rem}
+.bar{height:6px;margin-top:3px}
+#wallet{flex:none}
+.wallet{flex-wrap:nowrap;margin-top:7px;gap:6px;overflow:hidden}
+.wallet .w{padding:4px 9px;font-size:.8rem;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.wallet .origemChip,.wallet .diffChip,.wallet .projChips{display:none}
+.wallet .dockBtn{display:flex;width:44px;height:44px}
+.wallet .dockBtn svg{width:20px;height:20px}
+body[data-phase="role"] .wallet .dockBtn{display:none}
+#trust{display:none}
+#presage{flex:none}
+.presage{margin-top:8px}
+.presageStrip{min-height:38px;padding:7px 12px;font-size:.88rem}
+.presageStrip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.drawer{display:none}
+/* card de encontro: arte manda, botão na base */
+.introWrap{flex:1;min-height:0;width:100%;max-width:none;display:flex;flex-direction:column;margin-top:9px}
+.introCard.fullArt{flex:1;min-height:0;height:auto}
+.advanceBtn{flex:none;position:static;margin-top:9px;min-height:54px}
+/* escolhas e resultado */
+.stage2{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:9px;gap:9px}
+.choiceCard.fullArt{flex:1;min-height:0;height:auto}
+.answers{flex:none;gap:8px}
+.ans{min-height:52px;padding:10px 15px}
+.ans b{font-size:1.04rem}
+.resultStage .choiceCard.fullArt{flex:none;height:clamp(78px,11dvh,98px)}
+.resultStage .choiceCard .info{padding-top:16px}
+.resultStage .choiceCard .relChip,.resultStage .choiceReminder span{display:none}
+.resultStage .choiceReminder h2{font-size:1.08rem}
+.resultPanel{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 13px}
+.resultKick{font-size:.66rem;padding:3px 9px}
+.resultChoice{margin-top:7px;padding:7px 11px}
+.resultChoice b{font-size:1.12rem}
+.resultTxt{font-size:.93rem;line-height:1.38;margin-top:7px}
+.scoreHead{margin:8px 0 4px;font-size:.72rem}
+.score{gap:4px}
+.scoreRow{grid-template-columns:104px minmax(0,1fr) 50px;gap:8px;padding:2.5px 7px}
+.scoreRow .sName b{font-size:.78rem;line-height:1.05}
+.scoreRow .sName small{font-size:.76rem;line-height:1.1}
+.scoreBar{height:12px}
+.scoreChip{font-size:.9rem;padding:3px 8px}
+.resultNote{margin-top:8px;font-size:.9rem}
+.continueBtn{position:sticky;bottom:0;min-height:52px;margin-top:10px;font-size:1.08rem}
+/* texto do card compacto, rosto livre no topo da arte */
+.card.fullArt .info{max-height:72%;padding:24px 14px 11px}
+.nameRow h2{font-size:1.5rem}
+.quoteLine{font-size:.9rem}
+.card.fullArt .problem{margin-top:8px;padding:9px 11px}
+.card.fullArt .problem h3{font-size:1.16rem}
+.card.fullArt .problem p{font-size:.92rem;line-height:1.36}
+.metaLine{font-size:.76rem;margin-top:6px}
+.teachLine{font-size:.8rem;padding:5px 8px;margin-top:5px}
+.dragHint{margin-top:7px}
+/* painéis: capítulo, apresentação, draft */
+.panel{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:9px;padding:16px;display:flex;flex-direction:column;background:repeating-linear-gradient(112deg,rgba(120,80,30,.08) 0 3px,transparent 3px 9px),linear-gradient(180deg,rgba(248,237,212,.97) 52%,rgba(248,237,212,.78) 82%,rgba(228,199,147,.62)),var(--ab035d9b7e8) center bottom/cover}
+.panel>*{flex:none}
+.panel h2{font-size:1.55rem}
+.panel p{font-size:.98rem;line-height:1.45}
+.bigBtn{position:sticky;bottom:0;margin-top:auto;min-height:56px;font-size:1.15rem;padding:14px 16px}
+.apresenta .apHead img{width:66px;height:84px}
+body[data-phase="draft"] .panel{overflow:hidden;padding:13px 14px}
+body[data-phase="draft"] .panel h2{font-size:1.42rem}
+body[data-phase="draft"] .panel p{font-size:.87rem;line-height:1.34;margin:6px 0 0}
+.panel>.draftCards{flex:1 1 auto;min-height:0;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}
+.dcard{padding:8px 12px;gap:2px;overflow:hidden;min-height:0}
+.dcard>b{font-size:1.06rem;line-height:1.08}
+.dcard .stamp{font-size:.64rem}
+.dcard .ben,.dcard .cost{font-size:.8rem;line-height:1.25}
+.dcard .flavor{font-size:.78rem;line-height:1.25}
+.unlock{font-size:.74rem;line-height:1.25;padding:4px 7px}
+.draftOpts{flex-wrap:nowrap;gap:8px;margin-top:9px}
+.draftOpts button{flex:1;min-height:46px;padding:9px;font-size:.9rem}
+/* final: epílogos moram na janela, a tela mostra o desfecho */
+.end{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:9px}
+.end .mural{flex:none;height:104px}
+.end .in{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 16px 14px;display:flex;flex-direction:column}
+.end .in>*{flex:none}
+.end h2{font-size:1.7rem}
+.end p{font-size:.96rem;line-height:1.45}
+.end .epi,.end .in>h3{display:none}
+.epiBtn{display:block;width:100%;margin-top:12px;min-height:52px;font-family:"Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:.03em;font-size:.95rem;background:linear-gradient(160deg,#2e2013,#17100a);color:var(--paper);border:2px solid rgba(243,229,195,.55);border-radius:8px;box-shadow:4px 5px 0 rgba(0,0,0,.4)}
+.end .bigBtn{margin-top:auto}
+/* rolê híbrido: faixa de presságio, mapa no miolo, lambe + ícones na base */
+.roleWrap{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:8px}
+.rolePresageStrip{flex:none;display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:radial-gradient(circle at 4% 0,rgba(224,58,42,.35),transparent 55%),linear-gradient(160deg,#38130d,#1a0a07);border:2px solid var(--tra);color:var(--paper);padding:7px 12px;min-height:38px;font-family:Georgia,serif;font-style:italic;font-size:.88rem;transform:rotate(-.3deg);box-shadow:4px 5px 0 rgba(0,0,0,.4);margin-bottom:8px}
+.rolePresageStrip b{flex:none;font-family:"Archivo Narrow",sans-serif;font-style:normal;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.7rem;color:#ff9a86}
+.rolePresageStrip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.roleHead{display:none}
+.roleGrid{flex:1;min-height:0;display:flex}
+.roleSide{display:none}
+.roleMap{flex:1;height:auto;min-height:0}
+.roleBase{flex:none;display:flex;align-items:center;gap:9px;margin-top:9px}
+.roleLambe{flex:1;min-width:0;background:linear-gradient(155deg,#ffc93e,#e8890c);color:var(--ink);padding:7px 13px;transform:rotate(-.6deg);box-shadow:4px 5px 0 rgba(0,0,0,.45);clip-path:polygon(0 6%,98.6% 0,100% 92%,1.4% 100%)}
+.roleLambe b{font-family:"Rubik Spray Paint","Archivo Black",sans-serif;font-weight:400;font-size:.98rem;display:block;line-height:1.05;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.roleLambe small{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.roleBase .dockBtn{width:46px;height:46px;border-radius:12px 4px 13px 5px;font-family:"Archivo Black",sans-serif;font-size:1.15rem}
+.roleBase .dockBtn svg{width:21px;height:21px}
+.node.unmet .nl{font-style:normal;font-size:.95rem;font-weight:900;padding:1px 10px;max-width:none}
+/* título, introdução e pausa também cabem numa tela */
+.titleIn{padding-top:calc(env(safe-area-inset-top,0px) + min(40vw,24dvh));padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.titleIn .tagline{margin-bottom:9px;padding:5px 14px}
+.menu{gap:6px}
+.menu button{min-height:48px;padding-top:7px;padding-bottom:7px}
+.menu button.primary,.menu button.m-inicio{min-height:56px}
+.menu button .mi{width:34px;height:34px}
+.menu button small{font-size:.78rem}
+.menuFoot{font-size:.76rem;line-height:1.35;margin-top:7px}
+.sheet{max-height:100%}
+.introStage{padding:64px 12px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.dlgBox{max-height:calc(100dvh - 104px)}
+.dlgTxt{font-size:1.04rem;line-height:1.5;min-height:0}
+#pauseOverlay{padding:14px}
+.pausePanel{max-height:calc(100dvh - 28px);overflow-y:auto;padding:18px}
+}
+@media (max-width:560px){
+.wallet .wLab,.wallet .trendWord{display:none}
+.wallet{gap:5px}
+.wallet .w{font-size:.72rem;padding:3px 7px}
+}
+@media (max-width:700px){.pauseKeys{display:none}}
+/* tela baixa: compacta o HUD e os alvos sem esconder informação */
+@media (max-width:1023px) and (max-height:720px){
+.scene{height:64px}
+.title h1{font-size:1.32rem}
+.meta{font-size:.66rem}
+#beat{min-height:36px}
+.meters{margin-top:-12px}
+.m .val b{font-size:.95rem}
+.ans{min-height:47px}
+.advanceBtn,.continueBtn{min-height:49px}
+.rolePresageStrip,.presageStrip{min-height:34px;font-size:.82rem}
+.roleLambe b{font-size:1rem}
+.roleBase .dockBtn{width:42px;height:42px}
+.resultStage .choiceCard.fullArt{height:104px}
+.end .mural{height:72px}
+.dlgTxt{font-size:.98rem}
+}
+/* paisagem baixa: escolhas ao lado do card, mapa continua mandando */
+@media (min-width:700px) and (max-width:1023px) and (max-height:560px){
+.app{max-width:none;padding-left:16px;padding-right:16px}
+.scene{height:56px;margin:0 -16px}
+.stage2{flex-direction:row}
+.choiceCard.fullArt{flex:1.15}
+.answers{flex:.85;justify-content:center}
+.resultStage .choiceCard.fullArt{flex:1;height:auto}
+.resultPanel{flex:1.15}
+.introWrap{flex-direction:row;gap:10px}
+.advanceBtn{width:190px;margin-top:0;align-self:stretch}
+.panel>.draftCards{grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr))}
+.end .mural{display:none}
+.roleLambe b{font-size:.98rem}
+.roleBase .dockBtn{width:40px;height:40px}
+}
+/* tablet em pé: mesma uma tela, com respiro */
+@media (min-width:760px) and (max-width:1023px){
+.app{max-width:760px}
+.panel>.draftCards{grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr))}
+.resultStage .choiceCard.fullArt{height:clamp(150px,22dvh,210px)}
+}
+
 </style>
 <script src="assets.js"></script></head>
 <body>
@@ -1119,6 +1337,7 @@ body.reduceMotion .gotaFx{display:none}
 </nav>
 <p class="pauseKeys">Teclas: <b>1 · 2 · 3</b> escolhem e andam no rolê &nbsp; <b>Enter / setas</b> avançam o card &nbsp; <b>Esc</b> pausa &nbsp; <b>M</b> som</p>
 </div></div>
+<div id="infoOverlay" hidden role="dialog" aria-modal="true" aria-label="Detalhes"></div>
 <div class="app">
 <section class="scene" id="scene"></section>
 <div id="meters"></div>
@@ -2358,7 +2577,7 @@ const lit=S?Math.max(2,Math.min(24,Math.round((S.pop-120)/440*24))):14;
 const wins='<div class="winGrid" aria-hidden="true">'+Array.from({length:24},(_,i)=>'<i class="'+(i<lit?"":"off")+'"></i>').join("")+"</div>";
 const decTxt=!S?"roguelike de bolso":phase==="inicio"?"roguelike de bolso":phase==="fim"?"fim da run":phase==="role"&&S.role?"Rolê pelos becos · "+PERIODS[S.role.periodo%3].n.toLowerCase()+" · dia "+S.role.dia:ACTS_TXT[actOf(S.dec+1)][0]+" · decisão "+(S.dec+1);
 const vida='<span class="kite" style="left:16%;top:12%" aria-hidden="true"></span><span class="kite k2" style="left:74%;top:8%" aria-hidden="true"></span><span class="varal" aria-hidden="true">'+[8,26,47,68,86].map((x,i)=>'<i style="left:'+x+'%;background:'+["#e04a9a","#ffd45e","#12b5a5","#f3e5c3","#e84a2e"][i]+';animation-delay:'+(-i*.7)+'s"></i>').join("")+"</span>";
-return vida+'<img class="bg" src=ASSETS.ab035d9b7e8 alt="Morro da Paz ao entardecer: casas coloridas, grafite, baile, roda de samba e pipas" style="filter:saturate('+sat+') contrast(1.07)'+(S&&S.pop<=240?" brightness(.72)":"")+'">'+wins+rain+heli+party+'<div class="shade"></div><div class="hud"><div class="title"><h1>Comunidade</h1><div class="meta">'+decTxt+'</div></div><button id="beat" aria-pressed="'+beatOn+'" aria-label="Ligar ou desligar a trilha sonora adaptativa">'+(beatOn?"❚❚ "+moodLabel():"▶ Som")+'</button></div>'}
+return vida+'<img class="bg" src=ASSETS.ab035d9b7e8 alt="Morro da Paz ao entardecer: casas coloridas, grafite, baile, roda de samba e pipas" style="filter:saturate('+sat+') contrast(1.07)'+(S&&S.pop<=240?" brightness(.72)":"")+'">'+wins+rain+heli+party+'<div class="shade"></div><div class="hud"><div class="title"><h1>Comunidade</h1><div class="meta">'+decTxt+'</div></div><button id="beat" aria-pressed="'+beatOn+'" aria-label="Ligar ou desligar a trilha sonora adaptativa">'+(beatOn?"❚❚ "+beatLabel():"▶ Som")+'</button></div>'}
 function deltaBadge(k){const d=S&&S.lastFx?S.lastFx[k]:0;if(!d)return"";return '<em class="delta'+(d<0?" neg":"")+'">'+(d>0?"+":"−")+Math.abs(d)+"</em>"}
 function metersHTML(){
 if(!S)return"";
@@ -2367,11 +2586,40 @@ return '<div class="meters'+(S.milOn?" hasMil":"")+'">'+keys.map(k=>'<div class=
 function walletHTML(){
 if(!S)return"";
 const chips=S.proj.map(id=>"<span>"+PROJ[id].n+"</span>").join("");
-const trend=S.popTrend>0?"chegando ↗":S.popTrend<0?"saindo ↘":"estável";
-const diffChip='<span class="w">'+diffCfg().n+(S.pressao?" · Pressão "+S.pressao:"")+"</span>";
-const roleChips=S.role&&((Object.values(S.role.intel||{}).reduce((a,b)=>a+b,0))||(S.role.rumores||[]).length)?'<span class="w" title="O que você ouviu e viu no rolê alimenta o próximo encontro">👂 Rumores <b>'+(S.role.rumores||[]).length+"</b> · Intel <b>"+Object.values(S.role.intel||{}).reduce((a,b)=>a+b,0)+"</b></span>":"";
-const origemChip=S.origem&&ORIGENS[S.origem]?'<span class="w" title="De onde VOCÊ vem — o Morro da Paz lembra">VOCÊ · '+ORIGENS[S.origem].curta+"</span>":"";
-return '<div class="wallet">'+origemChip+diffChip+roleChips+'<span class="w"><i class="dot"></i>Trocados <b>'+S.cash+"</b>"+deltaBadge("cash")+'</span><span class="w pop'+(S.popTrend<0?" down":"")+'" title="População da comunidade: cresce com vida e segurança, cai com medo e decepção"><i class="dot"></i>População <b>'+S.pop+"</b> "+trend+deltaBadge("pop")+"</span>"+(chips?'<span class="projChips">'+chips+"</span>":"")+"</div>"}
+const trend=S.popTrend>0?'<span class="trendWord">chegando </span>↗':S.popTrend<0?'<span class="trendWord">saindo </span>↘':'<span class="trendWord">estável</span>';
+const diffChip='<span class="w diffChip">'+diffCfg().n+(S.pressao?" · Pressão "+S.pressao:"")+"</span>";
+const roleChips=S.role&&((Object.values(S.role.intel||{}).reduce((a,b)=>a+b,0))||(S.role.rumores||[]).length)?'<span class="w" title="O que você ouviu e viu no rolê alimenta o próximo encontro">👂 <span class="wLab">Rumores</span> <b>'+(S.role.rumores||[]).length+'</b> · <span class="wLab">Intel</span> <b>'+Object.values(S.role.intel||{}).reduce((a,b)=>a+b,0)+"</b></span>":"";
+const origemChip=S.origem&&ORIGENS[S.origem]?'<span class="w origemChip" title="De onde VOCÊ vem — o Morro da Paz lembra">VOCÊ · '+ORIGENS[S.origem].curta+"</span>":"";
+return '<div class="wallet">'+origemChip+diffChip+roleChips+'<span class="w"><i class="dot"></i>Trocados <b>'+S.cash+"</b>"+deltaBadge("cash")+'</span><span class="w pop'+(S.popTrend<0?" down":"")+'" title="População da comunidade: cresce com vida e segurança, cai com medo e decepção"><i class="dot"></i>População <b>'+S.pop+"</b> "+trend+deltaBadge("pop")+"</span>"+(chips?'<span class="projChips">'+chips+"</span>":"")+dockBtnsHTML()+"</div>"}
+const ICO_ELENCO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><circle cx="17" cy="10" r="2.6"/><path d="M16.5 14.6c2.2.2 3.6 1.6 4.2 4"/></svg>';
+const ICO_DIARIO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18zM14.5 6.5l3 3"/></svg>';
+function dockBtnsHTML(){
+return '<button class="dockBtn" data-dock="personagens" aria-label="Personagens do Morro da Paz" title="Personagens">'+ICO_ELENCO+'</button>'+
+'<button class="dockBtn" data-dock="diario" aria-label="Diário da comunidade" title="Diário">'+ICO_DIARIO+"</button>"}
+/* janela de detalhe sobreposta: o que não cabe na tela mora aqui, a um toque */
+let infoOpen=false;
+function openInfo(titulo,html){
+const ov=$("infoOverlay");if(!ov)return;
+infoOpen=true;
+ov.innerHTML='<section class="infoSheet"><button class="infoClose" id="infoClose" aria-label="Fechar janela">✕</button><h2>'+titulo+'</h2><div class="infoBody">'+html+"</div></section>";
+ov.hidden=false;
+$("infoClose").onclick=closeInfo;
+ov.onclick=e=>{if(e.target===ov)closeInfo()};
+$("infoClose").focus({preventScroll:true})}
+function closeInfo(){
+const ov=$("infoOverlay");if(!ov)return;
+infoOpen=false;ov.hidden=true;ov.innerHTML="";
+if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
+function openDock(kind){
+if(kind==="personagens"){
+const cab=S?'<p>'+(S.origem&&ORIGENS[S.origem]?"<b>VOCÊ</b> · "+ORIGENS[S.origem].curta+" · ":"")+"<b>"+diffCfg().n+"</b>"+(S.pressao?" · Pressão "+S.pressao:"")+
+(S.proj&&S.proj.length?"<br><b>Projetos:</b> "+S.proj.map(id=>PROJ[id].n).join(", "):"")+"</p>":"";
+openInfo("Personagens do Morro da Paz",cab+'<div class="codexGrid">'+Object.keys(CHAR).map(k=>{const c=CHAR[k];
+const vinculo=S&&S.trust&&S.trust[k]!==undefined?"<small>"+(k==="kaique"?"Estudo "+S.kaique+" · Rua "+(100-S.kaique)+" · ":"")+"confiança "+S.trust[k]+" · "+relLabel(S.trust[k])+"</small>":"";
+return '<figure style="--pc:'+c.c+'"><img src="'+c.img+'" alt="'+c.alt+'" style="object-position:'+c.pos+'"><figcaption><b>'+c.n+"</b><small>"+c.role+"</small>"+vinculo+"<em>“"+c.quote+"”</em></figcaption></figure>"}).join("")+"</div>");
+return}
+const linhas=(S?S.log:[]).map(x=>"<div>"+x+"</div>").join("")||"<div>A história ainda não começou.</div>";
+openInfo("Diário da comunidade",'<div class="log" aria-label="Diário da comunidade">'+linhas+"</div>")}
 function trustHTML(){
 if(!S||phase==="inicio")return"";
 return '<div class="trust" aria-label="Confiança das lideranças">'+TRUST.map(k=>{const c=CHAR[k];const extra=k==="kaique"?"Estudo "+S.kaique+" · Rua "+(100-S.kaique):"confiança "+S.trust[k];
@@ -2460,7 +2708,10 @@ const beatBtn=$("beat");if(beatBtn)beatBtn.onclick=toggleBeat;
 $("meters").innerHTML=metersHTML();
 $("wallet").innerHTML=walletHTML();
 $("trust").innerHTML=trustHTML();
-$("presage").innerHTML=S&&S.presage&&phase==="carta"?'<p class="presage">'+S.presage+"</p>":"";
+$("presage").innerHTML=S&&S.presage&&phase==="carta"?'<button class="presage presageStrip" id="presageStrip" aria-label="Presságio: '+S.presage+' Toque para ver o detalhe."><b>Presságio</b><span>'+S.presage+"</span></button>":"";
+const psBtn=$("presageStrip");
+if(psBtn)psBtn.onclick=()=>openInfo("Presságio","<p>"+S.presage+"</p>");
+document.querySelectorAll("#wallet [data-dock]").forEach(b=>b.onclick=()=>openDock(b.dataset.dock));
 renderLog();
 /* a água (re)encontra suas telas depois que quem chamou monta o main */
 requestAnimationFrame(aguaScan)}
@@ -2510,7 +2761,7 @@ setUrgent(false);draw();
 $("main").innerHTML=introHTML(current);
 if(current.kind==="eco")S.flags.ecoTaught=1;
 bindIntro();
-$("main").scrollIntoView({block:"start",behavior:reducedMotion()?"auto":"smooth"});
+if(window.innerWidth>1023)$("main").scrollIntoView({block:"start",behavior:reducedMotion()?"auto":"smooth"});
 save()}
 /* arrastar (cima/lado), tocar, clicar, tecla ou botão: abre as escolhas */
 function bindIntro(){
@@ -2549,7 +2800,7 @@ if(phase!=="apresentacao"||!current)return;
 phase="carta";draw();
 $("main").innerHTML='<div class="stage2">'+choiceHTML(current)+answersHTML(current)+"</div>";
 document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>choose(+b.dataset.choice));
-$("main").scrollIntoView({block:"start",behavior:"auto"});
+if(window.innerWidth>1023)$("main").scrollIntoView({block:"start",behavior:"auto"});
 /* o relógio só começa agora, com as escolhas na tela. Sem voltar pro card. */
 startTimer(current);
 },reduced?0:270)}
@@ -2588,7 +2839,7 @@ el.textContent=from+" → "+Math.round(from+(to-from)*e)+suf;
 if(k<1)requestAnimationFrame(stepFn)};
 requestAnimationFrame(stepFn)})}));
 const panel=$("resultPanel");
-if(panel)panel.scrollIntoView({block:"start",behavior:reducedMotion()?"auto":"smooth"});
+if(panel&&window.innerWidth>1023)panel.scrollIntoView({block:"start",behavior:reducedMotion()?"auto":"smooth"});
 /* SEM avanço automático: o resultado fica até o jogador tocar em
    "Continuar a história" (ou Enter/espaço). A guarda curta só impede o
    toque duplo acidental de pular a leitura. */
@@ -3006,7 +3257,7 @@ const label="Lugar ainda não apresentado — conheça "+host+" de verdade para 
 return '<button class="node unmet" data-node="'+id+'"'+
 ' style="left:'+pos.x+"%;top:"+pos.y+"%;--nc:"+p.c+'" aria-label="'+label+'" title="'+label+'">'+
 '<span class="pin"><svg viewBox="0 0 48 48" aria-hidden="true">'+p.icon+"</svg></span>"+
-'<span class="nl">ainda não te apresentaram</span></button>'}
+'<span class="nl" aria-hidden="true">?</span></button>'}
 const label=(here?"Você está aqui: ":isOpen?"Ir para ":"")+p.n+" · "+ACT_N[p.act]+
 (perigo?" · "+perigo.txt:"")+(novo?" · lugar novo, recém-apresentado":"")+
 (proj.length?" · "+proj.map(pid=>PROJ[pid].n).join(", "):"");
@@ -3164,18 +3415,46 @@ closePlaceSheet();
 if(roleResult&&roleResult.end){const e=roleResultEnd;roleResult=null;return showEnd(e)}
 if(roleResult&&roleResult.restantes>0){roleResult=null;transFX("luz",{noite:rolePeriod().id==="noite"});return showRole()}
 roleResult=null;S.emRole=false;setFunk(false);transFX("spray",{cor:"#ffd45e",tag:"encontro!"});showCard()}
+let roleHelpShown=false;
+function roleHelpHTML(){
+const r=S.role,per=rolePeriod();
+const intelTot=Object.values(r.intel).reduce((a,b)=>a+b,0);
+const faltam=Object.keys(PLACES).length-lugaresConhecidos();
+return "<p>Antes de decidir pela comunidade, ande por ela. Toque em um lugar para abrir a janela dele e ver o que está rolando naquela hora; lugar aceso, dá para ir. Ajudar, cuidar, fazer cultura, resolver papelada ou ficar esperto no movimento. Cada parada passa um período do dia — e o que você ouvir na rua alimenta o encontro que vem depois.</p>"+
+"<p>A rota é sua: atalho escuro rende tempo e risco, quadra rende rumor, mutirão rende confiança — e o beco do baile tem funk para curiar.</p>"+
+(faltam?"<p>Lugar em <b>silhueta</b> ainda não te apresentaram: conheça os moradores de verdade, que eles levam você até lá — e o caminho fica aberto para sempre.</p>":"")+
+'<div class="roleMeta"><span>Dia <b>'+r.dia+"</b> · "+per.n+"</span>"+
+"<span>Paradas restantes <b>"+r.restantes+"</b></span>"+
+(intelTot?"<span>Intel <b>"+intelTot+"</b></span>":"")+
+(r.rumores.length?"<span>Rumores <b>"+r.rumores.length+"</b></span>":"")+
+(S.proj.length?"<span>Construções <b>"+S.proj.length+"</b> no mapa ★</span>":"")+
+"<span>Lugares conhecidos <b>"+lugaresConhecidos()+"/"+Object.keys(PLACES).length+"</b></span></div>"+
+"<p><i>Encontros com personagens ficam mais raros — e mais marcantes. O rolê é onde a comunidade acontece entre uma decisão e outra.</i></p>"}
 function showRole(result){
 phase="role";roleBusy=false;roleResult=result||null;
 ensureRole();S.emRole=true;
 if(S.dec===0)S.flags.roleTaught=1;
 setUrgent(false);draw();
 const per=rolePeriod();
-$("main").innerHTML='<div class="roleWrap"><div class="roleHead"><div><h2>Rolê pelos becos</h2>'+
+$("main").innerHTML='<div class="roleWrap">'+
+'<button class="rolePresageStrip" id="rolePresageStrip" aria-label="Presságio: '+rolePresage()+' Toque para ver o detalhe."><b>Presságio</b><span>'+rolePresage()+'</span><span aria-hidden="true">›</span></button>'+
+'<div class="roleHead"><div><h2>Rolê pelos becos</h2>'+
 '<p class="roleSub">Conhecer a quebrada, ajudar e ficar esperto no movimento.</p></div>'+
 '<span class="periodPill"><span class="sun" aria-hidden="true"></span>'+per.n+'<small>'+per.desc+"</small></span></div>"+
-'<div class="roleGrid">'+roleMapHTML()+'<div class="roleSide">'+roleSideHTML()+"</div></div></div>";
+'<div class="roleGrid">'+roleMapHTML()+'<div class="roleSide">'+roleSideHTML()+"</div></div>"+
+'<div class="roleBase"><div class="roleLambe"><b>Rolê pelos becos</b><small>'+per.n+" · dia "+S.role.dia+" · "+S.role.restantes+(S.role.restantes===1?" parada":" paradas")+"</small></div>"+
+dockBtnsHTML()+
+'<button class="dockBtn" id="roleHelpBtn" aria-label="Como funciona o rolê pelos becos" title="Ajuda">?</button></div></div>';
 document.querySelectorAll("[data-node]").forEach(b=>{
 b.onclick=()=>openPlaceSheet(b.dataset.node)});
+const rpStrip=$("rolePresageStrip");
+if(rpStrip)rpStrip.onclick=()=>openInfo("Presságio","<p>"+rolePresage()+"</p>");
+document.querySelectorAll(".roleBase [data-dock]").forEach(b=>b.onclick=()=>openDock(b.dataset.dock));
+const rhBtn=$("roleHelpBtn");
+if(rhBtn)rhBtn.onclick=()=>openInfo("Rolê pelos becos",roleHelpHTML());
+/* explicação longa só na primeira vez, em janela sobre o mapa; depois, o "?" */
+if(!result&&S.dec===0&&S.role.stats.paradas===0&&!roleHelpShown&&!(S.flags&&S.flags.roleHelpSeen)&&window.innerWidth<=1023){
+roleHelpShown=true;S.flags.roleHelpSeen=1;openInfo("Rolê pelos becos",roleHelpHTML())}
 const mapEl=$("roleMap");
 if(mapEl&&!reducedMotion()){
 mapEl.addEventListener("pointermove",e=>{
@@ -3188,7 +3467,7 @@ mapEl.style.setProperty("--px","0px");mapEl.style.setProperty("--py","0px")})}
 const nb=$("roleNextBtn");
 if(nb)nb.onclick=roleNext;
 if(roleResult)openResultSheet()
-$("main").scrollIntoView({block:"start",behavior:reducedMotion()?"auto":"smooth"});
+if(window.innerWidth>1023)$("main").scrollIntoView({block:"start",behavior:reducedMotion()?"auto":"smooth"});
 save()}
 let roleResultEnd=null;
 function startRole(){startRoleInterval();roleResult=null;transFX("pincelada");showRole()}
@@ -3412,7 +3691,8 @@ setTimeout(()=>playMotivoAgora(S.com<=0||(S.milOn&&S.mil>=70)),650);
 const epiImg={"Dona Neide":"neide","Jaque":"jaque","Celo":"celo","Seu Antônio":"antonio","Severino, o Biu Gambiarra":"severino","Kaique":"kaique","Tenente Marina":"marina"};
 const eps=epilogues().map(([n,t])=>{const k=epiImg[n];const img=k?'<img src="'+CHAR[k].img+'" alt="'+CHAR[k].alt+'" style="--pc:'+CHAR[k].c+';object-position:'+CHAR[k].pos+'">':'<img src=ASSETS.ab035d9b7e8 alt="O Morro da Paz" style="--pc:#9a7fd0">';
 return '<div class="epi">'+img+"<div><h3>"+n+"</h3><p>"+t+"</p></div></div>"}).join("");
-$("main").innerHTML='<section class="end"><div class="mural"><img src=ASSETS.ab035d9b7e8 alt="Mural do Morro da Paz ao entardecer"></div><div class="in"><h2>'+end.title+"</h2><p>"+end.text+"</p><p><b>Decisões tomadas:</b> "+S.dec+" · <b>Paradas no rolê:</b> "+((S.role&&S.role.stats.paradas)||0)+" · <b>Comunidade</b> "+S.com+" · <b>Estado</b> "+S.est+" · <b>Tráfico</b> "+S.tra+" · <b>Polícia</b> "+S.pol+(S.milOn?" · <b>Milícia</b> "+S.mil:"")+" · <b>Trocados</b> "+S.cash+"</p>"+(S.proj.length?"<p><b>Projetos:</b> "+S.proj.map(id=>PROJ[id].n).join(", ")+"</p>":"")+"<h3>Epílogo do Morro da Paz</h3>"+eps+'<button class="bigBtn" id="againBtn">Nova run — só mais uma</button></div></section>';
+$("main").innerHTML='<section class="end"><div class="mural"><img src=ASSETS.ab035d9b7e8 alt="Mural do Morro da Paz ao entardecer"></div><div class="in"><h2>'+end.title+"</h2><p>"+end.text+"</p><p><b>Decisões tomadas:</b> "+S.dec+" · <b>Paradas no rolê:</b> "+((S.role&&S.role.stats.paradas)||0)+" · <b>Comunidade</b> "+S.com+" · <b>Estado</b> "+S.est+" · <b>Tráfico</b> "+S.tra+" · <b>Polícia</b> "+S.pol+(S.milOn?" · <b>Milícia</b> "+S.mil:"")+" · <b>Trocados</b> "+S.cash+"</p>"+(S.proj.length?"<p><b>Projetos:</b> "+S.proj.map(id=>PROJ[id].n).join(", ")+"</p>":"")+"<h3>Epílogo do Morro da Paz</h3>"+eps+'<button class="epiBtn" id="epiBtn">Epílogo do Morro da Paz ▸</button><button class="bigBtn" id="againBtn">Nova run — só mais uma</button></div></section>';
+const epiBtn=$("epiBtn");if(epiBtn)epiBtn.onclick=()=>openInfo("Epílogo do Morro da Paz",eps);
 $("againBtn").onclick=()=>startRun(S.semPressa);
 window.scrollTo({top:0,behavior:"smooth"})}
 function startRun(semPressa){
@@ -3444,7 +3724,7 @@ mural:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" 
 ajuste:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 12h2M12 12h8M4 17h10M20 17h0"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg></span>',
 ficha:'<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18zM14.5 6.5l3 3"/></svg></span>'};
 const contBtn=saved?'<button class="m-continuar" id="continueBtn" style="--i:1">'+MI.volta+'<span class="mt">Continuar<small>'+ACTS_TXT[actOf(saved.dec+1)][0]+(saved.emRole?' · no rolê pelos becos':'')+' · população '+(saved.pop||340)+'</small></span><span class="pixo" aria-hidden="true">volta</span></button>':"";
-$("main").innerHTML='<section class="titleScreen" id="titleScreen"><img class="artBlur" src=ASSETS.a6f997b5580 alt="" aria-hidden="true"><img class="art" src=ASSETS.a6f997b5580 alt="Comunidade: logo em grafite sobre o Morro da Paz a óleo, murais, pipas e baile ao fundo"><div class="veil"></div><button id="titleBeat" aria-pressed="'+beatOn+'" aria-label="Ligar ou desligar a trilha sonora">'+(beatOn?"❚❚ "+moodLabel():"▶ Som")+'</button><div class="titleIn" id="titleIn">'+
+$("main").innerHTML='<section class="titleScreen" id="titleScreen"><img class="artBlur" src=ASSETS.a6f997b5580 alt="" aria-hidden="true"><img class="art" src=ASSETS.a6f997b5580 alt="Comunidade: logo em grafite sobre o Morro da Paz a óleo, murais, pipas e baile ao fundo"><div class="veil"></div><button id="titleBeat" aria-pressed="'+beatOn+'" aria-label="Ligar ou desligar a trilha sonora">'+(beatOn?"❚❚ "+beatLabel():"▶ Som")+'</button><div class="titleIn" id="titleIn">'+
 '<p class="tagline">Um relógio. O Morro da Paz. Decisões que voltam.</p>'+
 '<nav class="menu" aria-label="Menu principal">'+
 '<button class="primary m-inicio" id="newBtn" style="--i:0">'+MI.play+'<span class="mt">Início<small>Nova run · Capítulo 1 ensina jogando</small></span><span class="pixo" aria-hidden="true">vai!</span></button>'+contBtn+
@@ -3543,8 +3823,8 @@ $("startBtn").onclick=()=>{const ts=$("titleScreen");if(ts&&!reducedMotion())ts.
 let pauseOpen=false,resultAdvance=null;
 function syncPauseSound(){$("pauseSound").querySelector(".mt").firstChild.textContent="Som: "+(beatOn?"ligado":"desligado")}
 function toggleSound(){OPT.som=!beatOn;saveOpt();toggleBeat();
-const b=$("beat");if(b){b.setAttribute("aria-pressed",beatOn);b.textContent=beatOn?"❚❚ "+moodLabel():"▶ Som"}
-const tb=$("titleBeat");if(tb){tb.setAttribute("aria-pressed",beatOn);tb.textContent=beatOn?"❚❚ "+moodLabel():"▶ Som"}
+const b=$("beat");if(b){b.setAttribute("aria-pressed",beatOn);b.textContent=beatOn?"❚❚ "+beatLabel():"▶ Som"}
+const tb=$("titleBeat");if(tb){tb.setAttribute("aria-pressed",beatOn);tb.textContent=beatOn?"❚❚ "+beatLabel():"▶ Som"}
 syncPauseSound()}
 function openPause(){if(pauseOpen||phase==="inicio"||phase==="fim"||phase==="intro")return;pauseOpen=true;
 if(timerId){pausedAt=Math.max(0,timerEnd-performance.now());stopTimer()}else pausedAt=0;
@@ -3569,6 +3849,7 @@ if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
 const k=e.key;
 if(k==="m"||k==="M"){toggleSound();return}
 if(k==="Escape"){
+if(infoOpen){closeInfo();return}
 if(phase==="role"&&sheetPlace&&sheetPlace!=="__resultado"){closePlaceSheet();return}
 if(pauseOpen)closePause();
 else if(phase==="inicio"&&titlePanel)showStart();
@@ -3649,6 +3930,10 @@ updateMood()}
 function moodLabel(){
 const ag=typeof aguaNow!=="undefined"?aguaNow:{chuva:0,vaz:0};
 return MOODS[mood].label+(ag.chuva>.45?" · chuva":ag.vaz>.3?" · goteira":"")}
+/* no celular o botão da trilha é curto: rótulo enxuto, mesmo clima */
+function beatLabel(){
+const l=moodLabel();
+return window.innerWidth<=1023?l.replace("roda de samba","samba").replace("samba + beat","beat").replace("funk do baile","funk"):l}
 function audioInit(){AC=new (window.AudioContext||window.webkitAudioContext)();
 const comp=AC.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=6;
 master=AC.createGain();master.gain.value=.42;master.connect(comp);comp.connect(AC.destination);
@@ -3780,8 +4065,8 @@ if(want!==mood){
 moodPrev=mood;mood=want;moodSince=performance.now();viradaPendente=true;
 if(AC&&beatOn){const t=AC.currentTime;fadeUntil=t+2.1;
 for(const k in buses){buses[k].gain.cancelScheduledValues(t);buses[k].gain.setTargetAtTime(k===mood?1:0,t,.62)}}}
-const b=$("beat");if(b&&beatOn)b.textContent="❚❚ "+moodLabel();
-const tb=$("titleBeat");if(tb&&beatOn)tb.textContent="❚❚ "+moodLabel()}
+const b=$("beat");if(b&&beatOn)b.textContent="❚❚ "+beatLabel();
+const tb=$("titleBeat");if(tb&&beatOn)tb.textContent="❚❚ "+beatLabel()}
 function setUrgent(u){if(u===urgent)return;urgent=u;updateMood()}
 /* --- instrumentos sintetizados --- */
 function env(g,t,a,peak,dec){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dec)}
