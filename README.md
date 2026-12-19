@@ -4,24 +4,31 @@
 
 **[▶ Jogar agora](https://gordnho.github.io/Comunidade/)**
 
-Você chega de mala na mão. O Morro da Paz ainda não sabe seu nome — mas vai conhecer suas escolhas.
+Você está voltando. O Morro da Paz conhece seu nome — e vai conhecer suas escolhas.
 
-**Comunidade** é um roguelite narrativo de bolso, pintado à mão em óleo expressionista, grafite e pixo: você é eleito representante de uma comunidade na encosta e precisa equilibrar **Comunidade, Estado, Tráfico e Polícia** — enquanto a milícia, o perigo maior, só nasce se você deixar todos os conflitos apodrecerem ao mesmo tempo.
+**Comunidade** é um jogo narrativo episódico, pintado à mão em óleo expressionista, grafite e pixo: depois de anos fora, você retorna à comunidade onde cresceu, resolve o problema que ninguém resolveu e vence — por pouco — a eleição para líder comunitário contra Dona Lurdes, a fofoqueira do morro. Daí em diante, cada episódio apresenta um personagem, uma escolha impossível e consequências que voltam capítulos depois.
+
+## Temporada 1 — 5 episódios
+
+1. **O retorno** — reencontro, caixa d'água estourada e a eleição contra Dona Lurdes.
+2. **Foguete** — Renan, seu melhor amigo de infância, hoje é quem manda no movimento. E o fio que segura a internet do morro vira briga: gatonet barato ou empresa oficial?
+3. **A UBS da Jaque** — a agente de saúde quer um posto de verdade no Morro da Paz. Levantamento, abaixo-assinado, negociação e obra.
+4. **Fogo cruzado** — movimento e polícia em conflito, e a comunidade no meio.
+5. **Kaique** — o moleque de 16 anos entre o caderno e a esquina, e o temporal que cobra todas as escolhas da temporada.
 
 ## Como joga
 
-- **Rolê pelos becos** — entre um encontro e outro, ande pelo mapa do Morro da Paz: mercadinho, quadra, laje, escadão, beco do baile. Ajude, cuide, faça cultura, corra atrás de papelada e fique esperto no movimento.
-- **Encontros que pesam** — Dona Neide, Jaque, Celo, Seu Antônio, Kaique, Tenente Marina e Cabo Rangel aparecem com card pintado, histórico e relacionamento. Arraste o card e só então o relógio corre: decida rápido, sem etiqueta e sem calculadora.
-- **Consequências que voltam** — cada escolha mexe nos medidores, na população e na confiança das pessoas. Ecos cobram depois, às vezes capítulos depois.
-- **Kaique, 16** — entre o caderno e a esquina. Suas decisões empurram o moleque pro estudo premiado ou pra rua.
-- **População viva** — se o Morro da Paz virar um bom lugar de morar, famílias chegam. Se o medo mandar, o povo abandona.
-- **Roguelite de verdade** — baralho embaralhado a cada run, capítulos, chefes com presságio, draft de projetos, dificuldades (Morador, Liderança, Morro da Paz), escada de Pressão e múltiplos finais.
-- **Trilha adaptativa original** — pagodinho no clima tranquilo, beat hip hop de base, tensão quando a barra pesa e funk carioca no Beco do Baile, só pra curiar.
+- **Escolhas que pesam** — decisões com relógio, sem etiqueta e sem calculadora. Nenhuma escolha é limpa, e quem foi afetado vai lembrar disso.
+- **Rolê pelos becos** — entre uma cena e outra, ande pelo mapa pintado do Morro da Paz: mercadinho, quadra, laje, escadão, beco do baile, postinho da Jaque, oficina do Biu. Ajude, cuide, faça cultura, corra atrás de papelada e fique esperto no movimento.
+- **Time Events** — capanga no beco escuro, temporal, operação policial, baile em chamada e resposta: gesto que imita a ação, falha que muda a história em vez de reiniciar a cena.
+- **Personagens que voltam** — Kaique, Renan, Dona Neide, Jaque, Celo, Seu Antônio, Biu Gambiarra, Dona Lurdes, Tenente Marina e Cabo Rangel, cada um com card pintado, relacionamento e epílogo.
+- **Balanço do capítulo** — ao fim de cada episódio, o Morro da Paz mostra quem chegou, quem foi embora e por quê. E a tela "Teu caminho" registra suas escolhas.
+- **Trilha original brasileira** — lo-fi BR nos menus, roda de samba e hip hop nas cenas, funk carioca no Beco do Baile, só pra curiar. Botão de som sempre visível.
 
 ## Feito por
 
 Criado por **Gordinho Gamer** com o Muse.
 
-Arte, história e código em um único `index.html` — abre no celular e no desktop, com teclado, toque e mouse.
+Arte, história e código em um único jogo web — abre no celular e no desktop, com teclado, toque e mouse.
 
 > Um jogo sobre cotidiano, resiliência e o preço de cada decisão. Sem miséria como espetáculo.
