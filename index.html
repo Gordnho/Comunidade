@@ -2156,6 +2156,231 @@ body.reduceMotion .btCam,body.reduceMotion .btWins i,body.reduceMotion .btBrasas
 .sheet .optRow button.danger.armado{background:linear-gradient(160deg,#e03a2a,#8e1a10);border-color:#8e1a10;color:#fff}
 .sheet .optRow button:focus-visible{outline:3px solid #a81f10;outline-offset:2px}
 
+
+/* ===== UMA TELA SÓ: JANELAS E RESULTADOS (celular) =====
+   Regra da casa, valendo pra toda janela/modal/resultado: cabe numa
+   tela, o botão principal fica sempre visível acima da base (lambe,
+   ícones, HUD) e só o miolo rola por dentro quando o texto é longo.
+   A janela do rolê (lugar, silhueta e "Parada feita") é modal de
+   verdade: véu em tela cheia acima do HUD e da base, cabeçalho e
+   ações fixos, miolo rolável. Nada tampado, nada estourando. */
+#toast{z-index:38;bottom:calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(90vw,420px);font-size:.86rem;line-height:1.32;padding:9px 13px}
+.placeVeil{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+background:rgba(12,7,5,.58);backdrop-filter:blur(3px)}
+.placeVeil[hidden]{display:none}
+.placeSheet{display:flex;flex-direction:column;width:min(460px,100%);max-height:100%;overflow:hidden;
+padding:14px 15px 12px}
+.placeSheet .psHead{flex:none;padding-right:38px}
+.placeSheet .psBody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+scrollbar-width:thin;padding-right:2px}
+.placeSheet .psActs{flex:none;margin-top:11px}
+.placeSheet .psGo,.placeSheet .psBack{min-height:54px}
+.placeSheet .psIcon{width:60px;height:60px}
+.placeSheet .psIcon svg{width:48px;height:48px}
+.placeSheet h3{font-size:1.3rem}
+.placeSheet .psLive{font-size:.95rem;line-height:1.4;margin-top:8px}
+.placeSheet .psMeta{margin-top:9px}
+.placeSheet .roleChips{margin-top:10px}
+.placeSheet .roleChips span{font-size:.8rem;padding:4px 10px}
+@media (min-width:760px){.placeVeil{align-items:center}}
+/* fim de temporada: ações fora do miolo rolável, sempre à mão */
+.endActs{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.endActs .bigBtn{margin-top:0;max-width:none}
+.endActs .bigBtn:first-child{grid-column:1/-1}
+@media (max-width:1023px){
+/* painéis (apresentação, episódio, obra, balanço): texto compacto,
+   botão principal grudado na base do painel */
+.panel{padding:14px}
+.panel h2{font-size:1.45rem}
+.panel p{font-size:.94rem;line-height:1.42}
+.panel .bigBtn{min-height:54px;font-size:1.08rem;padding:12px 14px}
+/* fim de episódio: menu e próximo episódio grudados juntos na base */
+.panel.epFim .bigBtn{position:sticky}
+.panel.epFim .epMenu{bottom:62px;margin-top:auto}
+.panel.epFim #nextEpBtn{bottom:0;margin-top:8px}
+/* balanço do capítulo compacto: mapa vira faixa, números numa linha */
+.balanco{margin-top:12px;padding:11px}
+.balanco h3{font-size:1.18rem}
+.balMapa{height:104px;margin:8px 0}
+.balNums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.balNums .balNum{flex:none;padding:6px 4px}
+.balNums .balNum b{font-size:1.02rem}
+.balNums .balNum small{font-size:.58rem}
+.balMotivos{gap:5px;margin-top:8px}
+.balMotivos li{padding:6px 9px;font-size:.88rem;line-height:1.3}
+.balanco .balFecha{margin-top:8px;font-size:.9rem;line-height:1.38}
+/* episódio: fio do Kaique menor, sem empurrar o botão */
+.kaiqueThread{grid-template-columns:68px minmax(0,1fr);gap:11px;margin-top:11px;padding:9px}
+.kaiqueThread img,.ktFoto{width:68px;height:86px}
+.kaiqueThread h3{font-size:1.08rem}
+.kaiqueThread p{font-size:.88rem!important;line-height:1.38!important}
+/* apresentação de lugar */
+.apresenta .apHead{gap:11px}
+.apresenta .apHead img{width:60px;height:76px}
+.apresenta .apPlaces{margin-top:8px}
+.apresenta .apPlace{padding:4px 11px 4px 5px}
+.apresenta .apPlace .apIcon{width:32px;height:32px}
+/* obra: as três cartas cabem sem cortar benefício/custo */
+body[data-phase="obra"] .panel{padding:12px}
+body[data-phase="obra"] .panel h2{font-size:1.32rem}
+body[data-phase="obra"] .panel p{font-size:.84rem;line-height:1.32}
+.dcard{padding:8px 11px}
+.dcard>b{font-size:1rem}
+.dcard .ben,.dcard .cost{font-size:.78rem;line-height:1.24}
+.dcard .flavor{font-size:.76rem;line-height:1.24}
+.unlock{font-size:.72rem;padding:4px 7px}
+.obraOpts button{min-height:46px}
+/* resultado da decisão: placar compacto, continuar grudado */
+.resultPanel{padding:12px}
+.resultTxt{font-size:.92rem;line-height:1.4}
+.scoreRow{padding:2px 7px}
+.continueBtn{min-height:54px}
+/* janelas do título (episódios, personagens, opções, escolhas):
+   miolo rola, Voltar (e Começar) fixos na base da folha */
+.sheet{padding:15px}
+.sheet h2{font-size:1.38rem}
+.sheet p{font-size:.95rem;line-height:1.43}
+.sheet .optRow{gap:7px;margin:9px 0}
+.sheet .optRow button{min-height:45px;padding:8px 13px}
+.sheet .backBtn{min-height:51px;margin-top:11px}
+.sheet .chapLine{padding:7px 10px;margin:8px 0}
+.sheet .muralLine{padding:6px 2px}
+.codexGrid{gap:8px}
+.codexGrid img{height:104px}
+.codexGrid figcaption{padding:7px 9px}
+.codexGrid em{font-size:.8rem}
+/* janela de detalhe (personagens, diário, presságio, ajuda) */
+#infoOverlay{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.infoSheet{padding:14px 15px 12px}
+.infoSheet h2{font-size:1.32rem}
+.infoBody{font-size:.95rem;line-height:1.45}
+.infoBody .codexGrid img{height:104px}
+/* pausa compacta: os cinco botões cabem sem rolar */
+#pauseOverlay{padding:12px;padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.pausePanel{max-height:100%;padding:16px 16px 13px;overflow-y:auto;overscroll-behavior:contain}
+.pausePanel h2{font-size:1.75rem}
+.pauseSub{margin:4px 0 11px}
+.pausePanel .menu{gap:6px;overflow:visible}
+.pausePanel .menu button{min-height:47px}
+.pauseWhere{margin-top:9px;font-size:.82rem}
+/* apresentação de personagem: painel respira, botão fixo */
+.meetPanel{max-height:calc(100dvh - 96px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:16px 17px 14px}
+.meetRel{margin-bottom:8px;padding:6px 10px}
+.meetRel small{font-size:.76rem}
+.meetBeats p{font-size:.95rem;line-height:1.42}
+.meetBtn{min-height:55px;margin-top:11px}
+/* fim: mural vira faixa, miolo rola, ações fixas embaixo */
+.end .mural{height:84px}
+.end .in{padding:8px 15px 10px}
+.end h2{font-size:1.55rem}
+.end p{font-size:.94rem;line-height:1.42}
+.endActs{flex:none;padding:10px 13px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.endActs .bigBtn{min-height:50px;font-size:.98rem;padding:11px 10px}
+/* batalha e minigame: menu sempre inteiro na base */
+.btMenu{padding-top:7px}
+.btLog{min-height:2.2em;font-size:.88rem;margin-bottom:7px}
+.btGrid button{min-height:53px}
+.miniStage{min-height:112px}
+}
+@media (max-width:1023px) and (max-height:720px){
+.placeSheet{padding:12px 13px 10px}
+.placeSheet .psIcon{width:50px;height:50px}
+.placeSheet .psIcon svg{width:40px;height:40px}
+.placeSheet h3{font-size:1.18rem}
+.placeSheet .psLive{font-size:.9rem;line-height:1.36}
+.placeSheet .psGo,.placeSheet .psBack{min-height:50px}
+.panel p{font-size:.9rem}
+.balMapa{height:82px}
+body[data-phase="obra"] .dcard .flavor{display:none}
+.pausePanel .menu button{min-height:44px}
+.meetPanel h2{font-size:1.7rem}
+.end .mural{height:64px}
+}
+/* paisagem baixa: pausa em duas colunas, janela do rolê larga e baixa */
+@media (min-width:700px) and (max-width:1023px) and (max-height:560px){
+.pausePanel{width:min(94vw,600px)}
+.pausePanel .menu{grid-template-columns:1fr 1fr}
+.pausePanel .menu button.primary{grid-column:1/-1}
+.pauseKeys{display:none}
+.placeSheet{width:min(620px,96%)}
+.meetPanel{max-height:calc(100dvh - 28px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheet{max-height:100%}
+}
+/* topo da introdução cabe na largura: selo, som e pular sem estourar */
+@media (max-width:560px){
+.introTop{left:10px;right:10px;gap:6px}
+.introCap{max-width:92px;padding:5px 8px;font-size:.74rem;line-height:1.22}
+.introTopActions{gap:6px}
+.introTop .overlayBeat{min-height:42px;padding:8px 9px;font-size:.64rem}
+.introSkip{min-height:42px;padding:8px 9px;font-size:.68rem;letter-spacing:.02em}
+.meetTop{left:10px;right:10px;gap:6px}
+.meetKick{font-size:.82rem;padding:5px 10px}
+.meetTop .overlayBeat{min-height:42px;padding:8px 9px;font-size:.64rem}
+}
+/* toast entra sem perder o centro (a animação genérica deslocava) */
+#toast{animation:toastIn .35s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(14px) rotate(-1deg)}to{opacity:1;transform:translateX(-50%) rotate(-1deg)}}
+@media (prefers-reduced-motion:reduce){#toast{animation:none}}
+body.reduceMotion #toast{animation:none}
+/* resultado: a faixinha do card vira lembrete de uma linha, sem corte */
+@media (max-width:1023px){
+.resultStage .choiceCard.fullArt{height:62px}
+.resultStage .choiceCard .cardTop{display:none}
+.resultStage .choiceCard .info{padding:10px 13px 9px}
+.resultStage .choiceReminder{margin-top:0}
+.resultStage .choiceReminder h2{font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* fim de episódio: miolo rola, menu e próximo episódio fixos embaixo */
+.panelActs{display:grid;gap:8px;margin-top:12px}
+.panelActs .bigBtn{margin-top:0}
+@media (max-width:1023px){
+.panel.epFim{overflow:hidden}
+.panelBody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:2px}
+.panelActs{flex:none;margin-top:10px}
+.panelActs .bigBtn{position:static}
+}
+
+/* resultado da task: benefício/custo + coração da pessoa do lugar */
+.miniOutcome{display:flex;gap:11px;align-items:center;text-align:left;margin-top:10px;padding:9px 11px;
+background:rgba(10,6,16,.66);border:2px solid rgba(243,229,195,.55);border-radius:12px 4px 13px 5px;
+opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.miniOutcome.in{opacity:1;transform:none}
+.miniOutcome.good{border-color:#35a862}.miniOutcome.bad{border-color:#e84a2e}
+.miniOutcome img{width:52px;height:62px;object-fit:cover;flex:none;border:2px solid rgba(243,229,195,.7);
+border-radius:10px 3px 11px 4px;box-shadow:3px 4px 0 rgba(0,0,0,.5)}
+.miniOutcome .moTxt{display:grid;gap:3px;font-family:Georgia,serif;font-size:.92rem;line-height:1.35;color:#fff8ea}
+.miniOutcome .moTxt b{font-family:"Archivo Narrow",sans-serif;letter-spacing:.04em;color:#ffe9a8}
+.miniOutcome.bad .moTxt b{color:#ffb09a}
+.miniOutcome .moHearts{display:flex;align-items:center;gap:7px;font-size:1rem}
+.miniOutcome .moHearts small{opacity:.85}
+.miniOutcome .moPulse{display:inline-flex;animation:heartPulse .8s cubic-bezier(.2,1.6,.4,1) 2}
+.placeSheet .miniOutcome{opacity:1;transform:none;background:rgba(36,26,18,.88)}
+.rolePanel .miniOutcome{opacity:1;transform:none;background:rgba(36,26,18,.88)}
+/* rota com custo na janela do lugar */
+.routeBox{display:grid;gap:3px;margin-top:10px;padding:10px 12px;background:rgba(36,26,18,.9);color:#fff8ea;
+border:2px solid rgba(255,201,62,.75);border-radius:12px 4px 13px 5px;font-family:Georgia,serif;font-size:.92rem;line-height:1.38}
+.routeBox b{font-family:"Archivo Narrow",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#ffd45e}
+.placeSheet .psActs.travel{display:grid;grid-template-columns:1fr 1.5fr}
+.psWalk{grid-column:1/-1;min-height:50px;border:2.5px solid rgba(36,26,18,.8);border-radius:13px 4px 14px 5px;
+background:linear-gradient(168deg,#f3e5c3,#e3cf9f);color:#241a12;font-family:"Archivo Narrow",sans-serif;
+font-weight:700;font-size:1rem;letter-spacing:.03em;box-shadow:0 5px 0 rgba(0,0,0,.45)}
+.psWalk:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.45)}
+/* balanço: apoio e confiança além da população */
+.balApoio{margin-top:14px;padding:12px;border:2px dashed rgba(36,26,18,.55);border-radius:13px 5px 14px 6px;background:rgba(255,255,255,.34)}
+.balApoio h4{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-style:italic;font-size:1.18rem;margin:2px 0 9px}
+.balApoio.pos{border-color:rgba(30,107,60,.65)}.balApoio.neg{border-color:rgba(168,31,16,.65)}
+.balApoioNums{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+.balApoioNums>div{padding:9px 10px;background:rgba(36,26,18,.88);color:#fff8ea;border-radius:11px 4px 12px 5px;display:grid;gap:2px}
+.balApoioNums small{font-family:"Archivo Narrow",sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.68rem;opacity:.88}
+.balApoioNums b{font-family:"Archivo Black",sans-serif;font-size:1.22rem;color:#ffd45e}
+.balApoioNota{margin:9px 0 0;font-family:Georgia,serif;font-style:italic;font-size:.88rem;line-height:1.4;opacity:.9}
+@media (max-width:560px){.balApoioNums{grid-template-columns:1fr 1fr;gap:7px}.balApoioNums b{font-size:1.05rem}
+.miniOutcome img{width:44px;height:54px}.miniOutcome .moTxt{font-size:.87rem}}
+@media (prefers-reduced-motion:reduce){.miniOutcome,.miniOutcome .moPulse{transition:none;animation:none}}
+body.reduceMotion .miniOutcome,body.reduceMotion .miniOutcome .moPulse{transition:none;animation:none}
+
 </style>
 </head>
 <body>
@@ -3241,15 +3466,24 @@ temporal:{pos:"Temporal enfrentado junto: quem viu mutirão, ficou",neg:"Tempora
 role:{pos:"Presença no rolê, parada a parada, segurou a comunidade",neg:"Rua abandonada no rolê: gente perdeu o motivo de ficar"},
 escolha:{pos:"Escolhas do episódio atraíram moradores",neg:"Escolhas do episódio afastaram moradores"}};
 function epAtualPop(){return actOf(Math.max(1,Math.min(30,S?S.dec:1)))}
+function confiancaMedia(){if(!S||!S.trust)return 50;
+const vals=TRUST.map(k=>S.trust[k]).filter(v=>typeof v==="number");
+return vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):50}
+function apoioAtual(){if(!S)return 50;
+return Math.round(S.com*.55+confiancaMedia()*.45)}
 function ensurePopLivro(){if(!S)return;
 S.popLivro=Array.isArray(S.popLivro)?S.popLivro:[];
 S.popInicioEp=S.popInicioEp&&typeof S.popInicioEp==="object"?S.popInicioEp:{};
+S.apoioInicioEp=S.apoioInicioEp&&typeof S.apoioInicioEp==="object"?S.apoioInicioEp:{};
+S.confiancaInicioEp=S.confiancaInicioEp&&typeof S.confiancaInicioEp==="object"?S.confiancaInicioEp:{};
 const ep=epAtualPop();
 if(S.popInicioEp[ep]===undefined){
 let ini=null;try{const cp=temporada().checkpoints[ep];if(cp&&typeof cp.pop==="number")ini=cp.pop}catch(e){}
 if(ini===null&&ep===1)ini=340;
 if(ini===null&&S.balanco&&S.balanco[ep-1])ini=S.balanco[ep-1].fim;
-S.popInicioEp[ep]=ini===null?S.pop:ini}}
+S.popInicioEp[ep]=ini===null?S.pop:ini}
+if(S.apoioInicioEp[ep]===undefined)S.apoioInicioEp[ep]=apoioAtual();
+if(S.confiancaInicioEp[ep]===undefined)S.confiancaInicioEp[ep]=confiancaMedia()}
 function registrarPop(delta,motivo){if(!S||!delta)return;ensurePopLivro();
 S.popLivro.push({ep:epAtualPop(),delta:Math.round(delta),motivo:motivo||popContexto||"escolha"});
 if(S.popLivro.length>240)S.popLivro.splice(0,S.popLivro.length-240)}
@@ -3284,7 +3518,22 @@ if(dif>0)chegadas+=dif;else saidas+=-dif}
 const motivos=Object.keys(porMotivo).filter(k=>porMotivo[k]!==0)
 .map(k=>({k,delta:porMotivo[k],txt:(POP_MOTIVOS[k]||POP_MOTIVOS.escolha)[porMotivo[k]>0?"pos":"neg"]}))
 .sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).slice(0,5);
-const b={ep,ini,fim,chegadas,saidas,liquido:fim-ini,motivos};
+const apoioIni=S.apoioInicioEp[ep]===undefined?apoioAtual():S.apoioInicioEp[ep];
+const apoioFim=apoioAtual();
+const confIni=S.confiancaInicioEp[ep]===undefined?confiancaMedia():S.confiancaInicioEp[ep];
+const confFim=confiancaMedia();
+const trilhaEp=(S.trilha||[]).filter(e=>(e.ep||e.cap)===ep);
+const comPos=trilhaEp.filter(e=>e.fx&&e.fx.com>0).sort((a,b2)=>b2.fx.com-a.fx.com);
+const comNeg=trilhaEp.filter(e=>e.fx&&e.fx.com<0).sort((a,b2)=>a.fx.com-b2.fx.com);
+const apoioMotivos=[];
+if(comPos.length)apoioMotivos.push({delta:comPos.reduce((a,e)=>a+e.fx.com,0),
+txt:"Escolhas que somaram apoio (efeito em Comunidade): "+comPos.slice(0,2).map(e=>e.titulo).join(" · ")});
+if(comNeg.length)apoioMotivos.push({delta:comNeg.reduce((a,e)=>a+e.fx.com,0),
+txt:"Escolhas que custaram apoio (efeito em Comunidade): "+comNeg.slice(0,2).map(e=>e.titulo).join(" · ")});
+if(!apoioMotivos.length)apoioMotivos.push({delta:apoioFim-apoioIni,
+txt:"O apoio mexeu no cotidiano do rolê: presença, task bem feita e conversa de beco."});
+const b={ep,ini,fim,chegadas,saidas,liquido:fim-ini,motivos,
+apoioIni,apoioFim,apoioDelta:apoioFim-apoioIni,confIni,confFim,confDelta:confFim-confIni,apoioMotivos};
 S.balanco=S.balanco&&typeof S.balanco==="object"?S.balanco:{};S.balanco[ep]=b;
 return b}
 function balancoHTML(ep){const b=balancoDoEpisodio(ep);
@@ -3306,6 +3555,14 @@ return '<section class="balanco" aria-label="Balanço do Morro da Paz no episód
 '<div class="balNum saiu"><small>Foram embora</small><b>−'+b.saidas+'</b><small>moradores</small></div>'+
 '<div class="balNum"><small>Fim do episódio</small><b>'+b.fim+'</b><small>moradores</small></div></div>'+
 (b.motivos.length?'<ul class="balMotivos">'+b.motivos.map((m,i)=>'<li class="'+(m.delta>0?"pos":"neg")+'" style="--i:'+i+'"><span>'+m.txt+'</span><b>'+sinal(m.delta)+"</b></li>").join("")+"</ul>":"")+
+'<div class="balApoio '+(b.apoioDelta>0?"pos":b.apoioDelta<0?"neg":"")+'">'+
+'<span class="balKick">Apoio e confiança</span>'+
+'<h4>'+(b.apoioDelta>0?"A comunidade apoiou mais":b.apoioDelta<0?"A comunidade perdeu apoio":"O apoio segurou")+" · "+sinal(b.apoioDelta)+'</h4>'+
+'<div class="balApoioNums">'+
+'<div><small>Apoio da comunidade</small><b>'+b.apoioIni+" → "+b.apoioFim+'</b><small>'+sinal(b.apoioDelta)+' no episódio</small></div>'+
+'<div><small>Confiança das lideranças</small><b>'+b.confIni+" → "+b.confFim+'</b><small>'+sinal(b.confDelta)+' em média</small></div></div>'+
+'<ul class="balMotivos">'+b.apoioMotivos.map((m,i)=>'<li class="'+(m.delta>0?"pos":m.delta<0?"neg":"")+'" style="--i:'+i+'"><span>'+m.txt+'</span><b>'+sinal(m.delta)+"</b></li>").join("")+"</ul>"+
+'<p class="balApoioNota">Apoio mistura o medidor Comunidade com a confiança média de Neide, Jaque, Celo, Antônio, Biu, Lurdes e Kaique. Task bem feita no rolê sobe coração; escorregar cobra.</p></div>'+
 '<p class="balFecha">'+fecha+"</p></section>"}
 function applyFx(fx){
 const done={};
@@ -3801,7 +4058,8 @@ intel:{tra:0,pol:0,est:0,nat:0,mil:0},rumores:[],stats:{paradas:0,ajuda:0,rumore
 function ensureRole(){if(!S.role||!S.role.pos)S.role=makeRole();
 S.role.intel=S.role.intel||{tra:0,pol:0,est:0,nat:0,mil:0};
 S.role.rumores=S.role.rumores||[];S.role.stats=S.role.stats||{paradas:0,ajuda:0,rumores:0,atalhos:0,sustos:0};
-S.role.visitados=S.role.visitados||{};S.role.caminho=S.role.caminho||[];if(S.role.capangaFeito===undefined)S.role.capangaFeito=false;if(S.role.semSustoParada===undefined)S.role.semSustoParada=false;return S.role}
+S.role.visitados=S.role.visitados||{};S.role.caminho=S.role.caminho||[];
+S.role.stats.deslocamentos=S.role.stats.deslocamentos||0;S.role.stats.gastoRota=S.role.stats.gastoRota||0;S.role.stats.desafiosCaminho=S.role.stats.desafiosCaminho||0;if(S.role.capangaFeito===undefined)S.role.capangaFeito=false;if(S.role.semSustoParada===undefined)S.role.semSustoParada=false;return S.role}
 function rolePeriod(){ensureRole();return PERIODS[S.role.periodo%3]}
 function startRoleInterval(){
 ensureRole();const r=S.role;
@@ -3840,6 +4098,100 @@ if(S.dificuldade==="encosta")risk*=1.35;
 if(S.dificuldade==="morador")risk*=.65;
 if(S.pressao>=2)risk+=.04;
 return Math.min(.62,risk)}
+
+/* ===== PESSOA DO LUGAR + ROTA COM CUSTO + DESAFIO DE CAMINHO =====
+   Task bem feita rende bônus e confiança de quem segura aquele canto;
+   escorregar cobra status/coração com essa pessoa, com motivo.
+   Andar não é de graça: rota curta é livre, rota longa custa Trocados
+   (atalho pago: van, moto, favor) ou 1 parada a mais a pé — mostrado
+   antes de confirmar. No caminho pode ativar desafio: confronto,
+   rumor ou imprevisto, conforme distância, horário e risco. */
+const PLACE_PERSON={associacao:"neide",mercadinho:"neide",quadra:"celo",ponto:"marina",
+escadao:"antonio",laje:"celo",becoBaile:"celo",encostaAlta:"antonio",viela:"kaique",
+oficina:"severino",horta:"antonio",postinho:"jaque"};
+function miniOutcomeFor(placeId,grade,title){
+if(!grade||!S)return null;
+const who=PLACE_PERSON[placeId]||"neide";
+const delta=grade==="top"?6:grade==="ok"?3:-6;
+const before=S.trust[who]!==undefined?S.trust[who]:50;
+const after=cl(before+delta);
+const nome=CHAR[who].n.replace(/,.*$/,"");
+const tarefa=title||PLACES[placeId].n;
+const motivo=grade==="top"?"Capricho em “"+tarefa+"”: "+nome+" viu, aprovou e contou pra rua. Confiança sobe."
+:grade==="ok"?"Serviço feito em “"+tarefa+"”: "+nome+" registrou a presença. Confiança sobe um pouco."
+:"Escorregou em “"+tarefa+"”: "+nome+" precisou refazer parte do trabalho e a rua comentou. Confiança cai.";
+return{who,delta:after-before,before,after,grade,motivo}}
+function miniOutcomeHTML(out){
+if(!out)return"";
+const c=CHAR[out.who],cls=out.delta<0?"bad":"good";
+return '<div class="miniOutcome '+cls+'" id="miniOutcome" role="status">'+
+'<img src="'+c.img+'" alt="" style="object-position:'+c.pos+'">'+
+'<div class="moTxt"><b>'+c.n+' · confiança '+(out.delta>0?"+":"−")+Math.abs(out.delta)+'</b>'+
+'<span class="moHearts">'+heartsHTML(out.before)+' <i aria-hidden="true">→</i> <span class="moPulse">'+heartsHTML(out.after)+'</span> <small>'+out.before+' → '+out.after+'</small></span>'+
+'<span>'+out.motivo+'</span></div></div>'}
+function rotaDistancia(a,b){
+if(a===b)return 0;
+const pts=rotaPontos(a,b);let d=0;
+for(let i=1;i<pts.length;i++){const dx=pts[i][0]-pts[i-1][0],dy=(pts[i][1]-pts[i-1][1])*1.55;d+=Math.hypot(dx,dy)}
+return Math.round(d)}
+function routeInfo(from,to){
+ensureRole();
+const per=PERIODS[S.role.periodo%3];
+if(from===to)return{from,to,dist:0,tier:"ficar",tierTxt:"ficar aqui",custoCash:0,custoParadas:0,
+desafioChance:0,riscoTxt:"sem deslocamento",periodo:per.id};
+const dist=rotaDistancia(from,to);
+const tier=dist<=34?"curta":dist<=62?"media":dist<=88?"longa":"travessia";
+const custoCash=tier==="curta"?0:tier==="media"?1:tier==="longa"?2:3;
+let chance=tier==="curta"?.04:tier==="media"?.10:tier==="longa"?.17:.24;
+if(per.id==="noite")chance+=.09;else if(per.id==="tarde")chance+=.03;
+if(to==="viela"||from==="viela")chance+=.08;
+if(to==="becoBaile"&&per.id==="noite")chance+=.07;
+if(to==="encostaAlta"&&per.id==="noite")chance+=.05;
+chance+=Math.max(0,S.tra-55)*.002+Math.max(0,S.pol-55)*.0015+(S.milOn?Math.max(0,S.mil-40)*.002:0);
+const perigo=placeDanger(to);
+if(perigo&&perigo.nivel!=="fechado")chance+=.06;
+if(S.dificuldade==="encosta")chance*=1.3;
+if(S.dificuldade==="morador")chance*=.65;
+chance=Math.min(.65,Math.round(chance*100)/100);
+const riscoTxt=chance<.12?"desafio improvável":chance<.28?"risco médio de desafio":chance<.45?"risco alto de desafio":"caminho quente";
+return{from,to,dist,tier,tierTxt:{curta:"rota curta",media:"rota média",longa:"rota longa",travessia:"travessia do morro"}[tier],
+custoCash,custoParadas:custoCash?1:0,desafioChance:chance,riscoTxt,periodo:per.id}}
+function pathChallengeFor(info,roll){
+if(!info||info.from===info.to)return null;
+const r=roll===undefined?rand():roll;
+if(r>=info.desafioChance)return null;
+const per=info.periodo,to=info.to;
+let pesoConfronto=.34;
+if(per==="noite")pesoConfronto+=.22;
+if(to==="viela"||to==="becoBaile"||to==="ponto")pesoConfronto+=.14;
+if(S&&S.tra>=62)pesoConfronto+=.12;
+if(S&&S.pol>=62)pesoConfronto+=.08;
+if(S&&S.milOn)pesoConfronto+=.1;
+pesoConfronto=Math.min(.78,pesoConfronto);
+const tipoRoll=info.desafioChance?r/info.desafioChance:0;
+if(tipoRoll<pesoConfronto)return{kind:"confronto"};
+if(tipoRoll<pesoConfronto+(1-pesoConfronto)*.55)return{kind:"rumor"};
+return{kind:"imprevisto"}}
+function pathEventFor(info,kind){
+const destino=PLACES[info.to].n,origem=PLACES[info.from].n;
+if(kind==="rumor"){
+const pool=[
+{who:"lurdes",txt:"No caminho de "+origem+" pra "+destino+", a janela da Lurdes já sabia: tem gente nova sondando casa vazia no beco de baixo."},
+{who:"kaique",txt:"Um moleque te acompanha metade da rota e solta: o Kaique foi visto conversando com gente da esquina de novo."},
+{force:"tra",txt:"Na rota pra "+destino+", conversa baixa na esquina: o movimento trocou o horário da vigia."},
+{force:"pol",txt:"Quem desce do ponto avisa no caminho: viatura passou devagar duas vezes hoje."},
+{who:"jaque",txt:"Vizinha te para no escadão: tem família sem remédio esperando visita da Jaque."}];
+const rumor=pickOf(pool);
+return{kind:"rumor",txt:"Rumor no caminho: você ouviu a rua antes de chegar em "+destino+".",rumor,fx:{}}}
+const pool=[
+{t:"Imprevisto na rota: a van quebrou no meio da subida e você ajudou a empurrar até a esquina. Chegou suado, mas a rua viu.",fx:{com:1}},
+{t:"Imprevisto na rota: chuva rápida alagou o atalho e você deu a volta pelo escadão, gastando sola e paciência.",fx:{cash:-1}},
+{t:"Imprevisto na rota: uma vizinha te parou com sacola pesada e um pedido maior ainda. Você carregou os dois.",fx:{com:1}},
+{t:"Imprevisto na rota: fio caído fechou o beco e o desvio passou pela esquina errada. Nada aconteceu — por pouco.",fx:{tra:1}},
+{t:"Imprevisto na rota: fiscalização na entrada segurou todo mundo por dez minutos. Você saiu com o nome anotado.",fx:{pol:1,est:1}}];
+const ev=pickOf(pool);
+return{kind:"imprevisto",txt:ev.t,fx:ev.fx}}
+
 function resolveRoleNode(placeId,override){
 ensureRole();const r=S.role;
 const per=PERIODS[r.periodo%3];
@@ -4262,6 +4614,7 @@ for(let i=2;i>0;i--){h=(Math.imul(h,1103515245)+12345)>>>0;const j=h%(i+1);[answ
 return '<div class="answers">'+answerOrder.map((i,pos)=>'<button class="ans" data-choice="'+i+'"><span class="keyHint" aria-hidden="true">'+(pos+1)+"</span><b>"+card.choices[i].l+"</b></button>").join("")+"</div>"}
 function draw(){
 document.body.dataset.phase=phase;
+if(phase!=="role")document.querySelectorAll("body>#placeVeil").forEach(v=>v.remove());
 document.body.dataset.period=S&&S.role?PERIODS[S.role.periodo%3].id:"tarde";
 updateMood();
 $("scene").innerHTML=sceneHTML();
@@ -4881,7 +5234,9 @@ return '<button class="node unmet" data-node="'+id+'"'+
 ' style="left:'+pos.x+"%;top:"+pos.y+"%;--nc:"+p.c+'" aria-label="'+label+'" title="'+label+'">'+
 '<span class="pin"><svg viewBox="0 0 48 48" aria-hidden="true">'+p.icon+"</svg></span>"+
 '<span class="nl" aria-hidden="true">?</span></button>'}
+const rotaLabel=isOpen&&!here?routeInfo(r.pos,id):null;
 const label=(here?"Você está aqui: ":isOpen?"Ir para ":"")+p.n+" · "+ACT_N[p.act]+
+(rotaLabel?(rotaLabel.custoCash?" · "+rotaLabel.tierTxt+", custo "+rotaLabel.custoCash+" Trocados ou 1 parada a mais a pé, "+rotaLabel.riscoTxt:" · "+rotaLabel.tierTxt+" livre"):"")+
 (perigo?" · "+perigo.txt:"")+(novo?" · lugar novo, recém-apresentado":"")+
 (proj.length?" · "+proj.map(pid=>PROJ[pid].n).join(", "):"");
 return '<button class="node '+(here?"here ":"")+(isOpen?"open ":"locked ")+(visited?"visited ":"")+
@@ -4912,6 +5267,10 @@ if(a[k]){const good=k==="com"||k==="cash"||k==="pop"?a[k]>0:a[k]<0;
 chips.push({txt:nome[k]+" "+(a[k]>0?"+"+a[k]:"−"+Math.abs(a[k])),cls:good?"good":"bad"})}});
 if(res.ev.b)for(const k in res.ev.b)if(res.ev.b[k])chips.push({txt:CHAR[k].n.replace(/,.*$/,"").split(" ").slice(-1)[0]+" "+(res.ev.b[k]>0?"♥ +":"♡ −")+Math.abs(res.ev.b[k])+" · agora "+S.trust[k],cls:res.ev.b[k]>0?"good":"bad"});
 if(res.ev.k)chips.push({txt:"Kaique estudo "+(res.ev.k>0?"+"+res.ev.k:"−"+Math.abs(res.ev.k)),cls:res.ev.k>0?"good":"bad"});
+if(res.travel&&res.travel.modo==="pago")chips.push({txt:"Rota "+res.travel.tierTxt+": −"+res.travel.custoCash+" Trocados",cls:"info"});
+if(res.travel&&res.travel.modo==="pe")chips.push({txt:"Rota a pé: +1 parada gasta",cls:"info"});
+if(res.pathEvent)chips.push({txt:res.pathEvent.kind==="rumor"?"Desafio no caminho: rumor":"Desafio no caminho: imprevisto",cls:"info"});
+if(res.miniOutcome)chips.push({txt:CHAR[res.miniOutcome.who].n.replace(/,.*$/,"")+" "+(res.miniOutcome.delta>0?"♥ +":"♡ −")+Math.abs(res.miniOutcome.delta)+" · agora "+res.miniOutcome.after,cls:res.miniOutcome.delta>0?"good":"bad"});
 if(res.intel)chips.push({txt:"Intel: "+(res.intel==="nat"?"Morro da Paz":FORCES[res.intel]),cls:"info"});
 if(res.rumorNovo)chips.push({txt:"Rumor guardado",cls:"info"});
 if(res.atalho)chips.push({txt:"Atalho: parada extra",cls:"info"});
@@ -4925,7 +5284,10 @@ if(roleResult){
 const res=roleResult,p=PLACES[res.place];
 h+='<section class="rolePanel" aria-label="Resultado da parada"><span class="kick2">'+p.n+" · "+ACT_N[p.act]+" · "+PERIODS.find(x=>x.id===res.periodoAntes).n+"</span>"+
 "<h3>"+(res.capanga==="dominou"?"Área dominada":res.capanga==="recuperou"?"Área recuperada":res.capanga==="recuperacaoFalhou"?"Não afrouxou":res.susto?"Susto no caminho":res.atalho?"Atalho que rendeu":"Parada feita")+"</h3>"+
-"<p>"+res.ev.t+"</p>"+(res.susto?"<p><b>"+res.susto.t+"</b></p>":"")+
+ "<p>"+res.ev.t+"</p>"+
+(res.pathEvent?"<p><b>"+res.pathEvent.txt+"</b></p>":"")+
+(res.miniOutcome?miniOutcomeHTML(res.miniOutcome):"")+
+(res.susto?"<p><b>"+res.susto.t+"</b></p>":"")+
 (res.perigo&&!res.capanga?'<p><b>'+res.perigo.txt+"</b></p>":"")+
 (res.rumorNovo?'<p><i>Rumor da rua: “'+res.rumorNovo.txt+'”</i></p>':"")+
 (res.milMsg?'<p><b>'+res.milMsg+"</b></p>":"")+
@@ -4955,6 +5317,10 @@ return h}
 
 /* ===== JANELA DO LUGAR / DO EVENTO, sobre o mapa (sem rolar a tela) ===== */
 let sheetPlace=null;
+/* a janela do lugar/resultado mora no <body>: dentro do mapa ela ficava
+   presa no stacking do palco (z-index local) e o HUD/lambe/ícones da
+   base tampavam o botão de continuar. No body, ela é modal de verdade. */
+function portalPlaceVeil(){const veil=$("placeVeil");if(veil&&veil.parentNode!==document.body)document.body.appendChild(veil);return veil}
 function riskTxt(id){const r=roleRisk(id);
 if(areaDominada(id))return["Área dominada — retomar é trabalho","warn"];
 if(capangaChance(id)>=.16)return["Capanga rondando — olho no beco","warn"];
@@ -4965,7 +5331,7 @@ if(sheetPlace==="becoBaile"&&S.role.pos!=="becoBaile")setFunk(false);
 sheetPlace=null}
 function openPlaceSheet(id){
 if(phase!=="role"||roleBusy||roleResult)return;
-const veil=$("placeVeil");if(!veil)return;
+const veil=portalPlaceVeil();if(!veil)return;
 sheetPlace=id;
 const p=PLACES[id],per=rolePeriod(),open=roleOpenNodes().includes(id),here=id===S.role.pos;
 if(!placeKnown(id)){
@@ -4973,10 +5339,10 @@ const host=PLACE_HOST[id]?CHAR[PLACE_HOST[id]]:null;
 veil.innerHTML='<section class="placeSheet unmetSheet" role="dialog" aria-modal="true" aria-label="Lugar ainda não apresentado" style="--nc:'+p.c+'">'+
 '<button class="psClose" id="psClose" aria-label="Fechar janela">✕</button>'+
 '<div class="psHead"><span class="psIcon"><svg viewBox="0 0 48 48" aria-hidden="true">'+p.icon+"</svg></span>"+
-'<div><h3>Ainda não te apresentaram</h3><span class="psSeal">silhueta no mapa</span></div></div>'+
+'<div><h3>Ainda não te apresentaram</h3><span class="psSeal">silhueta no mapa</span></div></div><div class="psBody">'+
 '<p class="psLive">Tem um canto do Morro da Paz ali, mas você ainda não conhece o caminho — e na quebrada, caminho se aprende com gente, não com mapa.</p>'+
 (host?'<p class="psLive">Quem conhece esse lugar é <b>'+host.n+"</b> ("+host.role.toLowerCase()+"). Conhece de verdade, num encontro, que a apresentação acontece — e o lugar fica aberto pra sempre, em todas as temporadas.</p>":"")+
-'<div class="psMeta"><span>Lugares conhecidos '+lugaresConhecidos()+"/"+Object.keys(PLACES).length+"</span></div>"+
+'<div class="psMeta"><span>Lugares conhecidos '+lugaresConhecidos()+"/"+Object.keys(PLACES).length+"</span></div></div>"+
 '<div class="psActs"><button class="psBack" id="psBack">Voltar</button>'+
 '<button class="psGo" id="psGo" disabled>Ainda não dá pra ir</button></div></section>';
 veil.hidden=false;
@@ -4986,6 +5352,7 @@ veil.onclick=e=>{if(e.target===veil)closePlaceSheet()};
 $("psBack").focus({preventScroll:true});
 return}
 const perigo=placeDanger(id);
+const rota=open&&!here?routeInfo(S.role.pos,id):null;
 const fechado=perigo&&perigo.nivel==="fechado"&&!here;
 const proj=S.proj.filter(pid=>PROJ_PLACE[pid]===id);
 const [risk,rc]=riskTxt(id);
@@ -4993,7 +5360,7 @@ const vizinhos=neighborsOf(id).filter(n=>placeKnown(n)).map(n=>PLACES[n].n).join
 veil.innerHTML='<section class="placeSheet" role="dialog" aria-modal="true" aria-label="'+p.n+'" style="--nc:'+p.c+'">'+
 '<button class="psClose" id="psClose" aria-label="Fechar janela">✕</button>'+
 '<div class="psHead"><span class="psIcon"><svg viewBox="0 0 48 48" aria-hidden="true">'+p.icon+"</svg></span>"+
-"<div><h3>"+p.n+'</h3><span class="psSeal">'+ACT_N[p.act]+"</span></div></div>"+
+"<div><h3>"+p.n+'</h3><span class="psSeal">'+ACT_N[p.act]+"</span></div></div><div class=\"psBody\">"+
 '<p class="psLive"><b>'+per.n+" no Morro da Paz.</b> "+PLACE_LIFE[id][per.id]+"</p>"+
 '<p class="psLive" style="font-size:.9rem;opacity:.85">'+ACT_DESC[p.act]+"</p>"+
 '<div class="psMeta"><span>'+per.n+" · dia "+S.role.dia+"</span>"+
@@ -5004,32 +5371,47 @@ veil.innerHTML='<section class="placeSheet" role="dialog" aria-modal="true" aria
 (proj.length?'<span class="info">★ '+proj.map(pid=>PROJ[pid].n).join(", ")+"</span>":"")+
 (id==="becoBaile"?'<span class="info">♪ funk carioca pra curiar</span>':"")+"</div>"+
 (perigo?'<p class="psLive"><b>'+perigo.txt+"</b></p>":"")+
-(open||fechado?"":'<p class="psLive"><i>Não dá pra chegar direto daqui — o caminho passa por: '+vizinhos+".</i></p>")+
-'<div class="psActs"><button class="psBack" id="psBack">Voltar</button>'+
-'<button class="psGo'+(id==="becoBaile"?" baile":"")+'" id="psGo" '+(open?"":"disabled")+">"+
-(perigo&&perigo.nivel==="dominado"?"Retomar a área ▸":here?"Ficar aqui ▸":fechado?"Fechado hoje":id==="becoBaile"?"Ir pro beco do baile ♪":"Ir para lá ▸")+"</button></div></section>";
+(rota?'<div class="routeBox" role="status"><b>Rota: '+PLACES[S.role.pos].n+" → "+p.n+"</b>"+
+'<span>'+rota.tierTxt+" · "+per.n.toLowerCase()+" · "+rota.riscoTxt+" ("+Math.round(rota.desafioChance*100)+"% de desafio: confronto, rumor ou imprevisto)</span>"+
+'<span>'+(rota.custoCash?"Custo: <b>"+rota.custoCash+" Trocados</b> no atalho pago (você tem "+S.cash+") — ou <b>ir a pé gastando 1 parada a mais</b>.":"Custo: <b>livre</b> — rota curta, só a parada do lugar.")+"</span></div>":"")+
+(here?'<div class="routeBox" role="status"><b>Você já está aqui</b><span>Sem deslocamento: ficar conta só a parada do lugar.</span></div>':"")+
+(open||fechado?"":'<p class="psLive"><i>Não dá pra chegar direto daqui — o caminho passa por: '+vizinhos+".</i></p>")+"</div>"+
+'<div class="psActs'+(rota&&rota.custoCash?" travel":"")+'"><button class="psBack" id="psBack">Voltar</button>'+
+'<button class="psGo'+(id==="becoBaile"?" baile":"")+'" id="psGo" '+((open&&!(rota&&rota.custoCash&&S.cash<rota.custoCash))?"":"disabled")+">"+
+(perigo&&perigo.nivel==="dominado"?"Retomar a área ▸":here?"Ficar aqui ▸":fechado?"Fechado hoje":
+rota&&rota.custoCash?(id==="becoBaile"?"Ir pro beco ♪ · −"+rota.custoCash+" Trocados":"Ir para lá · −"+rota.custoCash+" Trocados ▸"):
+id==="becoBaile"?"Ir pro beco do baile ♪":"Ir para lá ▸")+"</button>"+
+(rota&&rota.custoCash?'<button class="psWalk" id="psWalk">Ir a pé · gasta 1 parada a mais</button>':"")+
+"</div></section>";
 veil.hidden=false;
 if(id==="becoBaile"&&!fechado)setFunk(true,S.role.pos!=="becoBaile"); /* curiar: funk abafado já na janela */
 $("psClose").onclick=closePlaceSheet;
 $("psBack").onclick=closePlaceSheet;
 veil.onclick=e=>{if(e.target===veil)closePlaceSheet()};
-const go=$("psGo");
-if(go&&open){go.onclick=()=>{sheetPlace=null;const v=$("placeVeil");if(v){v.hidden=true;v.innerHTML=""}walkTo(id)};go.focus({preventScroll:true})}
-else $("psBack").focus({preventScroll:true})}
+const go=$("psGo"),walk=$("psWalk");
+const confirmar=modo=>{sheetPlace=null;const v=$("placeVeil");if(v){v.hidden=true;v.innerHTML=""}walkTo(id,modo)};
+if(go&&open&&!go.disabled){go.onclick=()=>confirmar("pago");go.focus({preventScroll:true})}
+if(walk&&open){walk.onclick=()=>confirmar("pe");if(!go||go.disabled)walk.focus({preventScroll:true})}
+if((!go||go.disabled)&&!walk)$("psBack").focus({preventScroll:true})}
 function openResultSheet(){
-const veil=$("placeVeil");if(!veil||!roleResult)return;
+const veil=portalPlaceVeil();if(!veil||!roleResult)return;
 veil.onclick=null; /* resultado não fecha no toque fora: só pelo botão */
 const res=roleResult,p=PLACES[res.place];
 sheetPlace="__resultado";
 veil.innerHTML='<section class="placeSheet" role="dialog" aria-modal="true" aria-label="O que aconteceu em '+p.n+'" style="--nc:'+p.c+'">'+
 '<div class="psHead"><span class="psIcon"><svg viewBox="0 0 48 48" aria-hidden="true">'+p.icon+"</svg></span>"+
-"<div><h3>"+(res.capanga==="dominou"?"Área dominada":res.capanga==="recuperou"?"Área recuperada":res.capanga==="recuperacaoFalhou"?"Não afrouxou":res.susto?"Susto no caminho":res.atalho?"Atalho que rendeu":"Parada feita")+'</h3><span class="psSeal">'+p.n+" · "+ACT_N[p.act]+" · "+PERIODS.find(x=>x.id===res.periodoAntes).n+"</span></div></div>"+
-'<p class="psLive">'+res.ev.t+"</p>"+(res.qteTxt?'<p class="psLive"><b>'+res.qteTxt+"</b></p>":"")+(res.miniTxt?'<p class="psLive"><b>'+res.miniTxt+"</b></p>":"")+
+"<div><h3>"+(res.capanga==="dominou"?"Área dominada":res.capanga==="recuperou"?"Área recuperada":res.capanga==="recuperacaoFalhou"?"Não afrouxou":res.susto?"Susto no caminho":res.atalho?"Atalho que rendeu":"Parada feita")+'</h3><span class="psSeal">'+p.n+" · "+ACT_N[p.act]+" · "+PERIODS.find(x=>x.id===res.periodoAntes).n+"</span></div></div><div class=\"psBody\">"+
+'<p class="psLive">'+res.ev.t+"</p>"+
+(res.pathEvent?'<p class="psLive"><b>'+res.pathEvent.txt+"</b></p>":"")+
+(res.travel&&res.travel.modo==="pago"?'<p class="psLive">Deslocamento: '+PLACES[res.travel.from].n+" → "+p.n+" ("+res.travel.tierTxt+") custou <b>"+res.travel.custoCash+" Trocados</b>.</p>":"")+
+(res.travel&&res.travel.modo==="pe"?'<p class="psLive">Deslocamento a pé: '+PLACES[res.travel.from].n+" → "+p.n+" ("+res.travel.tierTxt+") gastou <b>1 parada a mais</b>.</p>":"")+
+(res.qteTxt?'<p class="psLive"><b>'+res.qteTxt+"</b></p>":"")+(res.miniTxt?'<p class="psLive"><b>'+res.miniTxt+"</b></p>":"")+
+(res.miniOutcome?miniOutcomeHTML(res.miniOutcome):"")+
 (res.susto?'<p class="psLive"><b>'+res.susto.t+"</b></p>":"")+
 (res.perigo&&!res.capanga?'<p class="psLive"><b>'+res.perigo.txt+"</b></p>":"")+
 (res.rumorNovo?'<p class="psLive"><i>Rumor da rua: “'+res.rumorNovo.txt+'”</i></p>':"")+
 (res.milMsg?'<p class="psLive"><b>'+res.milMsg+"</b></p>":"")+
-roleChipsHTML(res)+
+roleChipsHTML(res)+"</div>"+
 '<div class="psActs"><button class="psGo'+(res.place==="becoBaile"?" baile":"")+'" id="psNext">'+
 (res.end?"Ver o fim dessa história ▸":res.restantes>0?"Seguir o rolê · "+rolePeriod().n.toLowerCase()+" ▸":"Ir ao encontro ▸")+
 "</button></div></section>";
@@ -5047,7 +5429,8 @@ const r=S.role,per=rolePeriod();
 const intelTot=Object.values(r.intel).reduce((a,b)=>a+b,0);
 const faltam=Object.keys(PLACES).length-lugaresConhecidos();
 return "<p>Antes de decidir pela comunidade, ande por ela. Toque em um lugar para abrir a janela dele e ver o que está rolando naquela hora; lugar aceso, dá para ir. Ajudar, cuidar, fazer cultura, resolver papelada ou ficar esperto no movimento. Cada parada passa um período do dia — e o que você ouvir na rua alimenta o encontro que vem depois.</p>"+
-"<p>A rota é sua: atalho escuro rende tempo e risco, quadra rende rumor, mutirão rende confiança — e o beco do baile tem funk para curiar.</p>"+
+"<p>A rota é sua — e andar não é de graça: <b>rota curta é livre; rota longa custa Trocados no atalho pago ou 1 parada a mais a pé</b>, sempre mostrado na janela do lugar antes de confirmar. No caminho pode ativar <b>desafio</b> — confronto, rumor ou imprevisto — conforme distância, horário e risco do beco.</p>"+
+"<p>Task no lugar tem janela de resultado: ir bem rende benefício e <b>sobe a confiança</b> de quem segura aquele canto; escorregar <b>cobra coração</b> com essa pessoa, com o motivo na tela. Pular não rende nem cobra.</p>"+
 (faltam?"<p>Lugar em <b>silhueta</b> ainda não te apresentaram: conheça os moradores de verdade, que eles levam você até lá — e o caminho fica aberto para sempre.</p>":"")+
 '<div class="roleMeta"><span>Dia <b>'+r.dia+"</b> · "+per.n+"</span>"+
 "<span>Paradas restantes <b>"+r.restantes+"</b></span>"+
@@ -5058,6 +5441,7 @@ return "<p>Antes de decidir pela comunidade, ande por ela. Toque em um lugar par
 "<p><b>Olho no beco:</b> capanga do movimento pode aparecer em quase todo ponto do mapa — mais nos becos escuros e à noite, e mais ainda se o Tráfico estiver alto. O encontro é uma batalha de confronto por turnos: Dialogar, Pagar, Força ou Recuar — vitória é sair da situação. Errar feio (ou sair na força) domina aquela área por um tempo até você retomar com mutirão, negociação ou recado. Recuar sempre sai, perdendo a parada.</p>"+
 "<p><i>Encontros com personagens ficam mais raros — e mais marcantes. O rolê é onde a comunidade acontece entre uma decisão e outra.</i></p>"}
 function showRole(result){
+document.querySelectorAll("body>#placeVeil").forEach(v=>v.remove());
 phase="role";roleBusy=false;roleResult=result||null;
 ensureRole();S.emRole=true;
 if(S.dec===0)S.flags.roleTaught=1;
@@ -5104,15 +5488,45 @@ function startRole(){startRoleInterval();roleResult=null;transFX("pincelada");sh
 function goNext(){
 if(shouldRole())return startRole();
 showCard()}
-function walkTo(placeId){
+function walkTo(placeId,modo){
 if(phase!=="role"||roleBusy||roleResult)return;
 if(!roleOpenNodes().includes(placeId))return;
+const travelBase=routeInfo(S.role.pos,placeId);
+const travel=Object.assign({},travelBase);
+if(modo==="pe"&&travel.custoCash>0){travel.modo="pe";travel.custoParadas=1;travel.custoCash=0}
+else if(travel.custoCash>0){travel.modo="pago";travel.custoParadas=0;
+if(S.cash<travel.custoCash){toast("Trocados curtos pra essa rota — vai a pé gastando 1 parada a mais, ou escolhe outro caminho.");return}
+S.cash-=travel.custoCash}
+else travel.modo=placeId===S.role.pos?"ficar":"livre";
 roleBusy=true;
 if(placeId==="becoBaile")setFunk(true,false);
 else if(S.role.pos==="becoBaile")setFunk(false);
 const from=S.role.pos;
 const completeParada=(res,miniGrade,extra)=>{
 extra=extra||{};
+if(extra.travel){res.travel=extra.travel;
+if(extra.travel.custoCash){res.applied.cash=(res.applied.cash||0)-extra.travel.custoCash;
+S.role.stats.gastoRota=(S.role.stats.gastoRota||0)+extra.travel.custoCash}
+if(extra.travel.custoParadas){S.role.restantes=Math.max(0,S.role.restantes-extra.travel.custoParadas);
+res.restantes=S.role.restantes}
+S.role.stats.deslocamentos=(S.role.stats.deslocamentos||0)+1}
+if(extra.pathEvent){res.pathEvent=extra.pathEvent;
+S.role.stats.desafiosCaminho=(S.role.stats.desafiosCaminho||0)+1;
+if(extra.pathEvent.fx&&Object.keys(extra.pathEvent.fx).length){
+const pathFx=applyFx(extra.pathEvent.fx);
+for(const k in pathFx)res.applied[k]=(res.applied[k]||0)+pathFx[k]}
+if(extra.pathEvent.rumor&&S.role.rumores.length<3&&!S.role.rumores.some(x=>x.txt===extra.pathEvent.rumor.txt)){
+res.rumorNovo=res.rumorNovo||extra.pathEvent.rumor;
+S.role.rumores.push(extra.pathEvent.rumor);S.role.stats.rumores++}
+log(extra.pathEvent.txt)}
+if(miniGrade){
+const outcome=extra.miniOutcome||miniOutcomeFor(placeId,miniGrade,extra.miniTitle);
+if(outcome&&S.trust[outcome.who]!==undefined){
+outcome.before=S.trust[outcome.who];
+outcome.after=cl(outcome.before+outcome.delta);
+outcome.delta=outcome.after-outcome.before;
+S.trust[outcome.who]=outcome.after;
+res.miniOutcome=outcome;log(outcome.motivo)}}
 if(miniGrade){const def=MINI_DEF[extra.baile?"cultura":PLACES[placeId].act];
 const bonus=def&&def.bonus?def.bonus[miniGrade]:null;
 if(bonus&&Object.keys(bonus).length){const extraFx=applyFx(bonus);
@@ -5133,9 +5547,10 @@ if(res.milMsg)log(res.milMsg);
 if(res.capanga==="dominou"||res.susto)transFX("tinta");
 else if(PLACES[placeId].act==="cultura")transFX("spray",{cor:"#e04a9a"});
 showRole(res)};
+let pathEvent=null;
 const finish=(miniGrade,extra)=>{
 const res=resolveRoleNode(placeId);
-completeParada(res,miniGrade,extra)};
+completeParada(res,miniGrade,Object.assign({},extra||{},{travel,pathEvent:pathEvent||undefined}))};
 const work=extra=>{
 /* baile à noite às vezes vira chamada-e-resposta (Time Event),
    no lugar do minigame da parada — pouco e marcante */
@@ -5144,11 +5559,17 @@ ensureQteFields();const cd=S.qteCooldown.baile;
 if((cd===undefined||S.dec-cd>=3)&&rand()<.55){S.qteCooldown.baile=S.dec;
 openQTE(qteCena("baile",placeId),out=>{
 if(out.skipped)finish(null,{qteTxt:"Baile só curiado da beirada: olho em quem vende, quem vigia, quem só dança."});
-else finish(out.grade,{baile:true,miniTxt:out.grade==="miss"?"Atravessou o ritmo da chamada e resposta — a roda riu junto, sem punição.":"Chamada e resposta no beco do baile: a roda respondeu junto com você."})});
+else finish(out.grade,{baile:true,miniTitle:"Chamada e resposta",miniTxt:out.grade==="miss"?"Atravessou o ritmo da chamada e resposta — o Celo riu junto, mas a confiança cobra.":"Chamada e resposta no beco do baile: a roda respondeu junto com você."})});
 return}}
 if(S.flags&&S.flags.semMini){finish(null,extra);return}
-openMini(placeId,g=>finish(g,extra))};
+openMini(placeId,(g,outcome)=>finish(g,Object.assign({},extra||{},{miniOutcome:outcome})))};
 const arrive=()=>{
+/* desafio de caminho: rota longa, noite e beco quente ativam confronto,
+   rumor ou imprevisto antes da task — um desafio por parada */
+const desafio=pathChallengeFor(travel);
+if(desafio&&desafio.kind!=="confronto"&&!areaDominada(placeId)){
+pathEvent=pathEventFor(travel,desafio.kind);
+work();return}
 /* área dominada: retomar vira trabalho posterior */
 if(areaDominada(placeId)){
 openRecovery(placeId,out=>{
@@ -5156,11 +5577,12 @@ if(out.recuou){roleBusy=false;
 log("Área dominada em "+PLACES[placeId].n+": você recuou pra tentar outro dia.");
 showRole();return}
 const res=resolveRoleNode(placeId,out.override);
-completeParada(res,null,{})});
+completeParada(res,null,{travel})});
 return}
 /* capanga do movimento: aleatório em quase todo ponto, mais no
-   beco escuro e à noite; um encontro por rolê, recuar é rota */
-const chance=capangaChance(placeId);
+   beco escuro e à noite; um encontro por rolê, recuar é rota.
+   Desafio de caminho do tipo confronto entra na mesma batalha. */
+const chance=desafio&&desafio.kind==="confronto"?1:capangaChance(placeId);
 if(chance>0&&rand()<chance){
 S.role.capangaFeito=true;ensureQteFields();S.qteStats.capanga++;
 transFX("tinta");
@@ -5168,13 +5590,13 @@ const tipoConf=tipoConfronto(placeId);
 openConfronto(tipoConf,placeId,out=>{
 if(out.skipped){
 const res=resolveRoleNode(placeId,{ev:{t:"Confronto em "+PLACES[placeId].n+": você recuou e perdeu a parada. Nenhuma área foi dominada — o beco só ficou pra outro dia."},fx:{},capanga:"recuou"});
-completeParada(res,null,{});return}
+completeParada(res,null,{travel});return}
 if(out.grade==="miss"||out.forcou){
 dominarArea(placeId);
 const custo=PLACES[placeId].act==="cultura"?8:PLACES[placeId].act==="cuidar"?4:6;
 const comCusto=PLACES[placeId].act==="cuidar"?-4:-3;
 const res=resolveRoleNode(placeId,{ev:{t:(out.forcou?"Você saiu na força em "+PLACES[placeId].n+" — e a retaliação veio: eles dominaram a área. ":"O confronto na esquina de "+PLACES[placeId].n+" azedou. ")+"Eles dominaram a área: o lugar fecha pra comunidade, rende menos e a taxa aparece onde não devia. Recuperar esse canto vira trabalho — mutirão, negociação ou recado pro Renan — e a área também afrouxa sozinha com o tempo."},fx:{cash:-custo,com:comCusto,tra:3},capanga:"dominou"});
-completeParada(res,null,{});return}
+completeParada(res,null,{travel});return}
 S.qteStats.capangaOk++;S.role.semSustoParada=true;
 work({capangaOk:true,qteTxt:out.grade==="top"?"Confronto desenrolado em "+PLACES[placeId].n+": passagem aberta e intel guardada.":"Confronto em "+PLACES[placeId].n+": você saiu da situação e guardou intel do beco."})});
 return}
@@ -5555,7 +5977,7 @@ document.body.classList.remove("onIntro");
 log("Eleição vencida contra Dona Lurdes"+(S.flags.eleicao?" por "+S.flags.eleicao.voce+" a "+S.flags.eleicao.lurdes:"")+": VOCÊ é representante da comunidade do Morro da Paz.");
 save();showAct(1)}
 
-function showAct(act){brushWipe();ensurePopLivro();S.popInicioEp[act]=S.pop;saveCheckpoint(act);desbloquearEpisodio(act);save();
+function showAct(act){brushWipe();ensurePopLivro();S.popInicioEp[act]=S.pop;S.apoioInicioEp[act]=apoioAtual();S.confiancaInicioEp[act]=confiancaMedia();saveCheckpoint(act);desbloquearEpisodio(act);save();
 phase="ato";draw();
 const closeTxt=act===2&&S.flags.justica?JUST_TXT[S.flags.justica]:"";
 const origemTxt=act===2&&S.origem&&ORIGENS[S.origem]?'<p><i>Quem segura a rua agora é você — '+ORIGENS[S.origem].curta+', com mandato da primeira assembleia. A rua não esqueceu de onde você veio.</i></p>':"";
@@ -5583,14 +6005,14 @@ brushWipe();phase="episodioFim";gravarEscolhasEpisodio(ep);desbloquearEpisodio(M
 const escolhas=escolhasDoEpisodio(ep);
 const obra=S.obras&&S.obras[ep]?PROJ[S.obras[ep]]:null;
 const termo=[["Comunidade",S.com],["Estado",S.est],["Tráfico",S.tra],["Polícia",S.pol]].map(([n,v])=>'<span>'+n+' <b>'+v+'</b></span>').join("");
-$("main").innerHTML='<section class="panel epFim"><span class="sprayTag">Fim do Episódio '+ep+'</span><h2>Teu caminho</h2>'+
+$("main").innerHTML='<section class="panel epFim"><div class="panelBody"><span class="sprayTag">Fim do Episódio '+ep+'</span><h2>Teu caminho</h2>'+
 '<p>Não existe escolha limpa no Morro da Paz — existe a escolha que você fez, e quem vai lembrar dela.</p>'+
 '<div class="caminho">'+(escolhas.length?escolhas.map(e=>'<div class="caminhoItem"><b>'+e.titulo+'</b><span>'+e.escolha+'</span>'+quemLembraHTML(e)+'</div>').join(""):'<p>As escolhas deste episódio ficam registradas aqui.</p>')+'</div>'+
 (obra?'<p class="epObra">Obra do episódio: <b>'+obra.n+'</b> — '+obra.fl+'</p>':"")+
 balancoHTML(ep)+
 '<p class="epTermoLabel">Termômetro do morro ao fim do episódio</p><div class="forcesLine">'+termo+'</div>'+
-'<button class="bigBtn alt epMenu" id="epMenuBtn">Voltar ao menu</button>'+
-'<button class="bigBtn" id="nextEpBtn">Episódio '+(ep+1)+' — '+ACTS_TXT[ep+1][0].split(" — ")[1]+' ▸</button></section>';
+'</div><div class="panelActs"><button class="bigBtn alt epMenu" id="epMenuBtn">Voltar ao menu</button>'+
+'<button class="bigBtn" id="nextEpBtn">Episódio '+(ep+1)+' — '+ACTS_TXT[ep+1][0].split(" — ")[1]+' ▸</button></div></section>';
 $("nextEpBtn").onclick=()=>{actShown=ep+1;showAct(ep+1)};
 $("epMenuBtn").onclick=()=>showStart();
 window.scrollTo({top:0,behavior:"smooth"})}
@@ -5630,7 +6052,7 @@ $("main").innerHTML='<section class="end"><div class="mural"><img src="__ASSET_4
 (face&&end.quote?'<p class="defeatQuote">'+end.quote+'</p>':"")+
 '<p>'+end.text+'</p>'+
 '<p><b>Teu caminho:</b> '+(S.trilha||[]).length+' decisões · obras — '+obrasTxt+' · '+gatonetTxt+' · '+ubsTxt+'.</p>'+
-balancoHTML(5)+eps+
+balancoHTML(5)+eps+'</div><div class="endActs">'+
 '<button class="bigBtn" id="endMenuBtn">Menu · episódios e escolhas</button>'+
 '<button class="bigBtn alt" id="endReplayBtn">Rejogar o Episódio 5</button>'+
 '<button class="bigBtn alt" id="endNewBtn">Nova temporada</button>'+
@@ -6024,9 +6446,9 @@ variant&&variant.classic?(MINI_PLACE[placeId]||{}):{},roupa);
 const ov=$("miniOverlay");if(!ov){done(null);return}
 miniOpen=true;let finished=false,raf=0,timer=0;
 const slow=(typeof reducedMotion==="function"&&reducedMotion())||(S&&S.semPressa);
-const close=g=>{if(finished)return;finished=true;miniOpen=false;
+const close=(g,outcome)=>{if(finished)return;finished=true;miniOpen=false;
 cancelAnimationFrame(raf);clearTimeout(timer);clearInterval(timer);
-ov.hidden=true;ov.innerHTML="";miniCleanup=null;done(g)};
+ov.hidden=true;ov.innerHTML="";miniCleanup=null;done(g,outcome||null)};
 miniCleanup=()=>close(null);
 const gradeOf=score=>score>=.8?"top":score>=.45?"ok":"miss";
 const verdict=(score,frase,lines)=>{if(finished)return;const g=gradeOf(score);
@@ -6034,12 +6456,14 @@ lines=(lines||[]).filter(Boolean);
 const total=lines.reduce((a,l)=>a+l.pts,0);
 const palavra=g==="top"?"DESENROLOU!":g==="ok"?"NA RAÇA!":"QUASE LÁ…";
 const recompensa=fxTxt(def.bonus[g]);
+const outcome=miniOutcomeFor(placeId,g,def.title);
 ov.innerHTML=sheetOpen+miniTop+
 '<div class="miniVerdict"><span class="miniStamp '+g+'" id="miniStamp">'+palavra+'</span>'+
 '<div class="miniBoard" role="status" aria-label="Placar do trabalho"><h4>Placar · '+def.title+'</h4>'+
 lines.map((l,i)=>'<div class="miniLine'+(l.perfeito?" perfeito":"")+(l.pts===0?" zero":"")+'" data-line="'+i+'"><span>'+l.t+'</span><b>'+(l.pts>0?"+":"")+l.pts+'</b></div>').join("")+
 '<div class="miniTotal"><span>Total</span><span class="miniTotalNum" id="miniTotalNum" aria-live="polite">0</span></div>'+
-'<div class="miniReward" id="miniReward">Rendeu no rolê: '+recompensa+'</div></div>'+
+'<div class="miniReward" id="miniReward">'+(g==="miss"?"Custo do tropeço: ":"Benefício de ir bem: ")+recompensa+'</div>'+
+miniOutcomeHTML(outcome)+'</div>'+
 '<p class="miniTxt" id="miniFrase" style="margin-top:14px">'+frase+'</p></div>'+
 '<button class="miniBig" id="miniDone">Seguir o rolê ▸</button></section>';
 bindOverlayBeat();
@@ -6048,10 +6472,10 @@ const finishCount=()=>{if(counted)return;counted=true;
 countTimers.forEach(clearTimeout);countTimers=[];
 ov.querySelectorAll(".miniLine").forEach(el=>el.classList.add("in"));
 const num=$("miniTotalNum");if(num)num.textContent=total;
-["miniStamp","miniReward","miniFrase"].forEach(id=>{const el=$(id);if(el)el.classList.add("in")});
+["miniStamp","miniReward","miniFrase","miniOutcome"].forEach(id=>{const el=$(id);if(el)el.classList.add("in")});
 miniSomFinal(g==="top");
 if(typeof transFX==="function"&&g==="top")transFX("spray",{cor:"#ffd45e",tag:"desenrolou!"})};
-$("miniDone").onclick=()=>{if(!counted){finishCount();return}close(g)};
+$("miniDone").onclick=()=>{if(!counted){finishCount();return}close(g,outcome)};
 $("miniDone").focus({preventScroll:true});
 if(slow||!lines.length){finishCount();return}
 let shown=0,passo=0,delay=260;
@@ -6275,7 +6699,8 @@ const como=def.kind==="tempo"?"Toque no botão grande quando a agulha passar pel
 :def.kind==="escolha"?"Leia a situação e toque na resposta certa antes do relógio zerar. São "+(def.rounds||4)+" rodadas — decidir rápido rende bônus."
 :def.kind==="reflexo"?"Espera o sinal certo aparecer no meio das distrações e toca na hora. Tocar no errado perde a rodada."
 :"Memorize a ordem em que os itens acendem — são "+(slow?4:(def.seqLen||6))+" — e repita tocando neles na mesma ordem. Errar não apaga o que você já acertou, mas cada tropeço cobra no placar.";
-const rende="Capricho: "+fxTxt(def.bonus.top)+" · Feito: "+fxTxt(def.bonus.ok)+(def.bonus.miss&&Object.keys(def.bonus.miss).length?" · Escorregou: "+fxTxt(def.bonus.miss):" · Escorregou: sem bônus, sem punição pesada")+". No fim, placar ponto a ponto, com tamborim.";
+const pessoaDoLugar=CHAR[PLACE_PERSON[placeId]||"neide"].n.replace(/,.*$/,"");
+const rende="Capricho: "+fxTxt(def.bonus.top)+" e +6 de confiança com "+pessoaDoLugar+" · Feito: "+fxTxt(def.bonus.ok)+" e +3 de confiança · Escorregou: "+(def.bonus.miss&&Object.keys(def.bonus.miss).length?fxTxt(def.bonus.miss)+" e ":"")+"−6 de confiança com "+pessoaDoLugar+". No fim, janela de resultado com benefício ou custo, coração antes → depois e o motivo.";
 let explicados={};try{explicados=JSON.parse(localStorage.getItem("comunidade-mini-explicado")||"{}")}catch(e){}
 if(explicados[act+":"+(variant?variant.id:"")]){startGame();return}
 let naoMostrar=false;
@@ -6283,7 +6708,7 @@ ov.innerHTML=sheetOpen.replace("miniSheet ","miniSheet miniExplain ")+miniTop+
 '<h3>'+def.title+'</h3><p class="miniTxt">'+def.txt+'</p>'+
 '<div class="miniHow"><div class="miniHowItem"><span class="miniNum">01</span><b>Como tocar</b><span>'+como+'</span></div>'+
 '<div class="miniHowItem"><span class="miniNum">02</span><b>Placar e rendimento</b><span>'+rende+'</span></div>'+
-'<div class="miniHowItem"><span class="miniNum">03</span><b>Pular</b><span>Resultado normal do trabalho, sem bônus e sem punição. A história segue igual.</span></div></div>'+
+'<div class="miniHowItem"><span class="miniNum">03</span><b>Pular</b><span>Resultado normal do trabalho, sem bônus, sem coração e sem punição. A história segue igual.</span></div></div>'+
 '<div class="miniActions"><button class="miniBig" id="miniStart">Começar ▸</button>'+
 '<button class="miniSkipBtn" id="miniSkipExplain">Pular</button></div>'+
 '<button class="miniNoShow" id="miniNoShow" aria-pressed="false">Não mostrar de novo neste trabalho</button></section>';
@@ -7456,7 +7881,7 @@ for(const k in buses)buses[k].gain.setTargetAtTime(k===mood?1:0,AC.currentTime,.
 beatTimer=setInterval(scheduler,27);
 aguaSom(typeof aguaNow!=="undefined"?aguaNow:{chuva:0,vaz:0},true);
 if(phase==="inicio")setTimeout(()=>{if(beatOn&&phase==="inicio")playMotivoAgora()},900);
-toast("Trilha ligada: lo-fi BR nos menus e no rolê tranquilo; no encontro, a roda de samba acorda — samba com beat no corre, desmontando na tensão, funk carioca no beco do baile.")}
+toast("Trilha ligada ♪ lo-fi no menu, samba no encontro, funk no baile.")}
 else{clearInterval(beatTimer);beatTimer=null;urgent=false;
 if(chuvaGain){chuvaGain.gain.setTargetAtTime(0,AC.currentTime,.25);
 chuvaAgudoGain.gain.setTargetAtTime(0,AC.currentTime,.25)}}
