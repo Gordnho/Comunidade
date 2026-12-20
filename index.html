@@ -2418,12 +2418,13 @@ body.reduceMotion .miniOutcome,body.reduceMotion .miniOutcome .moPulse{transitio
 const cl=v=>Math.max(0,Math.min(100,Math.round(v)));
 const FORCES={com:"Comunidade",est:"Estado",tra:"Tráfico",pol:"Polícia",mil:"Milícia"};
 const CHAR={
-mae:{n:"Sua mãe",role:"Acamada · consciência do Morro da Paz",img:"__ASSET_129978707420__",c:"#e07b39",pos:"52% 20%",quote:"Doente eu tô. Calada, nunca.",alt:"Retrato a óleo da sua mãe, doente e acamada, de lenço florido, gesticulando da cama com remédios na mesinha e o morro na janela"},
+mae:{n:"Sua mãe",role:"Acamada · consciência do Morro da Paz",img:"__ASSET_d090a166a629__",c:"#e07b39",pos:"30% 30%",quote:"Doente eu tô. Calada, nunca.",alt:"Retrato a óleo da sua mãe, doente e acamada, de lenço florido, gesticulando da cama com remédios na mesinha e o morro na janela"},
 neide:{n:"Dona Neide",role:"Mercadinho · coração do comércio",img:"__ASSET_5f391c04bbe2__",c:"#f5b301",pos:"36% 10%",quote:"A taxa vence toda semana. Eu não.",alt:"Retrato a óleo de Dona Neide, de turbante colorido"},
 jaque:{n:"Jaque",role:"Agente de saúde · porta em porta",img:"__ASSET_bebbdd76608b__",c:"#12b5a5",pos:"56% 14%",quote:"Saúde não espera a fila andar.",alt:"Retrato a óleo de Jaque, agente de saúde"},
 celo:{n:"Celo",role:"Baile · som da quebrada",img:"__ASSET_b660f2660372__",c:"#e04a9a",pos:"40% 18%",quote:"Se o baile para, a rua apaga.",alt:"Retrato a óleo de Celo, de boné, sorrindo"},
 antonio:{n:"Seu Antônio",role:"Morador antigo · memória viva",img:"__ASSET_6cd11b2e9b93__",c:"#7fa3d9",pos:"60% 20%",quote:"Eu vi esse Morro da Paz nascer.",alt:"Retrato a óleo de Seu Antônio, homem negro de cabelos e barba brancos, óculos e café na mão"},
 severino:{n:"Severino, o Biu Gambiarra",role:"Faz-tudo · conserta o Morro da Paz rindo",img:"__ASSET_7389ee89ea4f__",c:"#ff8c42",pos:"50% 16%",quote:"Oxente, isso aí eu desenrolo antes do café esfriar!",alt:"Retrato a óleo de Severino, o Biu Gambiarra, de boné e sorriso largo, com varal e caixas d'água atrás"},
+helena:{n:"Helena Duarte",role:"Prefeitura · o papel que chega com a obra",img:"__ASSET_117d8cf0b319__",c:"#6f7fb8",pos:"48% 12%",quote:"Dá pra ser casa ou dá pra ser gaiola. Depende de quem assina.",alt:"Retrato a óleo de Helena Duarte, servidora da Habitação, de óculos, crachá no pescoço e pasta de elástico, subindo o escadão do Morro da Paz de tênis gasto"},
 lurdes:{n:"Dona Lurdes",role:"Janela do morro · sabe de tudo antes",img:"__ASSET_39f7578c4f4b__",c:"#d6336c",pos:"58% 18%",quote:"Eu já sabia. Eu sempre já sabia.",alt:"Retrato a óleo de Dona Lurdes, de turbante colorido e celular na mão, na janela com cortina de renda"},
 kaique:{n:"Kaique, 16",role:"Estudante · entre o caderno e a esquina",img:"__ASSET_2d71730dc1ef__",c:"#12b5a5",pos:"50% 12%",quote:"Eu quero sair daqui sem sair daqui, tá ligado?",alt:"Retrato a óleo de Kaique, jovem de mochila e caderno"},
 marina:{n:"Tenente Marina",role:"Polícia que dialoga · tenta conter os seus",img:"__ASSET_d3f5076909b7__",c:"#2f9fd0",pos:"58% 12%",quote:"Operação sem conversa só produz luto. Comigo é diferente.",alt:"Retrato a óleo da Tenente Marina, de farda azul"},
@@ -2478,7 +2479,7 @@ pol:{n:"A Polícia",role:"O batalhão · operação e medo",c:"#7d8aa0",quote:"Q
 mil:{n:"A Milícia",role:"Homens de fora · medo organizado",c:"#9a7fd0",quote:"Segurança com boleto e ameaça embutida.",meter:"mil",rel:"Pressão da Milícia"},
 nat:{n:"O Morro da Paz",role:"Chuva, terra, água e calor",c:"#7db8e8",quote:"O Morro da Paz avisa. Quem não ouve, cava.",meter:"com",rel:"Resiliência da comunidade"}};
 const NAT_QUOTE={chuva:"A água não negocia com ninguém.",terra:"A terra avisa antes de descer.",agua:"Sem água, não há comunidade que aguente.",sol:"Calor e fio desencapado: o Morro da Paz ferve."};
-const FORCE_OF={intro:"com",assembleia:"com",terreno:"com",ecoAssembleia:"com",ecoListaVaza:"com",ecoBaile:"com",vereador:"est",edital:"est",remocao:"est",obraEscadaria:"est",ecoFiscal:"est",ecoLista:"est",bossEst1:"est",bossEst2:"est",bossEst3:"est",ecoOperacao:"pol",miliciaNasce:"mil",miliciaTaxa:"mil",ecoGuerra:"mil",biblioteca:"com",horta:"com",iluminacao:"est",cadastro:"est",corrego:"com",esgoto:"est",introB:"com",introC:"com",movimento1:"tra",movimento1b:"tra",movimento1c:"tra"};
+const FORCE_OF={intro:"com",assembleia:"com",terreno:"com",ecoAssembleia:"com",ecoListaVaza:"com",ecoBaile:"com",vereador:"est",edital:"est",remocao:"est",obraEscadaria:"est",ecoFiscal:"est",ecoLista:"est",bossEst1:"est",bossEst2:"est",bossEst3:"est",ecoOperacao:"pol",miliciaNasce:"mil",miliciaTaxa:"mil",ecoGuerra:"mil",biblioteca:"com",horta:"com",iluminacao:"est",cadastro:"est",corrego:"com",esgoto:"est",introB:"com",introC:"com",movimento1:"tra",movimento1b:"tra",movimento1c:"tra",helena1:"est",helena2:"est",helena3:"est",lurdes4:"pol"};
 function cardForce(card){if(card.nat)return"nat";return FORCE_OF[card.id]||"com"}
 /* ===== BARALHO =====
    kind: cena (sem timer, leitura) · pressao (8s) · ameaca (5s) · eco
@@ -2532,6 +2533,30 @@ const CARDS=[
 {l:"Chamar a Defesa Civil pra vistoriar",fx:{est:7,com:2},b:{antonio:6},echo:["ecoLaudo",4],res:"Técnicos de colete fotografam tudo. A comunidade prende a respiração."},
 {l:"Reforçar o muro em mutirão no sábado",fx:{cash:-7,com:7},b:{antonio:9},res:"Cimento, suor e feijoada. O muro aguenta — e a rua também."},
 {l:"Esperar a próxima chuva pra ver",fx:{com:-3},b:{antonio:-9},echo:["ecoChuva",4],res:"Antônio balança a cabeça. “O Morro da Paz não espera, não.”"}]},
+{id:"helena1",who:"helena",kind:"cena",title:"O papel que sobe o morro",text:"Helena abre a pasta no degrau da associação: a UBS só sai com laudo do terreno, cadastro das famílias e termo de uso. “Sem cadastro, o Estado não vê vocês. Com cadastro, vê — e passa a mandar também. Eu não escolhi como funciona. Escolho como explico.” A quadra escuta de longe, desconfiada.",choices:[
+{l:"Abrir o cadastro e assinar o termo",fx:{com:2,est:5,cash:6},b:{helena:8,lurdes:-3},res:"O cadastro anda, o termo é assinado e entra verba pra obra. Helena sorri pouco, mas dessa vez sorri. Lurdes, da janela: “Rua que assina vira rua que obedece.”"},
+{l:"Cadastrar só as famílias que aceitarem",fx:{com:3,est:2,cash:-3},b:{helena:3},res:"Metade da rua entra na lista, a outra fica no escuro por escolha. Helena aceita, mas avisa: “Quem ficar sem número fica sem posto.”"},
+{l:"Recusar o cadastro: o morro se organiza sozinho",fx:{com:4,est:-2,cash:-5,pop:-4},b:{helena:-7,lurdes:4,antonio:3},res:"A quadra aplaude. Helena guarda o termo sem discutir: “Sem cadastro, a obra vai pro fim da fila. Não é ameaça, é a fila.” Três famílias, preocupadas com o posto, procuram outro lugar."}]},
+{id:"helena2",timer:10,who:"helena",kind:"pressao",title:"A visita técnica",text:"A prefeitura vistoria a encosta depois da operação. Helena chega com dois fiscais de colete e prancheta: “O laudo vai dizer que quinze casas estão em área de risco. Eu posso escrever ‘reforço de encosta’ ou ‘remoção’. O laudo é meu, a decisão é de cima. Me ajuda a escrever um que a rua aguente.”",choices:[
+{l:"Propor obra de contenção com mutirão",fx:{com:4,est:3,cash:-6},b:{helena:7,antonio:4,severino:3},res:"Helena escreve “contenção” e leva o laudo no peito. Antônio e Biu riscam o chão com giz: onde vai a viga, onde vai o dreno. O Estado fica de olho — numa obra, não numa demolição."},
+{l:"Aceitar remoção só das casas em risco extremo",fx:{com:-3,est:-2,pop:-8,cash:3},b:{helena:5,antonio:-5,neide:-2},res:"Três casas saem com aluguel social e promessa de volta. Helena anota tudo e jura acompanhar. Seu Antônio, olhando a laje vazia: “Promessa de volta no papel é a mais fácil de rasgar.”"},
+{l:"Contestar o laudo e chamar a imprensa",fx:{com:5,est:6,pol:2},b:{helena:-9,lurdes:6},res:"Lurdes põe a notícia no ar antes do almoço. O laudo é suspenso e Helena, mais cansada que brava: “Você ganhou o dia. A encosta continua lá — e o fiscal vai lembrar de quem vazou.”"}]},
+{id:"helena3",who:"helena",kind:"cena",title:"Acolhimento, com carimbo",text:"A Secretaria oferece um pacote: título coletivo de uso, UBS ampliada e creche. Em troca, um conselho de moradores regulamentado, com ata, estatuto e uma cadeira da prefeitura. Helena, sem a pasta pela primeira vez: “Isso é o máximo que eu consegui arrancar. Dá pra ser casa ou dá pra ser gaiola. Depende de quem assina.”",choices:[
+{l:"Assinar o pacote inteiro",fx:{com:5,est:6,cash:8,pop:12},b:{helena:8,lurdes:-4,antonio:-2},res:"Título, creche, posto. O morro entra no mapa — e no regulamento. Helena aperta sua mão e, pela primeira vez, não confere o relógio."},
+{l:"Assinar, mas negociar a cadeira da prefeitura",fx:{com:4,est:3,cash:-4,pop:6},b:{helena:4},res:"Ela volta três dias depois: a cadeira vira “observador, sem voto”. Metade do que você queria, o dobro do que eles queriam dar."},
+{l:"Recusar: sem cadeira de prefeitura na associação",fx:{com:5,est:-3,cash:-6,pop:-8},b:{helena:-8,lurdes:5,antonio:2},res:"A assembleia aplaude de pé. Helena guarda a pasta devagar: “Entendo. Só lembra que quem não assina passa a ser visto só pelo laudo.”"}]},
+{id:"lurdes4",timer:10,who:"lurdes",kind:"pressao",title:"A notícia vem antes",text:"Lurdes bate na sua porta antes do sol: “Operação amanhã, subindo pela Rua do Meio. Ouvi do primo de uma vizinha que mora perto do batalhão. Eu sempre já sei — a questão é o que a gente faz com o que eu sei, meu bem.” Ela segura o celular como quem segura um sino.",choices:[
+{l:"Avisar a rua sem pânico: grupo e mutirão",fx:{com:4,pol:-1,cash:-6},b:{lurdes:7,marina:2},res:"Lurdes dispara o alerta com voz de aviso de feira. Quando a viatura sobe, a rua está de portão aberto e documento na mão. Operação sem surpresa dá menos medo — e menos erro."},
+{l:"Mandar a informação direto pra Marina",fx:{pol:-4,com:-1,est:1,cash:-2},b:{marina:5,lurdes:-4,rangel:-3},res:"Marina agradece e segura a ala mais dura por um dia. Lurdes, ofendida: “Eu te dou a notícia e tu entrega pro batalhão?” O aviso virou delação aos olhos dela."},
+{l:"Pedir que ela guarde segredo para não espalhar medo",fx:{com:-2,pol:2,cash:3},b:{lurdes:-8},res:"Lurdes engole o sino. Mas rua que descobre na hora vira rua que corre — e quem corre, diante da viatura, vira alvo."}]},
+{id:"mae1",who:"mae",kind:"cena",title:"O caderno da mesinha",text:"Você volta da assembleia e sua mãe ainda está acordada, com o caderno aberto no colo. “Fiquei contando quantas vezes tu ficou em pé hoje. Doze. Eu contei.” Ela ajeita os óculos: “Tu tá comendo? Tu tá dormindo? Rua boa se faz com gente inteira, não com gente em pedaço.”",choices:[
+{l:"Jantar com ela e dormir cedo",fx:{com:-2,exa:-3},b:{mae:8},res:"Sopa requentada, duas colheres de bronca, um beijo na testa. Na manhã seguinte você acorda sem o peso nas costas — e a rua, curiosamente, também não desabou."},
+{l:"“Dez minutos, mãe. Tem papel pra ler.”",fx:{com:3,exa:2},b:{mae:-4},res:"Você lê as atas ao lado dela, que finge dormir. De madrugada, ouve o caderno fechando — e a respiração de quem não pregou o olho."},
+{l:"Pedir conselho a ela sobre o problema do dia",fx:{com:4,cash:-2,exa:1},b:{mae:6},res:"Ela devolve três perguntas e uma instrução: “Fala com a Neide primeiro, depois com o Antônio. Quem te deve favor não te traz problema.” Pergunta de mãe, plano de assembleia."}]},
+{id:"mae2",who:"mae",kind:"cena",title:"O recado da cama",text:"Na véspera do desfecho, a luz do quarto dela ainda está acesa. “Vou te dizer uma coisa que eu nunca disse: eu não queria que tu voltasse pra ser forte. Queria que tu voltasse pra ficar. Ficar não é aguentar tudo — é saber quando pedir ajuda.” Ela puxa seu braço até você sentar. “Qualquer coisa que acontecer amanhã, a casa é aqui.”",choices:[
+{l:"Dormir no chão do quarto, perto dela",fx:{com:3,cash:-2,exa:-4},b:{mae:10},res:"Colchonete, cobertor de crochê e a respiração dela marcando o compasso. Pela primeira vez em semanas, você dorme sem fazer a lista do dia seguinte."},
+{l:"Chamar Jaque e Neide pra dividir o amanhã",fx:{com:5,cash:-3,exa:-1},b:{mae:5,jaque:4,neide:4},res:"A sala vira sala de guerra com café coado e três vozes dividindo tarefa. Da cama, sua mãe confere a lista e acrescenta o item que faltava: “Quem vai cuidar de vocês?”"},
+{l:"“Mãe, amanhã eu dou conta.”",fx:{com:-3,pol:2,exa:3},b:{mae:-6},res:"Ela não discute. Só diz: “Dar conta é o que a gente diz antes de cair.” E apaga a luz sem se despedir direito."}]},
 {id:"lurdes1",timer:12,teach:"Dona Lurdes é o termômetro do morro: o que ela espalha vira verdade da rua. Ouvir ela é inteligência — e também é política.",who:"lurdes",kind:"pressao",title:"A janela da Dona Lurdes",text:"Ela te chama da janela, celular na mão: “Meu bem, o fiscal volta essa semana e o movimento andou sondando quem tá atrasado. Eu sei de tudo antes. Só quero ser ouvida na assembleia — ou a notícia sai do meu jeito.”",choices:[
 {l:"Ouvir e dar palavra a ela na assembleia",fx:{com:4,est:2},b:{lurdes:10},echo:["ecoLurdes",5],res:"Ela conta tudo, com nome e horário. Na assembleia, fala três minutos e senta satisfeita: oposição ouvida vira fonte."},
 {l:"Ouvir, mas conferir antes de espalhar",fx:{com:2,cash:-3},b:{lurdes:4},res:"Metade era verdade, metade era tempero. Ela respeita quem confere: “Você aprende rápido, meu bem.”"},
@@ -3239,7 +3264,8 @@ const ARC_BEATS=[
 {key:"jaqueUbs",pool:["ubs1"],at:[12,13]}];
 const RESERVED_IDS=new Set([].concat(CH1_OPEN,CLIMAX_POOL,["ubs1","ubs2","ubs3","ubs4","ubs5","ubs5b","ubsAdiada","ecoUbs","gatonet1","gatonet2","gatonetFinal","ecoGatonet","conflito1","conflitoFinal","ecoConflito"],
 CH1_BEATS.flatMap(b=>b.pool),ARC_BEATS.flatMap(b=>b.pool)));
-const WHO_TAG={neide:"cuidado",jaque:"cuidado",celo:"cultura",antonio:"obra",severino:"obra",lurdes:"voz",kaique:"cultura"};
+["mae1","mae2","helena1","helena2","helena3","lurdes4"].forEach(id=>RESERVED_IDS.add(id));
+const WHO_TAG={helena:"obra",neide:"cuidado",jaque:"cuidado",celo:"cultura",antonio:"obra",severino:"obra",lurdes:"voz",kaique:"cultura"};
 /* RNG da temporada (mulberry32): mesma seed = mesma sequência; seed nova a cada
    temporada = cenas novas. O estado vive no save, então Continuar não reembaralha. */
 function rand(){if(!S||S.rng===undefined)return Math.random();
@@ -3319,7 +3345,7 @@ const dc=DIFF[dificuldade]||DIFF.lideranca;
 /* seed nova a cada temporada (número = seed fixa, pra teste/simulação) */
 const seed=(typeof variant==="number"?variant:Date.now()^Math.floor(Math.random()*1e9))>>>0;
 S={dec:0,com:55,est:40,tra:35,pol:30,mil:0,milOn:false,vacuo:0,cash:dc.cash,seed,rng:(seed^0x9E3779B9)>>>0,
-trust:{mae:80,neide:66,jaque:57,celo:54,antonio:62,severino:50,lurdes:44,kaique:52,marina:46,renan:52,rangel:28},hist:{},
+trust:{mae:80,neide:66,jaque:57,celo:54,antonio:62,severino:50,lurdes:44,kaique:52,marina:46,renan:52,rangel:28,helena:48},hist:{},
 kaique:50,pop:dc.pop,popTrend:0,popPeak:dc.pop,exodo:0,pressao:pressao||0,memoria:memoria||"nenhuma",proj:[],seen:{},echoes:[],queue:[],log:[],chap:{},flags:{},
 origem:null,apresentados:{},conhecidosTemporada:{},renanRevelado:false,kaiqueIntro:null,semPressa:!!semPressa,teachOn:teachOn!==false,dificuldade:DIFF[dificuldade]?dificuldade:"lideranca",obra:null,ended:null,lastFx:{},presage:"",act:1,bossDone:{},party:false,nat:"",lastWho:"",lastKind:"",lastBossForce:"",exaustao:0,hesitacoes:0,trilha:[],avisos:{},licoes:[],ultimaDerrota:null,origensDesbloqueadas:[],legadoGravado:false,areasDominadas:{},qteStats:{capanga:0,capangaOk:0,dominou:0,recuperou:0,qte:0},qteCooldown:{}};
 for(let i=0;i<4;i++)rand();
@@ -3414,6 +3440,10 @@ ensureDerrotaFields();
 const script={8:"gatonet1",10:"gatonet2",12:"gatonetFinal",13:"ubs1",15:"ubs2",16:"ubs3",17:"ubs4",19:"conflito1",24:"conflitoFinal"};
 if(nd===18){const forte=(S.flags.ubsPontos||0)>=3&&S.com>=40;return CARD_BY_ID[S.flags.ubs?"ecoUbs":forte?"ubs5":"ubs5b"]}
 if(script[nd]&&!S.seen[script[nd]])return CARD_BY_ID[script[nd]];
+/* Helena (Estado), a notícia da Lurdes e a mãe (só na origem “volta”) */
+const extra={14:"helena1",22:"lurdes4",23:"helena2",26:"helena3"};
+if(S.origem==="volta"){extra[9]="mae1";extra[29]="mae2"}
+if(extra[nd]&&!S.seen[extra[nd]]){if(S.origem==="volta"){S.conhecidosTemporada=S.conhecidosTemporada||{};S.conhecidosTemporada.mae=1;S.apresentados=S.apresentados||{};S.apresentados.mae=1}return CARD_BY_ID[extra[nd]]}
 if(nd===20){const id=["biu2","biu3","biu4","biu1"].find(x=>!S.seen[x]);if(id)return CARD_BY_ID[id]}
 if(nd===21){const id=["lurdes2","lurdes3","lurdes1"].find(x=>!S.seen[x]);if(id)return CARD_BY_ID[id]}
 if(nd===25){const id=["kaique5","kaique4","kaique4b","kaique3"].find(x=>!S.seen[x]);if(id)return CARD_BY_ID[id]}
@@ -3567,6 +3597,7 @@ return '<section class="balanco" aria-label="Balanço do Morro da Paz no episód
 function applyFx(fx){
 const done={};
 for(const k in fx){if(k==="cash"){S.cash=Math.max(0,S.cash+fx[k]);done.cash=fx[k]}
+else if(k==="exa"){S.exaustao=Math.max(0,(S.exaustao||0)+fx[k]);done.exa=fx[k]}
 else if(k==="pop"){const before=S.pop;S.pop=Math.max(60,Math.min(680,S.pop+fx[k]));done.pop=S.pop-before;registrarPop(done.pop)}
 else if(FORCES[k]){const before=S[k];
 let v=fx[k];if(S.dec>CHAPTER_END[0]&&v!==0)v=Math.sign(v)*Math.max(1,Math.round(Math.abs(v)*diffCfg().fx));
@@ -3604,6 +3635,7 @@ S.flags=S.flags&&typeof S.flags==="object"?S.flags:{};S.trust=S.trust||{};
 if(S.trust.lurdes===undefined)S.trust.lurdes=44;
 if(S.trust.severino===undefined)S.trust.severino=50;
 if(S.trust.mae===undefined)S.trust.mae=80;
+if(S.trust.helena===undefined)S.trust.helena=48;
 S.apresentados=S.apresentados&&typeof S.apresentados==="object"?S.apresentados:{};
 S.conhecidosTemporada=S.conhecidosTemporada&&typeof S.conhecidosTemporada==="object"?S.conhecidosTemporada:{};
 Object.keys(S.chap||{}).forEach(k=>{if(S.chap[k]>0)S.conhecidosTemporada[k]=1});
@@ -3758,7 +3790,13 @@ if(S.tra>=80)return makeFinal("movimento");
 if(S.pol>=80)return makeFinal("operacao");
 if(S.est>=80)return makeFinal("remocao");
 if(S.exaustao>=88)return makeFinal("burnout");
-if(S.com>=68&&S.tra<58&&S.pol<58)return{title:"Comunidade forte",derrota:false,final:true,text:"Depois de tudo isso, o Morro da Paz decide por si: conselho, caixa aberto, baile com alvará e porta aberta. Nenhuma força manda sozinha aqui. Isso, na quebrada, é vitória rara."};
+if(S.com>=68&&S.tra<58&&S.pol<58&&S.est<58)return{title:"Comunidade forte",derrota:false,final:true,text:"Depois de tudo isso, o Morro da Paz decide por si: conselho, caixa aberto, baile com alvará e porta aberta. Nenhuma força manda sozinha aqui. Isso, na quebrada, é vitória rara."};
+const topF=[["tra",S.tra],["est",S.est],["pol",S.pol]].sort((a,b)=>b[1]-a[1])[0];
+if(S.com>=42&&topF[1]>=62){
+if(topF[0]==="tra")return{title:"O pacto da esquina",derrota:false,final:true,who:"renan",quote:"“Paz tem dono, Foguete. Eu só tô dizendo quem.”",text:"O Morro da Paz acordou em silêncio: sem tiro, sem blitz, sem briga de esquina. A quadra lota, a escola abre, o posto funciona de porta aberta. Mas todo mundo sabe quem garante a calma, e ninguém pergunta o preço em voz alta. Você ainda preside a associação — só que toda ata passa por uma esquina antes de chegar ao mural. É paz, e é paz comprada: segura hoje, cobrada amanhã."};
+if(topF[0]==="est")return{title:"Acolhido pelo Estado",derrota:false,final:true,who:"helena",quote:"“Agora vocês estão no mapa. Mapa tem fronteira, tá? Eu avisei.”",text:"O título saiu, a creche abriu, o posto ganhou nome e CNPJ. O Morro da Paz deixou de ser “área irregular” e virou “comunidade regularizada”, com estatuto, conselho oficial e uma cadeira da prefeitura na mesa. Ninguém mais teme a remoção, e ninguém mais decide sozinho o que fazer da própria laje. Seu Antônio resume na calçada: “Casa a gente tem. Falta saber de quem é a chave.”"};
+if(topF[0]==="pol"&&S.trust.marina>=45)return{title:"Patrulha com nome",derrota:false,final:true,who:"marina",quote:"“Eu conheço os seus pelo nome. Por isso sei exatamente quanto custa errar.”",text:"A viatura sobe de dia, para na esquina, e a tenente conhece cada comerciante pelo nome. Ninguém mais leva pancada na revista; os que levariam, ela segura. O morro respira, mas respira sob vigilância, e todo mundo sabe que a trégua dura enquanto uma pessoa, sozinha, aguenta o batalhão. A rua está mais segura e menos livre: polícia boa ainda é polícia, e bairro vigiado não é o mesmo que bairro em paz."};
+}
 if(S.com>=52)return{title:"Convivência tensa",derrota:false,final:true,text:"Você segurou a comunidade sem romper com ninguém — e sem resolver nada de vez. Cada força segue esperando a próxima brecha. Mas a rua continua de pé, e isso conta."};
 return{title:"Resistência cansada",derrota:false,final:true,text:"O Morro da Paz sobreviveu à temporada inteira, mas exausto: confiança baixa, caixa vazio, medo alto. Sobreviver também é uma forma de vencer. Quase."}}
 
@@ -3877,6 +3915,7 @@ out.push(["Tenente Marina",t.marina>=65?"Marina ficou, Rangel saiu. Patrulha com
 const JUST_EPI={exemplar:"Sua justiça foi exemplar — e a rua aprendeu que errar aqui custa o território. O tráfico aprendeu junto.",restaurativa:"Sua justiça reparou em vez de expulsar. Nem todo mundo aprovou, mas o Kaique viu outro caminho — e a rua, também.",policia:"Você entregou o caso ao Estado. A comunidade se dividiu sobre o precedente, e a polícia nunca esqueceu o convite.",omissao:"No julgamento, você travou e a multidão decidiu. O Morro da Paz lembra quem não segurou a quadra."};
 if(S.flags.justica&&JUST_EPI[S.flags.justica])out.push(["Sua justiça",JUST_EPI[S.flags.justica]]);
 if(S.origem==="volta")out.push(["Sua mãe",(t.mae===undefined?70:t.mae)>=72?"Da cama, ela acompanhou cada assembleia pelo relato da vizinha — e cobrou cada promessa pelo nome. Quando a rua finalmente andou, ela só disse: “Eu sabia. Eu te criei pra isso.”":(t.mae===undefined?70:t.mae)<=55?"Ela continua acamada, denunciando da janela o que a rua ainda não resolveu. A cobrança dela segue sendo a mais difícil de ouvir — porque é a mais justa.":"Ela segue acamada, remédio contado e opinião afiada, empurrando VOCÊ pra rua toda vez que o mandato pesa. Consciência não tira folga."]);
+if(S.seen&&S.seen.helena1){out.push(["Helena Duarte",S.est>=62?"Helena virou a ponte entre a prefeitura e o morro: sobe de tênis gasto, com a pasta e o carimbo, e ainda assim explica toda semana por que o papel demora. “Casa ou gaiola”, ela repete. Hoje depende de quem assina.":(t.helena||0)<=30?"Helena foi remanejada pra outra regional. O processo do Morro da Paz ficou numa gaveta, com o nome dela na capa e ninguém pra empurrar.":"Helena segue subindo o morro a pé, com a pasta de elástico, trazendo o papel possível. Nem sempre é o certo — mas é o que o processo deixa passar, e ela empurra um dedo além."])}
 if(S.origem&&ORIGENS[S.origem])out.push(["VOCÊ",ORIGENS[S.origem].memoria]);
 out.push(["A população",S.pop>=450?"O Morro da Paz encheu: "+S.pop+" moradores, janela acesa em todo beco. Crescer trouxe vida — e a conta de moradia, água e chão seguro continua chegando.":S.pop<=240?"Sobraram "+S.pop+" moradores e muita casa vazia. Quem ficou, ficou por teimosia e amor — os dois combustíveis mais raros do Morro da Paz.":"São "+S.pop+" moradores segurando o Morro da Paz: gente que chega, gente que fica, janela acesa o bastante pra rua continuar rua."]);
 if(S.role&&S.role.stats.paradas)out.push(["O rolê","Foram "+S.role.stats.paradas+" paradas pelos becos, "+S.role.stats.ajuda+" ajudando de mão na massa"+(S.role.stats.sustos?", "+S.role.stats.sustos+" sustos no caminho":"")+"."+(S.qteStats&&S.qteStats.capanga?" Capanga na esquina: "+S.qteStats.capanga+(S.qteStats.capanga===1?" encontro":" encontros")+", "+S.qteStats.capangaOk+" desenrolado"+(S.qteStats.capangaOk===1?"":"s")+(S.qteStats.dominou?", "+S.qteStats.dominou+(S.qteStats.dominou===1?" área dominada":" áreas dominadas"):"")+(S.qteStats.recuperou?", "+S.qteStats.recuperou+(S.qteStats.recuperou===1?" retomada":" retomadas"):"")+".":"")+" A comunidade se conhece andando — e você andou."]);
@@ -4367,8 +4406,15 @@ if(mudou)saveTemporada(t);return t}
 function gravarEscolhasEpisodio(ep){if(!S)return;const t=temporada();
 t.escolhas[ep]=(S.trilha||[]).filter(e=>(e.ep||e.cap)===ep).map(e=>({titulo:e.titulo,escolha:e.escolha,quem:e.quem,eco:!!e.criouEco,hesitou:!!e.hesitou}));
 saveTemporada(t)}
-function loadSaveRaw(){try{return JSON.parse(localStorage.getItem("comunidade-save")||"null")}catch(e){return null}}
-function save(){try{localStorage.setItem("comunidade-save",JSON.stringify(S))}catch(e){}}
+/* versão do formato do save: ao mudar a estrutura de S, some 1 aqui e trate em migrarSave */
+const SAVE_V=3;
+function migrarSave(s){if(!s||typeof s!=="object")return null;
+if(typeof s.v!=="number")s.v=1; /* saves anteriores ao versionamento */
+if(s.v>SAVE_V)return null; /* save de uma versão mais nova do jogo: não arrisca ler */
+if(s.v<3){if(s.trust&&s.trust.helena===undefined)s.trust.helena=48} /* v3: Helena Duarte (Estado) */
+s.v=SAVE_V;return s}
+function loadSaveRaw(){try{return migrarSave(JSON.parse(localStorage.getItem("comunidade-save")||"null"))}catch(e){return null}}
+function save(){try{localStorage.setItem("comunidade-save",JSON.stringify(Object.assign({},S,{v:SAVE_V})))}catch(e){}}
 function loadSave(){const s=loadSaveRaw();return s&&(s.dec>0||s.emRole)&&s.dec<=30&&!s.ended?s:null}
 function clearSave(){try{localStorage.removeItem("comunidade-save")}catch(e){}}
 /* resetar progressão (Opções, dois toques): apaga save, temporada
@@ -4509,8 +4555,11 @@ return '<div class="metaLine"><b>Histórico'+chap+"</b> · "+(sub.isChar?"primei
    não repete: vira déjà vu curto no card. O Renan é exceção parcial:
    o cara a cara acontece em toda temporada (é história), mas curto quando
    o jogador já viu a revelação. */
-const DESCONHECIDOS=["mae","marina","rangel","severino","renan"];
+const DESCONHECIDOS=["mae","marina","rangel","severino","renan","helena"];
 const MEET={
+helena:{kick:"Você ainda não conhece",role:"Helena Duarte · Secretaria de Habitação",
+beats:["A van da prefeitura não passa do primeiro beco, então ela sobe a pé: crachá no pescoço, pasta de elástico, tênis de sola gasta de quem já subiu muito morro.","“Helena Duarte, Habitação. Vim por causa do cadastro da UBS. E antes que você pergunte: sim, eu sei que o Estado só sobe com papel na mão. Eu tento fazer o papel valer alguma coisa.”"],
+quote:"“Sem papel, nada que a gente construir fica de pé. Só que papel também tem dono.”",btn:"Ouvir a Helena ▸"},
 marina:{kick:"Você ainda não conhece",role:"Tenente Marina · polícia que dialoga",
 beats:["Ela sobe sem viatura, de caderno na mão, e cumprimenta a Neide pelo nome antes de olhar pra você. Farda impecável, voz baixa, nenhum teatro.","“Tenente Marina. Eu tento fazer a patrulha ser reconhecida pelo nome — e tento conter os meus antes que eles contenham a rua.”","Primeira impressão: ela não veio pedir favor. Veio medir se você é ponte ou parede."],
 quote:"“Operação sem conversa só produz luto. Comigo é diferente.”",btn:"Ouvir a Tenente Marina ▸"},
@@ -4537,6 +4586,7 @@ return"Déjà vu: você já viu esse rosto em outra volta ao Morro da Paz. A rua
 const MEET_REL={marina:"Vocês ainda não se conhecem: relacionamento neutro. O que você fizer daqui pra frente é que constrói — ou quebra — essa ponte.",
 rangel:"Vocês ainda não se conhecem, mas ele já chega medindo força: relacionamento baixo. Cada encontro com ele cobra.",
 severino:"Vocês ainda não se conhecem: relacionamento neutro. Mas o Biu é amigo de todo mundo — ganhar a confiança dele abre a rua inteira.",
+helena:"Vocês ainda não se conhecem: relacionamento neutro, com desconfiança dos dois lados. Ela é o Estado que sobe a pé — o que você assinar com ela, a rua lê junto.",
 renan:"Melhor amigo de infância, gerente do movimento hoje: o coração lembra da pipa, a confiança é que tá em disputa."};
 function meetRelHTML(who){const v=S.trust[who]!==undefined?S.trust[who]:50;
 return '<p class="meetRel">'+heartsHTML(v)+"<span>Relacionamento · "+relLabel(v)+" · "+v+'</span><small>'+(MEET_REL[who]||"")+"</small></p>"}
@@ -6039,8 +6089,8 @@ saveLegacy(end);
 draw();
 if(typeof playMotivoAgora==="function")
 setTimeout(()=>playMotivoAgora(S.com<=30||(S.milOn&&S.mil>=70)),650);
-const epiImg={"Dona Neide":"neide","Jaque":"jaque","Celo":"celo","Seu Antônio":"antonio","Severino, o Biu Gambiarra":"severino","Dona Lurdes":"lurdes","Kaique":"kaique","Tenente Marina":"marina","Renan":"renan"};
-const epiHTML=([n,t])=>{const k=epiImg[n];const img=k?'<img src="'+CHAR[k].img+'" alt="'+CHAR[k].alt+'" style="--pc:'+CHAR[k].c+';object-position:'+CHAR[k].pos+'">':'<img src="__ASSET_4e615848ab9d__" alt="O Morro da Paz" style="--pc:#9a7fd0">';
+const epiImg={"Dona Neide":"neide","Jaque":"jaque","Celo":"celo","Seu Antônio":"antonio","Severino, o Biu Gambiarra":"severino","Dona Lurdes":"lurdes","Kaique":"kaique","Tenente Marina":"marina","Renan":"renan","Helena Duarte":"helena","Sua mãe":"mae"};
+const epiHTML=([n,t])=>{const k=epiImg[n];const img=k?'<img src="'+(k==="mae"?"__ASSET_cb4234dc298a__":CHAR[k].img)+'" alt="'+(k==="mae"?"Retrato a óleo da sua mãe acamada ao entardecer, de lenço florido, segurando uma xícara de chá com orgulho e o morro na janela":CHAR[k].alt)+'" style="--pc:'+CHAR[k].c+';object-position:'+(k==="mae"?"42% 30%":CHAR[k].pos)+'">':'<img src="__ASSET_4e615848ab9d__" alt="O Morro da Paz" style="--pc:#9a7fd0">';
 return '<div class="epi">'+img+"<div><h3>"+n+"</h3><p>"+t+"</p></div></div>"};
 const eps=((end.vozes||[]).concat(epilogues())).map(epiHTML).join("");
 const face=end.who&&CHAR[end.who]?CHAR[end.who]:null;
@@ -6078,7 +6128,7 @@ actShown=1;S.presage="";S.obras={};clearSave();
 const t=temporada();t.escolhas={};t.checkpoints={};saveTemporada(t);desbloquearEpisodio(1);
 log("Temporada 1 · Episódio 1 — O retorno.");
 showIntroRPG(leg.introVisto||leg.temporadas>=1,leg)}
-const ENDINGS_LIST=["Comunidade forte","Convivência tensa","Resistência cansada","Destituído","Êxodo","O movimento manda","Operação","Remoção","Milícia fecha o cerco","Burnout"];
+const ENDINGS_LIST=["Comunidade forte","O pacto da esquina","Acolhido pelo Estado","Patrulha com nome","Convivência tensa","Resistência cansada","Destituído","Êxodo","O movimento manda","Operação","Remoção","Milícia fecha o cerco","Burnout"];
 let titlePanel=null;
 function showStart(){
 /* só se chega aqui por clique explícito (Voltar/Menu principal) ou na abertura:
