@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><script src="assets.js"></script>
+<head><script src="assets.js"></script><script src="audio.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comunidade — temporada narrativa</title>
@@ -7887,5 +7887,5 @@ window.addEventListener("pagehide",()=>{if(S&&S.dec>0&&!S.ended&&phase!=="inicio
 $("codex").innerHTML=Object.keys(CHAR).map(k=>{const f=codexFigureHTML(k,legacy());if(typeof f==="string")return f;const c=f.c;return '<figure style="--pc:'+c.c+'"><img src="'+c.img+'" alt="'+c.alt+'" style="object-position:'+c.pos+'"><figcaption><b>'+c.n+"</b><small>"+f.role+"</small><em>“"+f.quote+"”</em></figcaption></figure>"}).join("");
 showStart();
 </script>
-<script>(function(){var A=window.__COMUNIDADE_ASSETS||{};window.__asset=function(u){var m=String(u||'').match(/__ASSET_([a-f0-9]{12})__/);return m&&A[m[1]]?A[m[1]]:u};function fix(){document.querySelectorAll('img,audio,source').forEach(function(i){var v=i.getAttribute('src')||'';var m=v.match(/__ASSET_([a-f0-9]{12})__/);if(m&&A[m[1]])i.src=A[m[1]]});document.querySelectorAll('[style]').forEach(function(e){var st=e.getAttribute('style');if(st&&st.indexOf('__ASSET_')>-1){e.setAttribute('style',st.replace(/__ASSET_([a-f0-9]{12})__/g,function(x,h){return A[h]||x}))}})}new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']});document.addEventListener('DOMContentLoaded',fix);fix();})();</script></body>
+<script>(function(){var A=Object.assign({},window.__COMUNIDADE_ASSETS||{},window.__COMUNIDADE_AUDIO||{});function fix(){document.querySelectorAll('img,audio,source').forEach(function(i){var v=i.getAttribute('src')||'';var m=v.match(/__ASSET_([a-f0-9]{12})__/);if(m&&A[m[1]])i.src=A[m[1]]});document.querySelectorAll('[style]').forEach(function(e){var st=e.getAttribute('style');if(st&&st.indexOf('__ASSET_')>-1){e.setAttribute('style',st.replace(/__ASSET_([a-f0-9]{12})__/g,function(x,h){return A[h]||x}))}})}new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']});document.addEventListener('DOMContentLoaded',fix);fix();})();</script></body>
 </html>
