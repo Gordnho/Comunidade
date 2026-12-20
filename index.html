@@ -318,6 +318,17 @@ filter:drop-shadow(5px 6px 0 rgba(0,0,0,.45));transform:rotate(-.55deg);margin-r
 .sheet .optRow{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
 .sheet .optRow button{min-height:52px;padding:11px 15px;font-weight:700;background:#fff8ea;border:2px solid rgba(36,26,18,.45);box-shadow:3px 4px 0 rgba(0,0,0,.35)}
 .sheet .optRow button.on{background:var(--ink);color:var(--paper)}
+/* menu de volume: três faders no papel da associação */
+.sheet .volBox{margin:10px 0 14px;padding:12px 14px 6px;background:rgba(255,248,234,.65);border:2px solid rgba(36,26,18,.4);box-shadow:3px 4px 0 rgba(0,0,0,.3)}
+.sheet .volRow{display:grid;grid-template-columns:86px 1fr 46px;align-items:center;gap:10px;margin:0 0 10px}
+.sheet .volRow label{font-weight:800;font-size:.92rem}
+.sheet .volRow output{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.sheet .volRow input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;cursor:pointer}
+.sheet .volRow input[type=range]::-webkit-slider-runnable-track{height:10px;border:2px solid rgba(36,26,18,.65);background:repeating-linear-gradient(90deg,#f5b301 0 14px,#e8890c 14px 28px)}
+.sheet .volRow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:radial-gradient(circle at 35% 35%,#fff,#e04a9a 60%,#a81f63);border:2.5px solid #241a12;box-shadow:2px 3px 0 rgba(0,0,0,.45)}
+.sheet .volRow input[type=range]::-moz-range-track{height:10px;border:2px solid rgba(36,26,18,.65);background:repeating-linear-gradient(90deg,#f5b301 0 14px,#e8890c 14px 28px)}
+.sheet .volRow input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#e04a9a;border:2.5px solid #241a12}
+.sheet .volRow input[type=range]:focus-visible{outline:3px solid #a81f10;outline-offset:2px}
 /* tela de início enxuta: cabe numa tela, logo livre acima */
 .sheet.startSheet{padding:16px 18px 14px}
 .sheet.startSheet h2{font-size:1.38rem;line-height:1.15;margin-bottom:6px}
@@ -3424,7 +3435,17 @@ function novaTemporada(semPressa,variant,teachOn,dificuldade,pressao,memoria,lug
 const dc=DIFF[dificuldade]||DIFF.lideranca;
 /* seed nova a cada temporada (número = seed fixa, pra teste/simulação) */
 const seed=(typeof variant==="number"?variant:Date.now()^Math.floor(Math.random()*1e9))>>>0;
-S={dec:0,com:55,est:40,tra:35,pol:30,mil:0,milOn:false,vacuo:0,cash:dc.cash,seed,rng:(seed^0x9E3779B9)>>>0,
+/* o morro já nasce com o movimento forte: Tráfico (58) acima de
+   Comunidade (50), Estado (40) e Polícia (30) — e segue o maior na
+   tela depois da intro (origem + discurso sobem a Comunidade a no
+   máximo 56). Simulação de perfis
+   (equilibrado, baixa-tráfico, comunidade, aleatório, sempre-0/1/2,
+   300 temporadas cada, todas as origens): em 58 o perfil equilibrado
+   chega a final bom em toda origem, a milícia não nasce sozinha
+   (precisa Polícia+Estado altos juntos) e existe caminho real de
+   baixar o Tráfico pra casa dos 47–49. Em 62+ o baralho vira e até
+   quem equilibra cai em "O movimento manda" — por isso 58, não mais. */
+S={dec:0,com:50,est:40,tra:58,pol:30,mil:0,milOn:false,vacuo:0,cash:dc.cash,seed,rng:(seed^0x9E3779B9)>>>0,
 trust:{mae:80,neide:66,jaque:57,celo:54,antonio:62,severino:50,lurdes:44,kaique:52,marina:46,renan:52,rangel:28,helena:48},hist:{},
 kaique:50,pop:dc.pop,popTrend:0,popPeak:dc.pop,exodo:0,pressao:pressao||0,memoria:memoria||"nenhuma",proj:[],seen:{},echoes:[],queue:[],log:[],chap:{},flags:{},
 origem:null,apresentados:{},conhecidosTemporada:{},renanRevelado:false,kaiqueIntro:null,semPressa:!!semPressa,teachOn:teachOn!==false,dificuldade:DIFF[dificuldade]?dificuldade:"lideranca",obra:null,ended:null,lastFx:{},presage:"",act:1,bossDone:{},party:false,nat:"",lastWho:"",lastKind:"",lastBossForce:"",exaustao:0,hesitacoes:0,trilha:[],avisos:{},licoes:[],ultimaDerrota:null,origensDesbloqueadas:[],legadoGravado:false,areasDominadas:{},qteStats:{capanga:0,capangaOk:0,dominou:0,recuperou:0,qte:0},qteCooldown:{}};
@@ -4403,9 +4424,11 @@ const ACTS_TXT={1:["Episódio 1 — O retorno","Você voltou, resolveu a água n
 const EPISODIOS={1:{quem:"Dona Lurdes · oposição e janela do morro",climax:"O julgamento na quadra",qte:"capanga"},2:{quem:"Renan · o amigo de infância do outro lado da mesa",climax:"O dia do corte do gatonet",qte:"capanga"},3:{quem:"Jaque · a agente de saúde que sonha a UBS",climax:"A inauguração — ou o adiamento",qte:"temporal"},4:{quem:"Biu e Dona Lurdes · quem conserta e quem sabe",climax:"A noite em que o morro prendeu a respiração",qte:"operacao"},5:{quem:"Kaique · o fio que costura a temporada",climax:"O temporal e o destino do Kaique",qte:"temporal"}};
 const EP_QTE={6:"capanga",12:"capanga",18:"temporal",24:"operacao",30:"temporal"};
 const JUST_TXT={exemplar:"Você fechou o episódio com punição exemplar. A rua aprovou em parte, o medo subiu — e o tráfico anotou o precedente.",restaurativa:"Você fechou o episódio reparando em vez de expulsar. Custou a confiança de quem queria castigo, mas o Kaique aprendeu outro caminho.",policia:"Você fechou o episódio entregando o caso à polícia. Marina e Rangel reagiram cada um do seu jeito — e a rua se dividiu.",omissao:"Você fechou o episódio travando no julgamento, e a assembleia decidiu sem você. A conta dessa omissão ainda vem."};
-const OPT=(()=>{try{const o=Object.assign({som:true,semPressa:false,reduzir:false,dificuldade:"lideranca",pressao:0,memoria:"nenhuma",memoriaProj:"rede",tema:"padrao"},JSON.parse(localStorage.getItem("comunidade-opcoes")||"{}"));
+const OPT=(()=>{try{const o=Object.assign({som:true,volGeral:80,volMusica:80,volEfeitos:90,semPressa:false,reduzir:false,dificuldade:"lideranca",pressao:0,memoria:"nenhuma",memoriaProj:"rede",tema:"padrao"},JSON.parse(localStorage.getItem("comunidade-opcoes")||"{}"));
 o.dificuldade={facil:"morador",normal:"lideranca",dificil:"encosta"}[o.dificuldade]||o.dificuldade;
-if(!DIFF[o.dificuldade])o.dificuldade="lideranca";return o}catch(e){return{som:true,semPressa:false,reduzir:false,dificuldade:"lideranca",pressao:0,memoria:"nenhuma",memoriaProj:"rede",tema:"padrao"}}})();
+if(!DIFF[o.dificuldade])o.dificuldade="lideranca";
+["volGeral","volMusica","volEfeitos"].forEach(k=>{o[k]=Math.max(0,Math.min(100,Math.round(+o[k]||0)))});
+return o}catch(e){return{som:true,volGeral:80,volMusica:80,volEfeitos:90,semPressa:false,reduzir:false,dificuldade:"lideranca",pressao:0,memoria:"nenhuma",memoriaProj:"rede",tema:"padrao"}}})();
 function saveOpt(){try{localStorage.setItem("comunidade-opcoes",JSON.stringify(OPT))}catch(e){}}
 function reducedMotion(){return OPT.reduzir||window.matchMedia("(prefers-reduced-motion: reduce)").matches}
 function timerScale(){const t=diffCfg().timer;return S&&S.dec<CHAPTER_END[0]?Math.max(1,t):t}
@@ -4884,6 +4907,21 @@ log("Novo lugar no mapa: "+unlocks.map(id=>id==="quadraNoite"?"Quadra à noite":
 const after=snapshotState();
 S.lastFx={com:after.com-before.com,est:after.est-before.est,tra:after.tra-before.tra,pol:after.pol-before.pol,mil:after.mil-before.mil,cash:after.cash-before.cash,pop:after.pop-before.pop};
 phase="resultado";if(r.milMsg&&S.milOn)inkDrip();else transFX("spray",{cor:i<0?"#e03a2a":"#35a862"});
+/* resposta sonora da escolha: surdo marca a decisão; a consequência
+   responde cuíca (boa) ou rádio chiando (pesa/hesitou); o placar
+   pontua no pandeiro, um toque por linha que mexeu */
+if(typeof sfx==="function"){
+sfx("surdo",{vol:.9});
+let saldo=(after.com-before.com)*1.2-(after.tra-before.tra)-(after.pol-before.pol)
+-(after.est-before.est)-(after.mil-before.mil)+(after.cash-before.cash)*.4
++(after.pop-before.pop)*.05+(after.kaique-before.kaique)*.3;
+for(const k in after.trust)if(before.trust[k]!==undefined)saldo+=(after.trust[k]-before.trust[k])*.3;
+if(i<0||saldo<=-3)sfx("radio",{vol:.45,delay:.42});
+else if(saldo>=3)sfx("cuica",{vol:.5,delay:.42});
+const mexeram=["com","est","tra","pol","mil","pop","cash"].filter(k=>after[k]!==before[k]).length
++Object.keys(after.trust).filter(k=>before.trust[k]!==undefined&&after.trust[k]!==before.trust[k]).length;
+for(let pi=0;pi<Math.min(8,mexeram);pi++)
+sfx("pandeiro",{vol:.34,rate:1+pi*.06,dur:.3,delay:.18+pi*.13})}
 log("Decisão "+S.dec+": "+card.title+" — "+choice.l);
 if(r.milMsg)log(r.milMsg);
 draw();
@@ -5763,10 +5801,11 @@ if(svg){const line=document.createElementNS("http://www.w3.org/2000/svg","path")
 line.setAttribute("d",rotaD(from,placeId));
 line.setAttribute("class","pathDraw");line.setAttribute("pathLength","100");
 line.setAttribute("vector-effect","non-scaling-stroke");svg.appendChild(line)}}
-if(token){const seg=Math.max(70,Math.round(500/Math.max(1,pts.length-1)));
+if(token){const seg=Math.max(150,Math.round(1150/Math.max(1,pts.length-1)));
 pts.slice(1).forEach((pt,i)=>{setTimeout(()=>{token.style.transitionDuration=seg+"ms";
-token.style.left=pt[0]+"%";token.style.top=pt[1]+"%"},i*seg)})}
-setTimeout(arrive,560)}
+token.style.left=pt[0]+"%";token.style.top=pt[1]+"%";
+if(typeof sfx==="function")sfx("tamborim",{vol:.12,rate:.8+i*.07})},i*seg)})}
+setTimeout(arrive,1210)}
 
 /* ===== INTRODUÇÃO RPG: de onde VOCÊ vem até a posse =====
    Caixas de diálogo estilo RPG sobre arte pintada em tela cheia:
@@ -6350,6 +6389,9 @@ else if(panel==="opcoes"){
 html="<h2>Opções</h2>"+
 '<p><b>Som</b> — faixas royalty-free recortadas em loop: boom bap no título, nos menus e na introdução; samba no rolê e nas cartas da comunidade; funk leve nas cartas e minigames do Celo; funk pesado no Beco do Baile e no evento do baile; rock rap nos momentos de tensão; hip hop eletrônico agitado no confronto; soulful boom bap no fim da temporada. A água do morro continua por baixo.'+(beatOn?" Tocando agora: "+moodLabel()+".":"")+"</p>"+
 '<div class="optRow"><button id="optSom" class="'+(OPT.som?"on":"")+'" aria-pressed="'+OPT.som+'">Som: '+(OPT.som?"ligado":"desligado")+"</button></div>"+
+'<div class="volBox" role="group" aria-label="Volume">'+
+[["volGeral","Geral"],["volMusica","Música"],["volEfeitos","Efeitos"]].map(([k,l])=>'<div class="volRow"><label for="vol-'+k+'">'+l+'</label><input type="range" id="vol-'+k+'" data-vol="'+k+'" min="0" max="100" step="1" value="'+OPT[k]+'" aria-label="Volume '+l.toLowerCase()+'"><output id="volOut-'+k+'">'+OPT[k]+'%</output></div>').join("")+
+'<p class="startNote" style="margin:2px 0 8px">Menu confirma no spray e navega no tamborim; escolha marca no surdo — cuíca quando a consequência é boa, rádio quando pesa. Cada trabalho do rolê responde com o som dele.</p></div>'+
 '<p><b>Relógio das decisões</b> — ligado, escolhas importantes têm tempo e hesitar decide por você. Desligado é o modo história: sem pressa, mesmo peso.</p>'+
 '<div class="optRow"><button id="optCalma" class="'+(!OPT.semPressa?"on":"")+'" aria-pressed="'+(!OPT.semPressa)+'">Relógio: '+(!OPT.semPressa?"ligado":"desligado · modo história")+"</button></div>"+
 '<p><b>Reduzir movimento</b> — corta transições e animações.</p>'+
@@ -6360,7 +6402,8 @@ html="<h2>Créditos</h2>"+
 "<p><b>Comunidade</b> — jogo narrativo episódico em 5 episódios, criado por <b>Gordinho Gamer</b>.</p>"+
 "<p>Entre as cenas, o rolê pelos becos: mapa da quebrada, manhã, tarde e noite, rumores e intel que alimentam a próxima decisão. Os lugares abrem conforme você conhece os moradores — depois, o mapa fica aberto para sempre.</p>"+
 "<p>Arte a óleo expressionista fundida a grafite, pixo e cultura urbana.</p>"+
-"<p><b>Trilha</b> — loops recortados das faixas: “Boom Bap”, de BLESKSOUND (título, menus e introdução); “Samba”, de Alban_Gogh (rolê e comunidade); “Brazilian Funk”, de Aurec (Celo); “Forget Your Couch”, de KloudNineMusic (tensão); “Shooting”, de vaitsez (Andrii Zaitsev) (confronto); e “Soulful Boom Bap”, de Music_Unlimited (fim da temporada) — todas via Pixabay, sob a Pixabay Content License. No Beco do Baile, “Joga Bonito”, o funk pesado trazido pelo Gordinho. Só a camada da água é sintetizada no navegador.</p>"+
+"<p><b>Trilha</b> — loops recortados das faixas: “Boom Bap”, de BLESKSOUND (título, menus e introdução); “Samba”, de Alban_Gogh (rolê e comunidade); “Brazilian Funk”, de Aurec (Celo); “Forget Your Couch”, de KloudNineMusic (tensão); “Shooting”, de vaitsez (Andrii Zaitsev) (confronto); e “Soulful Boom Bap”, de Music_Unlimited (fim da temporada) — todas via Pixabay, sob a Pixabay Content License. No Beco do Baile, “Joga Bonito”, o funk pesado trazido pelo Gordinho.</p>"+
+"<p><b>Efeitos</b> — spray de grafite, tamborim, surdo, cuíca, rádio, pandeiro e clique, via Pixabay, sob a Pixabay Content License. A água do morro e os sons miúdos de cada trabalho (martelo, chave, carimbo, balde) são sintetizados no navegador, no ritmo da rua.</p>"+
 "<p>História de uma comunidade que decide por si — com a Tenente Marina, o Cabo Rangel, o tráfico, a milícia que só nasce do vácuo, o Biu Gambiarra consertando tudo rindo e o Kaique entre a medalha e a esquina.</p>"+
 "<p><i>Quando fizer sucesso, a gente pede as trilhas pro Emicida, pro Criolo e pros Racionais.</i></p>"}
 box.innerHTML='<div class="sheet'+(panel==="inicio"?" startSheet":"")+'" role="dialog" aria-label="'+panel+'"><div class="sheetBody">'+html+'</div><button class="backBtn" id="backBtn">Voltar</button></div>';
@@ -6372,6 +6415,16 @@ const entrada=leg.derrotas.find(d=>d.id===b.dataset.derrota);
 if(entrada)openInfo(entrada.titulo,detalheDerrotaHTML(entrada))});
 if(panel==="opcoes"){
 $("optSom").onclick=()=>{if(titlePanel!=="opcoes")return;OPT.som=!OPT.som;saveOpt();if(OPT.som&&!beatOn)toggleBeat();else if(!OPT.som&&beatOn)toggleBeat();showTitlePanel("opcoes",saved,leg)};
+let volPreviewAt=0;
+document.querySelectorAll("[data-vol]").forEach(inp=>{inp.addEventListener("input",()=>{
+if(titlePanel!=="opcoes")return;const k=inp.dataset.vol;OPT[k]=+inp.value;saveOpt();
+const out=$("volOut-"+k);if(out)out.textContent=OPT[k]+"%";
+if(typeof applyVolumes==="function")applyVolumes();
+const agora=performance.now();
+if(OPT.som&&agora-volPreviewAt>260){volPreviewAt=agora;
+if(k==="volEfeitos"&&typeof sfx==="function")sfx("tamborim",{vol:.5});
+else if(k==="volGeral"&&typeof sfx==="function")sfx("surdo",{vol:.35,dur:.3})}})});
+
 $("optCalma").onclick=()=>{if(titlePanel!=="opcoes")return;OPT.semPressa=!OPT.semPressa;saveOpt();showTitlePanel("opcoes",saved,leg)};
 $("optMov").onclick=()=>{if(titlePanel!=="opcoes")return;OPT.reduzir=!OPT.reduzir;saveOpt();document.body.classList.toggle("reduceMotion",OPT.reduzir);showTitlePanel("opcoes",saved,leg)};
 const oc=$("optCreditos");if(oc)oc.onclick=()=>showTitlePanel("creditos",saved,leg);
@@ -6566,21 +6619,19 @@ const v=cand[Math.floor(Math.random()*cand.length)];
 ultimos[act]=v.id;ultimos._geral=v.id;
 try{localStorage.setItem("comunidade-mini-ultimos",JSON.stringify(ultimos))}catch(e){}
 return v}
-/* percussão do placar: tamborim subindo de tom, agogô no perfeito,
-   caixa no carimbo final — só com a trilha ligada */
+/* placar: pandeiro pontuando, um toque por ponto que entra, subindo
+   de tom; linha perfeita ganha cuíca curta por cima */
 function miniSomTick(passo,perfeito){
-if(typeof AC==="undefined"||!AC||!beatOn)return;
-const t=AC.currentTime+.01,dest=musicBus||master;
-if(perfeito){tone(t,1174.7,.16,.34,"sine",dest);tone(t,1760,.07,.22,"sine",dest);
-tone(t+.09,880,.14,.3,"sine",dest);tamborim(t,.2,dest,true)}
-else tamborim(t,.16+Math.min(.12,passo*.014),dest,passo%4===3)}
-function miniSomFinal(top){
-if(typeof AC==="undefined"||!AC||!beatOn)return;
-const t=AC.currentTime+.01,dest=musicBus||master;
-for(let i=0;i<7;i++)noise(t+i*.045,.1+i*.02,.05,1900,"bandpass",dest,1);
-if(top){surdoPrim(t+.34,.5,dest);tamborim(t+.34,.3,dest,true);
-tone(t+.34,1174.7,.15,.4,"sine",dest);tone(t+.46,880,.13,.36,"sine",dest)}
-else surdoResp(t+.34,.34,dest)}
+if(typeof sfx!=="function")return;
+sfx("pandeiro",{vol:.5,rate:1+Math.min(.5,passo*.07),dur:.3});
+if(perfeito)sfx("cuica",{vol:.4,dur:.55,delay:.05})}
+function miniSomFinal(grade){
+if(typeof sfx!=="function")return;
+const g=grade===true?"top":grade===false?"ok":grade;
+if(g==="top"){sfx("surdo",{vol:.8});sfx("cuica",{vol:.55,delay:.14});
+sfx("pandeiro",{vol:.6,rate:1.25,delay:.14})}
+else if(g==="miss"){sfx("radio",{vol:.32,dur:.5})}
+else{sfx("pandeiro",{vol:.6});sfx("tamborim",{vol:.5,delay:.12})}}
 function miniGradeTxt(g,placeId){
 const nome=PLACES[placeId].n;
 if(g==="top")return"Capricho — "+nome+": trabalho de mestre, a rua viu e aprovou.";
@@ -6601,6 +6652,102 @@ cancelAnimationFrame(raf);clearTimeout(timer);clearInterval(timer);
 ov.hidden=true;ov.innerHTML="";miniCleanup=null;musicOverride=prevMusicOverride;done(g,outcome||null);updateMood()};
 miniCleanup=()=>close(null);
 const gradeOf=score=>score>=.8?"top":score>=.45?"ok":"miss";
+/* ===== RESPOSTA AUDITIVA DE CADA TRABALHO =====
+   Cada task soa o que ela exige: martelo bate prego, chave do Biu
+   gira no clique, carimbo estala na papelada, surdo marca o paredão,
+   balde balança água, postinho apita a caderneta, esquina chia no
+   rádio. Acerto, erro e capricho têm resposta própria em cada uma —
+   sample do kit onde ele serve, síntese pontual onde falta sample. */
+const vid=variant?variant.id:"";
+const mOk=()=>OPT.som&&OPT.volEfeitos>0&&OPT.volGeral>0;
+const mDest=()=>sfxBus||master;
+const mNoise=(delay,vol,dec,freq,type,q)=>{if(!mOk())return;try{ensureAC()}catch(e){return}
+noise(AC.currentTime+delay,vol,dec,freq,type,mDest(),q)};
+const mTone=(delay,freq,vol,dec,type)=>{if(!mOk())return;try{ensureAC()}catch(e){return}
+tone(AC.currentTime+delay,freq,vol,dec,type||"sine",mDest())};
+const mCreak=(vol,f0)=>{if(!mOk())return;try{ensureAC()}catch(e){return}
+const t=AC.currentTime+.01,o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();
+o.type="sawtooth";o.frequency.setValueAtTime(f0,t);
+o.frequency.linearRampToValueAtTime(f0*1.25,t+.16);
+f.type="bandpass";f.frequency.value=640;f.Q.value=7;
+env(g,t,.05,vol,.24);o.connect(f);f.connect(g);g.connect(mDest());
+o.start(t);o.stop(t+.4)};
+const ESCALA=[523.25,587.33,659.25,783.99];
+function miniFx(ev,q,extra){
+if(!mOk()||typeof sfx!=="function")return;
+if(ev==="hit"){ /* tempo: martelo, chave, paredão, olho, rádio, linha */
+const top=q==="top",ok=q==="ok",miss=q==="miss";
+if(placeId==="oficina"){ /* a chave do Biu girando */
+sfx("clack",{vol:top?.8:ok?.65:.45,rate:top?1.18:ok?1:.72});
+for(let i=0;i<(top?4:3);i++)mNoise(.03+i*.045,.16,.025,3400,"bandpass",3);
+if(top)sfx("pandeiro",{vol:.4,delay:.16});if(miss)mTone(0,150,.14,.18,"triangle")}
+else if(placeId==="quadra"&&vid==="paredao"){ /* pintando a linha: spray */
+sfx("spray",{vol:top?.55:ok?.4:.2,dur:top?.6:.42});
+if(top)sfx("pandeiro",{vol:.4,delay:.2})}
+else if(placeId==="laje"){ /* sintonizando a rádio da laje */
+if(top){sfx("radio",{vol:.3,dur:.3});mTone(.18,1046.5,.14,.3);sfx("cuica",{vol:.35,dur:.5,delay:.22})}
+else if(ok||q==="raspa")sfx("radio",{vol:.34,dur:.4});
+else sfx("radio",{vol:.5,dur:.65})}
+else if(vid==="afinar"){ /* ouvido na pele do surdo / paredão */
+const grave=placeId==="becoBaile";
+mTone(0,grave?(top?98:ok?92:82):(top?880:ok?659:q==="raspa"?523:330),.2,.4,"triangle");
+sfx("surdo",{vol:top?.75:ok?.55:.35,dur:.4,rate:grave?.8:1});
+if(top)sfx("cuica",{vol:.35,dur:.5,delay:.16})}
+else if(act==="cultura"){ /* no tempo do surdo / paredão */
+sfx("surdo",{vol:top?.95:ok?.8:q==="raspa"?.5:.3,dur:.5});
+if(top){sfx("pandeiro",{vol:.55,delay:.1});sfx("cuica",{vol:.35,dur:.5,delay:.18})}
+if(miss)sfx("radio",{vol:.28,dur:.4,delay:.08})}
+else if(act==="esperto"){ /* olho na esquina: rádio de quem vigia */
+if(miss)sfx("radio",{vol:.5,dur:.6});
+else{sfx("radio",{vol:.3,dur:.32,rate:1.25});sfx("clack",{vol:.4,delay:.1});
+if(top)sfx("pandeiro",{vol:.4,delay:.18})}}
+else{ /* martelo no prego */
+mNoise(0,top?.5:ok?.42:.26,.06,1900,"bandpass",1.4);
+mTone(0,top?240:ok?205:q==="raspa"?170:125,.22,.16,"triangle");
+if(top){sfx("clack",{vol:.6,rate:1.15});mTone(.07,1174.7,.13,.3)}
+if(miss)mNoise(.02,.2,.12,480,"lowpass")}}
+else if(ev==="tap"){ /* carimbo na papelada, um estalo por toque */
+sfx("clack",{vol:.55,rate:.95+Math.random()*.16,dur:.24});
+mNoise(0,.16,.05,700,"lowpass");
+if(q>0&&q%10===0)sfx("pandeiro",{vol:.45,rate:1.1})}
+else if(ev==="padShow"){ /* memória mostrando a ordem */
+if(placeId==="postinho")mTone(0,990,.07,.14);
+else if(vid==="coro"){mTone(0,ESCALA[q%4],.15,.34,"triangle");mTone(0,ESCALA[q%4]*2,.05,.24)}
+else if(vid==="placas"){sfx("clack",{vol:.3});mTone(.04,ESCALA[q%4],.1,.2,"triangle")}
+else mTone(0,ESCALA[q%4],.14,.28,"triangle")}
+else if(ev==="padHit"){ /* memória respondendo */
+if(extra){if(placeId==="postinho"){mTone(0,1174.7,.09,.16);mNoise(0,.06,.08,5200,"highpass")}
+else mTone(0,ESCALA[q%4],.2,.34,"triangle");
+sfx("pandeiro",{vol:.26,dur:.26})}
+else{mTone(0,196,.13,.24,"sawtooth");
+if(placeId==="postinho"){mTone(.14,440,.08,.14);mTone(.3,440,.08,.14)}
+else sfx("radio",{vol:.2,dur:.3,delay:.05})}}
+else if(ev==="opt"){ /* escolha guiada: fila, remédio, conta, rega, rumor */
+const certa=q,timeout=extra;
+if(vid==="rumor")sfx("radio",{vol:certa?.3:.48,dur:certa?.35:.6,rate:certa?1.2:1});
+else if(placeId==="horta"){mNoise(0,.2,.4,900,"lowpass");mNoise(.08,.08,.3,2600,"bandpass",1)}
+else if(placeId==="mercadinho"&&vid==="remedio"){mTone(0,1567.98,.12,.3);mTone(.09,2093,.1,.36)}
+else{sfx("clack",{vol:.5});mNoise(0,.07,.14,5600,"highpass")} /* papel, frasco, guichê */
+if(certa)sfx("pandeiro",{vol:.42,delay:.1});
+else if(timeout)sfx("radio",{vol:.4,dur:.5,delay:.06});
+else mTone(.06,146.83,.13,.26,"sawtooth")}
+else if(ev==="side"){ /* equilíbrio: corrigir balança o balde / range a escada */
+if(vid==="balde"){mNoise(0,.13,.3,760,"lowpass");mNoise(.1,.05,.22,2100,"bandpass",1)}
+else mCreak(.05,150+Math.random()*40)}
+else if(ev==="eqTick"){ /* equilíbrio andando: água calma ou querendo sair */
+if(vid==="balde")mNoise(0,q?.05:.17,.34,q?620:980,"lowpass");
+else if(!q)mCreak(.045,135+Math.random()*50)}
+else if(ev==="signal"){mNoise(0,.09,.16,5600,"highpass");sfx("clack",{vol:.35})}
+else if(ev==="reflexoErro"){mTone(0,164.81,.14,.26,"sawtooth");mNoise(0,.1,.18,900,"lowpass")}
+else if(ev==="reflexoHit"){ /* achou o formulário certo */
+mNoise(0,.12,.14,5600,"highpass");sfx("clack",{vol:.65,rate:1.1});
+if(q>=1)sfx("cuica",{vol:.4,dur:.55,delay:.1});
+else if(q>=.7)sfx("pandeiro",{vol:.45,delay:.08})}
+else if(ev==="final"){ /* assinatura do trabalho por cima do placar */
+if(q==="top"&&vid==="carimbo"){sfx("clack",{vol:.8,rate:.9});sfx("surdo",{vol:.6,dur:.4,delay:.12})}
+else if(q==="top"&&placeId==="postinho"){mTone(.1,1174.7,.1,.18);mTone(.3,1567.98,.1,.24)}
+else if(q==="top"&&vid==="balde")mNoise(.05,.1,.5,700,"lowpass");
+else if(q==="miss"&&act==="esperto")sfx("radio",{vol:.35,dur:.5})}}
 const verdict=(score,frase,lines)=>{if(finished)return;const g=gradeOf(score);
 lines=(lines||[]).filter(Boolean);
 const total=lines.reduce((a,l)=>a+l.pts,0);
@@ -6623,7 +6770,7 @@ countTimers.forEach(clearTimeout);countTimers=[];
 ov.querySelectorAll(".miniLine").forEach(el=>el.classList.add("in"));
 const num=$("miniTotalNum");if(num)num.textContent=total;
 ["miniStamp","miniReward","miniFrase","miniOutcome"].forEach(id=>{const el=$(id);if(el)el.classList.add("in")});
-miniSomFinal(g==="top");
+miniSomFinal(g);miniFx("final",g);
 if(typeof transFX==="function"&&g==="top")transFX("spray",{cor:"#ffd45e",tag:"desenrolou!"})};
 $("miniDone").onclick=()=>{if(!counted){finishCount();return}close(g,outcome)};
 $("miniDone").focus({preventScroll:true});
@@ -6694,6 +6841,7 @@ lines.push({t:"Rodada "+(round+1)+" — capricho, no dourado!",pts:100,perfeito:
 else{combo=0;
 lines.push({t:"Rodada "+(round+1)+" — "+(pts>=.65?"no verde, firme":pts>0?"raspou na beirada":"fora do tempo"),
 pts:pts>=.65?68:pts>0?28:0})}
+miniFx("hit",pts>=1?"top":pts>=.65?"ok":pts>0?"raspa":"miss");
 round++;
 if(round>=rounds){cancelAnimationFrame(raf);
 if(melhorCombo>=2)lines.push({t:"Sequência de capricho ×"+melhorCombo+" — bônus",pts:50,perfeito:true});
@@ -6712,7 +6860,7 @@ const lines=[{t:taps+" carimbos na papelada",pts:taps*10}];
 if(taps>=meta)lines.push({t:"Fila vencida antes do relógio — bônus",pts:100,perfeito:true});
 else if(taps>=meta*.7)lines.push({t:"Quase zerou a fila — bônus",pts:40});
 verdict(Math.min(1,taps/meta),miniGradeTxt(gradeOf(Math.min(1,taps/meta)),placeId)+" Foram "+taps+" carimbos.",lines)}},100);
-$("miniHit").onclick=()=>{if(finished||left<=0)return;burst();taps++;
+$("miniHit").onclick=()=>{if(finished||left<=0)return;burst();taps++;miniFx("tap",taps);
 const f=$("miniFill");if(f)f.style.width=Math.min(100,taps/meta*100)+"%";
 const c=$("miniClock");if(c)c.textContent=Math.max(0,left/10).toFixed(1)+"s · "+taps+" carimbos"};
 $("miniHit").focus({preventScroll:true});
@@ -6726,18 +6874,18 @@ ov.innerHTML=head+'<div class="miniStage" style="--mini-art:url('+art+')">'+fxHT
 const pads=[...ov.querySelectorAll("[data-pad]")];
 const flash=(i,ms)=>{pads[i].classList.add("flash");setTimeout(()=>pads[i].classList.remove("flash"),ms)};
 const flashMs=slow?430:340,passoMs=slow?620:500;
-seq.forEach((v,i)=>{timer=setTimeout(()=>flash(v,flashMs),550+i*passoMs)});
+seq.forEach((v,i)=>{timer=setTimeout(()=>{flash(v,flashMs);miniFx("padShow",v)},550+i*passoMs)});
 setTimeout(()=>{if(finished)return;mostrando=false;
 const c=$("miniClock");if(c)c.textContent="Agora repete na ordem!"},550+seqLen*passoMs);
 pads.forEach(b=>b.onclick=()=>{if(finished||mostrando)return;
 const i=+b.dataset.pad;flash(i,220);
-if(i===seq[step]){burst();const dot=$("miniSeq").children[step];if(dot)dot.className="ok";step++;
+if(i===seq[step]){burst();miniFx("padHit",i,true);const dot=$("miniSeq").children[step];if(dot)dot.className="ok";step++;
 if(step>=seqLen){const score=Math.max(0,1-erros*.3);
 const lines=[{t:seqLen+" acertos na ordem certa",pts:seqLen*50}];
 if(erros===0)lines.push({t:"Sem errar uma — memória de vizinha, bônus",pts:80,perfeito:true});
 else lines.push({t:erros+(erros===1?" tropeço no caminho":" tropeços no caminho"),pts:0});
 timer=setTimeout(()=>verdict(score,miniGradeTxt(gradeOf(score),placeId),lines),380)}}
-else{erros++;const c=$("miniClock");if(c)c.textContent="Opa, esse não era o próximo… tropeço "+erros+" — cobra no placar"}});
+else{erros++;miniFx("padHit",i,false);const c=$("miniClock");if(c)c.textContent="Opa, esse não era o próximo… tropeço "+erros+" — cobra no placar"}});
 }else if(def.kind==="equilibrio"){
 const secs=slow?def.secs+3:def.secs;let pos=50,vel=0,left=secs*10,noVerde=0,totalTicks=0,last=performance.now();
 ov.innerHTML=head+'<div class="miniStage" style="--mini-art:url('+art+')">'+fxHTML+
@@ -6747,7 +6895,7 @@ ov.innerHTML=head+'<div class="miniStage" style="--mini-art:url('+art+')">'+fxHT
 '<button class="miniSide" id="miniRight" aria-label="Corrigir pra direita">▶</button></div>'+skip;
 const z=$("miniZone");z.style.left=(50-def.zone/2)+"%";z.style.width=def.zone+"%";
 let empurra=0;
-const segura=(dir,el)=>{const on=e=>{e.preventDefault();empurra=dir;burst()};
+const segura=(dir,el)=>{const on=e=>{e.preventDefault();empurra=dir;burst();miniFx("side",dir)};
 const off=()=>{if(empurra===dir)empurra=0};
 el.addEventListener("pointerdown",on);el.addEventListener("pointerup",off);
 el.addEventListener("pointerleave",off);el.addEventListener("pointercancel",off)};
@@ -6761,6 +6909,7 @@ totalTicks++;if(Math.abs(pos-50)<=def.zone/2)noVerde++;
 raf=requestAnimationFrame(tickEq)};
 raf=requestAnimationFrame(tickEq);
 timer=setInterval(()=>{left--;const c=$("miniClock");
+if(left%5===0)miniFx("eqTick",Math.abs(pos-50)<=def.zone/2);
 if(c)c.textContent=Math.max(0,left/10).toFixed(1)+"s · "+(totalTicks?Math.round(noVerde/totalTicks*100):0)+"% no verde";
 if(left<=0){clearInterval(timer);cancelAnimationFrame(raf);
 const frac=totalTicks?noVerde/totalTicks:0;
@@ -6789,7 +6938,7 @@ timer=setInterval(()=>{left--;const c=$("miniClock");
 if(c)c.textContent=(round+1)+" de "+perguntas.length+" · "+Math.max(0,left/10).toFixed(1)+"s";
 if(left<=0)responde(-1,null)},100)};
 const responde=(i,btn)=>{if(finished||!respondendo)return;respondendo=false;clearInterval(timer);
-const q=perguntas[round],certa=i===q.certa;
+const q=perguntas[round],certa=i===q.certa;miniFx("opt",certa,i<0);
 ov.querySelectorAll("[data-opt]").forEach(b=>{
 if(+b.dataset.opt===q.certa)b.classList.add("certa");
 else if(+b.dataset.opt===i)b.classList.add("errada")});
@@ -6817,17 +6966,19 @@ if(di<distracoes.length&&Math.random()<.85){
 if(sig){sig.textContent=distracoes[di++];sig.classList.remove("vai")}
 timer=setTimeout(mostraDistracao,slow?900:480+Math.random()*380)}
 else{if(sig){sig.textContent=def.sinal;sig.classList.add("vai")}
+miniFx("signal");
 if(clk)clk.textContent="É esse! Toca!";
 esperando=true;sinalEm=performance.now()}};
 if(sig){sig.textContent="…";sig.classList.remove("vai")}
 timer=setTimeout(mostraDistracao,slow?800:420+Math.random()*600)};
 $("miniHit").onclick=()=>{if(finished||round>=rounds)return;
-if(!esperando){lines.push({t:"Rodada "+(round+1)+" — tocou no papel errado",pts:0});
+if(!esperando){miniFx("reflexoErro");lines.push({t:"Rodada "+(round+1)+" — tocou no papel errado",pts:0});
 round++;const clk=$("miniClock");if(clk)clk.textContent="Esse não era… respira e espera o próximo";
 clearTimeout(timer);timer=setTimeout(rodada,900);return}
 esperando=false;burst();
 const ms=performance.now()-sinalEm;
 const pts=ms<300?1:ms<470?.72:ms<700?.4:.15;
+miniFx("reflexoHit",pts);
 score+=pts;
 lines.push({t:"Rodada "+(round+1)+" — achou em "+(ms/1000).toFixed(2).replace(".",",")+"s",
 pts:Math.round(pts*100),perfeito:pts>=1});
@@ -6914,7 +7065,7 @@ if(!S||S.dec<1||areaDominada(id))return 0;
 ensureRole();if(S.role.capangaFeito)return 0;
 const per=PERIODS[S.role.periodo%3].id;
 let c=CAPANGA_BASE[id]||.03;
-c+=Math.max(0,S.tra-35)*.0026;
+c+=Math.max(0,S.tra-58)*.0026; /* recentrado: 58 é o começo, não é crise */
 if(S.pressao>=3)c+=.03;
 c*=per==="noite"?1.6:per==="tarde"?.8:.45;
 if(S.tra<25)c*=.5;
@@ -7016,10 +7167,9 @@ ok:"No tempo, sem passar vergonha. Celo aprova com o queixo.",
 miss:"Atravessou o ritmo, mas ficou na roda. Presença também conta — só não rendeu o bônus.",
 skip:"Você só curiou da beirada, de olho em quem vende, quem vigia, quem só dança."}}}
 function qteSomTelegraph(){
-if(typeof AC==="undefined"||!AC||!beatOn)return;
-const t=AC.currentTime+.01,dest=musicBus||master;
-tamborim(t,.14,dest,false);tamborim(t+.16,.18,dest,true);
-if(typeof surdoResp==="function")surdoResp(t+.32,.3,dest)}
+if(typeof sfx!=="function")return;
+sfx("tamborim",{vol:.45});sfx("tamborim",{vol:.55,delay:.16,rate:1.12});
+sfx("surdo",{vol:.5,dur:.35,delay:.32})}
 function openQTE(cena,done){
 const ov=$("miniOverlay");if(!ov){done({grade:"skip",skipped:true,score:0,lines:[]});return}
 ensureQteFields();S.qteStats.qte++;
@@ -7055,7 +7205,7 @@ const finishCount=()=>{if(counted)return;counted=true;clearTimers();
 ov.querySelectorAll(".miniLine").forEach(el=>el.classList.add("in"));
 const num=$("qteTotalNum");if(num)num.textContent=total;
 ["qteStamp","qteFrase"].forEach(id=>{const el=$(id);if(el)el.classList.add("in")});
-if(!skipped)miniSomFinal(g==="top")};
+if(!skipped)miniSomFinal(g)};
 $("qteDone").onclick=()=>{if(!counted){finishCount();return}
 close({grade:g,skipped:!!skipped,score,lines})};
 $("qteDone").focus({preventScroll:true});
@@ -7076,6 +7226,10 @@ stepActive=false;clearTimers();
 score+=pts;
 lines.push({t:txt,pts:pts>=1?100:pts>=.7?70:pts>0?35:0,perfeito:pts>=1});
 miniSomTick(stepIdx,pts>=1);
+if(typeof sfx==="function"){
+if(pts===0)sfx("radio",{vol:.4,dur:.5,delay:.08});
+else if(cena.kind==="baile")sfx("surdo",{vol:.8,dur:.45});
+else if(pts>=1)sfx("cuica",{vol:.35,dur:.5,delay:.08})}
 const fb=$("qteFeedback");
 if(fb){fb.textContent=txt;fb.classList.toggle("bad",pts===0)}
 stepIdx++;
@@ -7353,6 +7507,7 @@ function anim(classe,ms){stage.classList.remove("act-dialogar","act-pagar","act-
 void stage.offsetWidth;stage.classList.add(classe);
 return new Promise(r=>setTimeout(()=>{if(classe!=="act-recuar")stage.classList.remove(classe);r()},reducedMotion()?60:ms))}
 function placar(titulo,txt,grade){
+if(typeof miniSomFinal==="function")miniSomFinal(grade==="skip"?"ok":grade);
 const itens=custo.length?custo:["Nenhum custo além do susto."];
 menu.innerHTML='<div class="btPlacar"><div class="btMenuTop"><span>Placar do confronto</span><span class="btTurno">'+turno+(turno===1?" turno":" turnos")+'</span></div>'+
 '<h3>'+titulo+'</h3><p class="btLog">'+txt+'</p><ul>'+itens.map(x=>"<li>"+x+"</li>").join("")+'</ul>'+
@@ -7366,6 +7521,11 @@ done({grade,skipped:grade==="skip",forcou,pago,turnos:turno});updateMood()}
 miniCleanup=()=>fechar("skip");
 async function acao(a){
 if(busy||finished)return;busy=true;turno++;
+if(typeof sfx==="function"){
+if(a==="dialogar")sfx("radio",{vol:.32,dur:.45,rate:1.15});
+else if(a==="pagar"){sfx("clack",{vol:.6});sfx("clack",{vol:.55,rate:1.2,delay:.12});sfx("clack",{vol:.5,rate:.9,delay:.24})}
+else if(a==="forca")sfx("surdo",{vol:1,dur:.55,rate:.82});
+else if(a==="recuar"){sfx("tamborim",{vol:.4});sfx("tamborim",{vol:.32,delay:.18,rate:.9});sfx("tamborim",{vol:.24,delay:.36,rate:.82})}}
 if(a==="recuar"){
 await anim("act-recuar",1050);
 custo.push("Parada perdida: o beco ficou pra ele hoje.");
@@ -7547,6 +7707,40 @@ const picks=document.querySelectorAll("[data-pick]");
 if(picks[+k-1])picks[+k-1].click();return}
 if(phase==="ato"&&advanceKey&&!onButton){e.preventDefault();const b=$("actBtn");if(b)b.click();return}
 if(phase==="fim"&&k==="Enter"&&!onButton){const b=$("againBtn");if(b)b.click()}});
+/* ===== RESPOSTA SONORA DE MENU E NAVEGAÇÃO =====
+   Navegar (passar o mouse ou focar no menu) = tamborim curtinho;
+   confirmar = spray de grafite. Escolha de carta, minigame e batalha
+   têm som próprio e ficam fora daqui pra não dobrar. */
+let navSfxAt=0,navPointerAt=0;
+document.addEventListener("pointerdown",()=>{navPointerAt=performance.now()},{passive:true});
+function navTamborim(vol){
+const agora=performance.now();if(agora-navSfxAt<130)return;navSfxAt=agora;
+if(typeof sfx==="function")sfx("tamborim",{vol:vol||.2})}
+document.addEventListener("pointerover",e=>{
+if(e.pointerType!=="mouse"||phase!=="inicio")return;
+const b=e.target.closest&&e.target.closest(".menu button,.sheet .optRow button,.backBtn");
+if(!b||b.disabled||(e.relatedTarget&&b.contains(e.relatedTarget)))return;
+navTamborim(.16)});
+document.addEventListener("focusin",e=>{
+if(performance.now()-navPointerAt<380)return; /* foco do clique já confirma no spray */
+const b=e.target.closest&&e.target.closest(".menu button,.sheet .optRow button,#pauseOverlay button");
+if(b&&!b.disabled)navTamborim(.2)});
+document.addEventListener("click",e=>{
+const b=e.target.closest&&e.target.closest("button");
+if(!b||b.disabled||typeof sfx!=="function")return;
+if(b.classList.contains("overlayBeat")||b.id==="titleBeat"||b.id==="beat"||b.id==="optSom"||b.id==="pauseSound")return;
+if(b.dataset.choice!==undefined||b.dataset.bt!==undefined)return; /* escolha e batalha: som próprio */
+if(b.closest("#miniOverlay")){
+if(b.id==="miniStart"||b.id==="miniDone"||b.id==="qteDone")sfx("spray",{vol:.4});
+else if(b.id==="miniSkip"||b.id==="miniSkipExplain")navTamborim(.3);
+else if(b.id==="miniNoShow")sfx("clack",{vol:.4});
+return} /* o resto do minigame responde no miniFx */
+if(b.dataset.origem!==undefined||b.dataset.pick!==undefined){sfx("surdo",{vol:.7});return}
+if(b.dataset.node!==undefined){navTamborim(.32);return}
+if(b.id==="backBtn"||b.id==="continueBtn"&&phase==="resultado"){navTamborim(.34);return}
+if(phase==="inicio"||b.closest("#pauseOverlay")||b.id==="actBtn"||b.id==="roleGoBtn"){sfx("spray",{vol:.45});return}
+if(phase==="intro"||phase==="apresentacao"){navTamborim(.3);return}
+sfx("clack",{vol:.28})},true);
 /* boom bap do menu entra na primeira interação (autoplay só com gesto) */
 ["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{
 if((phase==="inicio"||phase==="intro")&&OPT.som&&!beatOn)toggleBeat()},{passive:true}));
@@ -7568,7 +7762,7 @@ if((phase==="inicio"||phase==="intro")&&OPT.som&&!beatOn)toggleBeat()},{passive:
    aba oculta pausa faixa e síntese. Os nomes internos dos climas
    (lofi/pagode/beat/funk) são herança do motor antigo: lofi=título,
    pagode=samba, beat=Celo, funk=Beco. */
-let AC=null,master,musicBus,ambBus,noiseBuf,beatOn=false,step=0,stepCount=0,nextT=0,beatTimer=null,curTempo=96;
+let AC=null,master,musicBus,ambBus,sfxBus,noiseBuf,beatOn=false,duckOn=false,step=0,stepCount=0,nextT=0,beatTimer=null,curTempo=96;
 let mood="lofi",moodPrev=null,fadeUntil=0,moodSince=0,urgent=false,arranjo="normal",viradaPendente=false;
 let musicOverride=null;
 const buses={};
@@ -7602,13 +7796,71 @@ const comp=AC.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.val
 master=AC.createGain();master.gain.value=.42;master.connect(comp);comp.connect(AC.destination);
 musicBus=AC.createGain();musicBus.gain.value=1;musicBus.connect(master);
 ambBus=AC.createGain();ambBus.gain.value=.9;ambBus.connect(master);
+sfxBus=AC.createGain();sfxBus.gain.value=1;sfxBus.connect(master);
 for(const k in MOODS){buses[k]=AC.createGain();buses[k].gain.value=k===mood?1:0;
 if(k==="funk"){funkFilter=AC.createBiquadFilter();funkFilter.type="lowpass";funkFilter.frequency.value=14000;funkFilter.Q.value=.7;buses[k].connect(funkFilter);funkFilter.connect(musicBus)}
 else buses[k].connect(musicBus)}
 noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=noiseBuf.getChannelData(0);
 let ultimo=0;for(let i=0;i<d.length;i++){const branco=Math.random()*2-1;
 ultimo=(ultimo+.02*branco)/1.02;d[i]=branco*.55+ultimo*1.6}
-ambInit()}
+applyVolumes();preloadSfx();ambInit()}
+/* ===== VOLUME (Opções): geral, música e efeitos, salvo no aparelho =====
+   Os padrões (80/80/90) reproduzem o balanço antigo: master .42,
+   música 1, ambiente .9, efeitos 1. Ducking multiplica por cima. */
+function applyVolumes(){
+if(!AC||!master)return;const t=AC.currentTime;
+master.gain.setTargetAtTime(.42*(OPT.volGeral/80),t,.03);
+if(musicBus)musicBus.gain.setTargetAtTime((OPT.volMusica/80)*(duckOn?.55:1),t,.05);
+if(ambBus)ambBus.gain.setTargetAtTime(.9*(OPT.volEfeitos/90)*(duckOn?.55:1),t,.05);
+if(sfxBus)sfxBus.gain.setTargetAtTime(OPT.volEfeitos/90,t,.03)}
+/* ===== EFEITOS DO KIT (Pixabay) =====
+   Menu navegar = tamborim, confirmar = spray de grafite; escolha =
+   surdo marcando, consequência boa = cuíca, pesa = rádio chiando;
+   placar = pandeiro por ponto. Sample que faltar, atrasar ou vier
+   mudo cai pra síntese da casa — resposta sonora nunca fica vazia. */
+const SFX_DEF={
+spray:{src:"__ASSET_ed5d28684801__",off:.08,dur:.75,vol:.5},
+tamborim:{src:"__ASSET_cd6081b8a982__",off:0,dur:.4,vol:.7},
+surdo:{src:"__ASSET_6befcf58ec29__",off:0,dur:.55,vol:.95},
+cuica:{src:"__ASSET_a996e4f6274f__",off:0,dur:.95,vol:.55},
+radio:{src:"__ASSET_abacb47ab287__",off:.12,dur:.65,vol:.5},
+pandeiro:{src:"__ASSET_1a1f17ebab1e__",off:.05,dur:.38,vol:.75},
+clack:{src:"__ASSET_bdd17f468acc__",off:.38,dur:.32,vol:.85}};
+const sfxBufs={},sfxLoading={};
+function ensureAC(){if(!AC)audioInit();if(AC.state==="suspended")AC.resume();return AC}
+function preloadSfx(){if(!AC)return;Object.keys(SFX_DEF).forEach(k=>{
+if(sfxBufs[k]!==undefined||sfxLoading[k])return;sfxLoading[k]=1;
+fetch(SFX_DEF[k].src).then(r=>r.arrayBuffer()).then(ab=>AC.decodeAudioData(ab)).then(buf=>{
+let pico=0;const d=buf.getChannelData(0);
+for(let i=0;i<d.length;i+=64)pico=Math.max(pico,Math.abs(d[i]));
+sfxBufs[k]=pico>.002?buf:null; /* sample mudo: síntese assume */
+}).catch(()=>{sfxBufs[k]=null})})}
+function sfxSynth(nome,vol,rate){
+const t=AC.currentTime+.01,dest=sfxBus||master,v=vol;
+if(nome==="spray"){for(let i=0;i<3;i++)noise(t+i*.05,.07*v,.03,5200,"bandpass",dest,2);
+noise(t+.16,.16*v,.42,6800,"highpass",dest)}
+else if(nome==="tamborim")tamborim(t,.24*v,dest,true);
+else if(nome==="surdo")surdoPrim(t,.6*v,dest);
+else if(nome==="cuica")cuica(t,.18*v,dest);
+else if(nome==="radio"){noise(t,.14*v,.34,1500,"bandpass",dest,.8);
+tone(t+.05,880*rate,.05*v,.07,"sine",dest);tone(t+.16,660*rate,.04*v,.09,"sine",dest)}
+else if(nome==="pandeiro")pandeiro(t,.3*v,dest,true);
+else{noise(t,.3*v,.045,2400,"bandpass",dest,1.6);tone(t,920*rate,.1*v,.05,"triangle",dest)}}
+function sfx(nome,opts){
+opts=opts||{};
+if(!OPT.som||OPT.volEfeitos<=0||OPT.volGeral<=0||!SFX_DEF[nome])return;
+try{ensureAC()}catch(e){return}
+const def=SFX_DEF[nome],vol=opts.vol!==undefined?opts.vol:def.vol,rate=opts.rate||1;
+const buf=sfxBufs[nome];
+if(!buf){preloadSfx();sfxSynth(nome,vol,rate);return}
+const t=AC.currentTime+(opts.delay||0);
+const src=AC.createBufferSource();src.buffer=buf;src.playbackRate.value=rate;
+const g=AC.createGain(),dur=(opts.dur||def.dur)/rate;
+g.gain.setValueAtTime(vol,t);
+g.gain.setValueAtTime(vol,Math.max(t,t+dur-.04));
+g.gain.linearRampToValueAtTime(.0001,t+dur);
+src.connect(g);g.connect(sfxBus||master);
+src.start(t,opts.off!==undefined?opts.off:def.off,def.dur+.1)}
 /* --- camada ambiente da água: chuva filtrada, goteira com eco de laje --- */
 let chuvaGain,chuvaAgudoGain,ecoDelay,proximoPingo=0,proximoRangido=0,ambAlvo={chuva:0,vaz:0};
 function ambInit(){
@@ -7666,10 +7918,7 @@ g.gain.linearRampToValueAtTime(.16,t+.28);
 g.gain.exponentialRampToValueAtTime(.0001,t+3.1);
 s.connect(lp);lp.connect(g);g.connect(ambBus);s.start(t);s.stop(t+3.3)}
 /* ducking leve enquanto a caixa de diálogo digita */
-function duckSom(on){
-if(!AC||!musicBus)return;
-musicBus.gain.setTargetAtTime(on?.55:1,AC.currentTime,.18);
-if(ambBus)ambBus.gain.setTargetAtTime(on?.5:.9,AC.currentTime,.18)}
+function duckSom(on){duckOn=!!on;if(AC)applyVolumes()}
 function arranjoFor(){
 if(mood==="tensao"&&typeof aguaNow!=="undefined"&&aguaNow.vaz>.3)return"gotas";
 return"normal"}
@@ -7687,7 +7936,7 @@ if(S.role){
 if(S.role.pos==="becoBaile")return"funk";
 if(S.role.pos==="quadra")return"beat";
 const per=PERIODS[S.role.periodo%3].id;
-if(S.role.pos==="viela"||(per==="noite"&&(S.tra>=58||S.pol>=58||(S.milOn&&S.mil>=50))))return"tensao"}
+if(S.role.pos==="viela"||(per==="noite"&&(S.tra>=66||S.pol>=58||(S.milOn&&S.mil>=50))))return"tensao"} /* 66: o Tráfico já nasce em 58, noite tensa é quando aperta de verdade */
 return"pagode"}
 const pressure=Math.max(S.tra,S.pol,S.milOn?S.mil:0);
 const card=current;
