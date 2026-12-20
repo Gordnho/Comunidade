@@ -6,6 +6,7 @@
 <title>Comunidade — temporada narrativa</title>
 <link rel="preload" as="image" href="__ASSET_a0a88c1404bf__">
 <link rel="preload" as="image" href="__ASSET_17aa845da4ec__">
+<link rel="preload" as="image" href="__ASSET_07224090b44d__">
 <link rel="preload" as="image" href="__ASSET_2d71730dc1ef__">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rubik+Spray+Paint&family=Archivo+Narrow:wght@600;700&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -2380,6 +2381,75 @@ font-weight:700;font-size:1rem;letter-spacing:.03em;box-shadow:0 5px 0 rgba(0,0,
 .miniOutcome img{width:44px;height:54px}.miniOutcome .moTxt{font-size:.87rem}}
 @media (prefers-reduced-motion:reduce){.miniOutcome,.miniOutcome .moPulse{transition:none;animation:none}}
 body.reduceMotion .miniOutcome,body.reduceMotion .miniOutcome .moPulse{transition:none;animation:none}
+
+/* ===== MAPA COMPLETO: pintura estendida, full-bleed no celular =====
+   A arte ganhou céu acima e rua abaixo (__ASSET_07224090b44d__,
+   840x1760; a pintura aprovada mora intacta entre 10,227% e
+   95,057% da altura). No celular em pé o palco é a tela inteira:
+   pintura nítida de ponta a ponta, sem faixa escura, sem moldura,
+   sangrando atrás do HUD compacto e do lambe da base. Marcadores,
+   caminhos e vida ficam na camada da pintura original
+   (.mapPaintLayer), então cada ponto continua sobre o lugar
+   pintado. HUD e base compactos deixam o vão dos lugares
+   (Alto do Morro da Paz até o Ponto da van) livre entre o
+   presságio e o lambe. */
+.mapStage{aspect-ratio:840/1760;box-shadow:none}
+.mapStage>img.mapBg{object-fit:fill}
+.mapPaintLayer{position:absolute;left:0;right:0;top:10.227%;height:84.83%;z-index:1}
+.mapPaintLayer .mapTint,.mapPaintLayer canvas.aguaFx{top:-12.06%;height:117.89%}
+.roleMap{border:0;border-radius:0;box-shadow:none}
+.roleMap>img.mapBlur{filter:blur(10px) brightness(.74) saturate(1.14)}
+/* selo do Alto ao lado do pino: nunca atrás do presságio */
+.node[data-node="encostaAlta"] .novoBadge,.node[data-node="encostaAlta"] .dangerBadge{left:calc(50% + 36px);top:-9px}
+.node[data-node="encostaAlta"].perigo .novoBadge,.node[data-node="encostaAlta"].fechado .novoBadge{top:13px}
+/* fora do celular em pé, a borda da pintura dissolve no fundo */
+@media (min-width:561px){
+.mapStage>img.mapBg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent),linear-gradient(180deg,transparent,#000 30px,#000 calc(100% - 30px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent),linear-gradient(180deg,transparent,#000 30px,#000 calc(100% - 30px),transparent);mask-composite:intersect}
+}
+@media (max-width:1023px){
+body[data-phase="role"] .app{padding-bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body[data-phase="role"] .scene{height:45px}
+body[data-phase="role"] .hud{top:calc(4px + env(safe-area-inset-top,0px));left:10px;right:10px}
+body[data-phase="role"] .title h1{font-size:1.14rem}
+body[data-phase="role"] .meta{margin-top:1px;padding:1px 6px;font-size:.6rem}
+body[data-phase="role"] #beat{min-height:36px;padding:6px 10px;font-size:.66rem}
+body[data-phase="role"] #pauseBtn{width:38px;min-height:36px}
+body[data-phase="role"] .meters{margin-top:3px;gap:5px}
+body[data-phase="role"] .m{padding:3px 6px 4px}
+body[data-phase="role"] .m h2{font-size:.6rem}
+body[data-phase="role"] .m .val{margin-top:0}
+body[data-phase="role"] .m .val b{font-size:.92rem}
+body[data-phase="role"] .bar{height:4px;margin-top:2px}
+body[data-phase="role"] .wallet{margin-top:4px;gap:5px}
+body[data-phase="role"] .wallet .w{padding:1.5px 8px;font-size:.72rem}
+body[data-phase="role"] .roleWrap{margin-top:5px}
+body[data-phase="role"] .rolePresageStrip{min-height:30px;padding:4px 10px;font-size:.8rem}
+body[data-phase="role"] .roleBase{gap:7px}
+body[data-phase="role"] .roleLambe{padding:5px 11px}
+body[data-phase="role"] .roleLambe b{font-size:.92rem}
+body[data-phase="role"] .roleLambe small{font-size:.74rem}
+body[data-phase="role"] .roleBase .dockBtn{width:42px;height:42px}
+body[data-phase="role"] .mapStage{margin:0;box-shadow:none}
+}
+@media (max-width:1023px) and (max-height:720px){
+body[data-phase="role"] .scene{height:36px}
+body[data-phase="role"] .title h1{font-size:1.02rem}
+body[data-phase="role"] .meta{font-size:.56rem}
+body[data-phase="role"] #beat{min-height:32px;padding:5px 9px}
+body[data-phase="role"] #pauseBtn{width:34px;min-height:32px}
+body[data-phase="role"] .meters{margin-top:2px}
+body[data-phase="role"] .m{padding:2px 5px 3px}
+body[data-phase="role"] .m .val b{font-size:.84rem}
+body[data-phase="role"] .bar{height:3px}
+body[data-phase="role"] .wallet{margin-top:3px}
+body[data-phase="role"] .wallet .w{padding:1px 7px;font-size:.68rem}
+body[data-phase="role"] .roleWrap{margin-top:4px}
+body[data-phase="role"] .rolePresageStrip{min-height:27px;padding:3px 9px;font-size:.76rem}
+body[data-phase="role"] .roleLambe{padding:4px 10px}
+body[data-phase="role"] .roleLambe b{font-size:.86rem}
+body[data-phase="role"] .roleLambe small{font-size:.7rem}
+body[data-phase="role"] .roleBase .dockBtn{width:38px;height:38px}
+}
 
 </style>
 </head>
@@ -5200,26 +5270,35 @@ setTimeout(()=>{if($("inkDrip"))$("fxLayer").innerHTML=""},1750)}
 /* ===== ROLÊ: tela do mapa ===== */
 let roleBusy=false,roleResult=null;
 function roleNodePos(id){const p=PLACES[id];return{x:p.x,y:p.y}}
-/* pintura aprovada (840x1493) num palco letterbox de mesma proporção:
-   a coordenada do marcador é a coordenada da pintura, sem conversão —
-   pino, rótulo e caminho caem sobre o lugar pintado em qualquer tela */
+/* pintura estendida (840x1760: céu acima, rua abaixo, arte aprovada
+   intacta no miolo). Celular em pé: palco = tela inteira, pintura
+   nítida de ponta a ponta atrás do HUD e do lambe, sem faixa nem
+   moldura. Os lugares moram entre 21,7% (Alto) e 88,7% (Ponto da
+   van) da altura do palco — o HUD compacto deixa esse vão livre.
+   Tablet/paisagem: palco na proporção da arte, altura cheia ou
+   cabendo o vão dos lugares na área livre, fundo com a mesma
+   pintura. Desktop: palco inteiro na caixa do mapa. */
 function ajustarMapaPintado(){const map=$("roleMap");if(!map)return;
 const r=map.getBoundingClientRect();if(r.width<40||r.height<40)return;
 const stage=map.querySelector(".mapStage");
 if(stage&&window.innerWidth<=1023&&document.body.dataset.phase==="role"){
+const W=window.innerWidth,VH=window.innerHeight;
+let w,h,left,topStage;
+if(W<=560&&VH>W){w=W;h=VH;left=0;topStage=0}
+else{
 const strip=$("rolePresageStrip"),base=document.querySelector(".roleBase");
-const topo=strip?strip.getBoundingClientRect().bottom+6:150;
-const baseTopo=base?base.getBoundingClientRect().top-6:window.innerHeight-64;
-const W=window.innerWidth,H=Math.max(220,baseTopo-topo);
-/* largura cheia; se a tela é baixa, encolhe só o bastante pra
-   caber o vão dos lugares (13,5%–92,5% da pintura) com respiro */
-const w=Math.min(W,(H/.84)*840/1493),h=w*1493/840;
-let topStage=topo+(H-h)/2;
-if(h>H){const vis=H/h,y0=Math.max(0,Math.min(1-vis,.53-vis/2));topStage=topo-y0*h}
+const topo=strip?strip.getBoundingClientRect().bottom+4:150;
+const baseTopo=base?base.getBoundingClientRect().top-4:VH-64;
+const H=Math.max(180,baseTopo-topo);
+h=Math.min(VH,(H-30)/.6701);w=h*840/1760;
+if(w>W){w=W;h=w*1760/840}
+left=(W-w)/2;
+topStage=topo+(H-.6701*h)/2-.2168*h;
+if(h>=VH)topStage=Math.max(VH-h,Math.min(0,topStage))}
 stage.style.width=w+"px";stage.style.height=h+"px";
-stage.style.left=((W-w)/2)+"px";stage.style.top=topStage+"px";stage.style.margin="0"}
-else if(stage){const w=Math.min(r.width,r.height*840/1493);
-stage.style.width=w+"px";stage.style.height=(w*1493/840)+"px";
+stage.style.left=left+"px";stage.style.top=topStage+"px";stage.style.margin="0"}
+else if(stage){const w=Math.min(r.width,r.height*840/1760);
+stage.style.width=w+"px";stage.style.height=(w*1760/840)+"px";
 stage.style.left="";stage.style.top="";stage.style.margin=""}
 const pos={};Object.keys(PLACES).forEach(id=>{pos[id]={x:PLACES[id].x,y:PLACES[id].y}});
 map.querySelectorAll("[data-node]").forEach(b=>{const p=pos[b.dataset.node];if(!p)return;
@@ -5302,12 +5381,12 @@ return '<button class="node '+(here?"here ":"")+(isOpen?"open ":"locked ")+(visi
 '<span class="na">'+(here?"ficar · ":"")+ACT_N[p.act]+"</span></button>"}).join("");
 const tp=roleNodePos(r.pos);
 const agMapa=aguaAlvo();
-return '<div class="roleMap'+(agMapa.chuva>.02?" molhado":"")+'" id="roleMap"><img class="mapBlur" src="__ASSET_17aa845da4ec__" alt="" aria-hidden="true"><div class="mapStage"><img class="mapBg" src="__ASSET_17aa845da4ec__" onerror="imgRetry(this)" alt="Mapa pintado a óleo do Morro da Paz: associação, horta, postinho, mercadinho, oficina, paredão, quadra e a van entre escadões, grafite, varais e pipas">'+
-'<div class="mapWins" aria-hidden="true">'+wins+"</div>"+mapLifeHTML()+
+return '<div class="roleMap'+(agMapa.chuva>.02?" molhado":"")+'" id="roleMap"><img class="mapBlur" src="__ASSET_07224090b44d__" alt="" aria-hidden="true"><div class="mapStage"><img class="mapBg" src="__ASSET_07224090b44d__" onerror="imgRetry(this)" alt="Mapa pintado a óleo do Morro da Paz: associação, horta, postinho, mercadinho, oficina, paredão, quadra e a van entre escadões, grafite, varais e pipas">'+
+'<div class="mapPaintLayer"><div class="mapWins" aria-hidden="true">'+wins+"</div>"+mapLifeHTML()+
 (agMapa.chuva>.02||agMapa.parada>.02?aguaCanvas("mapa"):"")+
 '<svg class="edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+edges+"</svg>"+
 nodes+
-'<span class="roleToken" id="roleToken" style="left:'+tp.x+"%;top:"+tp.y+'%" aria-hidden="true"></span>'+
+'<span class="roleToken" id="roleToken" style="left:'+tp.x+"%;top:"+tp.y+'%" aria-hidden="true"></span></div>'+
 '<div class="placeVeil" id="placeVeil" hidden></div></div></div>'}
 function roleChipsHTML(res){
 const chips=[];const a=res.applied||{};
@@ -6315,7 +6394,7 @@ document.addEventListener("error",e=>{const t=e.target;
 if(t&&t.tagName==="IMG")imgRetry(t)},true);
 /* retratos pré-carregados: Kaique e companhia chegam antes da cena */
 function preloadRetratos(){try{Object.values(CHAR).forEach(c=>{if(c.img){const i=new Image();i.src=c.img}});
-["__ASSET_17aa845da4ec__","__ASSET_4e615848ab9d__","__ASSET_5f0716eb653d__","__ASSET_39c622279916__","__ASSET_1227b9725278__"].forEach(u=>{const i=new Image();i.src=u})}catch(e){}}
+["__ASSET_07224090b44d__","__ASSET_17aa845da4ec__","__ASSET_4e615848ab9d__","__ASSET_5f0716eb653d__","__ASSET_39c622279916__","__ASSET_1227b9725278__"].forEach(u=>{const i=new Image();i.src=u})}catch(e){}}
 if(window.requestIdleCallback)requestIdleCallback(preloadRetratos,{timeout:2500});
 else setTimeout(preloadRetratos,1200);
 function titleFallbackHTML(){
