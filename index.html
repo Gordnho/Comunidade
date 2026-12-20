@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><script src="assets.js"></script><script src="audio.js"></script><script>(function(){var A=Object.assign({},window.__COMUNIDADE_ASSETS||{},window.__COMUNIDADE_AUDIO||{});function res(u){var m=String(u||'').match(/__ASSET_([a-f0-9]{12})__/);return m&&A[m[1]]?A[m[1]]:u}var d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');if(d&&d.set){Object.defineProperty(HTMLMediaElement.prototype,'src',{get:d.get,set:function(v){d.set.call(this,res(v))},configurable:true})}var OA=window.Audio;window.Audio=function(u){return new OA(res(u))};window.Audio.prototype=OA.prototype;})();</script>
+<head><script src="assets.js"></script><script src="audio.js"></script><script>(function(){var A=Object.assign({},window.__COMUNIDADE_ASSETS||{},window.__COMUNIDADE_AUDIO||{});function res(u){var m=String(u||'').match(/__ASSET_([a-f0-9]{12})__/);return m&&A[m[1]]?A[m[1]]:u}var d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');if(d&&d.set){Object.defineProperty(HTMLMediaElement.prototype,'src',{get:d.get,set:function(v){d.set.call(this,res(v))},configurable:true})}var OA=window.Audio;window.Audio=function(u){return new OA(res(u))};window.Audio.prototype=OA.prototype;function fix(){document.querySelectorAll('img,audio,source').forEach(function(i){var v=i.getAttribute('src')||'';if(v.indexOf('__ASSET_')>-1)i.src=res(v)});document.querySelectorAll('[style]').forEach(function(e){var st=e.getAttribute('style');if(st&&st.indexOf('__ASSET_')>-1)e.setAttribute('style',st.replace(/__ASSET_([a-f0-9]{12})__/g,function(x,h){return A[h]||x}))})}new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']});document.addEventListener('DOMContentLoaded',fix);fix();})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comunidade — temporada narrativa</title>
@@ -2452,6 +2452,15 @@ body[data-phase="role"] .roleLambe small{font-size:.7rem}
 body[data-phase="role"] .roleBase .dockBtn{width:38px;height:38px}
 }
 
+/* botão de música do título mora numa faixa própria no topo, acima
+   da arte: nunca cobre o logo COMUNIDADE. A arte desce essa faixa e
+   perde o kenBurns no celular (o zoom empurraria o logo pra cima);
+   o respiro do menu acompanha a descida. */
+@media (max-width:1023px){
+.titleScreen>img.art{top:calc(54px + env(safe-area-inset-top,0px));height:calc(100% - 54px - env(safe-area-inset-top,0px));animation:none}
+#titleBeat{top:calc(7px + env(safe-area-inset-top,0px));right:10px;min-height:40px;padding:8px 11px;font-size:.68rem}
+.titleIn{padding-top:calc(env(safe-area-inset-top,0px) + 54px + min(40vw,24dvh))}
+}
 </style>
 </head>
 <body>
@@ -3335,7 +3344,7 @@ const ARC_BEATS=[
 {key:"jaqueUbs",pool:["ubs1"],at:[12,13]}];
 const RESERVED_IDS=new Set([].concat(CH1_OPEN,CLIMAX_POOL,["ubs1","ubs2","ubs3","ubs4","ubs5","ubs5b","ubsAdiada","ecoUbs","gatonet1","gatonet2","gatonetFinal","ecoGatonet","conflito1","conflitoFinal","ecoConflito"],
 CH1_BEATS.flatMap(b=>b.pool),ARC_BEATS.flatMap(b=>b.pool)));
-["mae1","mae2","helena1","helena2","helena3","lurdes4"].forEach(id=>RESERVED_IDS.add(id));
+["mae1","mae2","helena1","helena2","helena3","lurdes1","lurdes4"].forEach(id=>RESERVED_IDS.add(id));
 const WHO_TAG={helena:"obra",neide:"cuidado",jaque:"cuidado",celo:"cultura",antonio:"obra",severino:"obra",lurdes:"voz",kaique:"cultura"};
 /* RNG da temporada (mulberry32): mesma seed = mesma sequência; seed nova a cada
    temporada = cenas novas. O estado vive no save, então Continuar não reembaralha. */
@@ -3515,6 +3524,11 @@ if(script[nd]&&!S.seen[script[nd]])return CARD_BY_ID[script[nd]];
 const extra={14:"helena1",22:"lurdes4",23:"helena2",26:"helena3"};
 if(S.origem==="volta"){extra[9]="mae1";extra[29]="mae2"}
 if(extra[nd]&&!S.seen[extra[nd]]){if(S.origem==="volta"){S.conhecidosTemporada=S.conhecidosTemporada||{};S.conhecidosTemporada.mae=1;S.apresentados=S.apresentados||{};S.apresentados.mae=1}return CARD_BY_ID[extra[nd]]}
+/* Dona Lurdes não some depois da eleição: a janela dela abre o
+   Episódio 2 (decisão 7) e, em save antigo que já passou daí sem
+   vê-la, entra na primeira decisão livre antes do Episódio 4 —
+   oposição presente, com retrato dela, nunca confundida. */
+if(nd>=7&&nd<21&&!S.seen.lurdes1)return CARD_BY_ID.lurdes1;
 if(nd===20){const id=["biu2","biu3","biu4","biu1"].find(x=>!S.seen[x]);if(id)return CARD_BY_ID[id]}
 if(nd===21){const id=["lurdes2","lurdes3","lurdes1"].find(x=>!S.seen[x]);if(id)return CARD_BY_ID[id]}
 if(nd===25){const id=["kaique5","kaique4","kaique4b","kaique3"].find(x=>!S.seen[x]);if(id)return CARD_BY_ID[id]}
@@ -6316,7 +6330,7 @@ else if(panel==="personagens"){
 html='<h2>Personagens do Morro da Paz</h2><div class="codexGrid">'+Object.keys(CHAR).map(k=>{const f=codexFigureHTML(k,leg);if(typeof f==="string")return f;const c=f.c;
 const apresenta=PLACE_UNLOCK[k]?PLACE_UNLOCK[k].filter(id=>PLACES[id]&&knownMeta(id)).map(id=>PLACES[id].n):[];
 const linha=PLACE_UNLOCK[k]?(apresenta.length?"<small>Apresentou a você: "+apresenta.join(", ")+(k==="celo"&&(quadraNoiteKnown()||legacy().lugares.quadraNoite)?" e a quadra à noite":"")+"</small>":"<small>Ainda vai apresentar a você um canto do Morro da Paz</small>"):
-(k==="renan"?"<small>Não apresenta lugar — deixa o beco perigoso</small>":"<small>Não apresenta lugar — deixa o ponto perigoso</small>");
+({renan:"<small>Não apresenta lugar — deixa o beco perigoso</small>",rangel:"<small>Não apresenta lugar — deixa o ponto perigoso</small>",lurdes:"<small>Janela de cortina de renda — sabe de tudo antes; oposição que vira fonte</small>",helena:"<small>Sobe o escadão a pé — o papel que chega com a obra</small>",mae:"<small>Acamada, de lenço florido — consciência do Morro da Paz</small>"}[k]||"<small>Morro da Paz</small>");
 return '<figure style="--pc:'+c.c+'"><img src="'+c.img+'" alt="'+c.alt+'" style="object-position:'+c.pos+'"><figcaption><b>'+c.n+"</b><small>"+f.role+"</small>"+linha+"<em>“"+f.quote+"”</em></figcaption></figure>"}).join("")+"</div>"}
 else if(panel==="escolhas"){
 const t=temporada();
@@ -6334,7 +6348,7 @@ ENDINGS_LIST.map(f=>'<div class="muralLine"><span class="'+(t.finais.includes(f)
 "<p><b>Lugares do Morro da Paz</b> — apresentados pelos moradores, abertos para sempre: "+lugaresMetaConhecidos()+"/"+Object.keys(PLACES).length+".</p>"}
 else if(panel==="opcoes"){
 html="<h2>Opções</h2>"+
-'<p><b>Som</b> — faixas royalty-free recortadas em loop: boom bap no título, nos menus e na introdução; samba no rolê e nas cartas da comunidade; funk leve nas cartas e minigames do Celo; funk pesado no Beco do Baile e no evento do baile; soulful boom bap no fim da temporada. Tensão e confronto seguem sintetizados no navegador, e a água do morro continua por baixo.'+(beatOn?" Tocando agora: "+moodLabel()+".":"")+"</p>"+
+'<p><b>Som</b> — faixas royalty-free recortadas em loop: boom bap no título, nos menus e na introdução; samba no rolê e nas cartas da comunidade; funk leve nas cartas e minigames do Celo; funk pesado no Beco do Baile e no evento do baile; rock rap nos momentos de tensão; hip hop eletrônico agitado no confronto; soulful boom bap no fim da temporada. A água do morro continua por baixo.'+(beatOn?" Tocando agora: "+moodLabel()+".":"")+"</p>"+
 '<div class="optRow"><button id="optSom" class="'+(OPT.som?"on":"")+'" aria-pressed="'+OPT.som+'">Som: '+(OPT.som?"ligado":"desligado")+"</button></div>"+
 '<p><b>Relógio das decisões</b> — ligado, escolhas importantes têm tempo e hesitar decide por você. Desligado é o modo história: sem pressa, mesmo peso.</p>'+
 '<div class="optRow"><button id="optCalma" class="'+(!OPT.semPressa?"on":"")+'" aria-pressed="'+(!OPT.semPressa)+'">Relógio: '+(!OPT.semPressa?"ligado":"desligado · modo história")+"</button></div>"+
@@ -6346,7 +6360,7 @@ html="<h2>Créditos</h2>"+
 "<p><b>Comunidade</b> — jogo narrativo episódico em 5 episódios, criado por <b>Gordinho Gamer</b>.</p>"+
 "<p>Entre as cenas, o rolê pelos becos: mapa da quebrada, manhã, tarde e noite, rumores e intel que alimentam a próxima decisão. Os lugares abrem conforme você conhece os moradores — depois, o mapa fica aberto para sempre.</p>"+
 "<p>Arte a óleo expressionista fundida a grafite, pixo e cultura urbana.</p>"+
-"<p><b>Trilha</b> — loops recortados das faixas: “Boom Bap”, de BLESKSOUND (título, menus e introdução); “Samba”, de Alban_Gogh (rolê e comunidade); “Brazilian Funk”, de Aurec (Celo); e “Soulful Boom Bap”, de Music_Unlimited (fim da temporada) — todas via Pixabay, sob a Pixabay Content License. No Beco do Baile, “Joga Bonito”, o funk pesado trazido pelo Gordinho. Tensão, confronto e a camada da água são sintetizados no navegador.</p>"+
+"<p><b>Trilha</b> — loops recortados das faixas: “Boom Bap”, de BLESKSOUND (título, menus e introdução); “Samba”, de Alban_Gogh (rolê e comunidade); “Brazilian Funk”, de Aurec (Celo); “Forget Your Couch”, de KloudNineMusic (tensão); “Shooting”, de vaitsez (Andrii Zaitsev) (confronto); e “Soulful Boom Bap”, de Music_Unlimited (fim da temporada) — todas via Pixabay, sob a Pixabay Content License. No Beco do Baile, “Joga Bonito”, o funk pesado trazido pelo Gordinho. Só a camada da água é sintetizada no navegador.</p>"+
 "<p>História de uma comunidade que decide por si — com a Tenente Marina, o Cabo Rangel, o tráfico, a milícia que só nasce do vácuo, o Biu Gambiarra consertando tudo rindo e o Kaique entre a medalha e a esquina.</p>"+
 "<p><i>Quando fizer sucesso, a gente pede as trilhas pro Emicida, pro Criolo e pros Racionais.</i></p>"}
 box.innerHTML='<div class="sheet'+(panel==="inicio"?" startSheet":"")+'" role="dialog" aria-label="'+panel+'"><div class="sheetBody">'+html+'</div><button class="backBtn" id="backBtn">Voltar</button></div>';
@@ -7536,7 +7550,7 @@ if(phase==="fim"&&k==="Enter"&&!onButton){const b=$("againBtn");if(b)b.click()}}
 /* boom bap do menu entra na primeira interação (autoplay só com gesto) */
 ["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{
 if((phase==="inicio"||phase==="intro")&&OPT.som&&!beatOn)toggleBeat()},{passive:true}));
-/* ===== TRILHA: LOOPS ROYALTY-FREE + TENSÃO SINTETIZADA =====
+/* ===== TRILHA: LOOPS ROYALTY-FREE EM TODOS OS CLIMAS =====
    As faixas escolhidas pelo Gordinho, recortadas em loop e embutidas
    como assets de áudio: boom bap (BLESKSOUND) no título, nos menus e
    na introdução; samba (Alban_Gogh) no rolê e nas cartas da
@@ -7545,8 +7559,9 @@ if((phase==="inicio"||phase==="intro")&&OPT.som&&!beatOn)toggleBeat()},{passive:
    soulful boom bap (Music_Unlimited) no fim da temporada. Cada clima
    tem seu barramento e a troca é crossfade entre eles; o funk do
    Beco ainda entra abafado atrás do muro quando você só curia pela
-   janela do lugar. Tensão e confronto seguem sintetizados no
-   navegador (a roda desmontando / chiptune do beco), e por cima de
+   janela do lugar; rock rap (Forget Your Couch, KloudNineMusic) na
+   tensão e hip hop eletrônico agitado (Shooting, vaitsez) no
+   confronto/batalha. Por cima de
    tudo a camada ambiente da água (chuva, goteira com eco de laje,
    trovão distante) segue a intensidade dos efeitos visuais, sempre
    abaixo da música. Ducking enquanto o diálogo digita e na pausa;
@@ -7557,12 +7572,14 @@ let AC=null,master,musicBus,ambBus,noiseBuf,beatOn=false,step=0,stepCount=0,next
 let mood="lofi",moodPrev=null,fadeUntil=0,moodSince=0,urgent=false,arranjo="normal",viradaPendente=false;
 let musicOverride=null;
 const buses={};
-const MOODS={lofi:{label:"♪ boom bap",tempo:92},pagode:{label:"♪ samba",tempo:96},beat:{label:"♪ funk leve",tempo:130},tensao:{label:"♪ tensão",tempo:78},funk:{label:"♪ funk pesado",tempo:140},confronto:{label:"♪ confronto",tempo:144},fim:{label:"♪ soulful boom bap",tempo:84}};
+const MOODS={lofi:{label:"♪ boom bap",tempo:92},pagode:{label:"♪ samba",tempo:96},beat:{label:"♪ funk leve",tempo:130},tensao:{label:"♪ rock rap",tempo:78},funk:{label:"♪ funk pesado",tempo:140},confronto:{label:"♪ shooting",tempo:144},fim:{label:"♪ soulful boom bap",tempo:84}};
 const TRACKS={
 lofi:{src:"__ASSET_d5ac3678d4aa__",vol:.82},
 pagode:{src:"__ASSET_95b49bce1ba1__",vol:.78},
 beat:{src:"__ASSET_5abd3e47b9a1__",vol:.8},
 funk:{src:"__ASSET_cdd07c2ee5e2__",vol:.86},
+tensao:{src:"__ASSET_9656806a2425__",vol:.8},
+confronto:{src:"__ASSET_07402c7f5d17__",vol:.84},
 fim:{src:"__ASSET_30f9e85f2b79__",vol:.8}};
 const trackEls={},trackFadeTimers={};
 let funkPeek=false,funkFilter=null;
@@ -7831,8 +7848,10 @@ if(st===0||st===8)surdoPrim(t,.5,dest);
 if(st===4||st===12)caixaSeca(t,.22,dest);
 tamborim(t,[0,3,6,8,11,14].includes(st)?.12:.04,dest,[0,6,11].includes(st));
 if(fill&&st>=12)tone(t,[659.25,783.99,880,1046.5][st-12],.07,.1,"square",dest,4600)}
-/* só tensão e confronto são sintetizados; o resto é faixa em loop */
-const PLAY={tensao:playTensao,confronto:playConfronto};
+/* nenhum clima é sintetizado: tensão e confronto também são faixa
+   em loop (rock rap / Shooting); o scheduler fica ocioso e a
+   síntese antiga (playTensao/playConfronto) não toca mais */
+const PLAY={};
 function playStep(st,t){
 const bar=Math.floor(stepCount/16),phrase=Math.floor(bar/4)%2===1,fill=bar%4===3;
 if(PLAY[mood])PLAY[mood](st,t,bar,phrase,fill);
@@ -7846,8 +7865,7 @@ if(st===12||st===15)kick(t,.5,buses[mood]);
 if(st===15)viradaPendente=false}}
 function scheduler(){
 if(!AC||!beatOn)return;
-/* clima de faixa em loop não agenda passo nenhum; a síntese só acorda
-   na tensão/confronto (e no rabo do crossfade ao sair deles) */
+/* todo clima é faixa em loop: nenhum passo sintetizado é agendado */
 if(!PLAY[mood]&&!(moodPrev&&PLAY[moodPrev]&&AC.currentTime<fadeUntil)){
 nextT=AC.currentTime+.06;return}
 /* se o relógio do áudio saltou (app em segundo plano, tela bloqueada),
@@ -7866,7 +7884,7 @@ buses[k].gain.setTargetAtTime(k===mood?1:0,AC.currentTime,.18)}
 syncTracks();
 clearInterval(beatTimer);beatTimer=setInterval(scheduler,27);
 aguaSom(typeof aguaNow!=="undefined"?aguaNow:{chuva:0,vaz:0},true);
-toast("Trilha ligada ♪ boom bap no menu, samba no rolê, funk no Celo e no beco.")}
+toast("Trilha ligada ♪ boom bap no menu, samba no rolê, funk no Celo e no beco, rock rap na tensão, Shooting no confronto.")}
 else{clearInterval(beatTimer);beatTimer=null;urgent=false;
 /* fade curto e pausa das faixas: desligar não estala */
 for(const k in buses){buses[k].gain.cancelScheduledValues(AC.currentTime);
@@ -7887,5 +7905,5 @@ window.addEventListener("pagehide",()=>{if(S&&S.dec>0&&!S.ended&&phase!=="inicio
 $("codex").innerHTML=Object.keys(CHAR).map(k=>{const f=codexFigureHTML(k,legacy());if(typeof f==="string")return f;const c=f.c;return '<figure style="--pc:'+c.c+'"><img src="'+c.img+'" alt="'+c.alt+'" style="object-position:'+c.pos+'"><figcaption><b>'+c.n+"</b><small>"+f.role+"</small><em>“"+f.quote+"”</em></figcaption></figure>"}).join("");
 showStart();
 </script>
-<script>(function(){var A=Object.assign({},window.__COMUNIDADE_ASSETS||{},window.__COMUNIDADE_AUDIO||{});function fix(){document.querySelectorAll('img,audio,source').forEach(function(i){var v=i.getAttribute('src')||'';var m=v.match(/__ASSET_([a-f0-9]{12})__/);if(m&&A[m[1]])i.src=A[m[1]]});document.querySelectorAll('[style]').forEach(function(e){var st=e.getAttribute('style');if(st&&st.indexOf('__ASSET_')>-1){e.setAttribute('style',st.replace(/__ASSET_([a-f0-9]{12})__/g,function(x,h){return A[h]||x}))}})}new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']});document.addEventListener('DOMContentLoaded',fix);fix();})();</script></body>
+</body>
 </html>
