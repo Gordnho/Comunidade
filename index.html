@@ -1184,6 +1184,30 @@ body.onTitle,body.onIntro{height:100dvh}
 .infoBody .epi h3{color:#a81f10;margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:1.12rem}
 .infoBody .epi p{margin:3px 0}
 .infoBody .roleMeta{margin:10px 0}
+/* números do HUD tocáveis, como o botão de personagens: medidor e
+   chip abrem a janela que explica o número, sem sair da tela */
+button.m{text-align:left;width:100%}
+.m .val{justify-content:flex-start;gap:6px}
+.m .val .delta{margin-left:auto}
+.m .numHint{flex:none;width:15px;height:15px;border-radius:50%;border:1.5px solid currentColor;opacity:.6;font:700 .58rem/13px "Archivo Narrow",sans-serif;text-align:center;pointer-events:none}
+button[data-num] b{text-decoration:underline dotted currentColor 1.5px;text-underline-offset:3px}
+button.m:hover,button.w[data-num]:hover{filter:brightness(1.13)}
+button.m:active,button.w[data-num]:active{filter:brightness(1.28)}
+.wallet button.w{font-family:"Archivo Narrow",sans-serif}
+.numInfo{--nc:#c47a06}
+.numHero{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.numHero b{font-family:"Archivo Black",sans-serif;font-size:2.2rem;line-height:1;color:var(--ink)}
+.numHero span{font-family:"Archivo Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.8rem;color:#6b4a22}
+.numBar{height:12px;background:rgba(36,26,18,.22);border-radius:3px;overflow:hidden;margin:8px 0 4px;box-shadow:inset 0 2px 4px rgba(36,26,18,.35)}
+.numBar i{display:block;height:100%;background:var(--nc);background-image:repeating-linear-gradient(100deg,rgba(255,255,255,.25) 0 4px,transparent 4px 9px);transition:width .6s}
+.numGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.numGrid section{background:rgba(255,248,234,.55);border:1.5px solid rgba(36,26,18,.28);border-radius:8px 3px 9px 4px;padding:8px 10px}
+.numGrid h3{margin:0 0 3px;font-family:"Archivo Narrow",sans-serif;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:#8a5a12}
+.numGrid section.risco{grid-column:1/-1;border-color:rgba(168,31,16,.45);background:rgba(224,58,42,.08)}
+.numGrid section.risco h3{color:#a81f10}
+.numGrid p{margin:0;font-size:.92rem;line-height:1.42}
+.numNota{font-style:italic;color:#6b4a22;font-size:.88rem;margin-top:10px}
+@media(max-width:560px){.numGrid{gap:7px;margin-top:8px}.numGrid section{padding:7px 9px}.numGrid p{font-size:.84rem;line-height:1.38}.numHero b{font-size:1.75rem}.numBar{height:10px;margin:6px 0 2px}.numInfo>p{margin:5px 0}}
 @media (min-width:760px){#infoOverlay{align-items:center}}
 @media (prefers-reduced-motion:reduce){.infoSheet{animation:none}}
 body.reduceMotion .infoSheet{animation:none}
@@ -3877,12 +3901,14 @@ if(S.com<35)d+=2;
 if(S.cash<5)d+=1;
 if(choice&&choice.cansaco)d+=choice.cansaco;
 S.exaustao=Math.max(0,Math.min(120,S.exaustao+d));
+S.folegoDelta=-d;
 return d}
 function atualizarFolegoRole(placeId,susto){
 ensureDerrotaFields();
 let d={cuidar:-6,cultura:-4,papelada:-1,mutirao:3,esperto:4}[PLACES[placeId].act]||0;
 if(susto)d+=5;
 S.exaustao=Math.max(0,Math.min(120,S.exaustao+d));
+S.folegoDelta=-d;
 return d}
 function registrarTrilha(entry){
 ensureDerrotaFields();
@@ -4490,11 +4516,11 @@ const ACTS_TXT={1:["Episódio 1 — O retorno","Você voltou, resolveu a água n
 const EPISODIOS={1:{quem:"Dona Lurdes · oposição e janela do morro",climax:"O julgamento na quadra",qte:"capanga"},2:{quem:"Renan · o amigo de infância do outro lado da mesa",climax:"O dia do corte do gatonet",qte:"capanga"},3:{quem:"Jaque · a agente de saúde que sonha a UBS",climax:"A inauguração — ou o adiamento",qte:"temporal"},4:{quem:"Biu e Dona Lurdes · quem conserta e quem sabe",climax:"A noite em que o morro prendeu a respiração",qte:"operacao"},5:{quem:"Kaique · o fio que costura a temporada",climax:"O temporal e o destino do Kaique",qte:"temporal"}};
 const EP_QTE={6:"capanga",12:"capanga",18:"temporal",24:"operacao",30:"temporal"};
 const JUST_TXT={exemplar:"Você fechou o episódio com punição exemplar. A rua aprovou em parte, o medo subiu — e o tráfico anotou o precedente.",restaurativa:"Você fechou o episódio reparando em vez de expulsar. Custou a confiança de quem queria castigo, mas o Kaique aprendeu outro caminho.",policia:"Você fechou o episódio entregando o caso à polícia. Marina e Rangel reagiram cada um do seu jeito — e a rua se dividiu.",omissao:"Você fechou o episódio travando no julgamento, e a assembleia decidiu sem você. A conta dessa omissão ainda vem."};
-const OPT=(()=>{try{const o=Object.assign({som:true,volGeral:80,volMusica:80,volEfeitos:90,semPressa:false,reduzir:false,dificuldade:"lideranca",pressao:0,memoria:"nenhuma",memoriaProj:"rede",tema:"padrao"},JSON.parse(localStorage.getItem("comunidade-opcoes")||"{}"));
+const OPT=(()=>{try{const o=Object.assign({som:true,volGeral:80,volMusica:45,volEfeitos:65,semPressa:false,reduzir:false,dificuldade:"lideranca",pressao:0,memoria:"nenhuma",memoriaProj:"rede",tema:"padrao"},JSON.parse(localStorage.getItem("comunidade-opcoes")||"{}"));
 o.dificuldade={facil:"morador",normal:"lideranca",dificil:"encosta"}[o.dificuldade]||o.dificuldade;
 if(!DIFF[o.dificuldade])o.dificuldade="lideranca";
 ["volGeral","volMusica","volEfeitos"].forEach(k=>{o[k]=Math.max(0,Math.min(100,Math.round(+o[k]||0)))});
-return o}catch(e){return{som:true,volGeral:80,volMusica:80,volEfeitos:90,semPressa:false,reduzir:false,dificuldade:"lideranca",pressao:0,memoria:"nenhuma",memoriaProj:"rede",tema:"padrao"}}})();
+return o}catch(e){return{som:true,volGeral:80,volMusica:45,volEfeitos:65,semPressa:false,reduzir:false,dificuldade:"lideranca",pressao:0,memoria:"nenhuma",memoriaProj:"rede",tema:"padrao"}}})();
 function saveOpt(){try{localStorage.setItem("comunidade-opcoes",JSON.stringify(OPT))}catch(e){}}
 function reducedMotion(){return OPT.reduzir||window.matchMedia("(prefers-reduced-motion: reduce)").matches}
 function timerScale(){const t=diffCfg().timer;return S&&S.dec<CHAPTER_END[0]?Math.max(1,t):t}
@@ -4624,7 +4650,7 @@ const keys=S.milOn?["com","est","tra","pol","mil"]:["com","est","tra","pol"];
 return '<div class="meters'+(S.milOn?" hasMil":"")+'">'+keys.map(k=>{
 const perigo=k==="com"?S[k]<=25:S[k]>=(k==="mil"?62:72);
 const critico=k==="com"?S[k]<=14:S[k]>=(k==="mil"?78:84);
-return '<div class="m '+k+(critico?" critico":"")+'" title="'+(perigo?"Presságio: "+FORCES[k]+" perto do extremo: consequência grave à vista":"")+'"><h2>'+FORCES[k]+'</h2><div class="val"><b>'+S[k]+'</b>'+deltaBadge(k)+'</div><div class="bar'+(perigo?" danger":"")+'"><i style="width:'+S[k]+'%"></i></div></div>'}).join("")+"</div>"}
+return '<button type="button" class="m '+k+(critico?" critico":"")+'" data-num="'+k+'" aria-label="'+FORCES[k]+': '+S[k]+' de 100.'+(perigo?" Presságio: perto do extremo, consequência grave à vista.":"")+' Toque para entender esse número." title="Toque para entender"><h2>'+FORCES[k]+'</h2><div class="val"><b>'+S[k]+'</b><span class="numHint" aria-hidden="true">?</span>'+deltaBadge(k)+'</div><div class="bar'+(perigo?" danger":"")+'"><i style="width:'+S[k]+'%"></i></div></button>'}).join("")+"</div>"}
 function walletHTML(){
 if(!S)return"";
 const chips=S.proj.map(id=>"<span>"+PROJ[id].n+"</span>").join("");
@@ -4634,17 +4660,20 @@ const roleChips=S.role&&((Object.values(S.role.intel||{}).reduce((a,b)=>a+b,0))|
 const origemChip=S.origem&&ORIGENS[S.origem]?'<span class="w origemChip" title="De onde VOCÊ vem — o Morro da Paz lembra">VOCÊ · '+ORIGENS[S.origem].curta+"</span>":"";
 ensureDerrotaFields();
 const folego=Math.max(0,Math.round(100-S.exaustao));
-const folegoChip='<span class="w folego'+(folego<=35?" baixo":"")+'" title="Fôlego de VOCÊ: hesitar, ameaça e cerco gastam; cuidar, cultura e obra devolvem. Se zerar, o corpo cobra: consequência grave."><i class="dot"></i><span class="wLab">Fôlego</span> <b>'+folego+"</b></span>";
-return '<div class="wallet">'+origemChip+diffChip+roleChips+folegoChip+'<span class="w"><i class="dot"></i><span class="wLab">Trocados</span> <b>'+S.cash+"</b>"+deltaBadge("cash")+'</span><span class="w pop'+(S.popTrend<0?" down":"")+'" title="População da comunidade: cresce com vida e segurança, cai com medo e decepção"><i class="dot"></i><span class="wLab">População</span> <b>'+S.pop+"</b> "+trend+deltaBadge("pop")+"</span>"+(chips?'<span class="projChips">'+chips+"</span>":"")+dockBtnsHTML()+"</div>"}
+const folegoChip='<button type="button" class="w folego'+(folego<=35?" baixo":"")+'" data-num="folego" aria-label="Fôlego: '+folego+' de 100. Toque para entender esse número." title="Toque para entender"><i class="dot"></i><span class="wLab">Fôlego</span> <b>'+folego+"</b></button>";
+return '<div class="wallet">'+origemChip+diffChip+roleChips+folegoChip+'<button type="button" class="w" data-num="cash" aria-label="Trocados: '+S.cash+'. Toque para entender esse número." title="Toque para entender"><i class="dot"></i><span class="wLab">Trocados</span> <b>'+S.cash+"</b>"+deltaBadge("cash")+'</button><button type="button" class="w pop'+(S.popTrend<0?" down":"")+'" data-num="pop" aria-label="População: '+S.pop+' moradores. Toque para entender esse número." title="Toque para entender"><i class="dot"></i><span class="wLab">População</span> <b>'+S.pop+"</b> "+trend+deltaBadge("pop")+"</button>"+(chips?'<span class="projChips">'+chips+"</span>":"")+dockBtnsHTML()+"</div>"}
 const ICO_ELENCO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><circle cx="17" cy="10" r="2.6"/><path d="M16.5 14.6c2.2.2 3.6 1.6 4.2 4"/></svg>';
 const ICO_DIARIO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18zM14.5 6.5l3 3"/></svg>';
 function dockBtnsHTML(){
 return '<button class="dockBtn" data-dock="personagens" aria-label="Personagens do Morro da Paz" title="Personagens">'+ICO_ELENCO+'</button>'+
 '<button class="dockBtn" data-dock="diario" aria-label="Diário da comunidade" title="Diário">'+ICO_DIARIO+"</button>"}
-/* janela de detalhe sobreposta: o que não cabe na tela mora aqui, a um toque */
-let infoOpen=false;
+/* janela de detalhe sobreposta: o que não cabe na tela mora aqui, a um toque.
+   Abrir congela o relógio da decisão (como a pausa) e fechar retoma de
+   onde parou: ler personagem, diário ou número nunca custa a escolha. */
+let infoOpen=false,infoFrozen=false;
 function openInfo(titulo,html){
 const ov=$("infoOverlay");if(!ov)return;
+if(timerId){pausedAt=Math.max(0,timerEnd-performance.now());stopTimer();infoFrozen=true}
 infoOpen=true;
 ov.innerHTML='<section class="infoSheet"><button class="infoClose" id="infoClose" aria-label="Fechar janela">✕</button><h2>'+titulo+'</h2><div class="infoSom">'+overlayBeatHTML()+'</div><div class="infoBody">'+html+"</div></section>";
 bindOverlayBeat();
@@ -4655,6 +4684,8 @@ $("infoClose").focus({preventScroll:true})}
 function closeInfo(){
 const ov=$("infoOverlay");if(!ov)return;
 infoOpen=false;ov.hidden=true;ov.innerHTML="";
+if(infoFrozen){infoFrozen=false;
+if(phase==="carta"&&pausedAt>0&&$("timerFill")&&!pauseOpen){timerEnd=performance.now()+pausedAt;pausedAt=0;startTimerResume()}}
 if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
 
 function codexFigureHTML(k,leg){
@@ -4674,6 +4705,92 @@ return '<figure style="--pc:'+c.c+'"><img src="'+c.img+'" alt="'+c.alt+'" style=
 return}
 const linhas=(S?S.log:[]).map(x=>"<div>"+x+"</div>").join("")||"<div>A história ainda não começou.</div>";
 openInfo("Diário da comunidade",'<div class="log" aria-label="Diário da comunidade">'+linhas+"</div>")}
+/* ===== NÚMEROS DO HUD TOCÁVEIS =====
+   Como o botão de personagens: tocar num medidor ou chip abre a
+   janela que explica o número — o que é, quanto tá, último
+   movimento, o que faz subir/descer e o risco nos extremos.
+   Os limites citados são os do jogo (presságio, consequência
+   grave e teto que fecha o caminho), sem prometer o que a
+   temporada não entrega. */
+const NUM_INFO={
+com:{nome:"Comunidade",cor:"#c47a06",valor:()=>S.com,escala:"de 100 · força da rua",
+leitura:v=>v>=68?"a rua tá forte, falando junta":v>=50?"de pé, com apoio":v>=36?"morna — apoio que precisa de cuidado":v>=26?"frágil, a assembleia murmura":v>=15?"presságio: falam em tirar você":"crítico: a quadra pode te destituir",
+oque:"É a confiança da rua em você e a força de decidir junto. Comunidade alta é a única força que é sua: assembleia cheia, mutirão que aparece, vizinho que segura o outro.",
+sobe:"Cuidar, fazer cultura e obra, conta aberta, ouvir beco a beco e cumprir o que prometeu. Projetos de cuidado e cultura somam a cada poucos dias.",
+desce:"Promessa vazia, omissão, caixa fechado e decisão de cima pra baixo. Sozinha, ela esfria um pouco a cada decisão — apoio se renova ou se perde.",
+extremos:"No piso, a assembleia te destitui — em 8 ou menos vem a consequência grave antes do fim. No alto não há perigo: 68 ou mais, com as outras forças contidas, é o caminho do final em que a comunidade decide por si."},
+est:{nome:"Estado",cor:"#1d7fae",valor:()=>S.est,escala:"de 100 · pressão do papel",
+leitura:v=>pressureLabel(v),
+oque:"Prefeitura, fiscal, secretaria e papel timbrado. Estado presente traz verba, cadastro e obra que fica — mas cada papel assinado também é uma coleira possível.",
+sobe:"Pedir verba, regularizar, assinar termo, abrir cadastro e chamar a fiscalização. Papelada bem feita sobe junto com a Comunidade; papelada por medo sobe sozinha.",
+desce:"Mutirão e autonomia: resolver pela rua, recusar termo abusivo e não entregar a lista de moradores. Sem combustível, a atenção do Estado também arrefece devagar.",
+extremos:"No teto, o Morro da Paz vira processo: em 92 ou mais a remoção começa numa ponta; perto de 100, fecha o caminho. No piso, ninguém remove — mas também não vem verba, UBS nem obra que o Estado precisa carimbar."},
+tra:{nome:"Tráfico",cor:"#e03a2a",valor:()=>S.tra,escala:"de 100 · pressão da esquina",
+leitura:v=>pressureLabel(v),
+oque:"O movimento: Renan, a esquina, a taxa e o favor com recibo. Começa a temporada mais alto que todo mundo — o morro já nasce com a esquina forte, e equilibrar a partir daí é o jogo.",
+sobe:"Aceitar favor, baile com dono, gatonet, silêncio comprado e dívida anotada no caderno deles. Favor do movimento sempre vem com recibo.",
+desce:"Recusar pagando com o caixa da rua, cultura com dono próprio, conselho com ata e acordo com testemunha. Baixar o Tráfico é possível — custa Trocados, tempo e coragem.",
+extremos:"No teto, quem decide é o Renan: em 92 ou mais o movimento manda por uma semana; perto de 100, manda de vez. Em 65 ou mais, família já começa a ir embora. Baixo não é derrota — é a esquina perdendo o dono; o cuidado é o vácuo se Polícia e Estado apertarem juntos."},
+pol:{nome:"Polícia",cor:"#5a6a82",valor:()=>S.pol,escala:"de 100 · pressão da farda",
+leitura:v=>pressureLabel(v),
+oque:"O batalhão: a Tenente Marina, que dialoga, e o Cabo Rangel, que ameaça. Polícia alta não é segurança — é operação rondando e rua prendendo a respiração.",
+sobe:"Baile grande sem alvará, denúncia, confronto e visibilidade sem preparo. Rangel solto transforma qualquer faísca em operação.",
+desce:"Protocolo: câmera, advogado, rua preparada e conversa com a Marina. Festa com alvará e papel em dia tiram o pretexto da viatura.",
+extremos:"No teto, vira operação permanente: em 92 ou mais a operação grande acontece; perto de 100, você é levado e não volta. Em 65 ou mais, morador começa a sair. No piso a rua respira — mas sem a Marina por perto, quem ocupa o vácuo pode ser pior."},
+mil:{nome:"Milícia",cor:"#7a5fc0",valor:()=>S.mil,escala:"de 100 · pressão do cerco",
+leitura:v=>pressureLabel(v),
+oque:"Homens de fora cobrando taxa com boleto e ameaça embutida. A milícia só nasce do vácuo: Polícia, Estado e Tráfico altos ao mesmo tempo, ninguém segurando o meio.",
+sobe:"Sozinha, um pouco a cada decisão — e mais rápido se as outras forças seguirem altas juntas. Cada taxa paga em silêncio alimenta o cerco.",
+desce:"Rede de alerta, rua unida e baixar as outras pressões que abriram o vácuo. Milícia recua quando o meio volta a ter dono: a comunidade.",
+extremos:"No teto, o cerco fecha: em 88 ou mais vem a primeira taxa em público; perto de 100, gás, van e internet têm dono. É o perigo maior da temporada — e o único que só existe se o resto desandar junto."},
+folego:{nome:"Fôlego",cor:"#d6336c",valor:()=>Math.max(0,Math.round(100-S.exaustao)),escala:"de 100 · o corpo de VOCÊ",
+leitura:v=>v>=80?"inteiro, aguentando o tranco":v>=60?"cansado, mas de pé":v>=36?"pesado — o corpo cobra":v>=19?"baixo: Jaque já percebeu":"no limite: descansar virou urgência",
+oque:"Sua energia de representante. Não é barra de vida de herói: é sono, cabeça e corpo de quem segura a rua todo dia. Representante também é gente.",
+sobe:"Cuidar e fazer cultura no rolê, obra de pé, decisão de cuidado e parar de verdade. Descansar também é decisão de liderança.",
+desce:"Cada decisão cobra um pouco; ameaça e chefe cobram mais; hesitar até o relógio decidir cobra caro. Força pesada no teto e caixa vazio também pesam no corpo.",
+extremos:"Zerado, o corpo cobra sozinho: cama por três dias e a rua segurando sem você. No alto, nada de ruim — fôlego cheio é o que permite atravessar a temporada inteira."},
+cash:{nome:"Trocados",cor:"#2e8a52",valor:()=>S.cash,escala:"caixa da rua · sem teto, piso zero",
+leitura:v=>v<=0?"caixa vazio — opção paga fecha":v<10?"apertado, contando moeda":v<25?"segurando o mês":"folga pra emergência e obra",
+oque:"O dinheiro que circula na mão da associação: vaquinha, verba, bico e caixa do baile. É com Trocados que você paga conserto, cesta, obra e a recusa de favor do movimento.",
+sobe:"Edital e verba, baile com estrutura, banco de materiais, caixa transparente e trabalho no rolê. Comunidade cheia também rende um pouco a cada poucos dias.",
+desce:"Obra, conserto, cesta, manutenção de projeto e atalho pago no rolê. Consequência grave também cobra do caixa — e cobra caro.",
+extremos:"Não passa de zero: caixa vazio fecha as opções pagas e, com o tempo, corrói a Comunidade. Guardar demais também tem custo — Trocado parado não conserta freezer nem segura família."},
+pop:{nome:"População",cor:"#0e9484",valor:()=>S.pop,escala:"moradores · janela acesa é família ficando",
+leitura:v=>v>=450?"morro cheio, vida em todo beco":v>=380?"crescendo, família chegando":v>=320?"segurando o tamanho":v>=286?"encolhendo devagar":v>=246?"presságio: casa fechando":"êxodo: janela apagando casa a casa",
+oque:"Quem mora no Morro da Paz. Cada número é uma família, uma janela acesa no alto do morro. População não é placar: é a razão de tudo o resto existir.",
+sobe:"Comunidade forte, confiança nas lideranças, cultura e cuidado na rua. Quem vê futuro fica — e quem ouve falar, chega.",
+desce:"Medo: Tráfico ou Polícia em 65 ou mais, milícia cobrando, operação, remoção e decepção com a liderança. Família sai em silêncio, uma janela por vez.",
+extremos:"Em 285 ou menos vem o presságio; perto de 205, o êxodo fecha o caminho — representante de um morro vazio. Cheio demais também aperta: moradia, água e chão seguro viram a próxima conta."}};
+function sinalNum(d){return (d>0?"+":"−")+Math.abs(d)}
+function numUltimo(k){
+if(!S.dec)return "Ponto de partida da temporada — a primeira decisão já mexe aqui.";
+const fx=S.lastFx||{};
+if(k==="pop"){const t=S.popTrend||0,d=fx.pop||0;
+if(t>0)return "Tendência de chegada: gente vindo morar no Morro da Paz"+(d?" · última decisão mexeu "+sinalNum(d)+" moradores":"")+".";
+if(t<0)return "Tendência de saída: família indo embora"+(d?" · última decisão mexeu "+sinalNum(d)+" moradores":"")+". Segurar quem mora é decisão de hoje.";
+return d?"Última decisão mexeu "+sinalNum(d)+" moradores; no clima da rua, estável.":"Estável: ninguém chegou nem saiu no último movimento."}
+if(k==="folego"){const d=S.folegoDelta;
+if(d)return "Último movimento: fôlego "+sinalNum(Math.round(d))+". "+(d<0?"O corpo sentiu.":"Respiro recuperado.");
+return "Ainda sem movimento registrado nesta temporada — cada decisão cobra um pouco."}
+const d=fx[k]||0;
+if(!d)return "Na última decisão, não mexeu. "+(k==="com"?"Apoio parado também esfria devagar.":k==="cash"?"Caixa parado, rua esperando.":"Pressão quieta não é pressão sumida.");
+const bom=(k==="com"||k==="cash")?d>0:d<0;
+return "Última decisão: "+sinalNum(d)+". "+(bom?"Na direção que ajuda.":"Na direção que pesa — a rua percebeu.")}
+function openNumInfo(k){
+if(!S||!NUM_INFO[k])return;
+const info=NUM_INFO[k],v=info.valor(),congelou=!!timerId;
+const largura=k==="pop"?Math.round(v/680*100):k==="cash"?Math.min(100,Math.round(v/50*100)):Math.max(0,Math.min(100,v));
+openInfo(info.nome,'<div class="numInfo" style="--nc:'+info.cor+'">'+
+'<div class="numHero"><b>'+v+'</b><span>'+info.escala+(congelou?" · relógio congelado":"")+'</span>'+(k==="folego"?"":deltaBadge(k))+"</div>"+
+'<div class="numBar" aria-hidden="true"><i style="width:'+largura+'%"></i></div>'+
+"<p><b>Agora:</b> "+info.leitura(v)+".</p><p>"+info.oque+"</p>"+
+'<div class="numGrid">'+
+"<section><h3>Último movimento</h3><p>"+numUltimo(k)+"</p></section>"+
+"<section><h3>Sobe quando</h3><p>"+info.sobe+"</p></section>"+
+"<section><h3>Desce quando</h3><p>"+info.desce+"</p></section>"+
+'<section class="risco"><h3>Nos extremos</h3><p>'+info.extremos+"</p></section>"+
+"</div></div>")}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-num]");if(b)openNumInfo(b.dataset.num)});
 let lastTrustShown={};
 function trustHTML(){
 if(!S||phase==="inicio")return"";
@@ -4873,7 +4990,7 @@ timerId=requestAnimationFrame(tick)}
 function stopTimer(){if(timerId)cancelAnimationFrame(timerId);timerId=null}
 document.addEventListener("visibilitychange",()=>{
 if(document.hidden&&timerId){pausedAt=timerEnd-performance.now();stopTimer()}
-else if(!document.hidden&&pausedAt&&!pauseOpen&&phase==="carta"&&current){timerEnd=performance.now()+pausedAt;pausedAt=0;startTimerResume()}});
+else if(!document.hidden&&pausedAt&&!pauseOpen&&!infoOpen&&phase==="carta"&&current){timerEnd=performance.now()+pausedAt;pausedAt=0;startTimerResume()}});
 function startTimerResume(){const fill=$("timerFill"),bar=$("timerBar");if(!fill)return;
 const tick=()=>{const left=timerEnd-performance.now();if(left<=0){fill.style.width="0%";choose(-1);return}
 fill.style.width=(left/timerTotal*100)+"%";bar.classList.toggle("urgent",left<2000);setUrgent(left<2000);timerId=requestAnimationFrame(tick)};
@@ -7731,6 +7848,7 @@ if(pauseOpen)closePause();
 else if(phase==="inicio"&&titlePanel)showStart();
 else openPause();
 return}
+if(infoOpen)return; /* janela de detalhe aberta: tecla não decide por baixo */
 const onButton=document.activeElement&&document.activeElement.tagName==="BUTTON";
 const advanceKey=k==="Enter"||k===" "||k==="ArrowUp"||k==="ArrowRight";
 if(pauseOpen){
@@ -7871,8 +7989,11 @@ let ultimo=0;for(let i=0;i<d.length;i++){const branco=Math.random()*2-1;
 ultimo=(ultimo+.02*branco)/1.02;d[i]=branco*.55+ultimo*1.6}
 applyVolumes();preloadSfx();ambInit()}
 /* ===== VOLUME (Opções): geral, música e efeitos, salvo no aparelho =====
-   Os padrões (80/80/90) reproduzem o balanço antigo: master .42,
-   música 1, ambiente .9, efeitos 1. Ducking multiplica por cima. */
+   Padrão de quem nunca mexeu: geral 80, música 45, efeitos 65 — a
+   música nasce mais baixa (45/80 do balanço antigo) e os efeitos
+   acompanham (65/90) pra responder audíveis sem estourar por cima
+   dela; ambiente idem. Quem já salvou preferência mantém a sua:
+   só o padrão muda. Ducking multiplica por cima. */
 function applyVolumes(){
 if(!AC||!master)return;const t=AC.currentTime;
 master.gain.setTargetAtTime(.42*(OPT.volGeral/80),t,.03);
