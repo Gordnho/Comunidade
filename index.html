@@ -2472,6 +2472,72 @@ body[data-phase="role"] .roleBase .dockBtn{width:38px;height:38px}
 #titleBeat{top:calc(7px + env(safe-area-inset-top,0px));right:10px;min-height:40px;padding:8px 11px;font-size:.68rem}
 .titleIn{padding-top:calc(env(safe-area-inset-top,0px) + 54px + min(40vw,24dvh))}
 }
+
+/* ===== REVISÃO DESKTOP (PC): elenco/diário em largura cheia, nada
+   espremido na coluna lateral, nada cortado nem sobreposto =====
+   O drawer de personagens morava na coluna de 252px com grade de
+   4 colunas: cada card ficava com ~45px e o texto virava coluna
+   vertical ilegível, ainda por cima sob os pills sticky do elenco.
+   Agora elenco e diário ocupam a largura toda, abaixo do palco. */
+@media (min-width:1024px){
+.app{grid-template-areas:"scene scene" "meters meters" "wallet wallet" "trust presage" "trust main" "cast cast" "log log"}
+#trust{z-index:1}
+.drawer{position:relative;z-index:2}
+.castDrawer .codexGrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.codexGrid figure{min-width:0}
+.codexGrid img{height:172px}
+.codexGrid figcaption{overflow-wrap:break-word}
+.tp{min-width:0}
+.tp span{min-width:0;overflow-wrap:break-word}
+#main,.panel,.resultPanel,.roleGrid>*,.stage2>*{min-width:0}
+.panel h2,.card h2,.end h2,.meetPanel h2{overflow-wrap:break-word}
+/* botão de avançar no fluxo, sem flutuar sobre o texto do card;
+   card/mapa dimensionados pra caber com o HUD numa tela de PC */
+.advanceBtn{position:static}
+.introCard.fullArt,.choiceCard.fullArt,.resultStage .choiceCard.fullArt{height:clamp(400px,calc(100dvh - 372px),660px)}
+.roleMap{height:clamp(420px,calc(100dvh - 430px),620px)}
+/* tecla de atalho da obra com respiro: não cobre benefício/custo */
+.dcard{padding:20px 20px 18px 58px}
+/* folha do menu abaixo do botão de som, sem encostar nele */
+.sheet{margin-top:36px;max-height:calc(100svh - 100px)}
+/* fim de temporada em largura cheia, sem HUD de decisão */
+body[data-phase="fim"] #meters,body[data-phase="fim"] #wallet,body[data-phase="fim"] #presage,body[data-phase="fim"] #trust{display:none}
+body[data-phase="fim"] .app{grid-template-areas:"scene scene" "main main" "cast cast" "log log"}
+.endActs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 38px 30px}
+.endActs .bigBtn:first-child{grid-column:auto}
+.panelActs{grid-template-columns:1fr 1fr;max-width:920px}
+/* confronto com um pouco mais de palco no PC */
+.btSheet{width:min(640px,100vw)}
+.btOppHud{top:27%}
+/* balanço sobre papel claro dentro do fim: título legível */
+.end .balanco{color:var(--ink)}
+.end .balanco h3{color:var(--ink)}
+/* texto da carta inteiro no PC, sem corte por clamp */
+.choiceText{display:block;-webkit-line-clamp:unset;overflow:visible}
+.infoSheet{width:min(620px,100%)}
+}
+/* janela de PC estreita (1024–1180, notebook com escala): coluna
+   lateral menor, palco respirando e logo inteiro fora do menu */
+@media (min-width:1024px) and (max-width:1180px){
+.app{grid-template-columns:228px minmax(0,1fr);column-gap:20px;padding:0 20px 34px}
+.scene{margin:0 -20px}
+.hud{left:24px;right:24px}
+.tp img{width:38px;height:38px}
+.tp{padding-right:10px}
+.panel{padding:26px 28px}
+.panel h2{font-size:2.15rem}
+.stage2{gap:16px}
+.ans{padding:14px 16px 14px 54px}
+.ans b{font-size:1.15rem}
+.keyHint{left:13px}
+.choiceCard.fullArt .info{padding:40px 20px 18px}
+.introCard.fullArt .info{padding:44px 22px 18px}
+.titleScreen>img.art{width:min(50vw,calc(100svh*.66))}
+.titleIn{width:min(430px,42vw)}
+.castDrawer .codexGrid{grid-template-columns:repeat(auto-fill,minmax(176px,1fr))}
+.roleGrid{grid-template-columns:minmax(0,1fr) 280px;gap:16px}
+.roleMap{width:100%}
+}
 </style>
 </head>
 <body>
