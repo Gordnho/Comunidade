@@ -2562,6 +2562,68 @@ body[data-phase="fim"] .app{grid-template-areas:"scene scene" "main main" "cast 
 .roleGrid{grid-template-columns:minmax(0,1fr) 280px;gap:16px}
 .roleMap{width:100%}
 }
+
+/* ===== MINIGAME DE ESCOLHA: ENUNCIADO INTEIRO, UMA TELA SÓ =====
+   O palco centralizava o conteúdo com overflow escondido: com retrato,
+   título e texto comendo a altura, a primeira linha do enunciado (e o
+   relógio) vazava pra fora e era cortada — sobrava só "de R$ 37.
+   Troco?", impossível de calcular. Vale pra toda escolha guiada
+   (fila, remédio, conta do mercadinho, rega e rumor): retrato e
+   título compactos, enunciado sempre inteiro no topo do palco,
+   opções flexíveis ocupando o vão que sobra e relógio visível. */
+.miniStage{justify-content:center;justify-content:safe center}
+.miniSheet.kind-escolha .miniTop{flex:none}
+.miniSheet.kind-escolha.hasFaceArt .miniArt{height:clamp(72px,11dvh,118px);margin-top:8px}
+.miniSheet.kind-escolha h3{flex:none;font-size:clamp(1.7rem,6.8vw,2.7rem);line-height:1.02;margin:8px 0 6px;max-width:none}
+.miniSheet.kind-escolha .miniTxt{flex:none;font-size:.94rem;line-height:1.38;padding:9px 12px;margin-bottom:10px}
+.miniSheet.kind-escolha .miniStage{flex:1 1 auto;min-height:0;justify-content:flex-start;padding:14px 13px 12px}
+.miniSheet.kind-escolha .miniPrompt{flex:none;font-size:clamp(1.18rem,5vw,1.6rem);line-height:1.22;margin:0 0 12px;overflow-wrap:break-word}
+.miniSheet.kind-escolha .miniOpts{flex:1 1 auto;min-height:0;grid-template-rows:repeat(3,minmax(48px,1fr));gap:9px}
+.miniSheet.kind-escolha .miniOpt{min-height:48px;padding:9px 14px;font-size:clamp(1.02rem,4.3vw,1.3rem);line-height:1.18}
+.miniSheet.kind-escolha .miniClock{flex:none;margin-top:9px;font-size:1rem;line-height:1.2;min-height:1.2em}
+.miniSheet.kind-escolha .miniSkip{flex:none;margin-top:5px;min-height:36px}
+@media (max-height:700px){
+.miniSheet.kind-escolha.hasFaceArt .miniArt{height:clamp(60px,10dvh,88px)}
+.miniSheet.kind-escolha h3{font-size:clamp(1.45rem,6vw,2rem);margin:6px 0 5px}
+.miniSheet.kind-escolha .miniTxt{font-size:.88rem;line-height:1.34;padding:8px 11px;margin-bottom:8px}
+.miniSheet.kind-escolha .miniStage{padding:12px 12px 10px}
+.miniSheet.kind-escolha .miniPrompt{font-size:clamp(1.08rem,4.8vw,1.35rem);margin-bottom:10px}
+.miniSheet.kind-escolha .miniOpts{gap:8px}
+.miniSheet.kind-escolha .miniClock{margin-top:7px;font-size:.95rem}}
+/* paisagem baixa: o enunciado manda — retrato e texto de abertura
+   saem (já apareceram na explicação) pra conta caber inteira */
+@media (max-height:520px){
+.miniSheet.kind-escolha.hasFaceArt .miniArt{display:none}
+.miniSheet.kind-escolha .miniTxt{display:none}
+.miniSheet.kind-escolha h3{font-size:1.35rem;margin:5px 0 4px}
+.miniSheet.kind-escolha .miniPrompt{font-size:1.08rem;margin-bottom:8px}
+.miniSheet.kind-escolha .miniOpts{grid-template-rows:repeat(3,minmax(42px,1fr));gap:6px}
+.miniSheet.kind-escolha .miniOpt{min-height:42px;padding:7px 12px;font-size:1rem}
+.miniSheet.kind-escolha .miniClock{margin-top:6px;font-size:.9rem}
+.miniSheet.kind-escolha .miniSkip{min-height:32px;margin-top:3px}}
+
+/* ===== ENTRADA NO MINIGAME: zoom no lugar + spray + lambe =====
+   Identidade própria, diferente do mapa: a arte do lugar aproxima
+   como quem entra no beco, o spray estoura na cor do trabalho e o
+   lambe cola o nome da task na tela. Curta (~700ms), toque/tecla
+   pula na hora e o relógio do jogo só começa depois dela. */
+.miniEnter{position:relative;width:min(1040px,100%);height:100dvh;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#0d0714;color:#fff;cursor:pointer;outline:none}
+.miniEnterArt{position:absolute;inset:-6%;background:linear-gradient(180deg,rgba(8,5,12,.18),rgba(8,5,12,.62) 78%),var(--mini-art) var(--mini-pos,50% 42%)/cover;animation:miniEnterZoom .7s cubic-bezier(.2,.8,.25,1) both}
+@keyframes miniEnterZoom{from{transform:scale(1.34) rotate(-1.3deg);filter:brightness(.72) saturate(1.25)}to{transform:scale(1.05) rotate(0);filter:brightness(1) saturate(1.05)}}
+.miniEnterSpray{position:absolute;inset:0;pointer-events:none}
+.miniEnterSpray i{position:absolute;border-radius:46% 54% 52% 48%/54% 46% 54% 46%;background:var(--mini-c);opacity:0;animation:miniEnterSpray .7s ease-out both;animation-delay:calc(var(--i)*16ms)}
+@keyframes miniEnterSpray{0%{opacity:0;transform:scale(.2)}35%{opacity:.95}100%{opacity:.55;transform:scale(1.5) translateY(6px)}}
+.miniEnterLambe{position:relative;z-index:2;max-width:min(88vw,620px);text-align:center;padding:20px 26px 16px;color:#241a12;
+background:repeating-linear-gradient(112deg,rgba(120,80,30,.09) 0 3px,transparent 3px 9px),linear-gradient(165deg,#f7ead0,#e3cf9f);
+border:3px solid rgba(36,26,18,.85);border-radius:16px 5px 18px 6px;box-shadow:9px 11px 0 rgba(0,0,0,.55);
+animation:miniEnterLambe .7s cubic-bezier(.2,1.35,.4,1) both}
+@keyframes miniEnterLambe{0%{opacity:0;transform:translateY(52px) rotate(2.4deg) scale(.9)}55%{opacity:1;transform:translateY(-6px) rotate(-2.6deg) scale(1.03)}100%{opacity:1;transform:translateY(0) rotate(-2deg) scale(1)}}
+.miniEnterKick{display:inline-block;font-family:"Archivo Narrow",sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.74rem;background:#241a12;color:#ffd45e;padding:4px 12px;border-radius:999px;transform:rotate(-1.5deg)}
+.miniEnterLambe h2{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-style:italic;font-size:clamp(2rem,9vw,3.6rem);line-height:.98;margin:10px 0 4px}
+.miniEnterLambe p{font-family:"Permanent Marker",cursive;font-size:clamp(1.05rem,4.5vw,1.5rem);margin:0;color:#a81f10;transform:rotate(-1deg)}
+.miniEnterHint{display:block;margin-top:12px;font-family:"Archivo Narrow",sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;opacity:.72}
+@media (prefers-reduced-motion:reduce){.miniEnterArt,.miniEnterSpray i,.miniEnterLambe{animation:none}.miniEnterSpray i{opacity:.5}}
+body.reduceMotion .miniEnterArt,body.reduceMotion .miniEnterSpray i,body.reduceMotion .miniEnterLambe{animation:none}
 </style>
 </head>
 <body>
@@ -6815,6 +6877,27 @@ if(g==="top"){sfx("surdo",{vol:.8});sfx("cuica",{vol:.55,delay:.14});
 sfx("pandeiro",{vol:.6,rate:1.25,delay:.14})}
 else if(g==="miss"){sfx("radio",{vol:.32,dur:.5})}
 else{sfx("pandeiro",{vol:.6});sfx("tamborim",{vol:.5,delay:.12})}}
+/* entrada no minigame: zoom na arte do lugar, spray na cor do
+   trabalho e lambe com o nome da task — ~700ms, toque ou tecla pula,
+   e quem chama só começa o jogo (relógio incluso) depois dela */
+function miniEnterHTML(o){
+let dots="";
+for(let i=0;i<22;i++){const sz=4+((i*37)%9);
+dots+='<i style="--i:'+i+";left:"+((i*41+7)%92)+'%;top:'+((i*29+5)%84)+"%;width:"+sz+"px;height:"+sz+'px"></i>'}
+return '<section class="miniEnter" id="miniEnter" role="button" tabindex="0" aria-label="Entrando: '+o.title+" · "+o.place+'. Toque para entrar agora." style="--mini-art:url('+o.art+");--mini-c:"+o.cor+";--mini-pos:"+(o.pos||"50% 42%")+'">'+
+'<div class="miniEnterArt" aria-hidden="true"></div><div class="miniEnterSpray" aria-hidden="true">'+dots+"</div>"+
+'<div class="miniEnterLambe"><span class="miniEnterKick">'+o.kick+"</span><h2>"+o.title+"</h2><p>"+o.place+"</p>"+
+'<span class="miniEnterHint">toca pra entrar ▸</span></div></section>'}
+function miniEnterRun(ov,html,begin,isFinished){
+if(typeof reducedMotion==="function"&&reducedMotion()){begin();return}
+ov.innerHTML=html;ov.hidden=false;
+const el=$("miniEnter");if(!el){begin();return}
+let gone=false;
+const go=()=>{if(gone||isFinished())return;gone=true;clearTimeout(t);begin()};
+const t=setTimeout(go,700);
+el.onclick=go;
+el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "||e.key==="Escape"){e.preventDefault();go()}};
+el.focus({preventScroll:true})}
 function miniGradeTxt(g,placeId){
 const nome=PLACES[placeId].n;
 if(g==="top")return"Capricho — "+nome+": trabalho de mestre, a rua viu e aprovou.";
@@ -6829,9 +6912,12 @@ variant&&variant.classic?(MINI_PLACE[placeId]||{}):{},roupa);
 const ov=$("miniOverlay");if(!ov){done(null);return}
 miniOpen=true;let finished=false,raf=0,timer=0;
 const prevMusicOverride=musicOverride;musicOverride=placeMood(placeId);ensureMusic();
+/* trilha abaixa enquanto a task roda: efeito da mão na massa por cima */
+if(typeof duckSom==="function")duckSom(true);
 const slow=(typeof reducedMotion==="function"&&reducedMotion())||(S&&S.semPressa);
 const close=(g,outcome)=>{if(finished)return;finished=true;miniOpen=false;
 cancelAnimationFrame(raf);clearTimeout(timer);clearInterval(timer);
+if(typeof duckSom==="function")duckSom(false);
 ov.hidden=true;ov.innerHTML="";miniCleanup=null;musicOverride=prevMusicOverride;done(g,outcome||null);updateMood()};
 miniCleanup=()=>close(null);
 const gradeOf=score=>score>=.8?"top":score>=.45?"ok":"miss";
@@ -6844,21 +6930,48 @@ const gradeOf=score=>score>=.8?"top":score>=.45?"ok":"miss";
 const vid=variant?variant.id:"";
 const mOk=()=>OPT.som&&OPT.volEfeitos>0&&OPT.volGeral>0;
 const mDest=()=>sfxBus||master;
+/* síntese da task nasce audível: ×1,9 sobre o desenho original,
+   que no aparelho ficava sob a trilha (mTone .12 virava sussurro) */
 const mNoise=(delay,vol,dec,freq,type,q)=>{if(!mOk())return;try{ensureAC()}catch(e){return}
-noise(AC.currentTime+delay,vol,dec,freq,type,mDest(),q)};
+noise(AC.currentTime+delay,vol*1.9,dec,freq,type,mDest(),q)};
 const mTone=(delay,freq,vol,dec,type)=>{if(!mOk())return;try{ensureAC()}catch(e){return}
-tone(AC.currentTime+delay,freq,vol,dec,type||"sine",mDest())};
+tone(AC.currentTime+delay,freq,vol*1.9,dec,type||"sine",mDest())};
 const mCreak=(vol,f0)=>{if(!mOk())return;try{ensureAC()}catch(e){return}
 const t=AC.currentTime+.01,o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();
 o.type="sawtooth";o.frequency.setValueAtTime(f0,t);
 o.frequency.linearRampToValueAtTime(f0*1.25,t+.16);
 f.type="bandpass";f.frequency.value=640;f.Q.value=7;
-env(g,t,.05,vol,.24);o.connect(f);f.connect(g);g.connect(mDest());
+env(g,t,.05,vol*1.9,.24);o.connect(f);f.connect(g);g.connect(mDest());
 o.start(t);o.stop(t+.4)};
 const ESCALA=[523.25,587.33,659.25,783.99];
 function miniFx(ev,q,extra){
 if(!mOk()||typeof sfx!=="function")return;
-if(ev==="hit"){ /* tempo: martelo, chave, paredão, olho, rádio, linha */
+/* assinatura sonora da task: a mesma voz na entrada e na conclusão,
+   pra cada trabalho ser reconhecido de ouvido */
+const assinatura=(delay,vol)=>{
+if(placeId==="oficina"){sfx("clack",{vol:.7*vol,delay,rate:1.05});mNoise(delay+.04,.14*vol,.03,3400,"bandpass",3)}
+else if(placeId==="postinho"){mTone(delay,990,.1*vol,.16);mTone(delay+.13,1318.5,.09*vol,.2)}
+else if(placeId==="mercadinho"&&vid==="remedio"){mTone(delay,1567.98,.13*vol,.3);mTone(delay+.1,2093,.11*vol,.36)}
+else if(placeId==="horta"||vid==="balde"){mNoise(delay,.2*vol,.42,820,"lowpass");mNoise(delay+.1,.07*vol,.24,2300,"bandpass",1)}
+else if(vid==="escada")mCreak(.06*vol,150)
+else if(act==="papelada"||vid==="carimbo"||vid==="fila"||vid==="formulario"){sfx("clack",{vol:.65*vol,delay,rate:.95});mNoise(delay,.14*vol,.06,700,"lowpass")}
+else if(act==="cultura"||vid==="paredao"||vid==="afinar"||vid==="coro")sfx("surdo",{vol:.8*vol,delay,dur:.45})
+else if(act==="esperto"||vid==="rumor"||vid==="placas"||placeId==="laje"){sfx("radio",{vol:.5*vol,delay,dur:.4});sfx("clack",{vol:.35*vol,delay:delay+.08})}
+else if(act==="cuidar"){mTone(delay,659.25,.14*vol,.3,"triangle");mTone(delay+.12,783.99,.12*vol,.34,"triangle")}
+else{mNoise(delay,.42*vol,.06,1900,"bandpass",1.4);mTone(delay,220,.2*vol,.18,"triangle")}}; /* martelo no prego */
+if(ev==="entrada"){ /* lambe colando: spray + assinatura da task */
+sfx("spray",{vol:.5,dur:.6});assinatura(.16,1);sfx("tamborim",{vol:.4,delay:.3,rate:1.1})}
+else if(ev==="tick"){ /* contagem do placar na voz da task, sob o pandeiro */
+const passo=q||0;
+if(act==="papelada"||placeId==="oficina")sfx("clack",{vol:.22,rate:1+Math.min(.4,passo*.05),dur:.2});
+else if(placeId==="mercadinho"&&vid==="remedio")mTone(0,1567.98+passo*70,.05,.18);
+else if(placeId==="postinho")mTone(0,990+passo*60,.045,.14);
+else if(placeId==="horta"||vid==="balde")mNoise(0,.06,.2,900,"lowpass");
+else if(act==="cultura")sfx("surdo",{vol:.3,dur:.3,rate:1+Math.min(.3,passo*.04)});
+else if(act==="esperto")sfx("radio",{vol:.16,dur:.2,rate:1.2});
+else if(act==="cuidar")mTone(0,ESCALA[passo%4],.07,.2,"triangle");
+else sfx("clack",{vol:.2,rate:1.05+Math.min(.3,passo*.04),dur:.2})}
+else if(ev==="hit"){ /* tempo: martelo, chave, paredão, olho, rádio, linha */
 const top=q==="top",ok=q==="ok",miss=q==="miss";
 if(placeId==="oficina"){ /* a chave do Biu girando */
 sfx("clack",{vol:top?.8:ok?.65:.45,rate:top?1.18:ok?1:.72});
@@ -6906,12 +7019,13 @@ else{mTone(0,196,.13,.24,"sawtooth");
 if(placeId==="postinho"){mTone(.14,440,.08,.14);mTone(.3,440,.08,.14)}
 else sfx("radio",{vol:.2,dur:.3,delay:.05})}}
 else if(ev==="opt"){ /* escolha guiada: fila, remédio, conta, rega, rumor */
-const certa=q,timeout=extra;
+const certa=q,timeout=extra==="timeout"||extra===true,capricho=extra==="capricho";
 if(vid==="rumor")sfx("radio",{vol:certa?.3:.48,dur:certa?.35:.6,rate:certa?1.2:1});
 else if(placeId==="horta"){mNoise(0,.2,.4,900,"lowpass");mNoise(.08,.08,.3,2600,"bandpass",1)}
 else if(placeId==="mercadinho"&&vid==="remedio"){mTone(0,1567.98,.12,.3);mTone(.09,2093,.1,.36)}
 else{sfx("clack",{vol:.5});mNoise(0,.07,.14,5600,"highpass")} /* papel, frasco, guichê */
-if(certa)sfx("pandeiro",{vol:.42,delay:.1});
+if(certa){sfx("pandeiro",{vol:.42,delay:.1});
+if(capricho)sfx("cuica",{vol:.42,dur:.55,delay:.16})} /* acertou rápido: capricho */
 else if(timeout)sfx("radio",{vol:.4,dur:.5,delay:.06});
 else mTone(.06,146.83,.13,.26,"sawtooth")}
 else if(ev==="side"){ /* equilíbrio: corrigir balança o balde / range a escada */
@@ -6926,11 +7040,10 @@ else if(ev==="reflexoHit"){ /* achou o formulário certo */
 mNoise(0,.12,.14,5600,"highpass");sfx("clack",{vol:.65,rate:1.1});
 if(q>=1)sfx("cuica",{vol:.4,dur:.55,delay:.1});
 else if(q>=.7)sfx("pandeiro",{vol:.45,delay:.08})}
-else if(ev==="final"){ /* assinatura do trabalho por cima do placar */
-if(q==="top"&&vid==="carimbo"){sfx("clack",{vol:.8,rate:.9});sfx("surdo",{vol:.6,dur:.4,delay:.12})}
-else if(q==="top"&&placeId==="postinho"){mTone(.1,1174.7,.1,.18);mTone(.3,1567.98,.1,.24)}
-else if(q==="top"&&vid==="balde")mNoise(.05,.1,.5,700,"lowpass");
-else if(q==="miss"&&act==="esperto")sfx("radio",{vol:.35,dur:.5})}}
+else if(ev==="final"){ /* conclusão na voz da task, em qualquer grau:
+   capricho assina forte, feito assina normal, tropeço assina baixo */
+assinatura(.05,q==="top"?1.15:q==="miss"?.55:.85);
+if(q==="miss"&&act!=="esperto")sfx("radio",{vol:.3,dur:.45,delay:.22})}}
 const verdict=(score,frase,lines)=>{if(finished)return;const g=gradeOf(score);
 lines=(lines||[]).filter(Boolean);
 const total=lines.reduce((a,l)=>a+l.pts,0);
@@ -6966,15 +7079,16 @@ if(l.pts>0){const alvo=shown+l.pts,inc=Math.max(5,Math.ceil(l.pts/5));
 const stepUp=()=>{if(counted)return;shown=Math.min(alvo,shown+inc);
 const num=$("miniTotalNum");if(num){num.textContent=shown;
 num.classList.remove("pop");void num.offsetWidth;num.classList.add("pop")}
-miniSomTick(passo++,l.perfeito&&shown>=alvo);
+miniSomTick(passo,l.perfeito&&shown>=alvo);miniFx("tick",passo++);
 if(shown<alvo)countTimers.push(setTimeout(stepUp,58))};
 stepUp()}
-else miniSomTick(passo++,false);
+else{miniSomTick(passo,false);miniFx("tick",passo++)}
 },delay));
 delay+=slow?120:430});
 countTimers.push(setTimeout(finishCount,delay+260))};
 /* pular: placar simples, sem fanfarra nem bônus */
 const skipBoard=()=>{if(finished)return;
+if(typeof sfx==="function")sfx("pandeiro",{vol:.4,delay:.08});
 ov.innerHTML=sheetOpen+miniTop+
 '<div class="miniVerdict"><span class="miniStamp ok in">FEITO NO RITMO</span>'+
 '<div class="miniBoard"><h4>Placar · '+def.title+'</h4>'+
@@ -7104,7 +7218,7 @@ const rounds=def.rounds||4,perguntas=shuffled(def.perguntas||[]).slice(0,rounds)
 let round=0,acertos=0,rapidez=0,left=0,respondendo=false;
 const lines=[];
 ov.innerHTML=head+'<div class="miniStage" style="--mini-art:url('+art+')">'+fxHTML+
-'<p class="miniPrompt" id="miniPrompt"></p><div class="miniOpts" id="miniOpts"></div>'+
+'<p class="miniPrompt" id="miniPrompt" aria-live="polite"></p><div class="miniOpts" id="miniOpts"></div>'+
 '<div class="miniClock" id="miniClock"></div></div>'+skip;
 const mostra=()=>{if(finished)return;
 if(round>=perguntas.length){
@@ -7116,12 +7230,14 @@ q.ordem=shuffled(q.opts.map((o,i)=>i));
 $("miniPrompt").textContent=q.p;
 $("miniOpts").innerHTML=q.ordem.map(i=>'<button class="miniOpt" data-opt="'+i+'">'+q.opts[i]+'</button>').join("");
 ov.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>responde(+b.dataset.opt,b));
+const clk0=$("miniClock");if(clk0)clk0.textContent=(round+1)+" de "+perguntas.length+" · "+(left/10).toFixed(1)+"s";
 clearInterval(timer);
 timer=setInterval(()=>{left--;const c=$("miniClock");
 if(c)c.textContent=(round+1)+" de "+perguntas.length+" · "+Math.max(0,left/10).toFixed(1)+"s";
 if(left<=0)responde(-1,null)},100)};
 const responde=(i,btn)=>{if(finished||!respondendo)return;respondendo=false;clearInterval(timer);
-const q=perguntas[round],certa=i===q.certa;miniFx("opt",certa,i<0);
+const q=perguntas[round],certa=i===q.certa;
+miniFx("opt",certa,i<0?"timeout":certa&&left>=(slow?def.secs+3:def.secs)*7?"capricho":false);
 ov.querySelectorAll("[data-opt]").forEach(b=>{
 if(+b.dataset.opt===q.certa)b.classList.add("certa");
 else if(+b.dataset.opt===i)b.classList.add("errada")});
@@ -7186,6 +7302,7 @@ const como=def.kind==="tempo"?"Toque no botão grande quando a agulha passar pel
 const pessoaDoLugar=CHAR[PLACE_PERSON[placeId]||"neide"].n.replace(/,.*$/,"");
 const rende="Capricho: "+fxTxt(def.bonus.top)+" e +6 de confiança com "+pessoaDoLugar+" · Feito: "+fxTxt(def.bonus.ok)+" e +3 de confiança · Escorregou: "+(def.bonus.miss&&Object.keys(def.bonus.miss).length?fxTxt(def.bonus.miss)+" e ":"")+"−6 de confiança com "+pessoaDoLugar+". No fim, janela de resultado com benefício ou custo, coração antes → depois e o motivo.";
 let explicados={};try{explicados=JSON.parse(localStorage.getItem("comunidade-mini-explicado")||"{}")}catch(e){}
+const beginMini=()=>{
 if(explicados[act+":"+(variant?variant.id:"")]){startGame();return}
 let naoMostrar=false;
 ov.innerHTML=sheetOpen.replace("miniSheet ","miniSheet miniExplain ")+miniTop+
@@ -7201,7 +7318,13 @@ $("miniStart").onclick=()=>{if(naoMostrar){explicados[act+":"+(variant?variant.i
 $("miniSkipExplain").onclick=()=>skipBoard();
 $("miniNoShow").onclick=e=>{naoMostrar=!naoMostrar;e.currentTarget.setAttribute("aria-pressed",naoMostrar);
 e.currentTarget.textContent=naoMostrar?"✓ Não mostrar de novo neste trabalho":"Não mostrar de novo neste trabalho"};
-$("miniStart").focus({preventScroll:true});
+$("miniStart").focus({preventScroll:true})};
+/* sempre que entra na task: zoom no lugar + spray + lambe com o nome
+   dela, som de entrada na voz do trabalho — explicação ou jogo só
+   depois dos ~700ms (ou do toque que pula) */
+miniFx("entrada");
+miniEnterRun(ov,miniEnterHTML({kick:"Mão na massa · "+ACT_N[act],title:def.title,
+place:PLACES[placeId].n,art,cor:MINI_ACCENT[act],pos:miniPos}),beginMini,()=>finished);
 }
 
 
@@ -7358,11 +7481,13 @@ const ov=$("miniOverlay");if(!ov){done({grade:"skip",skipped:true,score:0,lines:
 ensureQteFields();S.qteStats.qte++;
 miniOpen=true;let finished=false,timers=[],raf=0;
 const prevMusicOverride=musicOverride;musicOverride=cena.kind==="baile"?"funk":"tensao";ensureMusic();
+if(typeof duckSom==="function")duckSom(true);
 const slow=(typeof reducedMotion==="function"&&reducedMotion())||(S&&S.semPressa);
 const later=(fn,ms)=>{const id=setTimeout(fn,ms);timers.push(id);return id};
 const clearTimers=()=>{timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf)};
 const close=out=>{if(finished)return;finished=true;miniOpen=false;clearTimers();
 document.removeEventListener("visibilitychange",onHidden);
+if(typeof duckSom==="function")duckSom(false);
 ov.hidden=true;ov.innerHTML="";miniCleanup=null;musicOverride=prevMusicOverride;done(out);updateMood()};
 miniCleanup=()=>close({grade:"skip",skipped:true,score:0,lines:[]});
 const shell=(inner,extra)=>'<section class="miniSheet qteSheet'+(extra?" "+extra:"")+'" style="--mini-c:'+cena.cor+'" aria-label="Time Event: '+cena.title+'">'+
@@ -7388,7 +7513,8 @@ const finishCount=()=>{if(counted)return;counted=true;clearTimers();
 ov.querySelectorAll(".miniLine").forEach(el=>el.classList.add("in"));
 const num=$("qteTotalNum");if(num)num.textContent=total;
 ["qteStamp","qteFrase"].forEach(id=>{const el=$(id);if(el)el.classList.add("in")});
-if(!skipped)miniSomFinal(g)};
+if(!skipped)miniSomFinal(g);
+else if(typeof sfx==="function")sfx("pandeiro",{vol:.4,delay:.08})};
 $("qteDone").onclick=()=>{if(!counted){finishCount();return}
 close({grade:g,skipped:!!skipped,score,lines})};
 $("qteDone").focus({preventScroll:true});
@@ -7400,7 +7526,11 @@ if(l.pts>0){const alvo=shown+l.pts,inc=Math.max(5,Math.ceil(l.pts/5));
 const stepUp=()=>{if(counted||finished)return;shown=Math.min(alvo,shown+inc);
 const num=$("qteTotalNum");if(num){num.textContent=shown;
 num.classList.remove("pop");void num.offsetWidth;num.classList.add("pop")}
-miniSomTick(passo++,l.perfeito&&shown>=alvo);
+miniSomTick(passo,l.perfeito&&shown>=alvo);
+if(typeof sfx==="function"){if(cena.kind==="baile")sfx("surdo",{vol:.3,dur:.3,rate:1+Math.min(.3,passo*.04)});
+else if(cena.kind==="temporal")sfx("tamborim",{vol:.3,rate:1+Math.min(.3,passo*.04)});
+else sfx("radio",{vol:.16,dur:.2,rate:1.2})}
+passo++;
 if(shown<alvo)later(stepUp,58)};stepUp()}
 else miniSomTick(passo++,false)},delay);delay+=430});
 later(finishCount,delay+260)};
@@ -7547,6 +7677,7 @@ $("qteSkip2").onclick=()=>verdict(true)};
 document.addEventListener("visibilitychange",onHidden);
 /* explicação antes, no mesmo capricho dos minigames: o que fazer,
    o que está em jogo e pular sem punição pesada */
+const beginQte=()=>{
 ov.innerHTML=shell('<h3>'+cena.title+'</h3><p class="miniTxt">'+cena.txt+'</p>'+
 '<div class="miniHow"><div class="miniHowItem"><span class="miniNum">01</span><b>Como tocar</b><span>'+cena.como+(slow?" Modo sem pressa ligado: janela maior, sem precisar segurar com força.":"")+'</span></div>'+
 '<div class="miniHowItem"><span class="miniNum">02</span><b>O que está em jogo</b><span>'+cena.jogo+'</span></div>'+
@@ -7556,7 +7687,15 @@ ov.innerHTML=shell('<h3>'+cena.title+'</h3><p class="miniTxt">'+cena.txt+'</p>'+
 ov.hidden=false;bindOverlayBeat();
 $("qteStart").onclick=()=>runStep();
 $("qteSkipExplain").onclick=()=>verdict(true);
-$("qteStart").focus({preventScroll:true})}
+$("qteStart").focus({preventScroll:true})};
+/* entrada do Time Event igual à da task: zoom, spray, lambe e som
+   na voz da cena — baile no surdo, esquina/operação no rádio */
+if(typeof sfx==="function"){sfx("spray",{vol:.5,dur:.6});
+if(cena.kind==="baile")sfx("surdo",{vol:.85,delay:.16,dur:.45});
+else if(cena.kind==="temporal"){sfx("tamborim",{vol:.5,delay:.16});sfx("tamborim",{vol:.55,delay:.32,rate:1.12})}
+else sfx("radio",{vol:.55,delay:.16,dur:.45})}
+miniEnterRun(ov,miniEnterHTML({kick:cena.kick,title:cena.title,
+place:"Time Event do Beco",art:cena.art,cor:cena.cor,pos:cena.pos}),beginQte,()=>finished)}
 /* recuperar área dominada vira trabalho: mutirão de presença,
    negociação pela associação ou recado pro Renan — custo legível,
    sem chip de ponto, e recuar não consome a parada */
@@ -7896,7 +8035,13 @@ if(phase==="fim"&&k==="Enter"&&!onButton){const b=$("againBtn");if(b)b.click()}}
    confirmar = spray de grafite. Escolha de carta, minigame e batalha
    têm som próprio e ficam fora daqui pra não dobrar. */
 let navSfxAt=0,navPointerAt=0;
-document.addEventListener("pointerdown",()=>{navPointerAt=performance.now()},{passive:true});
+/* gesto destrava o áudio: se o celular suspendeu o contexto (ligação,
+   segundo plano, economia), o próximo toque retoma — efeito de task
+   nunca depende de um resume fora de gesto */
+document.addEventListener("pointerdown",()=>{navPointerAt=performance.now();
+try{if(AC&&AC.state==="suspended")AC.resume()}catch(e){}},{passive:true});
+document.addEventListener("keydown",()=>{
+try{if(AC&&AC.state==="suspended")AC.resume()}catch(e){}},{passive:true});
 function navTamborim(vol){
 const agora=performance.now();if(agora-navSfxAt<130)return;navSfxAt=agora;
 if(typeof sfx==="function")sfx("tamborim",{vol:vol||.2})}
@@ -7999,20 +8144,25 @@ if(!AC||!master)return;const t=AC.currentTime;
 master.gain.setTargetAtTime(.42*(OPT.volGeral/80),t,.03);
 if(musicBus)musicBus.gain.setTargetAtTime((OPT.volMusica/80)*(duckOn?.55:1),t,.05);
 if(ambBus)ambBus.gain.setTargetAtTime(.9*(OPT.volEfeitos/90)*(duckOn?.55:1),t,.05);
-if(sfxBus)sfxBus.gain.setTargetAtTime(OPT.volEfeitos/90,t,.03)}
+/* efeitos audíveis de verdade no celular: no padrão (65) o barramento
+   fica em 1,25 — antes 0,72 enterrava task e menu sob a trilha */
+if(sfxBus)sfxBus.gain.setTargetAtTime((OPT.volEfeitos/65)*1.25,t,.03)}
 /* ===== EFEITOS DO KIT (Pixabay) =====
    Menu navegar = tamborim, confirmar = spray de grafite; escolha =
    surdo marcando, consequência boa = cuíca, pesa = rádio chiando;
    placar = pandeiro por ponto. Sample que faltar, atrasar ou vier
    mudo cai pra síntese da casa — resposta sonora nunca fica vazia. */
+/* gain = compensação medida de cada sample (rádio e spray nasceram
+   quietos, pandeiro é um toque só): sem ela o efeito some sob a
+   trilha no alto-falante do celular, mesmo disparando certo */
 const SFX_DEF={
-spray:{src:"__ASSET_ed5d28684801__",off:.08,dur:.75,vol:.5},
-tamborim:{src:"__ASSET_cd6081b8a982__",off:0,dur:.4,vol:.7},
-surdo:{src:"__ASSET_6befcf58ec29__",off:0,dur:.55,vol:.95},
-cuica:{src:"__ASSET_a996e4f6274f__",off:0,dur:.95,vol:.55},
-radio:{src:"__ASSET_abacb47ab287__",off:.12,dur:.65,vol:.5},
-pandeiro:{src:"__ASSET_1a1f17ebab1e__",off:.05,dur:.38,vol:.75},
-clack:{src:"__ASSET_bdd17f468acc__",off:.38,dur:.32,vol:.85}};
+spray:{src:"__ASSET_ed5d28684801__",off:.08,dur:.75,vol:.5,gain:2},
+tamborim:{src:"__ASSET_cd6081b8a982__",off:0,dur:.4,vol:.7,gain:1.4},
+surdo:{src:"__ASSET_6befcf58ec29__",off:0,dur:.55,vol:.95,gain:1.05},
+cuica:{src:"__ASSET_a996e4f6274f__",off:0,dur:.95,vol:.55,gain:1.35},
+radio:{src:"__ASSET_abacb47ab287__",off:.12,dur:.65,vol:.5,gain:2.6},
+pandeiro:{src:"__ASSET_1a1f17ebab1e__",off:.05,dur:.38,vol:.75,gain:1.7},
+clack:{src:"__ASSET_bdd17f468acc__",off:.38,dur:.32,vol:.85,gain:1.25}};
 const sfxBufs={},sfxLoading={};
 function ensureAC(){if(!AC)audioInit();if(AC.state==="suspended")AC.resume();return AC}
 function preloadSfx(){if(!AC)return;Object.keys(SFX_DEF).forEach(k=>{
@@ -8037,7 +8187,7 @@ function sfx(nome,opts){
 opts=opts||{};
 if(!OPT.som||OPT.volEfeitos<=0||OPT.volGeral<=0||!SFX_DEF[nome])return;
 try{ensureAC()}catch(e){return}
-const def=SFX_DEF[nome],vol=opts.vol!==undefined?opts.vol:def.vol,rate=opts.rate||1;
+const def=SFX_DEF[nome],vol=(opts.vol!==undefined?opts.vol:def.vol)*(def.gain||1),rate=opts.rate||1;
 const buf=sfxBufs[nome];
 if(!buf){preloadSfx();sfxSynth(nome,vol,rate);return}
 const t=AC.currentTime+(opts.delay||0);
